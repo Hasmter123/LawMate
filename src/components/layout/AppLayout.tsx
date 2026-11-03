@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 
 import { Icon } from '@/components/Icon';
 import { MOBILE_PRIMARY_ITEMS, NAV_ITEMS } from '@/navigation';
@@ -13,6 +13,18 @@ function navClass(isActive: boolean): string {
 }
 
 export default function AppLayout() {
+  const location = useLocation();
+  // 答题页要专注：不显示任何导航，避免误触离开而丢掉作答。
+  const isFocusMode = location.pathname.startsWith('/practice/session/');
+
+  if (isFocusMode) {
+    return (
+      <div className="min-h-full">
+        <Outlet />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-full md:grid md:grid-cols-[232px_1fr]">
       {/* 桌面侧栏 */}
@@ -35,7 +47,7 @@ export default function AppLayout() {
           ))}
         </nav>
         <div className="border-t border-line px-5 py-3 text-[11px] text-muted">
-          阶段 0 骨架 · v{APP_VERSION}
+          阶段 1 · v{APP_VERSION}
         </div>
       </aside>
 

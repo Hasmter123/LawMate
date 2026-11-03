@@ -1,12 +1,298 @@
-import { Placeholder } from '@/components/Placeholder';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+
+import { Badge } from '@/components/Badge';
+import { grade } from '@/domain/scoring';
+import type { Attempt, Question, Session } from '@/schemas';
+import { QUESTION_TYPE_LABELS } from '@shared/constants';
+import { finishSession, getSessionDetail, recordAnswer } from '@/useCases/practice';
+
+/**
+ * 单题面板。
+ * 用 `key={question.id}` 强制重挂载来重置内部状态——比在 effect 里手动同步
+ * selected/feedback 更不容易出错（也不会有依赖数组漏项的隐患）。
+ */
+function QuestionPanel({
+  question,
+  session,
+  attempt,
+  index,
+  total,
+  hasPrev,
+  onPrev,
+  onNext,
+  onSubmitted,
+  onError,
+}: {
+  question: Question;
+  session: Session;
+  attempt: Attempt | undefined;
+  index: number;
+  total: number;
+  hasPrev: boolean;
+  onPrev: () => void;
+  onNext: () => void;
+  onSubmitted: () => void;
+  onError: (message: string) => void;
+}) {
+  const [selected, setSelected] = useState<string[]>(attempt?.selectedKeys ?? []);
+  const [busy, setBusy] = useState(false);
+  const [startedAt] = useState(() => Date.now());
+
+  // 反馈完全由数据库里的记录推导：不额外存一份"刚才判了什么"，避免两处真相。
+  const feedback =
+    session.config.instantFeedback && attempt
+      ? grade(question, attempt.selectedKeys, session.scoringPolicy)
+      : null;
+
+  const isLast = index === total - 1;
+
+  function toggle(key: string) {
+    if (attempt || feedback) return;
+    if (question.type === 'multi' || question.type === 'indefinite') {
+      setSelected((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+    } else {
+      setSelected([key]);
+    }
+  }
+
+  async function submit(keys: string[]) {
+    setBusy(true);
+    try {
+      await recordAnswer({
+        sessionId: session.id,
+        questionId: question.id,
+        selectedKeys: keys,
+        elapsedMs: Date.now() - startedAt,
+      });
+      onSubmitted();
+      // 练习模式留在本题看解析；考试模式直接进入下一题
+      if (!session.config.instantFeedback) onNext();
+    } catch (e) {
+      onError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div>
+      <div className="mb-2 flex flex-wrap items-center gap-1.5">
+        <Badge tone="accent">{QUESTION_TYPE_LABELS[question.type]}</Badge>
+        {question.disputed ? <Badge tone="bad">有争议</Badge> : null}
+        {question.stats.attempts > 0 ? <Badge>历史作答 {question.stats.attempts} 次</Badge> : null}
+      </div>
+
+      <h1 className="text-base leading-relaxed font-medium whitespace-pre-wrap">{question.stem}</h1>
+
+      <ul className="mt-4 space-y-2">
+        {question.options.map((o) => {
+          const isSelected = selected.includes(o.key);
+          const isCorrect = feedback?.correctKeys.includes(o.key) ?? false;
+          const isWrongPick = feedback !== null && isSelected && !isCorrect;
+          return (
+            <li key={o.key}>
+              <button
+                type="button"
+                disabled={Boolean(attempt) || feedback !== null}
+                onClick={() => toggle(o.key)}
+                className={`flex w-full gap-3 rounded-lg border px-3 py-2.5 text-left text-sm transition-colors ${
+                  isCorrect
+                    ? 'border-good/60 bg-good/5'
+                    : isWrongPick
+                      ? 'border-bad/60 bg-bad/5'
+                      : isSelected
+                        ? 'border-accent bg-accent-soft'
+                        : 'border-line hover:bg-surface-2/60'
+                } disabled:cursor-default`}
+              >
+                <span className="font-mono text-xs text-muted">{o.key}</span>
+                <span className="flex-1 whitespace-pre-wrap">{o.text}</span>
+                {isCorrect ? <Badge tone="good">正确</Badge> : null}
+                {isWrongPick ? <Badge tone="bad">你选的</Badge> : null}
+              </button>
+              {feedback && o.explain ? (
+                <p className="mt-1 ml-6 text-xs leading-relaxed text-muted">{o.explain}</p>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
+
+      {feedback ? (
+        <div
+          className={`mt-4 rounded-xl border p-4 text-sm ${
+            feedback.verdict === 'correct' ? 'border-good/40' : 'border-bad/40'
+          }`}
+        >
+          <p className="font-medium">
+            {feedback.verdict === 'correct'
+              ? '正确'
+              : feedback.verdict === 'partial'
+                ? '部分正确'
+                : feedback.verdict === 'invalid'
+                  ? '题目数据异常'
+                  : '错误'}
+            <span className="ml-2 text-xs font-normal text-muted">{feedback.reason}</span>
+          </p>
+          <p className="mt-1 text-xs text-muted">正确答案：{feedback.correctKeys.join('、') || '—'}</p>
+          {question.analysis ? (
+            <p className="mt-2 leading-relaxed whitespace-pre-wrap">{question.analysis}</p>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        {feedback ? (
+          <button
+            type="button"
+            onClick={onNext}
+            className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white"
+          >
+            {isLast ? '完成并交卷' : '下一题'}
+          </button>
+        ) : (
+          <>
+            <button
+              type="button"
+              disabled={busy || Boolean(attempt) || selected.length === 0}
+              onClick={() => void submit(selected)}
+              className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
+            >
+              {attempt ? '已作答' : busy ? '提交中…' : '提交本题'}
+            </button>
+            <button
+              type="button"
+              disabled={busy || Boolean(attempt)}
+              onClick={() => void submit([])}
+              className="rounded-lg border border-line px-4 py-2 text-sm disabled:opacity-40"
+            >
+              跳过本题
+            </button>
+          </>
+        )}
+
+        <button
+          type="button"
+          disabled={!hasPrev}
+          onClick={onPrev}
+          className="ml-auto text-sm text-muted hover:text-ink disabled:opacity-40"
+        >
+          ← 上一题
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function PracticeSession() {
+  const { sessionId } = useParams<{ sessionId: string }>();
+  const navigate = useNavigate();
+  const [index, setIndex] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const detail = useLiveQuery(
+    () => (sessionId ? getSessionDetail(sessionId) : Promise.resolve(null)),
+    [sessionId],
+  );
+
+  if (!sessionId) return null;
+  if (detail === undefined) return <p className="p-6 text-sm text-muted">加载中…</p>;
+  if (detail === null) {
+    return (
+      <div className="mx-auto max-w-2xl p-6">
+        <p className="text-sm text-bad">会话不存在：{sessionId}</p>
+        <Link to="/practice" className="mt-4 inline-block text-sm text-accent hover:underline">
+          ← 返回练习
+        </Link>
+      </div>
+    );
+  }
+
+  // 显式收窄成 string：函数声明会被提升，TS 不会把外层的 if 收窄带进闭包。
+  const activeSessionId: string = sessionId;
+  const { session, questions, attempts } = detail;
+  const question = questions[Math.min(index, questions.length - 1)];
+  const attempt = attempts.find((a) => a.questionId === question?.id);
+  const answered = attempts.length;
+
+  async function handleFinish() {
+    setBusy(true);
+    try {
+      await finishSession(activeSessionId);
+      navigate(`/practice/result/${activeSessionId}`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+      setBusy(false);
+    }
+  }
+
+  function goNext() {
+    if (index >= questions.length - 1) {
+      void handleFinish();
+      return;
+    }
+    setIndex((i) => i + 1);
+  }
+
+  if (!question) {
+    return (
+      <div className="mx-auto max-w-2xl p-6">
+        <p className="text-sm text-bad">该会话没有题目。</p>
+        <Link to="/practice" className="mt-4 inline-block text-sm text-accent hover:underline">
+          ← 返回练习
+        </Link>
+      </div>
+    );
+  }
+
   return (
-    <Placeholder
-      title="答题"
-      phase="阶段 1"
-      tasks={['T1.4 会话创建、作答、改答案、计时', 'T1.5 练习模式即时反馈', 'T1.6 交卷与判分落库']}
-      note="本页会读取路由参数 :sessionId。刷新后应能恢复未完成的会话。"
-    />
+    <div className="mx-auto max-w-2xl px-4 py-6">
+      <header className="mb-4">
+        <div className="flex items-center justify-between text-xs text-muted">
+          <span>
+            第 {index + 1} / {questions.length} 题 · 已答 {answered}
+          </span>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void handleFinish()}
+            className="text-accent hover:underline disabled:opacity-40"
+          >
+            交卷
+          </button>
+        </div>
+        <div className="mt-2 h-1 w-full overflow-hidden rounded bg-surface-2">
+          <div
+            className="h-full bg-accent transition-all"
+            style={{ width: `${Math.round((answered / questions.length) * 100)}%` }}
+          />
+        </div>
+      </header>
+
+      <QuestionPanel
+        key={question.id}
+        question={question}
+        session={session}
+        attempt={attempt}
+        index={index}
+        total={questions.length}
+        hasPrev={index > 0}
+        onPrev={() => setIndex((i) => Math.max(0, i - 1))}
+        onNext={goNext}
+        onSubmitted={() => setError(null)}
+        onError={setError}
+      />
+
+      {error ? <p className="mt-3 text-sm text-bad">{error}</p> : null}
+
+      {session.config.instantFeedback ? null : (
+        <p className="mt-4 text-xs text-muted">
+          考试模式：作答即记录，但不显示对错。已提交的题目不可更改。
+        </p>
+      )}
+    </div>
   );
 }

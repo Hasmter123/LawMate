@@ -1,0 +1,1906 @@
+{
+  "spec": "lawmate.questionbank",
+  "specVersion": 1,
+  "meta": {
+    "title": "刑法客观题真题（233网校汇编）",
+    "subjectCode": "criminal-law",
+    "exportedAt": "2026-11-03T00:00:00+08:00",
+    "generator": "lawmate-seed/0.1",
+    "note": "仅供个人学习使用；导入后为待审核，需本人核对后才进入练习。"
+  },
+  "sources": [
+    {
+      "id": "src_233_xf_1",
+      "kind": "exam_system",
+      "title": "《司法考试客观题卷一》刑法历年真题汇编（一）",
+      "author": "233网校",
+      "publisher": "",
+      "edition": "",
+      "locator": "历年真题汇编",
+      "url": "https://www.233.com/sf/yijuan/zhenti/201908/21102410263.html",
+      "lawVersionId": null,
+      "reliability": 3,
+      "note": "旧司法考试（法考前身）真题汇编；答案与解析取自该站，非司法部官方公布答案，使用前请自行核对。"
+    },
+    {
+      "id": "src_233_xf_2",
+      "kind": "exam_system",
+      "title": "《司法考试客观题卷一》刑法历年真题汇编（十二）",
+      "author": "233网校",
+      "publisher": "",
+      "edition": "",
+      "locator": "历年真题汇编",
+      "url": "https://www.233.com/sf/yijuan/zhenti/201908/23091725920.html",
+      "lawVersionId": null,
+      "reliability": 3,
+      "note": "旧司法考试（法考前身）真题汇编；答案与解析取自该站，非司法部官方公布答案，使用前请自行核对。"
+    },
+    {
+      "id": "src_233_xf_3",
+      "kind": "exam_system",
+      "title": "《司法考试客观题卷一》刑法历年真题汇编（十三）",
+      "author": "233网校",
+      "publisher": "",
+      "edition": "",
+      "locator": "历年真题汇编",
+      "url": "https://www.233.com/sf/yijuan/zhenti/201908/23091919518.html",
+      "lawVersionId": null,
+      "reliability": 3,
+      "note": "旧司法考试（法考前身）真题汇编；答案与解析取自该站，非司法部官方公布答案，使用前请自行核对。"
+    },
+    {
+      "id": "src_233_xf_4",
+      "kind": "exam_system",
+      "title": "《司法考试客观题卷一》刑法历年真题汇编（十五）",
+      "author": "233网校",
+      "publisher": "",
+      "edition": "",
+      "locator": "历年真题汇编",
+      "url": "https://www.233.com/sf/yijuan/zhenti/201908/23092412838.html",
+      "lawVersionId": null,
+      "reliability": 3,
+      "note": "旧司法考试（法考前身）真题汇编；答案与解析取自该站，非司法部官方公布答案，使用前请自行核对。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_xf_0001",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于刑事司法解释的时间效力，下列哪一选项是正确的？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "司法解释也是刑法的渊源，故其时间效力与《刑法》完全一样，适用从旧兼从轻原则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行为时无相关司法解释，新司法解释实施时正在审理的案件，应当依新司法解释办理",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行为时有相关司法解释，新司法解释实施时正在审理的案件，仍须按旧司法解释办理",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "依行为时司法解释已审结的案件，若适用新司法解释有利于被告人的，应依新司法解释改判",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0002",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于危害结果，下列哪一选项是正确的？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "危害结果是所有具体犯罪的构成要件要素",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "抽象危险是具体犯罪构成要件的危害结果",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "以杀死被害人的方法当场劫取财物的，构成抢劫罪的结果加重犯",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "骗取他人财物致使被害人自杀身亡的，成立诈骗罪的结果加重犯",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0003",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于刑事责任能力，下列哪一选项是正确的？（　）【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲第一次吸毒产生幻觉，误以为伍某在追杀自己，用木棒将伍某打成重伤。甲的行为成立过失致人重伤罪",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙以杀人故意刀砍陆某时突发精神病，继续猛砍致陆某死亡。不管采取何种学说，乙都成立故意杀人罪未遂",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丙因实施爆炸被抓，相关证据足以证明丙已满15周岁，但无法查明具体出生日期。不能追究丙的刑事责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丁在14周岁生日当晚故意砍杀张某，后心生悔意将其送往医院抢救，张某仍于次日死亡。应追究丁的刑事责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "刑事责任能力是指行为人对自己行为的辨认和控制能力。辨认能力是指行为人认识自己特定行为的性质、结果与意义的能力，而控制能力是指行为人支配自己实施或者不实施特定行为的能力。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0004",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "农民甲醉酒在道路上驾驶拖拉机，其认为拖拉机不属于《刑法》第133条之一规定的机动车。关于本案的分析，下列哪一选项是正确的？（　）【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲未能正确评价自身的行为，存在事实认识错误",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲欠缺违法性认识的可能性，其行为不构成犯罪",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "甲对危险驾驶事实有认识，具有危险驾驶的故意",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "甲受认识水平所限，不能要求其对自身行为负责",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0005",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "下列哪一行为成立犯罪未遂？（　）【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "以贩卖为目的，在网上订购毒品，付款后尚未取得毒品即被查获",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "国家工作人员非法收受他人给予的现金支票后，未到银行提取现金即被查获",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "为谋取不正当利益，将价值5万元的财物送给国家工作人员，但第二天被退回",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "发送诈骗短信，受骗人上当后汇出5万元，但因误操作汇到无关第三人的账户",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0006",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲以杀人故意放毒蛇咬乙，后见乙痛苦不堪，心生悔意，便开车送乙前往医院。途中等红灯时，乙声称其实自己一直想死，突然跳车逃走，三小时后死亡。后查明，只要当时送医院就不会死亡。关于本案，下列哪一选项是正确的？（　）【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲不对乙的死亡负责，成立犯罪中止",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲未能有效防止死亡结果发生，成立犯罪既遂",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "死亡结果不能归责于甲的行为，甲成立犯罪未遂",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "甲未能阻止乙跳车逃走，应以不作为的故意杀人罪论处",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "中止行为应具有有效性，也就是要求危害结果不能发生。但若在中止行为进行过程中，出现介入因素，最终导致危害结果发生，这时要判断犯罪行为与危害结果有无因果关系，如果有因果关系，则构成犯罪既遂；如果没有因果关系，则构成犯罪中止或犯罪未遂；如果行为人的确采取了中止行为，则构成犯罪中止。在本案中，乙突然跳车逃走、拒绝救治才是导致死亡结果发生的原因，介入因素导致了危害结果的发生，因此，甲构成犯罪中止。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0007",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于事实认识错误，下列哪一选项是正确的？（　）【2014】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲本欲电话诈骗乙，但拨错了号码，对接听电话的丙实施了诈骗，骗取丙大量财物。甲的行为属于对象错误，成立诈骗既遂",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲本欲枪杀乙，但由于未能瞄准，将乙身旁的丙杀死。无论根据什么学说，甲的行为都成立故意杀人既遂",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "事前的故意属于抽象的事实认识错误，按照法定符合说，应按犯罪既遂处理",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "甲将吴某的照片交给乙，让乙杀吴，但乙误将王某当成吴某予以杀害。乙是对象错误，按照教唆犯从属于实行犯的原理，甲也是对象错误",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2014年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0008",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲深夜盗窃5万元财物，在离现场1公里的偏僻路段遇到乙。乙见甲形迹可疑，紧拽住甲，要甲给5000元才能走，否则就报警。甲见无法脱身，顺手一拳打中乙左眼，致其眼部受到轻伤，甲乘机离去。关于甲伤害乙的行为定性，下列哪一选项是正确的？（　）【2014】",
+      "options": [
+        {
+          "key": "A",
+          "text": "构成转化型抢劫罪",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "构成故意伤害罪",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "属于正当防卫，不构成犯罪",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "系过失致人轻伤，不构成犯罪",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《刑法》第二百六十九条规定，犯盗窃、诈骗、抢夺罪，为窝藏赃物、抗拒抓捕或者毁灭罪证而当场使用暴力或者以暴力相威胁的，依照本法第二百六十三条的规定定罪处罚。据此可知，构成转化型抢劫罪的条件是“当场”使用暴力或暴力相威胁，且目的是为了“窝藏赃物、抗拒抓捕或者毁灭罪证”。本题中，甲在离开现场1公里以外的地方才实施暴力，不是当场实施暴力，不构成转化型的抢劫罪。另外，乙见甲形迹可疑，紧拽住甲，要甲给5,000元才能走，否则就报警，乙的行为构成敲诈勒索罪，因而甲将乙打成轻伤构成正当防卫。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2014年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0009",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "《刑法》第29条第1款规定：“教唆他人犯罪的，应当按照他在共同犯罪中所起的作用处罚。教唆不满十八周岁的人犯罪的，应当从重处罚。”对于本规定的理解，下列哪一选项是错误的？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "无论是被教唆人接受教唆实施了犯罪，还是二人以上共同故意教唆他人犯罪，都能适用该款前段的规定",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "该款规定意味着教唆犯也可能是从犯",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "唆使不满14周岁的人犯罪因而属于间接正犯的情形时，也应适用该款后段的规定",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "该款中的“犯罪”并无限定，既包括一般犯罪，也包括特殊身份的犯罪，既包括故意犯罪，也包括过失犯罪",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "本题考核教唆犯、共犯。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0010",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于罪数判断，下列哪一选项是正确的？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "冒充警察招摇撞骗，骗取他人财物的，适用特别法条以招摇撞骗罪论处",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "冒充警察实施抢劫，同时构成抢劫罪与招摇撞骗罪，属于想象竞合犯，从一重罪论处",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "冒充军人进行诈骗，同时构成诈骗罪与冒充军人招摇撞骗罪的，从一重罪论处",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "冒充军人劫持航空器的，成立冒充军人招摇撞骗罪与劫持航空器罪，实行数罪并罚",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "本题考核罪数。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0011",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "国家工作人员甲听到有人敲门，开门后有人扔进一个包就跑。甲发现包内有20万元现金，推测是有求于自己职务行为的乙送的。甲打电话问乙时被告知“不要问是谁送的，收下就是了”（事实上是乙安排丙送的），并重复了前几天的请托事项。甲虽不能确定是乙送的，但还是允诺为乙谋取利益。关于本案，下列哪一选项是正确的？（　）【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲没有主动索取、收受财物，不构成受贿罪",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲没有受贿的直接故意，间接故意不可能构成受贿罪，故甲不构成受贿罪",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "甲允诺为乙谋取利益与收受20万元现金之间无因果关系，故不构成受贿罪",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "即使认为甲不构成受贿罪，乙与丙也构成行贿罪",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《最高人民法院、最高人民检察院关于办理贪污贿赂刑事案件适用法律若干问题的解释》第十三条第一款规定，具有下列情形之一的，应当认定为“为他人谋取利益”，构成犯罪的，应当依照刑法关于受贿犯罪的规定定罪处罚：（一）实际或者承诺为他人谋取利益的；（二）明知他人有具体请托事项的；（三）履职时未被请托，但事后基于该履职事由收受他人财物的。据此可知，这里甲“明知他人有具体请托事项的”仍收取其财物，构成受贿罪。本案中，甲已经推测到20万元可能是有求于自己职务行为的乙送的，仍然予以接受，因此，甲对自己的受贿行为持放任的态度。如果这笔钱确实是乙送的，甲又承诺为乙谋取利益，那么甲构成受贿罪。本案中，这笔钱确实是乙送的，所以甲构成受贿罪，乙构成行贿罪，丙构成行贿罪的共犯。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0012",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "关于罪刑法定原则与刑法解释，下列哪些选项是正确的？（　）【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "对甲法条中的“暴力”作扩大解释时，就不可能同时再作限制解释，但这并不意味着对乙法条中的“暴力”也须作扩大解释",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《刑法》第237条规定的强制猥亵、侮辱罪中的“侮辱”，与《刑法》第246条规定的侮辱罪中的“侮辱”，客观内容相同、主观内容不同",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "当然解释是使刑法条文之间保持协调的解释方法，只要符合当然解释的原理，其解释结论就不会违反罪刑法定原则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "对刑法分则条文的解释，必须同时符合两个要求：一是不能超出刑法用语可能具有的含义，二是必须符合分则条文的目的",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0013",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "根据有关司法解释，关于利用互联网实施的犯罪行为，下列哪些说法是正确的？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "在网络上建立赌博网站的，属于开设赌场",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "通过网络传播淫秽视频的，属于传播淫秽物品",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "在网络上传播电子盗版书的，属于复制发行他人文字作品",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "盗用他人网络账号、密码上网，造成他人电信资费损失的，属于盗窃他人财物",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0014",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "关于因果关系，下列哪些选项是正确的？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲以杀人故意用铁棒将刘某打昏后，以为刘某已死亡，为隐藏尸体将刘某埋入雪沟，致其被冻死。甲的前行为与刘某的死亡有因果关系",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙夜间驾车撞倒李某后逃逸，李某被随后驶过的多辆汽车辗轧，但不能查明是哪辆车造成李某死亡。乙的行为与李某的死亡有因果关系",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丙将海洛因送给13周岁的王某吸食，造成王某吸毒过量身亡。丙的行为与王某的死亡有因果关系",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丁以杀害故意开车撞向周某，周某为避免被撞跳入河中，不幸溺亡。丁的行为与周某的死亡有因果关系",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0015",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "下列哪些选项中的甲属于犯罪未遂？（　）【2014】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲让行贿人乙以乙的名义办理银行卡，存入50万元，乙将银行卡及密码交给甲。甲用该卡时，忘记密码，不好意思再问乙。后乙得知甲被免职，将该卡挂失取回50万元",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲、乙共谋傍晚杀丙，甲向乙讲解了杀害丙的具体方法。傍晚乙如约到达现场，但甲却未去。乙按照甲的方法杀死丙",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "乙欲盗窃汽车，让甲将用于盗窃汽车的钥匙放在乙的信箱。甲同意，但错将钥匙放入丙的信箱，后乙用其他方法将车盗走",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "甲、乙共同杀害丙，以为丙已死，甲随即离开现场。一个小时后，乙在清理现场时发现丙未死，持刀杀死丙",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C",
+        "D"
+      ],
+      "analysis": "已经着手实行犯罪，由于犯罪分子意志以外的原因而未得逞的，是犯罪未遂。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2014年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0016",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "关于刑罚的具体运用，下列哪些选项是错误的？（　）【2014】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲1998年因间谍罪被判处有期徒刑4年。2010年，甲因参加恐怖组织罪被判处有期徒刑8年。甲构成累犯",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙因倒卖文物罪被判处有期徒刑1年，罚金5000元；因假冒专利罪被判处有期徒刑2年，罚金5000元。对乙数罪并罚，决定执行有期徒刑2年6个月，罚金1万元。此时，即使乙符合缓刑的其他条件，也不可对乙适用缓刑",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丙因无钱在网吧玩游戏而抢劫，被判处有期徒刑1年缓刑1年，并处罚金2000元，同时禁止丙在12个月内进入网吧。若在考验期限内，丙仍常进网吧，情节严重，则应对丙撤销缓刑",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丁系特殊领域专家，因贪污罪被判处有期徒刑8年。丁遵守监规，接受教育改造，有悔改表现，无再犯危险。1年后，因国家科研需要，经最高法院核准，可假释丁",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2014年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0017",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "关于故意与违法性的认识，下列哪些选项是正确的？（　）【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲误以为买卖黄金的行为构成非法经营罪，仍买卖黄金，但事实上该行为不违反《刑法》。甲有犯罪故意，成立犯罪未遂",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲误以为自己盗窃枪支的行为仅成立盗窃罪。甲对《刑法》规定存在认识错误，因而无盗窃枪支罪的犯罪故意，对甲的量刑不能重于盗窃罪",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "甲拘禁吸毒的陈某数日。甲认识到其行为剥夺了陈某的自由，但误以为《刑法》不禁止普通公民实施强制戒毒行为。甲有犯罪故意，应以非法拘禁罪追究刑事责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "甲知道自己的行为有害，但不知是否违反《刑法》，遂请教中学语文教师乙，被告知不违法后，甲实施了该行为。但事实上《刑法》禁止该行为。乙的回答不影响甲成立故意犯罪",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0018",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲在乙骑摩托车必经的偏僻路段精心设置路障，欲让乙摔死。丙得知甲的杀人计划后，诱骗仇人丁骑车经过该路段，丁果真摔死。关于本案，下列哪些选项是正确的？（　）【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲的行为和丁死亡之间有因果关系，甲有罪",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲的行为属对象错误，构成故意杀人罪既遂",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丙对自己的行为无认识错误，构成故意杀人罪既遂",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丙利用甲的行为造成丁死亡，可能成立间接正犯",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0019",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲与素不相识的崔某发生口角，推了他肩部一下，踢了他屁股一脚。崔某忽觉胸部不适继而倒地，在医院就医时死亡。经鉴定，崔某因患冠状粥样硬化性心脏病，致急性心力衰竭死亡。关于本案，下列哪一选项是正确的？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲成立故意伤害罪，属于故意伤害致人死亡",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲的行为既不能认定为故意犯罪，也不能认定为意外事件",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "甲的行为与崔某死亡结果之间有因果关系，这是客观事实",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "甲主观上对崔某死亡具有预见可能性，成立过失致人死亡罪",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "本题考核因果关系的认定、意外事件。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0020",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于正当防卫的论述，下列哪一选项是正确的？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲将罪犯顾某扭送派出所途中，在汽车后座上死死摁住激烈反抗的顾某头部，到派出所时发现其已窒息死亡。甲成立正当防卫",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙发现齐某驾驶摩托车抢劫财物即驾车追赶，2车并行时摩托车撞到护栏，弹回与乙车碰撞后侧翻，齐某死亡。乙不成立正当防卫",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丙发现邻居刘某（女）正在家中卖淫，即将刘家价值6000元的防盗门砸坏，阻止其卖淫。丙成立正当防卫",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丁开枪将正在偷越国（边）境的何某打成重伤。丁成立正当防卫",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "本题考核正当防卫。 《刑法》第二十条第一款规定，为了使国家、公共利益、本人或者他人的人身、财产和其他权利免受正在进行的不法侵害，而采取的制止不法侵害的行为，对不法侵害人造成损害的，属于正当防卫，不负刑事责任。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0021",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "根据《刑法》规定，国家工作人员利用本人职权或者（1）形成的便利条件，通过其他（2）职务上的行为，为请托人谋取（3），索取请托人财物或者收受请托人财物的，以（4）论处。这在刑法理论上称为（5）将下列哪一选项内容填充到以上相应位置是正确的？（　）【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "（1）地位（2）国家机关工作人员（3）利益（4）利用影响力受贿罪（5）间接受贿",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "（1）职务（2）国家工作人员（3）利益（4）受贿罪（5）斡旋受贿",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "（1）职务（2）国家机关工作人员（3）不正当利益（4）利用影响力受贿罪（5）间接受贿",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "（1）地位（2）国家工作人员（3）不正当利益（4）受贿罪（5）斡旋受贿",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《刑法》第三百八十七条第一款规定，国家工作人员利用本人职权或者地位形成的便利条件，通过其他国家工作人员职务上的行为，为请托人谋取不正当利益，索取请托人财物或者收受请托人财物的，以受贿论处。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0022",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于刑事裁判涉财产部分执行，下列哪一说法是正确的？（　）【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "对侦查机关查封、冻结、扣押的财产，法院执行时可直接裁定处置，无需侦查机关出具解除手续",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法院续行查封、冻结、扣押的顺位无需与侦查机关的顺位相同",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "刑事裁判涉财产部分的裁判内容应明确具体，涉案财产和被害人均应在判决书主文中详细列明",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "刑事裁判涉财产部分，应由与一审法院同级的财产所在地的法院执行",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0023",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "严重精神病患者乙正在对多名儿童实施重大暴力侵害，甲明知乙是严重精神病患者，仍使用暴力制止了乙的侵害行为，虽然造成乙重伤，但保护了多名儿童的生命。",
+      "options": [
+        {
+          "key": "A",
+          "text": "观点①②与a结论对应；观点③④与b结论对应",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "观点①③与a结论对应；观点②④与b结论对应",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "观点②③与a结论对应；观点①④与b结论对应",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "观点①④与a结论对应；观点②③与b结论对应",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0024",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲为杀乙，对乙下毒。甲见乙中毒后极度痛苦，顿生怜意，开车带乙前往医院。但因车速过快，车右侧撞上电线杆，坐在副驾驶位的乙被撞死。关于本案的分析，下列哪些选项是正确的？（　）【2014】",
+      "options": [
+        {
+          "key": "A",
+          "text": "如认为乙的死亡结果应归责于驾车行为，则甲的行为成立故意杀人中",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "如认为乙的死亡结果应归责于投毒行为，则甲的行为成立故意杀人既遂",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "只要发生了构成要件的结果，无论如何都不可能成立中止犯，故甲不成立中止犯",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "只要行为人真挚地防止结果发生，即使未能防止犯罪结果发生的，也应认定为中止犯，故甲成立中止犯",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B"
+      ],
+      "analysis": "《刑法》第二十四条第一款规定，在犯罪过程中，自动放弃犯罪或者自动有效地防止犯罪结果发生的，是犯罪中止。据此可知，犯罪中止的时间在犯罪过程中，即在犯罪行为开始实施之后，犯罪呈现结局之前均可中止；中止要求具有自动性，要求行为人自动放弃犯罪或者自动有效地防止犯罪结果发生；中止要求具有客观的中止行为；中止要具有有效性，即必须是没有发生作为既遂标志的犯罪结果，否则就不成立犯罪中止。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2014年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0025",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲、乙合谋杀害丙，计划由甲对丙实施砍杀，乙持枪埋伏于远方暗处，若丙逃跑则伺机射杀。案发时，丙不知道乙的存在。为防止甲的不法侵害，丙开枪射杀甲，子弹与甲擦肩而过，击中远处的乙，致乙死亡。关于本案，下列哪些选项是正确的？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "丙的行为属于打击错误，依具体符合说，丙对乙的死亡结果没有故意",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "丙的行为属于对象错误，依法定符合说，丙对乙的死亡结果具有故意",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "不论采取何种学说，丙对乙都不能构成正当防卫",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "不论采用何种学说，丙对甲都不构成故意杀人罪未遂",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0026",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲知道乙计划前往丙家抢劫，为帮助乙取得财物，便暗中先赶到丙家，将丙打昏后离去（丙受轻伤）乙来到丙家时，发现丙已昏迷，以为是丙疾病发作晕倒，遂从丙家取走价值5万元的财物。关于本案的分析，下列哪些选项是正确的？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "若承认片面共同正犯，甲对乙的行为负责，对甲应以抢劫罪论处，对乙以盗窃罪论处",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "若承认片面共同正犯，根据部分实行全部责任原则，对甲、乙二人均应以抢劫罪论处",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "若否定片面共同正犯，甲既构成故意伤害罪，又构成盗窃罪，应从一重罪论处",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "若否定片面共同正犯，乙无须对甲的故意伤害行为负责，对乙应以盗窃罪论处",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "analysis": "根据因果共犯论，共犯的处罚根据，在于通过正犯引起符合构成要件的法益侵害结果。因此，只有当帮助行为从物理上或者心理上促进、强化了正犯结果时，才能为帮助犯的处罚提供根据。如果帮助行为对构成要件结果的出现没有产生影响，就不可能将正犯结果归属于帮助行为，帮助者就不可能承担既遂的责任。而要认定共犯通过正犯引起了构成要件结果，就得要求帮助行为促进了正犯结果。否则，就不可能说，帮助行为通过介入正犯行为造成了法益侵害结果。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0027",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "乙成立恐怖组织并开展培训活动，甲为其提供资助。受培训的丙、丁为实施恐怖活动准备凶器。因案件被及时侦破，乙、丙、丁未能实施恐怖活动。关于本案，下列哪些选项是正确的？（　）【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲构成帮助恐怖活动罪，不再适用《刑法》总则关于从犯的规定",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙构成组织、领导恐怖组织罪",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丙、丁构成准备实施恐怖活动罪",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "对丙、丁定罪量刑时，不再适用《刑法》总则关于预备犯的规定",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0028",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "关于生产、销售伪劣商品罪，下列哪些选项是正确的？（　）【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲既生产、销售劣药，对人体健康造成严重危害，同时又生产、销售假药的，应实行数罪并罚",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙为提高猪肉的瘦肉率，在饲料中添加“瘦肉精”。由于生猪本身不是食品，故乙不构成生产有毒、有害食品罪",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丙销售不符合安全标准的饼干，足以造成严重食物中毒事故，但销售金额仅有500元。对丙应以销售不符合安全标准的食品罪论处",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丁明知香肠不符合安全标准，足以造成严重食源性疾患，但误以为没有毒害而销售，事实上香肠中掺有有毒的非食品原料。对丁应以销售不符合安全标准的食品罪论处",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0029",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "下列哪一选项构成不作为犯罪？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲到湖中游泳，见武某也在游泳。武某突然腿抽筋，向唯一在场的甲呼救。甲未予理睬，武某溺亡",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙女拒绝周某求爱，周某说“如不答应，我就跳河自杀”。乙明知周某可能跳河，仍不同意。周某跳河后，乙未呼救，周某溺亡",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丙与贺某到水库游泳。丙为显示泳技，将不善游泳的贺某拉到深水区教其游泳。贺某忽然沉没，丙有点害怕，忙游上岸，贺某溺亡",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丁邀秦某到风景区漂流，在漂流筏转弯时，秦某的安全带突然松开致其摔落河中。丁未下河救人，秦某溺亡",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "本题考核不作为犯罪。不作为犯罪包括：纯正不作为犯和不纯正不作为犯。成立条件包括：（1）行为人负有实施特定积极行为的具有法律性质的义务；这种义务的来源包括：①法律、法规明文规定的义务；②职务或业务要求的义务；③法律行为引起的义务；④先前行为引起的义务。（2）行为人能够履行特定义务。（3）行为人不履行特定义务，造成或者可能造成危害后果。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0030",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "下列哪一行为构成故意犯罪？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "他人欲跳楼自杀，围观者大喊“怎么还不跳”，他人跳楼而亡",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "司机急于回家，行驶时闯红灯，把马路上的行人撞死",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "误将熟睡的孪生妻妹当成妻子，与其发生性关系",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "作客的朋友在家中吸毒，主人装作没看见",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "本题考核犯罪故意。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0031",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "乙的孙子丙因涉嫌抢劫被刑拘。乙托甲设法使丙脱罪，并承诺事成后付其10万元。甲与公安局副局长丁早年认识，但多年未见面。甲托丁对丙作无罪处理，丁不同意，甲便以揭发隐私要挟，丁被迫按甲的要求处理案件。后甲收到乙10万元现金。关于本案，下列哪一选项是错误的？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "对于“关系密切”应根据利用影响力受贿罪的实质进行解释，不能仅从形式上限定为亲朋好友",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "根据A选项的观点，“关系密切”包括具有制约关系的情形，甲构成利用影响力受贿罪",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丁构成徇私枉法罪，甲构成徇私枉法罪的教唆犯",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "甲的行为同时触犯利用影响力受贿罪与徇私枉法罪，应从一重罪论处",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "本题考核利用影响力受贿罪、徇私枉法罪。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0032",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "老板甲春节前转移资产，拒不支付农民工工资。劳动部门下达责令支付通知书后，甲故意失踪。公安机关接到报警后，立即抽调警力，迅速将甲抓获。在侦查期间，甲主动支付了所欠工资。起诉后，法院根据《刑法修正案（八）》拒不支付劳动报酬罪认定甲的行为，甲表示认罪。关于此案，下列哪一说法是错误的？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "《刑法修正案（八）》增设拒不支付劳动报酬罪，体现了立法服务大局、保护民生的理念",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "公安机关积极破案解决社会问题，发挥了保障民生的作用",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "依据《刑法修正案（八）》对欠薪案的审理，体现了惩教并举，引导公民守法、社会向善的作用",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "甲已支付所欠工资，可不再追究甲的刑事责任，以利于实现良好的社会效果",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "本题考核拒不支付劳动报酬罪、社会主义法治理念。本案中甲有能力支付劳动报酬而以转移财产的方式拒不支付，且经劳动部门责令支付后逃匿，符合拒不支付劳动报酬罪的犯罪构成。因此，甲的行为构成拒不支付劳动报酬罪。另外，根据《刑法》第二百七十六条之一第三款规定，有拒不支付劳动报酬行为，尚未造成严重后果，在提起公诉前支付劳动者的劳动报酬，并依法承担相应赔偿责任的，可以减轻或者免除处罚。从题干中给出的信息看，甲在侦查期间即起诉前支付了所欠工资，且未造成严重后果，因此，可以对其减轻或免除处罚。另外，注意减轻或免除处罚与不再追究刑事责任是不同的，减轻或免除处罚是以定罪为前提的，而不追究刑事责任则是不构成犯罪。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0033",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "下列哪些行为构成投放危险物质罪？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲故意非法开启实验室装有放射性物质的容器，致使多名实验人员遭受辐射",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙投放毒害性、放射性、传染病病原体之外的其他有害物质，危害公共安全",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丙欲制造社会恐慌气氛，将食品干燥剂粉末冒充炭疽杆菌，大量邮寄给他人",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丁在食品中违法添加易使人形成瘾癖的罂粟壳粉末，食品在市场上极为畅销",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0034",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "关于信用卡诈骗罪，下列哪些选项是错误的？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "以非法占有目的，用虚假身份证明骗领信用卡后又使用该卡的，应以妨害信用卡管理罪与信用卡诈骗罪并罚",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "根据司法解释，在自动柜员机（ATM机）上擅自使用他人信用卡的，属于冒用他人信用卡的行为，构成信用卡诈骗罪",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "透支时具有归还意思，透支后经发卡银行两次催收，超过3个月仍不归还的，属于恶意透支，成立信用卡诈骗罪",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《刑法》规定，盗窃信用卡并使用的，以盗窃罪论处。与此相应，拾得信用卡并使用的，就应以侵占罪论处",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0035",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "关于侵犯公民人身权利罪的认定，下列哪些选项是正确的？（　）【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲征得17周岁的夏某同意，摘其一个肾脏后卖给他人，所获3万元全部交给夏某。甲的行为构成故意伤害罪",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙将自己1岁的女儿出卖，获利6万元用于赌博。对乙出卖女儿的行为，应以遗弃罪追究刑事责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丙为索债将吴某绑于地下室。吴某挣脱后，驾车离开途中发生交通事故死亡。丙的行为不属于非法拘禁致人死亡",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丁和朋友为寻求刺激，在大街上追逐、拦截两位女生。丁的行为构成强制侮辱罪",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0036",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "下列哪些行为构成盗窃罪（不考虑数额）？（　）【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "酒店服务员甲在帮客人拎包时，将包中的手机放入自己的口袋据为己有",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "客人在小饭馆吃饭时，将手机放在收银台边上充电，请服务员乙帮忙照看。乙假意答应，却将手机据为己有",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "旅客将行李放在托运柜台旁，到相距20余米的另一柜台问事时，机场清洁工丙将该行李拿走据为己有",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "顾客购物时将车钥匙遗忘在收银台，收银员问是谁的，丁谎称是自己的，然后持该钥匙将顾客的车开走",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0037",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲和女友乙在网吧上网时，捡到一张背后写有密码的银行卡。甲持卡去ATM机取款，前两次取出5000元。在准备再次取款时，乙走过来说：“注意，别出事”，甲答：“马上就好。”甲又分两次取出6000元，并将该6000元递给乙。乙接过钱后站了一会儿说：“我走了，小心点。”甲接着又取出7000元。关于本案，下列哪些选项是正确的？（　）【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲拾得他人银行卡并在ATM机上使用，根据司法解释，成立信用卡诈骗罪",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "对甲前两次取出5000元的行为，乙不负刑事责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "乙接过甲取出的6000元，构成掩饰、隐瞒犯罪所得罪",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "乙虽未持银行卡取款，也构成犯罪，犯罪数额是1.3万元",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0038",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲在公园游玩时遇见仇人胡某，顿生杀死胡某的念头，便欺骗随行的朋友乙、丙说：“我们追逐胡某，让他出洋相。”三人捡起木棒追逐胡某，致公园秩序严重混乱。将胡某追到公园后门偏僻处后，乙、丙因故离开。随后甲追上胡某，用木棒重击其头部，致其死亡。关于本案，下列哪些选项是正确的？（　）【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲触犯故意杀人罪与寻衅滋事罪",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙、丙的追逐行为是否构成寻衅滋事罪，与该行为能否产生救助胡某的义务是不同的问题",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "乙、丙的追逐行为使胡某处于孤立无援的境地，但无法预见甲会杀害胡某，不成立过失致人死亡罪",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "乙、丙属寻衅滋事致人死亡，应从重处罚",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0039",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "关于生产、销售伪劣商品罪，下列哪些判决是正确的？（　）【2014】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲销售的假药无批准文号，但颇有疗效，销售金额达500万元，如按销售假药罪处理会导致处罚较轻，法院以销售伪劣产品罪定罪处罚",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲明知病死猪肉有害，仍将大量收购的病死猪肉，冒充合格猪肉在市场上销售。法院以销售有毒、有害食品罪定罪处罚",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "甲明知贮存的苹果上使用了禁用农药，仍将苹果批发给零售商。法院以销售有毒、有害食品罪定罪处罚",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "甲以为是劣药而销售，但实际上销售了假药，且对人体健康造成严重危害。法院以销售劣药罪定罪处罚",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2014年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_xf_0040",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲为要回30万元赌债，将乙扣押，但2天后乙仍无还款意思。甲等5人将乙押到一处山崖上，对乙说：“3天内让你家人送钱来，如今天不答应，就摔死你。”乙勉强说只有能力还5万元。甲刚说完“一分都不能少”，乙便跳崖。众人慌忙下山找乙，发现乙已坠亡。关于甲的行为定性，下列哪些选项是错误的？（　）【2014】",
+      "options": [
+        {
+          "key": "A",
+          "text": "属于绑架致使被绑架人死亡",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "属于抢劫致人死亡",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "属于不作为的故意杀人",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "成立非法拘禁，但不属于非法拘禁致人死亡",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "《最高人民法院关于对为索取法律不予保护的债务，非法拘禁他人行为如何定罪问题的解释》规定，行为人为索取高利贷、赌债等法律不予保护的债务，非法扣押、拘禁他人的，依照非法拘禁罪定罪处罚。据此可知，甲的行为构成非法拘禁罪。另外，“乙跳崖”致乙死亡属于被害人自杀，通说认为被害人死亡若是其自杀造成的，与犯罪行为之间没有因果关系，因此甲不属非法拘禁致人死亡。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_xf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2014年司法考试真题｜233网校汇编｜答案未经本人核对"
+    }
+  ]
+}

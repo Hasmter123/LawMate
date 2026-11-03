@@ -1,0 +1,209 @@
+/**
+ * 题库导入面板。
+ *
+ * 交互强制分成两步：选文件 → 看到预检报告 → 才允许写库。
+ * 不允许"选完文件直接导入"，因为导入是成批改数据的操作，必须给人一次否决的机会。
+ */
+import { useState } from 'react';
+
+import { Badge } from '@/components/Badge';
+import { importBank, loadExistingIndex, preflight, type ConflictPolicy, type PreflightReport } from '@/importers/questionBank';
+
+type Stage = 'idle' | 'preview' | 'importing' | 'done';
+
+export function ImportPanel({ onImported }: { onImported?: () => void }) {
+  const [stage, setStage] = useState<Stage>('idle');
+  const [fileName, setFileName] = useState('');
+  const [raw, setRaw] = useState<unknown>(null);
+  const [policy, setPolicy] = useState<ConflictPolicy>('skip');
+  const [report, setReport] = useState<PreflightReport | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+
+  async function handleFile(file: File) {
+    setMessage(null);
+    setReport(null);
+    setFileName(file.name);
+    try {
+      const text = await file.text();
+      const parsed: unknown = JSON.parse(text);
+      setRaw(parsed);
+      const existing = await loadExistingIndex();
+      setReport(preflight(parsed, existing, { policy }));
+      setStage('preview');
+    } catch (e) {
+      setStage('idle');
+      setMessage(`读取失败：${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+
+  async function handlePolicy(next: ConflictPolicy) {
+    setPolicy(next);
+    if (raw !== null) {
+      const existing = await loadExistingIndex();
+      setReport(preflight(raw, existing, { policy: next }));
+    }
+  }
+
+  async function handleImport() {
+    if (raw === null) return;
+    setStage('importing');
+    try {
+      const { report: r, batchId } = await importBank(raw, { policy, fileName });
+      setReport(r);
+      setStage('done');
+      setMessage(
+        batchId
+          ? `已导入：新增 ${r.tally.create} 题，更新 ${r.tally.update} 题。批次 ${batchId}`
+          : '没有写入任何题目（全部重复或被跳过）。',
+      );
+      onImported?.();
+    } catch (e) {
+      setStage('preview');
+      setMessage(`导入失败，数据库未改动：${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+
+  return (
+    <div className="rounded-xl border border-line p-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <label className="cursor-pointer rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-surface-2">
+          选择题库 JSON
+          <input
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void handleFile(f);
+              e.target.value = '';
+            }}
+          />
+        </label>
+        <span className="text-xs text-muted">
+          {fileName ? `已选：${fileName}` : '格式见 docs/03-数据字典.md 与 seed/README.md'}
+        </span>
+      </div>
+
+      {message ? <p className="mt-3 text-sm text-muted">{message}</p> : null}
+
+      {report && stage !== 'idle' ? (
+        <div className="mt-4 space-y-4">
+          {!report.ok ? (
+            <div className="rounded-lg border border-bad/40 p-3">
+              <p className="text-sm font-medium text-bad">文件校验未通过，未写入任何数据</p>
+              <ul className="mt-2 space-y-1 text-xs text-muted">
+                {report.issues.slice(0, 10).map((i) => (
+                  <li key={`${i.path}-${i.message}`}>
+                    <code className="font-mono">{i.path || '(根)'}</code>：{i.message}
+                  </li>
+                ))}
+              </ul>
+              {report.issues.length > 10 ? (
+                <p className="mt-1 text-xs text-muted">…共 {report.issues.length} 条问题</p>
+              ) : null}
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 gap-2 text-sm md:grid-cols-4">
+                {[
+                  ['题目总数', report.tally.total],
+                  ['将新增', report.tally.create],
+                  ['将更新', report.tally.update],
+                  ['重复跳过', report.tally.duplicate + report.tally.conflictSkipped],
+                  ['格式错误', report.tally.invalid],
+                  ['无来源', report.tally.unsourced],
+                  ['争议题', report.tally.disputed],
+                  ['来源', report.sourceCount],
+                ].map(([label, value]) => (
+                  <div key={String(label)} className="rounded border border-line px-3 py-2">
+                    <p className="text-xs text-muted">{label}</p>
+                    <p className="text-lg tabular-nums">{value}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 text-sm">
+                <span className="text-muted">id 冲突处理：</span>
+                {(
+                  [
+                    ['skip', '跳过（最安全）'],
+                    ['overwrite', '覆盖旧题'],
+                    ['keep-both', '两份都留'],
+                  ] as const
+                ).map(([value, label]) => (
+                  <label key={value} className="flex items-center gap-1.5">
+                    <input
+                      type="radio"
+                      name="conflict-policy"
+                      checked={policy === value}
+                      onChange={() => void handlePolicy(value)}
+                    />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </div>
+
+              {report.danglingSourceRefs.length > 0 ? (
+                <p className="text-xs text-muted">
+                  引用了 {report.danglingSourceRefs.length} 个文件外来源（可能是库里已有的，导入时不校验）。
+                </p>
+              ) : null}
+
+              <details className="rounded-lg border border-line">
+                <summary className="cursor-pointer px-3 py-2 text-sm">
+                  逐题明细（前 30 条）
+                </summary>
+                <ul className="divide-y divide-line text-xs">
+                  {report.items.slice(0, 30).map((item) => (
+                    <li key={`${item.index}-${item.id}`} className="flex gap-2 px-3 py-2">
+                      <span className="w-8 shrink-0 font-mono text-muted">#{item.index + 1}</span>
+                      <Badge
+                        tone={
+                          item.action === 'invalid'
+                            ? 'bad'
+                            : item.action === 'create'
+                              ? 'good'
+                              : item.action === 'update'
+                                ? 'accent'
+                                : 'neutral'
+                        }
+                      >
+                        {item.action}
+                      </Badge>
+                      <span className="flex-1">
+                        <span className="font-mono text-muted">{item.id || '(无 id)'}</span>
+                        {item.reasons.length > 0 ? ` — ${item.reasons.join('；')}` : ''}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  disabled={stage === 'importing' || report.tally.create + report.tally.update === 0}
+                  onClick={() => void handleImport()}
+                  className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
+                >
+                  {stage === 'importing' ? '写入中…' : `确认导入（${report.tally.create + report.tally.update} 题）`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStage('idle');
+                    setReport(null);
+                    setRaw(null);
+                  }}
+                  className="text-sm text-muted hover:text-ink"
+                >
+                  取消
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}

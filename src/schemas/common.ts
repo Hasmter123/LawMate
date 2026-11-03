@@ -76,6 +76,7 @@ export const scoringPolicySchema = z.enum([
 export type ScoringPolicy = z.infer<typeof scoringPolicySchema>;
 
 export const sessionModeSchema = z.enum(['practice', 'exam', 'wrongbook', 'review']);
+export type SessionMode = z.infer<typeof sessionModeSchema>;
 export const attemptVerdictSchema = z.enum([
   'correct',
   'partial',

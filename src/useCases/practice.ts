@@ -1,0 +1,264 @@
+/**
+ * 练习编排：开会话 → 逐题作答 → 交卷。
+ *
+ * 关键决策：作答即落库（不攒到交卷）。
+ * 理由：① 刷新/崩溃后可续答；② 考试模式只是"不显示反馈"，判分本来就是确定性的，
+ * 没有理由拖到交卷才算。交卷只做汇总与状态收尾。
+ */
+import type {
+  Attempt,
+  Question,
+  ReviewRating,
+  ScoringPolicy,
+  Session,
+  SessionMode,
+  SubjectCode,
+} from '@/schemas';
+import { db, writeAtomically } from '@/db/db';
+import { pickQuestions, type SelectionFilter } from '@/domain/selection';
+import { grade, summarize, type GradeResult, type GradeSummary } from '@/domain/scoring';
+import { contentHash } from '@/domain/questionHash';
+import { getSettings } from '@/db/repos/settings';
+
+export interface StartSessionInput {
+  mode: SessionMode;
+  subjectId?: SubjectCode;
+  chapterId?: string;
+  count: number;
+  policy: ScoringPolicy;
+  instantFeedback: boolean;
+  includeDisputed?: boolean;
+}
+
+export interface StartSessionResult {
+  session: Session;
+  shortfall: number;
+  available: number;
+}
+
+function newId(prefix: string): string {
+  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+export async function startSession(input: StartSessionInput): Promise<StartSessionResult> {
+  const pool = await db.questions.toArray();
+  const filter: SelectionFilter = {
+    ...(input.subjectId ? { subjectId: input.subjectId } : {}),
+    ...(input.chapterId ? { chapterId: input.chapterId } : {}),
+    ...(input.includeDisputed === undefined ? {} : { includeDisputed: input.includeDisputed }),
+  };
+
+  const { picked, shortfall, available } = pickQuestions(pool, filter, input.count);
+  if (picked.length === 0) {
+    throw new Error('没有符合条件的题目。请先导入题库并完成审核（题库 → 待审核 → 标记为已核对）。');
+  }
+
+  const now = Date.now();
+  const session: Session = {
+    id: newId('ses'),
+    mode: input.mode,
+    subjectId: input.subjectId ?? null,
+    questionIds: picked.map((q) => q.id),
+    scoringPolicy: input.policy,
+    config: {
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      instantFeedback: input.instantFeedback,
+      timeLimitSec: null,
+    },
+    stats: { answered: 0, correct: 0, wrong: 0, skipped: 0 },
+    startedAt: now,
+    finishedAt: null,
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  await writeAtomically(['sessions'], async () => {
+    await db.sessions.add(session);
+  });
+
+  return { session, shortfall, available };
+}
+
+export interface AnswerInput {
+  sessionId: string;
+  questionId: string;
+  selectedKeys: string[];
+  elapsedMs?: number;
+}
+
+export interface AnswerResult {
+  grade: GradeResult;
+  attempt: Attempt;
+}
+
+/**
+ * 记录一道题的作答。
+ * attempt id 由 session+question 派生 → 重复作答是"覆盖"而不是新增，
+ * 因此刷新续答、改答案都不会产生重复记录。
+ */
+export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
+  const session = await db.sessions.get(input.sessionId);
+  if (!session) throw new Error(`会话不存在：${input.sessionId}`);
+  if (session.finishedAt !== null) throw new Error('该会话已交卷，不能继续作答');
+
+  const question = await db.questions.get(input.questionId);
+  if (!question) throw new Error(`题目不存在：${input.questionId}`);
+
+  const result = grade(question, input.selectedKeys, session.scoringPolicy);
+  const attemptId = `a_${input.sessionId}_${input.questionId}`;
+  const now = Date.now();
+  const settings = await getSettings();
+  const threshold = settings.masteryConsecutiveCorrect;
+
+  let attempt!: Attempt;
+
+  await writeAtomically(
+    ['attempts', 'questions', 'wrongItems', 'sessions'],
+    async () => {
+      const prev = await db.attempts.get(attemptId);
+      attempt = {
+        id: attemptId,
+        sessionId: input.sessionId,
+        questionId: input.questionId,
+        questionVersionHash: contentHash(question),
+        selectedKeys: result.selectedKeys,
+        verdict: result.verdict,
+        isCorrect: result.isCorrect,
+        scoreAwarded: result.scoreAwarded,
+        elapsedMs: input.elapsedMs ?? 0,
+        answerChanges: prev ? prev.answerChanges + 1 : 0,
+        errorTags: [],
+        confidence: null,
+        createdAt: prev?.createdAt ?? now,
+      };
+      await db.attempts.put(attempt);
+
+      // 题目统计：只有真正判过的题（不含 invalid）才更新，避免坏题污染统计。
+      if (result.verdict !== 'invalid') {
+        const isCorrect = result.verdict === 'correct';
+        await db.questions.update(question.id, {
+          stats: {
+            attempts: question.stats.attempts + 1,
+            correct: question.stats.correct + (isCorrect ? 1 : 0),
+            lastAnsweredAt: now,
+          },
+        });
+      }
+
+      await updateWrongItem(question, result, now, threshold);
+    },
+  );
+
+  return { grade: result, attempt };
+}
+
+/**
+ * 错题本维护：同一题只保留一条记录。
+ * 连续答对达到阈值置 mastered（保留历史，不删除——删除会丢掉"我曾经错过"的事实）。
+ */
+async function updateWrongItem(
+  question: Question,
+  result: GradeResult,
+  now: number,
+  masteryThreshold: number,
+): Promise<void> {
+  const id = `wi_${question.id}`;
+  const existing = await db.wrongItems.get(id);
+
+  if (result.verdict === 'invalid' || result.verdict === 'unanswered') {
+    return;
+  }
+
+  if (result.verdict === 'correct') {
+    if (!existing) return;
+    const consecutive = existing.consecutiveCorrect + 1;
+    await db.wrongItems.put({
+      ...existing,
+      consecutiveCorrect: consecutive,
+      status: consecutive >= masteryThreshold ? 'mastered' : existing.status,
+    });
+    return;
+  }
+
+  // wrong / partial
+  if (existing) {
+    await db.wrongItems.put({
+      ...existing,
+      wrongCount: existing.wrongCount + 1,
+      consecutiveCorrect: 0,
+      lastWrongAt: now,
+      status: 'open',
+      knowledgeIds: question.knowledgeIds,
+    });
+  } else {
+    await db.wrongItems.put({
+      id,
+      questionId: question.id,
+      subjectId: question.subjectId,
+      knowledgeIds: question.knowledgeIds,
+      wrongCount: 1,
+      consecutiveCorrect: 0,
+      firstWrongAt: now,
+      lastWrongAt: now,
+      status: 'open',
+      note: '',
+    });
+  }
+}
+
+export interface SessionDetail {
+  session: Session;
+  questions: Question[];
+  attempts: Attempt[];
+}
+
+export async function getSessionDetail(sessionId: string): Promise<SessionDetail> {
+  const session = await db.sessions.get(sessionId);
+  if (!session) throw new Error(`会话不存在：${sessionId}`);
+  const [questions, attempts] = await Promise.all([
+    db.questions.bulkGet(session.questionIds),
+    db.attempts.where('sessionId').equals(sessionId).toArray(),
+  ]);
+  return {
+    session,
+    questions: questions.filter((q): q is Question => q !== undefined),
+    attempts,
+  };
+}
+
+export interface FinishResult {
+  session: Session;
+  summary: GradeSummary;
+}
+
+/** 交卷：汇总统计并标记结束。已结束的会话重复调用是幂等的。 */
+export async function finishSession(sessionId: string): Promise<FinishResult> {
+  const detail = await getSessionDetail(sessionId);
+  const results = detail.attempts.map((a) => ({ verdict: a.verdict, scoreAwarded: a.scoreAwarded }));
+  const summary = summarize(results);
+  const answeredIds = new Set(detail.attempts.map((a) => a.questionId));
+  const skipped = detail.session.questionIds.filter((id) => !answeredIds.has(id)).length;
+
+  const now = Date.now();
+  const session: Session = {
+    ...detail.session,
+    stats: {
+      answered: detail.attempts.length,
+      correct: summary.correct,
+      wrong: summary.wrong,
+      skipped,
+    },
+    finishedAt: detail.session.finishedAt ?? now,
+    updatedAt: now,
+  };
+
+  await writeAtomically(['sessions'], async () => {
+    await db.sessions.put(session);
+  });
+
+  return { session, summary };
+}
+
+/** 复习评分档位（阶段 2 的 SM-2 会用；此处先给出类型，避免 UI 猜） */
+export type Rating = ReviewRating;

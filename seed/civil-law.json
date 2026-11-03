@@ -1,0 +1,1752 @@
+{
+  "spec": "lawmate.questionbank",
+  "specVersion": 1,
+  "meta": {
+    "title": "民法客观题真题（233网校汇编）",
+    "subjectCode": "civil-law",
+    "exportedAt": "2026-11-03T00:00:00+08:00",
+    "generator": "lawmate-seed/0.1",
+    "note": "仅供个人学习使用；导入后为待审核，需本人核对后才进入练习。"
+  },
+  "sources": [
+    {
+      "id": "src_233_mf_1",
+      "kind": "exam_system",
+      "title": "《司法考试客观题卷二》民法历年真题汇编（三）",
+      "author": "233网校",
+      "publisher": "",
+      "edition": "",
+      "locator": "历年真题汇编",
+      "url": "https://www.233.com/sf/yijuan/zhenti/201908/08104701292.html",
+      "lawVersionId": null,
+      "reliability": 3,
+      "note": "旧司法考试（法考前身）真题汇编；答案与解析取自该站，非司法部官方公布答案，使用前请自行核对。"
+    },
+    {
+      "id": "src_233_mf_2",
+      "kind": "exam_system",
+      "title": "《司法考试客观题卷二》民法历年真题汇编（十）",
+      "author": "233网校",
+      "publisher": "",
+      "edition": "",
+      "locator": "历年真题汇编",
+      "url": "https://www.233.com/sf/yijuan/zhenti/201908/09103601217.html",
+      "lawVersionId": null,
+      "reliability": 3,
+      "note": "旧司法考试（法考前身）真题汇编；答案与解析取自该站，非司法部官方公布答案，使用前请自行核对。"
+    },
+    {
+      "id": "src_233_mf_3",
+      "kind": "exam_system",
+      "title": "《司法考试客观题卷二》民法历年真题汇编（十四）",
+      "author": "233网校",
+      "publisher": "",
+      "edition": "",
+      "locator": "历年真题汇编",
+      "url": "https://www.233.com/sf/yijuan/zhenti/201908/11105806311.html",
+      "lawVersionId": null,
+      "reliability": 3,
+      "note": "旧司法考试（法考前身）真题汇编；答案与解析取自该站，非司法部官方公布答案，使用前请自行核对。"
+    },
+    {
+      "id": "src_233_mf_4",
+      "kind": "exam_system",
+      "title": "《司法考试客观题卷二》民法历年真题汇编（十五）",
+      "author": "233网校",
+      "publisher": "",
+      "edition": "",
+      "locator": "历年真题汇编",
+      "url": "https://www.233.com/sf/yijuan/zhenti/201908/11110318462.html",
+      "lawVersionId": null,
+      "reliability": 3,
+      "note": "旧司法考试（法考前身）真题汇编；答案与解析取自该站，非司法部官方公布答案，使用前请自行核对。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_mf_0001",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲以自己的名义，用家庭共有财产捐资设立以资助治疗麻风病为目的的基金会法人，由乙任理事长。后因对该病的防治工作卓有成效使其几乎绝迹，为实现基金会的公益性，现欲改变宗旨和目的。下列哪一选项是正确的？（　）。【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲作出决定即可，因甲是创始人和出资人",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙作出决定即可，因乙是法定代表人",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "应由甲的家庭成员共同决定，因甲是用家庭共有财产捐资的",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "应由基金会法人按照程序申请，经过上级主管部门批准",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《基金会管理条例》第十条第二款的规定，基金会章程中应当载明设立宗旨和公益活动的业务范围。该条例第十五条第二款规定，基金会修改章程，应当征得其业务主管单位的同意，并报登记管理机关核准。由此可知，基金会法人若欲改变其宗旨和目的，须经上级主管部门批准。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0002",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲以23万元的价格将一辆机动车卖给乙。该车因里程表故障显示行驶里程为4万公里，但实际行驶了8万公里，市值为16万元。甲明知有误，却未向乙说明，乙误以为真。乙的下列哪一请求是错误的？（　）。【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "以甲欺诈为由请求法院变更合同，在此情况下法院不得判令撤销合同",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "请求甲减少价款至16万元",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "以重大误解为由，致函甲请求撤销合同，合同自该函到达甲时即被撤销",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "请求甲承担缔约过失责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0003",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲公司和乙公司在前者印制的标准格式《货运代理合同》上盖章。《货运代理合同》第四条约定：“乙公司法定代表人对乙公司支付货运代理费承担连带责任。”乙公司法定代表人李红在合同尾部签字。后双方发生纠纷，甲公司起诉乙公司，并要求此时乙公司的法定代表人李蓝承担连带责任。关于李蓝拒绝承担连带责任的抗辩事由，下列哪一表述能够成立？（　）【2014】",
+      "options": [
+        {
+          "key": "A",
+          "text": "第四条为无效格式条款",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙公司法定代表人未在第四条处签字",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "乙公司法定代表人的签字仅代表乙公司的行为",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "李蓝并未在合同上签字",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2014年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0004",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "宗某患尿毒症，其所在单位甲公司组织员工捐款20万元用于救治宗某。此20万元存放于专门设立的账户中。宗某医治无效死亡，花了15万元医疗费。关于余下5万元，下列哪一表述是正确的？（　）【2014】",
+      "options": [
+        {
+          "key": "A",
+          "text": "应归甲公司所有",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "应归宗某继承人所有",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "应按比例退还员工",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "应用于同类公益事业",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "甲公司组织员工为救治宗某募捐，此是一项公益募捐活动。一般公益募捐涉及三方主体：募捐人、受益人和捐款人。在本题中，甲公司是募捐人，宗某是受益人，甲公司的员工是捐款人。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2014年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0005",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲公司为乙公司向银行贷款100万元提供保证，乙公司将其基于与丙公司签订的供货合同而对丙公司享有的100万元债权出质给甲公司作反担保。下列哪一表述是正确的？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "如乙公司依约向银行清偿了贷款，甲公司的债权质权仍未消灭",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "如甲公司、乙公司将出质债权转让给丁公司但未通知丙公司，则丁公司可向丙公司主张该债权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "甲公司在设立债权质权时可与乙公司约定，如乙公司届期不清偿银行贷款，则出质债权归甲公司所有",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "如乙公司将债权出质的事实通知了丙公司，则丙公司可向甲公司主张其基于供货合同而对乙公司享有的抗辩",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "本题考核反担保、债权转让。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0006",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲公司以其机器设备为乙公司设立了质权。10日后，丙公司向银行贷款100万元，甲公司将机器设备又抵押给银行，担保其中40万元贷款，但未办理抵押登记。同时，丙公司将自有房产抵押给银行，担保其余60万元贷款，办理了抵押登记。20日后，甲将机器设备再抵押给丁公司，办理了抵押登记。丙公司届期不能清偿银行贷款。下列哪一表述是正确的？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "如银行主张全部债权，应先拍卖房产实现抵押权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "如银行主张全部债权，可选择拍卖房产或者机器设备实现抵押权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "乙公司的质权优先于银行对机器设备的抵押权",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丁公司对机器设备的抵押权优先于乙公司的质权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "本题考核同一债权多个担保物权并存、同一物上多个担保物权的效力。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0007",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "村民胡某承包了一块农民集体所有的耕地，订立了土地承包经营权合同，未办理确权登记。胡某因常年在外，便与同村村民周某订立土地承包经营权转让合同，将地交周某耕种，未办理变更登记。关于该土地承包经营权，下列哪一说法是正确的？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "未经登记不得处分",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "自土地承包经营权合同生效时设立",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "其转让合同自完成变更登记时起生效",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "其转让未经登记不发生效力",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0008",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲以某商铺作抵押向乙银行借款，抵押权已登记，借款到期后甲未偿还。甲提前得知乙银行将起诉自己，在乙银行起诉前将该商铺出租给不知情的丙，预收了1年租金。半年后经乙银行请求，该商铺被法院委托拍卖，由丁竞买取得。下列哪一选项是正确的？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲与丙之间的租赁合同无效",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "丁有权请求丙腾退商铺，丙有权要求丁退还剩余租金",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丁有权请求丙腾退商铺，丙无权要求丁退还剩余租金",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丙有权要求丁继续履行租赁合同",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0009",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲、乙就乙手中的一枚宝石戒指的归属发生争议。甲称该戒指是其在2015年10月1日外出旅游时让乙保管，属甲所有，现要求乙返还。乙称该戒指为自己所有，拒绝返还。甲无法证明对该戒指拥有所有权，但能够证明在2015年10月1日前一直合法占有该戒指，乙则拒绝提供自2015年10月1日后从甲处合法取得戒指的任何证据。对此，下列哪一说法是正确的？（　）。【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "应推定乙对戒指享有合法权利，因占有具有权利公示性",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "应当认定甲对戒指享有合法权利，因其证明了自己的先前占有",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "应当由甲、乙证明自己拥有所有权，否则应判决归国家所有",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "应当认定由甲、乙共同共有",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0010",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲单独邀请朋友乙到家中吃饭，乙爽快答应并表示一定赴约。甲为此精心准备，还因炒菜被热油烫伤。但当日乙因其他应酬而未赴约，也未及时告知甲，致使甲准备的饭菜浪费。关于乙对甲的责任，下列哪一说法是正确的？（　）。【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "无须承担法律责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "应承担违约责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "应承担侵权责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "应承担缔约过失责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "邀请人参加吃饭、跳舞、旅游、看电影等，属于好意施惠范畴，并未形成民事法律关系，故乙爽约无须承担法律责任。 温馨提示：因考试政策、内容不断变化与调整，233网校网站提供的以上信息仅供参考，如有异议，请考生以权威部门公布的内容为准！",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_1"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0011",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "下列哪一情形产生了不当得利之债？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲欠乙款超过诉讼时效后，甲向乙还款",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲欠乙款，提前支付全部利息后又在借期届满前提前还款",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "甲向乙支付因前晚打麻将输掉的2000元现金",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "甲在乙银行的存款账户因银行电脑故障多出1万元",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0012",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "下列哪一情形会引起无因管理之债？（　）【2013】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲向乙借款，丙在明知诉讼时效已过后擅自代甲向乙还本付息",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲在自家门口扫雪，顺便将邻居乙的小轿车上的积雪清扫干净",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "甲与乙结婚后，乙生育一子丙，甲抚养丙5年后才得知丙是乙和丁所生",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "甲拾得乙遗失的牛，寻找失主未果后牵回暂养。因地震致屋塌牛死，甲出卖牛皮、牛肉获价款若干",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2013年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0013",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲（男）、乙（女）结婚后，甲承诺，在子女出生后，将其婚前所有的一间门面房，变更登记为夫妻共同财产。后女儿丙出生，但甲不愿兑现承诺，导致夫妻感情破裂离婚，女儿丙随乙一起生活。后甲又与丁（女）结婚。未成年的丙因生重病住院急需医疗费20万元，甲与丁签订借款协议从夫妻共同财产中支取该20万元。下列哪一表述是错误的？（　）【2014】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲与乙离婚时，乙无权请求将门面房作为夫妻共同财产分割",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲与丁的协议应视为双方约定处分共同财产",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "如甲、丁离婚，有关医疗费按借款协议约定处理",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "如丁不同意甲支付医疗费，甲无权要求分割共有财产",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2014年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0014",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "刘婆婆回家途中，看见邻居肖婆婆带着外孙小勇和另一家邻居的孩子小囡(均为4岁多)在小区花园中玩耍，便上前拿出几根香蕉递给小勇，随后离去。小勇接过香蕉后，递给小囡一根，小囡吞食时误入气管导致休克，经抢救无效死亡。对此，下列哪一选项是正确的？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "刘婆婆应对小囡的死亡承担民事责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "肖婆婆应对小囡的死亡承担民事责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "小勇的父母应对小囡的死亡承担民事责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "属意外事件，不产生相关人员的过错责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0015",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "王某因全家外出旅游，请邻居戴某代为看管其饲养的宠物狗。戴某看管期间，张某偷狗，被狗咬伤。关于张某被咬伤的损害，下列哪一选项是正确的？（　）【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "王某应对张某所受损害承担全部责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "戴某应对张某所受损害承担全部责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "王某和戴某对张某损害共同承担全部责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "王某或戴某不应对张某损害承担全部责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《侵权责任法》第七十八条规定，饲养的动物造成他人损害的，动物饲养人或者管理人应当承担侵权责任，但能够证明损害是因被侵权人故意或者重大过失造成的，可以不承担或者减轻责任。本题中，张某在偷狗时被狗咬伤，存在重大过失，因此动物饲养人或管理人可以减轻责任。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0016",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲向某银行贷款，甲、乙和银行三方签订抵押协议，由乙提供房产抵押担保。乙把房本交给银行，因登记部门原因导致银行无法办理抵押物登记。乙向登记部门申请挂失房本后换得新房本，将房屋卖给知情的丙并办理了过户手续。甲届期未还款，关于贷款、房屋抵押和买卖，下列哪些说法是正确的？（　）。【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "乙应向银行承担违约责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "丙应代为向银行还款",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "如丙代为向银行还款，可向甲主张相应款项",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "因登记部门原因未办理抵押登记，但银行占有房本，故取得抵押权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0017",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "2014年7月1日，甲公司、乙公司和张某签订了《个人最高额抵押协议》，张某将其房屋抵押给乙公司，担保甲公司在一周前所欠乙公司货款300万元，最高债权额400万元，并办理了最高额抵押登记，债权确定期间为2014年7月2日到2015年7月1日。债权确定期间内，甲公司因从乙公司分批次进货，又欠乙公司100万元。甲公司未还款。关于有抵押担保的债权额和抵押权期间，下列哪些选项是正确的？（　）。【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "债权额为100万元",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "债权额为400万元",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "抵押权期间为1年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "抵押权期间为主债权诉讼时效期间",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0018",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲8周岁，多次在国际钢琴大赛中获奖，并获得大量奖金。甲的父母乙、丙为了甲的利益，考虑到甲的奖金存放银行增值有限，遂将奖金全部购买了股票，但恰遇股市暴跌，甲的奖金损失过半。关于乙、丙的行为，下列哪些说法是正确的？（　）。【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "乙、丙应对投资股票给甲造成的损失承担责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙、丙不能随意处分甲的财产",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "乙、丙的行为构成无因管理，无须承担责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "如主张赔偿，甲对父母的诉讼时效期间在进行中的最后6个月内因自己系无行为能力人而中止，待成年后继续计算",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0019",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲、乙、丙、丁按份共有一艘货船，份额分别为10%、20%、30%、40%。甲欲将其共有份额转让，戊愿意以50万元的价格购买，价款一次付清。关于甲的共有份额转让，下列哪些选项是错误的？（　）。【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲向戊转让其共有份额，须经乙、丙、丁同意",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "如乙、丙、丁均以同等条件主张优先购买权，则丁的主张应得到支持",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "如丙在法定期限内以50万元分期付款的方式要求购买该共有份额，应予支持",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "如甲改由向乙转让其共有份额，丙、丁在同等条件下享有优先购买权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_2"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0020",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "蒋某是C市某住宅小区6栋3单元502号房业主，入住后面临下列法律问题，请根据相关事实予以解答。\n\n小区地下停车场设有车位500个，开发商销售了300个，另200个用于出租。蒋某购房时未买车位，现因购车需使用车位。下列选项正确的是（　）。【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "蒋某等业主对地下停车场享有业主共有权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "如小区其他业主出售车位，蒋某等无车位业主在同等条件下享有优先购买权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "开发商出租车位，应优先满足蒋某等无车位业主的需要",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "小区业主如出售房屋，其所购车位应一同转让",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0021",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "蒋某是C市某住宅小区6栋3单元502号房业主，入住后面临下列法律问题，请根据相关事实予以解答。\n\n该小区业主田某将其位于一楼的住宅用于开办茶馆，蒋某认为此举不妥，交涉无果后向法院起诉，要求田某停止开办。下列选项正确的是（　）。【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "如蒋某是同一栋住宅楼的业主，法院应支持其请求",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "如蒋某能证明因田某开办茶馆而影响其房屋价值，法院应支持其请求",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "如蒋某能证明因田某开办茶馆而影响其生活质量，法院应支持其请求",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "如田某能证明其开办茶馆得到多数有利害关系业主的同意，法院应驳回蒋某的请求",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0022",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "蒋某是C市某住宅小区6栋3单元502号房业主，入住后面临下列法律问题，请根据相关事实予以解答。\n\n对小区其他业主的下列行为，蒋某有权提起诉讼的是（　）。【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "5栋某业主任意弃置垃圾",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "7栋某业主违反规定饲养动物",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "8栋顶楼某业主违章搭建楼顶花房",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "楼上邻居因不当装修损坏蒋某家天花板",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0023",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "蒋某是C市某住宅小区6栋3单元502号房业主，入住后面临下列法律问题，请根据相关事实予以解答。\n\n水泥供应合同约定，将2013年5月6日前乙欠甲的货款纳入了最高额抵押的担保范围。下列说法正确的是（　）。【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "该约定无效",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "该约定合法有效",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "如最高额保证合同未约定将2013年5月6日前乙欠甲的货款纳入最高额保证的担保范围，则丙对此不承担责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丙有权主张减轻其保证责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B",
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0024",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "蒋某是C市某住宅小区6栋3单元502号房业主，入住后面临下列法律问题，请根据相关事实予以解答。\n\n甲在2013年11月将自己对乙已取得的债权全部转让给丁。下列说法正确的是（　）。【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲的行为将导致其最高额抵押权消灭",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲将上述债权转让给丁后，丁取得最高额抵押权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "甲将上述债权转让给丁后，最高额抵押权不随之转让",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "2014年5月5日前，甲对乙的任何债权均不得转让",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0025",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "蒋某是C市某住宅小区6栋3单元502号房业主，入住后面临下列法律问题，请根据相关事实予以解答。\n\n乙于2014年1月被法院宣告破产，下列说法正确的是（　）。【2016】",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲的债权确定期届至",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲应先就抵押物优先受偿，不足部分再要求丙承担保证责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "甲可先要求丙承担保证责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "如甲未申报债权，丙可参加破产财产分配，预先行使追偿权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2016年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0026",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "蒋某是C市某住宅小区6栋3单元502号房业主，入住后面临下列法律问题，请根据相关事实予以解答。\n\n关于《委托书》和《承诺函》，下列说法正确的是（　）。【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "乙公司是委托人",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙公司和王某是共同委托人",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "甲公司、乙公司和王某是共同委托人",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《承诺函》不产生法律行为上的效果",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0027",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "蒋某是C市某住宅小区6栋3单元502号房业主，入住后面临下列法律问题，请根据相关事实予以解答。\n\n关于《房屋预订合同》，下列说法正确的是（　）。【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "无效",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "对于甲公司而言，丙公司构成无权处分",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "对于乙公司而言，丙公司构成有效代理",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "对于张某而言，丙公司构成表见代理",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0028",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "蒋某是C市某住宅小区6栋3单元502号房业主，入住后面临下列法律问题，请根据相关事实予以解答。\n\n关于30万元预付房款，下列表述正确的是（　）。【2015】",
+      "options": [
+        {
+          "key": "A",
+          "text": "由丙公司退给李某",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "由乙公司和丙公司退给李某",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "由丙公司退给方某",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "由乙公司和丙公司退给方某",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_3"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2015年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0029",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲服装公司与乙银行订立合同，约定甲公司向乙银行借款300万元，用于购买进口面料。同时，双方订立抵押合同，约定甲公司以其现有的以及将有的生产设备、原材料、产品为前述借款设立抵押。借款合同和抵押合同订立后，乙银行向甲公司发放了贷款，但未办理抵押登记。之后，根据乙银行要求，丙为此项贷款提供连带责任保证，丁以一台大型挖掘机作质押并交付。\n\n关于甲公司的抵押，下列选项正确的是（　）。【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "该抵押合同为最高额抵押合同",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙银行自抵押合同生效时取得抵押权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "乙银行自抵押登记完成时取得抵押权",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "乙银行的抵押权不得对抗在正常经营活动中已支付合理价款并取得抵押财产的买受人",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0030",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲服装公司与乙银行订立合同，约定甲公司向乙银行借款300万元，用于购买进口面料。同时，双方订立抵押合同，约定甲公司以其现有的以及将有的生产设备、原材料、产品为前述借款设立抵押。借款合同和抵押合同订立后，乙银行向甲公司发放了贷款，但未办理抵押登记。之后，根据乙银行要求，丙为此项贷款提供连带责任保证，丁以一台大型挖掘机作质押并交付。\n\n如甲公司未按期还款，乙银行欲行使担保权利，当事人未约定行使担保权利顺序，下列选项正确的是（　）。【2017】",
+      "options": [
+        {
+          "key": "A",
+          "text": "乙银行应先就甲公司的抵押实现债权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙银行应先就丁的质押实现债权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "乙银行可选择就甲公司的抵押或丙的保证实现债权",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "乙银行可选择就甲公司的抵押或丁的质押实现债权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《物权法》第一百七十六条规定，被担保的债权既有物的担保又有人的担保的，债务人不履行到期债务或者发生当事人约定的实现担保物权的情形，债权人应当按照约定实现债权；没有约定或者约定不明确，债务人自己提供物的担保的，债权人应当先就该物的担保实现债权；第三人提供物的担保的，债权人可以就物的担保实现债权，也可以要求保证人承担保证责任。提供担保的第三人承担担保责任后，有权向债务人追偿。本题中，甲公司提供了动产浮动抵押，因此债权人应当先就甲公司的抵押实现债权。 张某、方某共同出资，分别设立甲公司和丙公司。2013年3月1日，甲公司与乙公司签订了开发某房地产项目的《合作协议一》，约定如下：“甲公司将丙公司10%的股权转让给乙公司，乙公司在协议签订之日起三日内向甲公司支付首付款4,000万元，尾款1,000万元在次年3月1日之前付清。首付款用于支付丙公司从某国土部门购买A地块土地使用权。如协议签订之日起三个月内丙公司未能获得A地块土地使用权致双方合作失败，乙公司有权终止协议。” 《合作协议一》签订后，乙公司经甲公司指示向张某、方某支付了4,000万元首付款。张某、方某配合甲公司将丙公司的10%的股权过户给了乙公司。 2013年5月1日，因张某、方某未将前述4,000万元支付给丙公司致其未能向某国土部门及时付款，A地块土地使用权被收回挂牌卖掉。 2013年6月4日，乙公司向甲公司发函：“鉴于土地使用权已被国土部门收回，故我公司终止协议，请贵公司返还4,000万元。”甲公司当即回函：“我公司已把股权过户到贵公司名下，贵公司无权终止协议，请贵公司依约支付1,000万元尾款。” 2013年6月8日，张某、方某与乙公司签订了《合作协议二》，对继续合作开发房地产项目做了新的安排，并约定：“本协议签订之日，《合作协议一》自动作废。”丁公司经甲公司指示，向乙公司送达了《承诺函》：“本公司代替甲公司承担4,000万元的返还义务。”乙公司对此未置可否。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "2017年司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0031",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲服装公司与乙银行订立合同，约定甲公司向乙银行借款300万元，用于购买进口面料。同时，双方订立抵押合同，约定甲公司以其现有的以及将有的生产设备、原材料、产品为前述借款设立抵押。借款合同和抵押合同订立后，乙银行向甲公司发放了贷款，但未办理抵押登记。之后，根据乙银行要求，丙为此项贷款提供连带责任保证，丁以一台大型挖掘机作质押并交付。\n\n关于《合作协议一》，下列表述正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "是无名合同",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "对股权转让的约定构成无权处分",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "效力待定",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "有效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0032",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲服装公司与乙银行订立合同，约定甲公司向乙银行借款300万元，用于购买进口面料。同时，双方订立抵押合同，约定甲公司以其现有的以及将有的生产设备、原材料、产品为前述借款设立抵押。借款合同和抵押合同订立后，乙银行向甲公司发放了贷款，但未办理抵押登记。之后，根据乙银行要求，丙为此项贷款提供连带责任保证，丁以一台大型挖掘机作质押并交付。\n\n关于2013年6月4日乙公司向甲公司发函，下列表述正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "行使的是约定解除权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行使的是法定解除权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "有权要求返还4,000万元",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "无权要求返还4,000万元",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0033",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲服装公司与乙银行订立合同，约定甲公司向乙银行借款300万元，用于购买进口面料。同时，双方订立抵押合同，约定甲公司以其现有的以及将有的生产设备、原材料、产品为前述借款设立抵押。借款合同和抵押合同订立后，乙银行向甲公司发放了贷款，但未办理抵押登记。之后，根据乙银行要求，丙为此项贷款提供连带责任保证，丁以一台大型挖掘机作质押并交付。\n\n关于2013年5月1日张某、方某未将4,000万元支付给丙公司，应承担的责任，下列表述错误的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "向乙公司承担违约责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "与甲公司一起向乙公司承担连带责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "向丙公司承担违约责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "向某国土部门承担违约责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0034",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲服装公司与乙银行订立合同，约定甲公司向乙银行借款300万元，用于购买进口面料。同时，双方订立抵押合同，约定甲公司以其现有的以及将有的生产设备、原材料、产品为前述借款设立抵押。借款合同和抵押合同订立后，乙银行向甲公司发放了贷款，但未办理抵押登记。之后，根据乙银行要求，丙为此项贷款提供连带责任保证，丁以一台大型挖掘机作质押并交付。\n\n关于甲公司的回函，下列表述正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲公司对乙公司解除合同提出了异议",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "甲公司对乙公司提出的异议理由成立",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "乙公司不向甲公司支付尾款构成违约",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "乙公司可向甲公司主张不安抗辩权拒不向甲公司支付尾款",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0035",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲服装公司与乙银行订立合同，约定甲公司向乙银行借款300万元，用于购买进口面料。同时，双方订立抵押合同，约定甲公司以其现有的以及将有的生产设备、原材料、产品为前述借款设立抵押。借款合同和抵押合同订立后，乙银行向甲公司发放了贷款，但未办理抵押登记。之后，根据乙银行要求，丙为此项贷款提供连带责任保证，丁以一台大型挖掘机作质押并交付。\n\n关于张某、方某与乙公司签订的《合作协议二》，下列表述正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "有效",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "无效",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "可变更",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《合作协议一》被《合作协议二》取代",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "选项A正确，选项B、C错误。张某、方某为甲公司的股东，他们有权代表甲公司与乙公司签订协议。张某、方某与乙公司在平等协商情况下达成一致意见，主体合格、意思表示真实、内容合法，符合有效合同的条件，不存在“无效”或“可变更、可撤销”的情形。因此，该协议合法有效。 选项D错误。《合作协议二》是方某、张某和乙公司订立的一份独立的协议，合同主体与《合作协议一》的主体不同，因此，第二个协议的签订对于第一个协议不产生取代的影响。",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0036",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "甲服装公司与乙银行订立合同，约定甲公司向乙银行借款300万元，用于购买进口面料。同时，双方订立抵押合同，约定甲公司以其现有的以及将有的生产设备、原材料、产品为前述借款设立抵押。借款合同和抵押合同订立后，乙银行向甲公司发放了贷款，但未办理抵押登记。之后，根据乙银行要求，丙为此项贷款提供连带责任保证，丁以一台大型挖掘机作质押并交付。\n\n关于丁公司的《承诺函》，下列表述正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "构成单方允诺",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "构成保证",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "构成并存的债务承担",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "构成免责的债务承担",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "司法考试真题｜233网校汇编｜答案未经本人核对"
+    },
+    {
+      "id": "q_mf_0037",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲服装公司与乙银行订立合同，约定甲公司向乙银行借款300万元，用于购买进口面料。同时，双方订立抵押合同，约定甲公司以其现有的以及将有的生产设备、原材料、产品为前述借款设立抵押。借款合同和抵押合同订立后，乙银行向甲公司发放了贷款，但未办理抵押登记。之后，根据乙银行要求，丙为此项贷款提供连带责任保证，丁以一台大型挖掘机作质押并交付。\n\n关于《协议二》中张某的保证期间和保证债务诉讼时效，下列表述正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "保证期间为2012年5月起6个月",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "保证期间为2012年5月起2年",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "保证债务诉讼时效从2012年5月起算",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "保证债务诉讼时效从2012年11月起算",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_233_mf_4"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "司法考试真题｜233网校汇编｜答案未经本人核对"
+    }
+  ]
+}
