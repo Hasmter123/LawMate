@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+/*
+ * 设计令牌：浅/深色仅靠 CSS 变量切换，组件里只用语义色（surface / ink / accent），
+ * 不写死具体颜色值，避免以后调色要改一百处。
+ */
+:root {
+  --lm-surface: #ffffff;
+  --lm-surface-2: #f7f6f3;
+  --lm-border: #e3e0d8;
+  --lm-fg: #1b1c1e;
+  --lm-muted: #6d6b66;
+  --lm-accent: #8a5a2b;
+  --lm-accent-soft: #f4ece2;
+  --lm-good: #2f6d4f;
+  --lm-bad: #a33a34;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lm-surface: #14151a;
+    --lm-surface-2: #1b1d24;
+    --lm-border: #2c2f38;
+    --lm-fg: #e9e6e0;
+    --lm-muted: #9b978e;
+    --lm-accent: #c9965f;
+    --lm-accent-soft: #2a2119;
+    --lm-good: #6fb894;
+    --lm-bad: #e08279;
+  }
+}
+
+@theme inline {
+  --color-surface: var(--lm-surface);
+  --color-surface-2: var(--lm-surface-2);
+  --color-line: var(--lm-border);
+  --color-ink: var(--lm-fg);
+  --color-muted: var(--lm-muted);
+  --color-accent: var(--lm-accent);
+  --color-accent-soft: var(--lm-accent-soft);
+  --color-good: var(--lm-good);
+  --color-bad: var(--lm-bad);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--lm-surface);
+  color: var(--lm-fg);
+  font-family:
+    'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 1;
+}
+
+::selection {
+  background: var(--lm-accent-soft);
+  color: var(--lm-fg);
+}
+
+/* 移动端点击不要出现灰色高亮块 */
+* {
+  -webkit-tap-highlight-color: transparent;
+}

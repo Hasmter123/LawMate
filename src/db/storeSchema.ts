@@ -1,0 +1,34 @@
+/**
+ * IndexedDB 索引声明（Dexie 语法的表名字符串映射）。
+ *
+ * 规则（改动前必读）：
+ * 1. 已发布的版本块只能新增、不能删改；结构变更一律开新 version。
+ * 2. IndexedDB 合法键类型只有 number / string / Date / 二进制 / 数组。
+ *    **布尔值不能建索引**，所以状态类字段统一用字符串枚举，不用 boolean。
+ * 3. 多值索引用 `*` 前缀（如 *tags），用于数组字段的成员查询。
+ * 4. 复合索引用 `[a+b]`，顺序即匹配顺序，查询时必须提供前缀字段。
+ */
+
+export const STORE_SCHEMA_V1 = {
+  meta: 'key',
+  subjects: 'id, code, order',
+  chapters: 'id, subjectId, parentId, order, [subjectId+order]',
+  knowledgePoints:
+    'id, subjectId, chapterId, parentId, type, title, *tags, *sourceIds, status, reviewStatus, updatedAt, [subjectId+chapterId]',
+  sources: 'id, kind, title, lawVersionId, reliability',
+  lawVersions: 'id, lawName, effectiveFrom, status',
+  questions:
+    'id, subjectId, chapterId, type, status, reviewStatus, difficulty, *knowledgeIds, *sourceIds, *tags, contentHash, createdAt, [subjectId+chapterId+type], [status+reviewStatus]',
+  sessions: 'id, mode, subjectId, startedAt, finishedAt',
+  attempts: 'id, sessionId, questionId, verdict, createdAt, [questionId+createdAt], [sessionId]',
+  wrongItems:
+    'id, questionId, subjectId, status, lastWrongAt, [subjectId+status]',
+  errorTags: 'id, kind, order',
+  cards: 'id, refType, refId, state, dueAt, [state+dueAt], [refType+refId]',
+  reviewLogs: 'id, cardId, reviewedAt, [cardId+reviewedAt]',
+  importBatches: 'id, kind, fileHash, createdAt',
+  aiJobs: 'id, kind, status, createdAt',
+  settings: 'key',
+} as const;
+
+export type StoreSchema = Record<string, string | null>;

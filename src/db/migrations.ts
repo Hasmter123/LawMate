@@ -1,0 +1,30 @@
+/**
+ * 数据库迁移表 —— **只允许追加，禁止修改历史项**。
+ *
+ * 为什么：已发布版本的结构块一旦被改写，用户库的历史版本号与结构会错位，
+ * Dexie 会跳过 upgrade 或重复执行，造成不可逆的数据损坏。
+ * 新增字段/索引的正确做法：在数组末尾追加 `{ version: N+1, stores: {...}, upgrade }`，
+ * 其中 stores 写 **完整** 结构（Dexie 以最新声明为准），upgrade 只做数据搬移。
+ */
+import type { Transaction } from 'dexie';
+
+import { STORE_SCHEMA_V1, type StoreSchema } from './storeSchema';
+
+export interface Migration {
+  version: number;
+  /** 该版本生效后的完整表结构。null 表示删除该表。 */
+  stores: StoreSchema;
+  /** 数据迁移逻辑，必须幂等：中断重跑不得产生重复数据。 */
+  upgrade?: (tx: Transaction) => Promise<void> | void;
+  note: string;
+}
+
+export const migrations: readonly Migration[] = [
+  {
+    version: 1,
+    stores: { ...STORE_SCHEMA_V1 },
+    note: '阶段 0 初始结构：题目、知识点、来源、作答、错题、卡片、导入批次、AI 审计、设置',
+  },
+];
+
+export const CURRENT_SCHEMA_VERSION = migrations[migrations.length - 1]?.version ?? 0;

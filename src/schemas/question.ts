@@ -1,0 +1,146 @@
+/**
+ * 题目实体。
+ *
+ * 四种客观题型共用一个结构，靠 `type` + 校验函数约束差异：
+ * - single    单选：answerKeys 恰好 1 个
+ * - tf        判断：恰好 2 个选项，answerKeys 恰好 1 个
+ * - multi     多选：answerKeys ≥ 2
+ * - indefinite 不定项：answerKeys ≥ 1（可能只有 1 个正确项）
+ */
+import { z } from 'zod';
+
+import {
+  contentStatusSchema,
+  epochMsSchema,
+  idSchema,
+  optionKeySchema,
+  questionTypeSchema,
+  reviewStatusSchema,
+  subjectCodeSchema,
+  tagSchema,
+} from './common';
+
+export const optionSchema = z.object({
+  key: optionKeySchema,
+  text: z.string().trim().min(1).max(500),
+  /** 逐项解析：为什么对/为什么错。用于错题归因，不是可选的装饰。 */
+  explain: z.string().trim().max(1000).default(''),
+});
+export type QuestionOption = z.infer<typeof optionSchema>;
+
+const questionFields = {
+  subjectId: subjectCodeSchema,
+  chapterId: idSchema.nullable().default(null),
+  type: questionTypeSchema,
+  stem: z.string().trim().min(1).max(2000),
+  options: z.array(optionSchema).min(2).max(10),
+  answerKeys: z.array(optionKeySchema).min(1).max(10),
+  analysis: z.string().trim().max(4000).default(''),
+  difficulty: z.number().int().min(1).max(5).default(3),
+  knowledgeIds: z.array(idSchema).default([]),
+  sourceIds: z.array(idSchema).default([]),
+  tags: z.array(tagSchema).default([]),
+  /** 学理/答案存在争议时置 true：UI 必须显著标注，且默认不进自动复习。 */
+  disputed: z.boolean().default(false),
+  disputedNote: z.string().trim().max(1000).default(''),
+  status: contentStatusSchema.default('draft'),
+  reviewStatus: reviewStatusSchema.default('draft'),
+  examProfile: z.enum(['fakao', 'campus', 'textbook', 'other']).default('fakao'),
+  note: z.string().trim().max(500).default(''),
+};
+
+type QuestionShape = {
+  type: z.infer<typeof questionTypeSchema>;
+  options: { key: string }[];
+  answerKeys: string[];
+};
+
+/** 结构自洽校验：题型与答案数量、选项编号唯一、答案必须是选项的子集。 */
+function checkQuestionConsistency(v: QuestionShape, ctx: z.RefinementCtx): void {
+  const keys = v.options.map((o) => o.key);
+  const keySet = new Set(keys);
+  if (keySet.size !== keys.length) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['options'], message: '选项编号重复' });
+  }
+
+  const answerSet = new Set(v.answerKeys);
+  if (answerSet.size !== v.answerKeys.length) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['answerKeys'], message: '答案编号重复' });
+  }
+  for (const k of v.answerKeys) {
+    if (!keySet.has(k)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['answerKeys'],
+        message: `答案 ${k} 不在选项列表中`,
+      });
+    }
+  }
+
+  switch (v.type) {
+    case 'single':
+    case 'tf':
+      if (v.answerKeys.length !== 1) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['answerKeys'],
+          message: `${v.type === 'tf' ? '判断题' : '单选题'}必须恰好 1 个答案`,
+        });
+      }
+      if (v.type === 'tf' && v.options.length !== 2) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['options'],
+          message: '判断题必须恰好 2 个选项',
+        });
+      }
+      break;
+    case 'multi':
+      if (v.answerKeys.length < 2) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['answerKeys'],
+          message: '多选题至少 2 个答案（只有 1 个正确项请用不定项）',
+        });
+      }
+      break;
+    case 'indefinite':
+      if (v.answerKeys.length < 1) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['answerKeys'],
+          message: '不定项至少 1 个答案',
+        });
+      }
+      break;
+  }
+}
+
+export const questionStatsSchema = z.object({
+  attempts: z.number().int().nonnegative().default(0),
+  correct: z.number().int().nonnegative().default(0),
+  lastAnsweredAt: epochMsSchema.nullable().default(null),
+});
+
+/** 入库实体（完整行）。 */
+export const questionSchema = z
+  .object({
+    id: idSchema,
+    ...questionFields,
+    /** 由题干+选项+答案归一化后计算，用于导入去重与冲突检测。 */
+    contentHash: z.string().trim().max(64).default(''),
+    stats: questionStatsSchema.default({ attempts: 0, correct: 0, lastAnsweredAt: null }),
+    createdAt: epochMsSchema,
+    updatedAt: epochMsSchema,
+  })
+  .superRefine(checkQuestionConsistency);
+export type Question = z.infer<typeof questionSchema>;
+
+/** 导入用：id 可缺省（缺省时按 contentHash 派生），无统计与时间戳。 */
+export const questionImportSchema = z
+  .object({
+    id: idSchema.optional(),
+    ...questionFields,
+  })
+  .superRefine(checkQuestionConsistency);
+export type QuestionImport = z.infer<typeof questionImportSchema>;

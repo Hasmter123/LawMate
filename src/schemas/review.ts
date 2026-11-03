@@ -1,0 +1,49 @@
+/** 记忆卡片与复习日志（SM-2 变体，接口按 FSRS 形状预留）。 */
+import { z } from 'zod';
+
+import {
+  cardStateSchema,
+  epochMsSchema,
+  idSchema,
+  reviewRatingSchema,
+  subjectCodeSchema,
+} from './common';
+
+export const cardSchema = z.object({
+  id: idSchema,
+  refType: z.enum(['knowledge', 'question']),
+  refId: idSchema,
+  subjectId: subjectCodeSchema.nullable().default(null),
+  /**
+   * 正反面在生成卡片时快照落库。
+   * 目的：即使知识点被改写或删除，历史复习记录仍有意义，卡片不会变成空白。
+   */
+  front: z.string().trim().min(1).max(500),
+  back: z.string().trim().max(4000).default(''),
+  state: cardStateSchema.default('new'),
+  dueAt: epochMsSchema,
+  intervalDays: z.number().nonnegative().default(0),
+  /** SM-2 难度因子，钳制在 [1.3, 2.8]。 */
+  ease: z.number().min(1.3).max(2.8).default(2.5),
+  reps: z.number().int().nonnegative().default(0),
+  lapses: z.number().int().nonnegative().default(0),
+  lastReviewedAt: epochMsSchema.nullable().default(null),
+  suspendedReason: z.string().trim().max(200).default(''),
+  createdAt: epochMsSchema,
+  updatedAt: epochMsSchema,
+});
+export type Card = z.infer<typeof cardSchema>;
+
+export const reviewLogSchema = z.object({
+  id: idSchema,
+  cardId: idSchema,
+  rating: reviewRatingSchema,
+  prevState: cardStateSchema,
+  nextState: cardStateSchema,
+  prevDueAt: epochMsSchema,
+  nextDueAt: epochMsSchema,
+  intervalDays: z.number().nonnegative(),
+  elapsedMs: z.number().int().nonnegative().default(0),
+  reviewedAt: epochMsSchema,
+});
+export type ReviewLog = z.infer<typeof reviewLogSchema>;
