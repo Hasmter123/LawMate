@@ -4,12 +4,32 @@
  * 交互强制分成两步：选文件 → 看到预检报告 → 才允许写库。
  * 不允许"选完文件直接导入"，因为导入是成批改数据的操作，必须给人一次否决的机会。
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Badge } from '@/components/Badge';
-import { importBank, loadExistingIndex, preflight, type ConflictPolicy, type PreflightReport } from '@/importers/questionBank';
+import {
+  importBank,
+  loadExistingIndex,
+  preflight,
+  type ConflictPolicy,
+  type PreflightReport,
+} from '@/importers/questionBank';
 
 type Stage = 'idle' | 'preview' | 'importing' | 'done';
+
+interface BuiltInFile {
+  file: string;
+  title: string;
+  subject: string;
+  count: number;
+  kind: string;
+  note: string;
+}
+
+interface Manifest {
+  version: number;
+  files: BuiltInFile[];
+}
 
 export function ImportPanel({ onImported }: { onImported?: () => void }) {
   const [stage, setStage] = useState<Stage>('idle');
@@ -18,18 +38,54 @@ export function ImportPanel({ onImported }: { onImported?: () => void }) {
   const [policy, setPolicy] = useState<ConflictPolicy>('skip');
   const [report, setReport] = useState<PreflightReport | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [manifest, setManifest] = useState<Manifest | null>(null);
+  const [fetching, setFetching] = useState(false);
 
-  async function handleFile(file: File) {
+  // 内置题库清单：由 vite 插件把 seed/ 目录挂到 /seed 下（手机没法选电脑上的文件）
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/seed/manifest.json')
+      .then((r) => (r.ok ? (r.json() as Promise<Manifest>) : null))
+      .then((m) => {
+        if (!cancelled) setManifest(m);
+      })
+      .catch(() => {
+        if (!cancelled) setManifest(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  /** 统一入口：文件与内置题库都走这里，预检逻辑只有一份。 */
+  async function previewJson(raw: unknown, name: string) {
     setMessage(null);
     setReport(null);
-    setFileName(file.name);
+    setFileName(name);
+    setRaw(raw);
+    const existing = await loadExistingIndex();
+    setReport(preflight(raw, existing, { policy }));
+    setStage('preview');
+  }
+
+  async function handleBuiltIn(entry: BuiltInFile) {
+    setFetching(true);
+    try {
+      const res = await fetch(`/seed/${entry.file}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const raw: unknown = await res.json();
+      await previewJson(raw, entry.file);
+    } catch (e) {
+      setMessage(`读取内置题库失败：${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setFetching(false);
+    }
+  }
+
+  async function handleFile(file: File) {
     try {
       const text = await file.text();
-      const parsed: unknown = JSON.parse(text);
-      setRaw(parsed);
-      const existing = await loadExistingIndex();
-      setReport(preflight(parsed, existing, { policy }));
-      setStage('preview');
+      await previewJson(JSON.parse(text), file.name);
     } catch (e) {
       setStage('idle');
       setMessage(`读取失败：${e instanceof Error ? e.message : String(e)}`);
@@ -83,6 +139,32 @@ export function ImportPanel({ onImported }: { onImported?: () => void }) {
           {fileName ? `已选：${fileName}` : '格式见 docs/03-数据字典.md 与 seed/README.md'}
         </span>
       </div>
+
+      {manifest && manifest.files.length > 0 ? (
+        <div className="mt-3 rounded-lg border border-line bg-surface-2/40 p-3">
+          <p className="text-xs font-medium">内置题库（手机推荐用这个，不需要传文件）</p>
+          <ul className="mt-2 space-y-1.5">
+            {manifest.files.map((f) => (
+              <li key={f.file} className="flex flex-wrap items-center gap-2 text-xs">
+                <Badge tone={f.kind === '真题' ? 'accent' : 'warn'}>{f.kind}</Badge>
+                <span className="flex-1">{f.title}</span>
+                <span className="text-muted">{f.count} 题</span>
+                <button
+                  type="button"
+                  disabled={fetching}
+                  onClick={() => void handleBuiltIn(f)}
+                  className="rounded border border-line px-2 py-0.5 hover:bg-surface disabled:opacity-40"
+                >
+                  导入
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[11px] text-muted">
+            点击「导入」后先出预检报告，确认后才写库。模拟题为 AI 生成，导入后仍需核对。
+          </p>
+        </div>
+      ) : null}
 
       {message ? <p className="mt-3 text-sm text-muted">{message}</p> : null}
 

@@ -18,7 +18,8 @@ import { startSession } from '@/useCases/practice';
 const SEED_DIR = path.resolve(process.cwd(), 'seed');
 
 function seedFiles(): string[] {
-  return readdirSync(SEED_DIR).filter((f) => f.endsWith('.json'));
+  // manifest.json 是内置题库清单，不是题库文件，必须排除
+  return readdirSync(SEED_DIR).filter((f) => f.endsWith('.json') && f !== 'manifest.json');
 }
 
 beforeEach(async () => {

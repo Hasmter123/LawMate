@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-03",
+  "files": [
+    {
+      "file": "criminal-law.json",
+      "title": "刑法客观题真题（233网校汇编）",
+      "subject": "criminal-law",
+      "count": 40,
+      "kind": "真题",
+      "note": "旧司法考试真题（233网校汇编），答案以该站为准"
+    },
+    {
+      "file": "civil-law.json",
+      "title": "民法客观题真题（233网校汇编）",
+      "subject": "civil-law",
+      "count": 37,
+      "kind": "真题",
+      "note": "旧司法考试真题（233网校汇编），答案以该站为准"
+    },
+    {
+      "file": "simulated/all-subjects.json",
+      "title": "七科 · AI 基础模拟题（批次 1）",
+      "subject": "",
+      "count": 45,
+      "kind": "模拟题",
+      "note": "AI 生成，七科基础考点，核对后使用"
+    },
+    {
+      "file": "simulated/administrative-law.json",
+      "title": "行政法 · AI 基础模拟题（批次 1）",
+      "subject": "administrative-law",
+      "count": 5,
+      "kind": "模拟题",
+      "note": "AI 生成，单科"
+    },
+    {
+      "file": "simulated/chinese-legal-history.json",
+      "title": "中国法制史 · AI 基础模拟题（批次 1）",
+      "subject": "chinese-legal-history",
+      "count": 4,
+      "kind": "模拟题",
+      "note": "AI 生成，单科"
+    },
+    {
+      "file": "simulated/civil-law.json",
+      "title": "民法 · AI 基础模拟题（批次 1）",
+      "subject": "civil-law",
+      "count": 10,
+      "kind": "模拟题",
+      "note": "AI 生成，单科"
+    },
+    {
+      "file": "simulated/constitutional-law.json",
+      "title": "宪法 · AI 基础模拟题（批次 1）",
+      "subject": "constitutional-law",
+      "count": 5,
+      "kind": "模拟题",
+      "note": "AI 生成，单科"
+    },
+    {
+      "file": "simulated/criminal-law.json",
+      "title": "刑法 · AI 基础模拟题（批次 1）",
+      "subject": "criminal-law",
+      "count": 10,
+      "kind": "模拟题",
+      "note": "AI 生成，单科"
+    },
+    {
+      "file": "simulated/criminal-procedure.json",
+      "title": "刑事诉讼法 · AI 基础模拟题（批次 1）",
+      "subject": "criminal-procedure",
+      "count": 6,
+      "kind": "模拟题",
+      "note": "AI 生成，单科"
+    },
+    {
+      "file": "simulated/jurisprudence.json",
+      "title": "法理学 · AI 基础模拟题（批次 1）",
+      "subject": "jurisprudence",
+      "count": 5,
+      "kind": "模拟题",
+      "note": "AI 生成，单科"
+    }
+  ]
+}
