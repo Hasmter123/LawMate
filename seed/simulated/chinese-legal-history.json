@@ -1,0 +1,218 @@
+{
+  "spec": "lawmate.questionbank",
+  "specVersion": 1,
+  "meta": {
+    "title": "中国法制史 · AI 基础模拟题（批次 1）",
+    "subjectCode": "chinese-legal-history",
+    "exportedAt": "2026-11-03T00:00:00+08:00",
+    "generator": "lawmate-ai/0.1",
+    "note": "依据法制史教材通说生成，用于基础复习；不是真题。"
+  },
+  "sources": [
+    {
+      "id": "src_ai_fzs_1",
+      "kind": "ai_generated",
+      "title": "中国法制史 · AI 基础模拟题（批次 1）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 1",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_fzs_sim_001",
+      "subjectId": "chinese-legal-history",
+      "chapterId": null,
+      "type": "single",
+      "stem": "西周“礼”与“刑”的关系，通常概括为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "礼刑并用，出礼入刑",
+          "explain": "对。礼为正面规范，刑为违反礼的制裁。"
+        },
+        {
+          "key": "B",
+          "text": "以刑为主，礼完全不具规范作用",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "礼仅适用于贵族，刑仅适用于平民，二者互不相干",
+          "explain": "错。“礼不下庶人，刑不上大夫”讲的是适用上的等差，不是互不相干。"
+        },
+        {
+          "key": "D",
+          "text": "礼刑合一，礼即刑罚",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "西周确立“礼治”与“明德慎罚”，礼规范社会关系，严重违礼者入于刑，形成“出礼入刑”的结构。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_1"
+      ],
+      "tags": [
+        "西周礼刑"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fzs_sim_002",
+      "subjectId": "chinese-legal-history",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "下列哪些属于唐律“十恶”中的罪名？",
+      "options": [
+        {
+          "key": "A",
+          "text": "谋反",
+          "explain": "对。十恶之首。"
+        },
+        {
+          "key": "B",
+          "text": "谋大逆",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "不孝",
+          "explain": "对。"
+        },
+        {
+          "key": "D",
+          "text": "窃盗",
+          "explain": "错。属一般财产犯罪，不在十恶。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "十恶：谋反、谋大逆、谋叛、恶逆、不道、大不敬、不孝、不睦、不义、内乱。十恶为“常赦所不原”。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_1"
+      ],
+      "tags": [
+        "唐律十恶"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fzs_sim_003",
+      "subjectId": "chinese-legal-history",
+      "chapterId": null,
+      "type": "single",
+      "stem": "中国历史上第一部近代意义上的专门刑法典是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "《大清律例》",
+          "explain": "错。传统法典。"
+        },
+        {
+          "key": "B",
+          "text": "《大清新刑律》",
+          "explain": "对。1911年颁布，引入罪刑法定、主刑从刑等体系。"
+        },
+        {
+          "key": "C",
+          "text": "《中华民国暂行新刑律》",
+          "explain": "错。是北洋政府援用《大清新刑律》而成，晚于它。"
+        },
+        {
+          "key": "D",
+          "text": "《陕甘宁边区刑法总则草案》",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《大清新刑律》1911年1月颁布，是中国第一部近代刑法典，虽未及施行，但体例与原则影响后世。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_1"
+      ],
+      "tags": [
+        "清末修律"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fzs_sim_004",
+      "subjectId": "chinese-legal-history",
+      "chapterId": null,
+      "type": "single",
+      "stem": "汉代“春秋决狱”的核心主张是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "以《春秋》经义断案，原心定罪",
+          "explain": "对。董仲舒提倡，重视行为人的动机。"
+        },
+        {
+          "key": "B",
+          "text": "严格依律文定罪，禁止解释",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "以判例为唯一法源",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "以礼完全取代法律",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "春秋决狱由董仲舒倡导，以《春秋》大义作为裁判依据，“志善而违于法者免，志恶而合于法者诛”，即原心定罪，对后世影响深远。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_1"
+      ],
+      "tags": [
+        "春秋决狱"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    }
+  ]
+}

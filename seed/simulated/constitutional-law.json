@@ -1,0 +1,263 @@
+{
+  "spec": "lawmate.questionbank",
+  "specVersion": 1,
+  "meta": {
+    "title": "宪法 · AI 基础模拟题（批次 1）",
+    "subjectCode": "constitutional-law",
+    "exportedAt": "2026-11-03T00:00:00+08:00",
+    "generator": "lawmate-ai/0.1",
+    "note": "依据现行《宪法》与通说生成，用于基础复习；不是真题。"
+  },
+  "sources": [
+    {
+      "id": "src_ai_xfv_1",
+      "kind": "ai_generated",
+      "title": "宪法 · AI 基础模拟题（批次 1）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 1",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_xfv_sim_001",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于宪法的效力，下列表述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "宪法与普通法律效力相同，只是内容更抽象",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "宪法具有最高的法律效力，一切法律、行政法规和地方性法规不得同宪法相抵触",
+          "explain": "对。《宪法》序言及第5条。"
+        },
+        {
+          "key": "C",
+          "text": "宪法只约束国家机关，不约束公民",
+          "explain": "错。宪法是根本法，具有最高效力，也是公民行为的根本准则。"
+        },
+        {
+          "key": "D",
+          "text": "宪法的效力低于全国人大制定的基本法律",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第5条第3款：一切法律、行政法规和地方性法规都不得同宪法相抵触。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "宪法效力"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_002",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "下列哪一项属于全国人民代表大会的职权？",
+      "options": [
+        {
+          "key": "A",
+          "text": "解释宪法",
+          "explain": "错。属全国人大常委会（第67条）。"
+        },
+        {
+          "key": "B",
+          "text": "修改宪法，制定和修改刑事、民事、国家机构的和其他的基本法律",
+          "explain": "对。《宪法》第62条。"
+        },
+        {
+          "key": "C",
+          "text": "决定特赦",
+          "explain": "错。属全国人大常委会（第67条第17项）。"
+        },
+        {
+          "key": "D",
+          "text": "决定驻外全权代表的任免",
+          "explain": "错。属全国人大常委会（第67条第15项）。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第62条列举全国人大职权，包括修改宪法、监督宪法实施、制定基本法律、选举国家领导人等。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "国家机构"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_003",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "有权解释宪法的机关是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人民代表大会",
+          "explain": "错。全国人大修改宪法，解释权在常委会。"
+        },
+        {
+          "key": "B",
+          "text": "全国人民代表大会常务委员会",
+          "explain": "对。《宪法》第67条第1项。"
+        },
+        {
+          "key": "C",
+          "text": "最高人民法院",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "国务院",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第67条第1项：全国人民代表大会常务委员会有权解释宪法，监督宪法的实施。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "宪法解释"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_004",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于公民人身自由，下列表述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何行政机关都可以决定逮捕",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "逮捕须经人民检察院批准或者决定或者人民法院决定，并由公安机关执行",
+          "explain": "对。《宪法》第37条。"
+        },
+        {
+          "key": "C",
+          "text": "公安机关可以自行决定并执行逮捕",
+          "explain": "错。须经检察院或法院。"
+        },
+        {
+          "key": "D",
+          "text": "禁止非法拘禁仅适用于刑事诉讼",
+          "explain": "错。宪法层面的保护不限于刑事领域。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第37条：任何公民，非经人民检察院批准或者决定或者人民法院决定，并由公安机关执行，不受逮捕。禁止非法拘禁和以其他方法非法剥夺或者限制公民的人身自由。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "人身自由"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_005",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于民族区域自治，下列表述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "自治区主席由实行区域自治的民族的公民担任",
+          "explain": "对。《宪法》第114条。"
+        },
+        {
+          "key": "B",
+          "text": "自治区主席可以由任何民族的公民担任",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "民族自治地方无权制定自治条例",
+          "explain": "错。有权制定自治条例和单行条例。"
+        },
+        {
+          "key": "D",
+          "text": "民族自治地方的自治机关不包括人民代表大会",
+          "explain": "错。自治机关是自治区、州、县的人大和人民政府。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第114条：自治区主席、自治州州长、自治县县长由实行区域自治的民族的公民担任。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "民族区域自治"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    }
+  ]
+}

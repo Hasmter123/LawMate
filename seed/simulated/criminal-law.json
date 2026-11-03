@@ -1,0 +1,506 @@
+{
+  "spec": "lawmate.questionbank",
+  "specVersion": 1,
+  "meta": {
+    "title": "刑法 · AI 基础模拟题（批次 1）",
+    "subjectCode": "criminal-law",
+    "exportedAt": "2026-11-03T00:00:00+08:00",
+    "generator": "lawmate-ai/0.1",
+    "note": "依据现行《刑法》与法考通说生成的模拟题，用于基础复习；不是真题。"
+  },
+  "sources": [
+    {
+      "id": "src_ai_xf_1",
+      "kind": "ai_generated",
+      "title": "刑法 · AI 基础模拟题（批次 1）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 1",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_xf_sim_001",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于罪刑法定原则，下列哪一说法是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "允许对被告人作不利的类推解释",
+          "explain": "错。罪刑法定禁止不利于被告人的类推解释。"
+        },
+        {
+          "key": "B",
+          "text": "刑法条文含义不清时，应作出有利于被告人的解释",
+          "explain": "对。疑问时有利于被告人，是罪刑法定的派生要求。"
+        },
+        {
+          "key": "C",
+          "text": "罪刑法定只约束司法机关，不约束立法机关",
+          "explain": "错。它首先约束立法，要求罪与刑由法律明确规定。"
+        },
+        {
+          "key": "D",
+          "text": "行为后新颁布的司法解释一律溯及适用于已生效判决",
+          "explain": "错。已生效判决原则上不受影响，不能以新解释推翻既判力。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第3条规定法无明文规定不为罪、不处罚。由此派生：禁止类推解释（尤其不利于被告人的类推）、禁止溯及既往（从旧兼从轻例外）、明确性要求、疑问时有利于被告人。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_1"
+      ],
+      "tags": [
+        "罪刑法定"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_002",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲15周岁，实施下列哪一行为应当负刑事责任？",
+      "options": [
+        {
+          "key": "A",
+          "text": "盗窃他人财物数额较大",
+          "explain": "错。盗窃不在八类罪之列。"
+        },
+        {
+          "key": "B",
+          "text": "抢劫他人财物",
+          "explain": "对。已满14不满16周岁的人犯抢劫罪的，应负刑事责任。"
+        },
+        {
+          "key": "C",
+          "text": "诈骗他人财物数额巨大",
+          "explain": "错。诈骗不属于八类罪。"
+        },
+        {
+          "key": "D",
+          "text": "抢夺他人财物",
+          "explain": "错。抢夺不属于八类罪。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第17条第2款：已满14周岁不满16周岁的人，犯故意杀人、故意伤害致人重伤或者死亡、强奸、抢劫、贩卖毒品、放火、爆炸、投放危险物质罪的，应当负刑事责任。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_1"
+      ],
+      "tags": [
+        "刑事责任年龄"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_003",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "乙持刀抢劫甲，甲夺刀反击将乙打成重伤。甲的行为如何定性？",
+      "options": [
+        {
+          "key": "A",
+          "text": "构成故意伤害罪",
+          "explain": "错。反击针对正在进行的不法侵害，具有防卫性质。"
+        },
+        {
+          "key": "B",
+          "text": "属于特殊防卫，不负刑事责任",
+          "explain": "对。对正在进行的抢劫等严重危及人身安全的暴力犯罪防卫致人伤亡的，不属防卫过当。"
+        },
+        {
+          "key": "C",
+          "text": "属于防卫过当，应减轻处罚",
+          "explain": "错。特殊防卫无过当问题。"
+        },
+        {
+          "key": "D",
+          "text": "构成紧急避险",
+          "explain": "错。此处是反击不法侵害人，不是损害第三人利益。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第20条第3款：对正在进行行凶、杀人、抢劫、强奸、绑架以及其他严重危及人身安全的暴力犯罪，采取防卫行为，造成不法侵害人伤亡的，不属于防卫过当，不负刑事责任。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_1"
+      ],
+      "tags": [
+        "正当防卫",
+        "特殊防卫"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_004",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲深夜入室盗窃，正在翻找财物时听到警笛声，以为事情败露而翻窗逃走；事后查明那是救护车。甲的行为属于：",
+      "options": [
+        {
+          "key": "A",
+          "text": "犯罪中止",
+          "explain": "错。中止要求自动放弃，甲是自认为无法继续。"
+        },
+        {
+          "key": "B",
+          "text": "犯罪未遂",
+          "explain": "对。因意志以外原因未得逞——虽然客观上仍可继续，但主观上认为不能，按未遂处理。"
+        },
+        {
+          "key": "C",
+          "text": "犯罪预备",
+          "explain": "错。已着手实行（入室翻找）。"
+        },
+        {
+          "key": "D",
+          "text": "不构成犯罪",
+          "explain": "错。已着手实行盗窃。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "未遂与中止的区分标准是“能达目的而不欲”（中止）与“欲达目的而不能”（未遂），以行为人主观认识为准。甲自认不能继续而放弃，属未遂。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_1"
+      ],
+      "tags": [
+        "犯罪未遂",
+        "犯罪中止"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_005",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲、乙共谋盗窃，乙在门外望风，甲入室窃得财物后二人平分。乙的行为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "不构成犯罪",
+          "explain": "错。望风属于共同犯罪中的帮助行为。"
+        },
+        {
+          "key": "B",
+          "text": "构成盗窃罪共犯，一般认定为从犯",
+          "explain": "对。有共同故意与共同行为，起次要作用者可认定为从犯。"
+        },
+        {
+          "key": "C",
+          "text": "构成掩饰、隐瞒犯罪所得罪",
+          "explain": "错。事前通谋的，按盗窃共犯处理，不另定赃物犯罪。"
+        },
+        {
+          "key": "D",
+          "text": "构成侵占罪",
+          "explain": "错。与侵占罪的构成无关。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "共同犯罪要求二人以上共同故意犯罪（《刑法》第25条）。望风是分工，不影响共犯成立；起次要或辅助作用的是从犯（第27条）。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_1"
+      ],
+      "tags": [
+        "共同犯罪",
+        "从犯"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_006",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲欲杀乙，黑夜中误将丙认作乙而开枪将其杀死。甲的行为属于：",
+      "options": [
+        {
+          "key": "A",
+          "text": "对象错误，成立故意杀人罪既遂",
+          "explain": "对。同一构成要件内的对象错误，按法定符合说仍成立故意杀人既遂。"
+        },
+        {
+          "key": "B",
+          "text": "打击错误，成立故意杀人罪未遂",
+          "explain": "错。打击错误是方法偏离、结果落在另一对象上；本案是认错了人。"
+        },
+        {
+          "key": "C",
+          "text": "过失致人死亡罪",
+          "explain": "错。甲有杀人故意。"
+        },
+        {
+          "key": "D",
+          "text": "故意杀人罪未遂与过失致人死亡罪并罚",
+          "explain": "错。对象错误不阻却故意。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "具体事实认识错误中的对象错误：行为人误认对象但侵害的法益种类相同，依《刑法》第232条仍构成故意杀人罪既遂。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_1"
+      ],
+      "tags": [
+        "事实认识错误",
+        "对象错误"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_007",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲将乙打成轻伤，乙住院治疗期间因医院发生火灾死亡。关于甲的责任：",
+      "options": [
+        {
+          "key": "A",
+          "text": "构成故意伤害（致死）",
+          "explain": "错。死亡结果由火灾这一异常介入因素造成，不能归责于甲。"
+        },
+        {
+          "key": "B",
+          "text": "仅对轻伤结果负责",
+          "explain": "对。介入因素异常且独立导致结果，因果关系中断。"
+        },
+        {
+          "key": "C",
+          "text": "构成故意杀人罪",
+          "explain": "错。甲无杀人故意。"
+        },
+        {
+          "key": "D",
+          "text": "属于意外事件，甲不负任何责任",
+          "explain": "错。轻伤结果仍应负责。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "因果关系的判断要考虑介入因素的异常性与作用力大小。医院火灾属异常、独立的介入因素，死亡结果不能归责于伤害行为，甲仅成立故意伤害罪（轻伤）。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_1"
+      ],
+      "tags": [
+        "因果关系",
+        "介入因素"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_008",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲2018年因盗窃罪被判处有期徒刑3年，2021年5月刑满释放；2024年3月又犯抢劫罪，应判处有期徒刑5年。甲：",
+      "options": [
+        {
+          "key": "A",
+          "text": "构成累犯，应当从重处罚",
+          "explain": "对。前罪有期徒刑执行完毕后5年内再犯应判有期徒刑以上之故意犯罪。"
+        },
+        {
+          "key": "B",
+          "text": "不构成累犯",
+          "explain": "错。时间、刑度、故意三项条件均满足。"
+        },
+        {
+          "key": "C",
+          "text": "构成特别累犯",
+          "explain": "错。特别累犯限于危害国家安全、恐怖活动、黑社会性质组织犯罪。"
+        },
+        {
+          "key": "D",
+          "text": "只影响量刑幅度，不属累犯",
+          "explain": "错。符合第65条即构成累犯。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《刑法》第65条：被判处有期徒刑以上刑罚的犯罪分子，刑罚执行完毕或者赦免以后，在5年以内再犯应当判处有期徒刑以上刑罚之罪的，是累犯，应当从重处罚；但过失犯罪和不满18周岁的人犯罪的除外。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_1"
+      ],
+      "tags": [
+        "累犯"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_009",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲交通肇事致人重伤后逃逸，次日主动到公安机关投案并如实供述全部事实。甲：",
+      "options": [
+        {
+          "key": "A",
+          "text": "不成立自首，因为已经逃逸",
+          "explain": "错。逃逸是加重情节，不妨碍事后自动投案成立自首。"
+        },
+        {
+          "key": "B",
+          "text": "成立自首",
+          "explain": "对。自动投案并如实供述，符合一般自首的成立条件。"
+        },
+        {
+          "key": "C",
+          "text": "仅成立坦白",
+          "explain": "错。坦白是被动到案后如实供述。"
+        },
+        {
+          "key": "D",
+          "text": "成立立功",
+          "explain": "错。投案供述自己罪行不是立功。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第67条第1款：犯罪以后自动投案，如实供述自己的罪行的，是自首。逃逸后投案仍可成立自首，但逃逸作为加重情节在量刑时另行评价。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_1"
+      ],
+      "tags": [
+        "自首",
+        "交通肇事"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_010",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "下列哪些属于附加刑？",
+      "options": [
+        {
+          "key": "A",
+          "text": "罚金",
+          "explain": "对。附加刑。"
+        },
+        {
+          "key": "B",
+          "text": "管制",
+          "explain": "错。管制是主刑。"
+        },
+        {
+          "key": "C",
+          "text": "剥夺政治权利",
+          "explain": "对。附加刑。"
+        },
+        {
+          "key": "D",
+          "text": "没收财产",
+          "explain": "对。附加刑。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "analysis": "《刑法》第33条主刑：管制、拘役、有期徒刑、无期徒刑、死刑；第34条附加刑：罚金、剥夺政治权利、没收财产。附加刑可以独立适用。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_1"
+      ],
+      "tags": [
+        "刑罚种类"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    }
+  ]
+}

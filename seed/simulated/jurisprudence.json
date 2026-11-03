@@ -1,0 +1,265 @@
+{
+  "spec": "lawmate.questionbank",
+  "specVersion": 1,
+  "meta": {
+    "title": "法理学 · AI 基础模拟题（批次 1）",
+    "subjectCode": "jurisprudence",
+    "exportedAt": "2026-11-03T00:00:00+08:00",
+    "generator": "lawmate-ai/0.1",
+    "note": "依据法理学通说生成，用于基础复习；不是真题。"
+  },
+  "sources": [
+    {
+      "id": "src_ai_fl_1",
+      "kind": "ai_generated",
+      "title": "法理学 · AI 基础模拟题（批次 1）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 1",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_fl_sim_001",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "single",
+      "stem": "下列规范性文件的效力层级由高到低排列正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "宪法—法律—行政法规—地方性法规—规章",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "法律—宪法—行政法规—规章—地方性法规",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "宪法—行政法规—法律—地方性法规—规章",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "宪法—法律—地方性法规—行政法规—规章",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "依《立法法》，宪法具有最高效力；法律的效力高于行政法规、地方性法规、规章；行政法规高于地方性法规、规章。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "法的效力层级"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_sim_002",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "法律关系的构成要素包括：",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律关系主体",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "法律关系客体",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "法律关系内容（权利义务）",
+          "explain": "对。"
+        },
+        {
+          "key": "D",
+          "text": "法律事实",
+          "explain": "错。法律事实是引起法律关系产生、变更、消灭的原因，不是构成要素。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "法律关系由主体、客体、内容三要素构成；法律事实是导致法律关系变动的条件。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "法律关系"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_sim_003",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于法律责任与法律制裁，下列表述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "有法律责任必有法律制裁",
+          "explain": "错。责任可因免责条件而不转化为制裁。"
+        },
+        {
+          "key": "B",
+          "text": "法律制裁以法律责任为前提，是责任实现的一种方式",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "法律制裁与法律责任是同一概念",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "法律制裁只能由司法机关实施",
+          "explain": "错。行政机关亦可依法实施行政处罚等制裁。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法律责任是因违法或违约而产生的应当承受的不利后果；法律制裁是国家机关强制责任主体承担责任的措施，二者是前提与实现的关系。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "法律责任"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_sim_004",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "single",
+      "stem": "“从旧兼从轻”原则主要适用于：",
+      "options": [
+        {
+          "key": "A",
+          "text": "民事法律行为的效力判断",
+          "explain": "错。民事法律一般不溯及既往，但无“从轻”问题。"
+        },
+        {
+          "key": "B",
+          "text": "刑法的时间效力",
+          "explain": "对。《刑法》第12条。"
+        },
+        {
+          "key": "C",
+          "text": "行政诉讼的受案范围",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "法律解释方法的选用",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第12条：行为时的法律不认为是犯罪的，适用当时的法律；行为时的法律认为是犯罪且应追诉的，按当时的法律追究，但新法不认为是犯罪或处刑较轻的，适用新法。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "法的溯及力"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_sim_005",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "single",
+      "stem": "法律解释方法发生冲突时，通常应优先采用：",
+      "options": [
+        {
+          "key": "A",
+          "text": "文义解释",
+          "explain": "对。先探求条文通常含义，再考虑体系、目的等。"
+        },
+        {
+          "key": "B",
+          "text": "目的解释",
+          "explain": "错。目的解释受文义射程限制。"
+        },
+        {
+          "key": "C",
+          "text": "比较解释",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "社会学解释",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法律解释以文义解释为基础，体系解释、目的解释等在文义射程内展开；超出文义射程的“解释”可能构成类推。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "法律解释"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    }
+  ]
+}

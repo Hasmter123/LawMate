@@ -1,0 +1,265 @@
+{
+  "spec": "lawmate.questionbank",
+  "specVersion": 1,
+  "meta": {
+    "title": "行政法 · AI 基础模拟题（批次 1）",
+    "subjectCode": "administrative-law",
+    "exportedAt": "2026-11-03T00:00:00+08:00",
+    "generator": "lawmate-ai/0.1",
+    "note": "依据《行政处罚法》《行政诉讼法》《行政强制法》《国家赔偿法》生成；不是真题。"
+  },
+  "sources": [
+    {
+      "id": "src_ai_xzf_1",
+      "kind": "ai_generated",
+      "title": "行政法 · AI 基础模拟题（批次 1）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 1",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_xzf_sim_001",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "根据《行政处罚法》，下列哪些属于行政处罚的种类？",
+      "options": [
+        {
+          "key": "A",
+          "text": "警告、通报批评",
+          "explain": "对。第9条第1项。"
+        },
+        {
+          "key": "B",
+          "text": "罚款、没收违法所得、没收非法财物",
+          "explain": "对。第9条第2项。"
+        },
+        {
+          "key": "C",
+          "text": "行政拘留",
+          "explain": "对。第9条第5项。"
+        },
+        {
+          "key": "D",
+          "text": "查封场所、设施或者财物",
+          "explain": "错。属行政强制措施，见《行政强制法》第9条。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "《行政处罚法》第9条列举六类：警告、通报批评；罚款、没收违法所得、没收非法财物；暂扣许可证件、降低资质等级、吊销许可证件；限制开展生产经营活动、责令停产停业、责令关闭、限制从业；行政拘留；法律、行政法规规定的其他行政处罚。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "行政处罚种类"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_002",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲对县环保局的处罚决定申请复议，县政府维持了原处罚。甲起诉时被告是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "只能是县环保局",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "只能是县政府",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "县环保局和县政府为共同被告",
+          "explain": "对。《行政诉讼法》第26条第2款。"
+        },
+        {
+          "key": "D",
+          "text": "由原告选择其一",
+          "explain": "错。维持情形下为共同被告。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政诉讼法》第26条第2款：经复议的案件，复议机关决定维持原行政行为的，作出原行政行为的行政机关和复议机关是共同被告；复议机关改变原行政行为的，复议机关是被告。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "行政诉讼被告"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_003",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "当事人对行政机关的具体行政行为不服，原则上：",
+      "options": [
+        {
+          "key": "A",
+          "text": "必须先申请行政复议，才能起诉",
+          "explain": "错。复议前置是例外。"
+        },
+        {
+          "key": "B",
+          "text": "可以申请行政复议，也可以直接提起行政诉讼；法律规定复议前置的除外",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "只能申请行政复议",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "只能提起行政诉讼",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "我国采“选择型”为原则、复议前置为例外（如自然资源权属确认、当场作出的处罚等特定情形）。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "行政复议与诉讼衔接"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_004",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "行政机关查封涉案场所、扣押涉案财物的行为，性质上属于：",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政处罚",
+          "explain": "错。不是处罚种类。"
+        },
+        {
+          "key": "B",
+          "text": "行政强制措施",
+          "explain": "对。《行政强制法》第9条。"
+        },
+        {
+          "key": "C",
+          "text": "行政强制执行",
+          "explain": "错。强制执行是义务人不履行时实现义务的行为。"
+        },
+        {
+          "key": "D",
+          "text": "行政指导",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政强制法》第9条：行政强制措施的种类包括限制公民人身自由，查封场所、设施或者财物，扣押财物，冻结存款、汇款等。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "行政强制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_005",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "我国国家赔偿的基本归责原则是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "过错责任原则",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "违法归责原则",
+          "explain": "对。《国家赔偿法》第2条。"
+        },
+        {
+          "key": "C",
+          "text": "无过错责任原则（结果责任）为唯一原则",
+          "explain": "错。结果归责仅适用于特定情形（如第38条）。"
+        },
+        {
+          "key": "D",
+          "text": "公平责任原则",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第2条以“行使职权”与“本法规定的情形”为核心，通说概括为违法归责原则；特定领域采结果归责。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "国家赔偿"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    }
+  ]
+}

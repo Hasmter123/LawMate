@@ -1,0 +1,312 @@
+{
+  "spec": "lawmate.questionbank",
+  "specVersion": 1,
+  "meta": {
+    "title": "刑事诉讼法 · AI 基础模拟题（批次 1）",
+    "subjectCode": "criminal-procedure",
+    "exportedAt": "2026-11-03T00:00:00+08:00",
+    "generator": "lawmate-ai/0.1",
+    "note": "依据 2018 年《刑事诉讼法》与法考通说生成，用于基础复习；不是真题。"
+  },
+  "sources": [
+    {
+      "id": "src_ai_xsf_1",
+      "kind": "ai_generated",
+      "title": "刑事诉讼法 · AI 基础模拟题（批次 1）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 1",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_xsf_sim_001",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于“未经人民法院依法判决，对任何人都不得确定有罪”，下列理解正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "该原则意味着法院可以直接依职权认定任何人有罪",
+          "explain": "错。法院须依法定程序审判。"
+        },
+        {
+          "key": "B",
+          "text": "定罪权由人民法院统一行使，其他机关无权认定有罪",
+          "explain": "对。《刑事诉讼法》第12条。"
+        },
+        {
+          "key": "C",
+          "text": "检察院作出不起诉决定即等于确认被不起诉人有罪",
+          "explain": "错。不起诉不产生定罪效果。"
+        },
+        {
+          "key": "D",
+          "text": "该原则只适用于审判阶段，不约束侦查行为",
+          "explain": "错。它是贯穿全程的原则。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第12条：未经人民法院依法判决，对任何人都不得确定有罪。由此派生出定罪权专属法院、疑罪从无等要求。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "无罪推定"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_002",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "侦查人员刑讯逼供取得犯罪嫌疑人供述，该供述：",
+      "options": [
+        {
+          "key": "A",
+          "text": "可以作为定案依据",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "应当予以排除",
+          "explain": "对。非法方法取得的供述绝对排除。"
+        },
+        {
+          "key": "C",
+          "text": "补正后可以使用",
+          "explain": "错。供述不存在补正余地；唯物证、书证才有补正或合理解释的空间。"
+        },
+        {
+          "key": "D",
+          "text": "由法官自由裁量",
+          "explain": "错。属于“应当排除”。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第56条：采用刑讯逼供等非法方法收集的犯罪嫌疑人、被告人供述和采用暴力、威胁等非法方法收集的证人证言、被害人陈述，应当予以排除。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "非法证据排除"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_003",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "取保候审、监视居住的最长期限分别是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "6个月、12个月",
+          "explain": "错。颠倒了。"
+        },
+        {
+          "key": "B",
+          "text": "12个月、6个月",
+          "explain": "对。《刑事诉讼法》第79条。"
+        },
+        {
+          "key": "C",
+          "text": "12个月、12个月",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "3个月、6个月",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第79条：人民法院、人民检察院和公安机关对犯罪嫌疑人、被告人取保候审最长不得超过12个月，监视居住最长不得超过6个月。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "强制措施"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_004",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "第二审人民法院审理上诉案件，审查范围是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "只审查上诉理由涉及的部分",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "就第一审判决认定的事实和适用法律进行全面审查，不受上诉或抗诉范围限制",
+          "explain": "对。《刑事诉讼法》第233条。"
+        },
+        {
+          "key": "C",
+          "text": "只审查法律适用，不审查事实",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "由合议庭自行决定审查范围",
+          "explain": "错。全面审查是法定义务。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第233条确立了二审全面审查原则，体现实事求是、有错必纠。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "二审程序"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_005",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "我国刑事诉讼法规定的不起诉包括下列哪些类型？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法定不起诉（绝对不起诉）",
+          "explain": "对。第177条第1款。"
+        },
+        {
+          "key": "B",
+          "text": "酌定不起诉（微罪不起诉）",
+          "explain": "对。第177条第2款。"
+        },
+        {
+          "key": "C",
+          "text": "证据不足不起诉（存疑不起诉）",
+          "explain": "对。第175条第4款。"
+        },
+        {
+          "key": "D",
+          "text": "当事人和解不起诉",
+          "explain": "错。当事人和解只影响从宽处理，不是独立的不起诉类型。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "法定不起诉：没有犯罪事实或具有第16条情形；酌定不起诉：犯罪情节轻微，依刑法不需要判处刑罚或免除刑罚；存疑不起诉：二次补充侦查后仍证据不足。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "不起诉"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_006",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "在侦查期间，辩护律师会见在押犯罪嫌疑人须经侦查机关许可的案件是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "所有刑事案件",
+          "explain": "错。一般案件不需许可。"
+        },
+        {
+          "key": "B",
+          "text": "危害国家安全犯罪、恐怖活动犯罪案件",
+          "explain": "对。《刑事诉讼法》第39条第3款。"
+        },
+        {
+          "key": "C",
+          "text": "只限于可能判处无期徒刑的案件",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "未成年人犯罪案件",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第39条第3款：危害国家安全犯罪、恐怖活动犯罪案件，在侦查期间辩护律师会见在押的犯罪嫌疑人，应当经侦查机关许可。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "辩护与代理"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    }
+  ]
+}
