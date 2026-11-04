@@ -45,6 +45,10 @@ const questionFields = {
   disputedNote: z.string().trim().max(1000).default(''),
   status: contentStatusSchema.default('draft'),
   reviewStatus: reviewStatusSchema.default('draft'),
+  /** 审核动作发生的时间。为 null 表示从未审核（或本次升级前审核、未留痕）。 */
+  reviewedAt: epochMsSchema.nullable().default(null),
+  /** 审核来源：人工逐题、批量通过、导入时即标注（便于回溯是谁放行的）。 */
+  reviewedBy: z.enum(['manual', 'bulk', 'import']).nullable().default(null),
   examProfile: z.enum(['fakao', 'campus', 'textbook', 'other']).default('fakao'),
   note: z.string().trim().max(500).default(''),
 };

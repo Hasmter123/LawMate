@@ -243,6 +243,9 @@ export function preflight(
         contentHash: hash,
         status: unsourced ? 'draft' : q.status,
         reviewStatus: unsourced ? 'draft' : q.reviewStatus,
+        // 文件里标注为 reviewed 的题，审核时间记为导入时刻、来源记为 import
+        reviewedAt: !unsourced && q.reviewStatus === 'reviewed' ? now : null,
+        reviewedBy: !unsourced && q.reviewStatus === 'reviewed' ? 'import' : null,
         createdAt: now,
         updatedAt: now,
       });

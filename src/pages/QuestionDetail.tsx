@@ -6,6 +6,7 @@ import { Badge } from '@/components/Badge';
 import { QuestionMeta } from '@/components/question/QuestionMeta';
 import { db } from '@/db/db';
 import { setDisputed, setReviewStatus } from '@/db/repos/questions';
+import { formatDateTime } from '@/lib/format';
 import { SOURCE_KIND_LABELS, SUBJECT_LABELS } from '@shared/constants';
 import type { Source } from '@/schemas';
 
@@ -78,6 +79,18 @@ export default function QuestionDetail() {
       <div className="mb-3">
         <QuestionMeta question={question} />
       </div>
+
+      <p className="mb-3 text-[11px] text-muted">
+        审核：
+        {question.reviewStatus === 'reviewed'
+          ? question.reviewedAt
+            ? `${formatDateTime(question.reviewedAt)} 由「${
+                question.reviewedBy === 'bulk' ? '批量通过' : question.reviewedBy === 'import' ? '导入自带' : '逐题核对'
+              }」放行`
+            : '已放行，但本次升级前审核、未留时间（早期数据）'
+          : '尚未审核，不能进入练习'}
+        {' · '}最后修改 {formatDateTime(question.updatedAt)}
+      </p>
 
       <h1 className="text-base leading-relaxed font-medium whitespace-pre-wrap">{question.stem}</h1>
 

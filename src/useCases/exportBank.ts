@@ -49,6 +49,8 @@ export async function exportBank(options: ExportOptions = {}): Promise<QuestionB
       disputedNote: q.disputedNote,
       status: q.status,
       reviewStatus: q.reviewStatus,
+      reviewedAt: q.reviewedAt,
+      reviewedBy: q.reviewedBy,
       examProfile: q.examProfile,
       note: q.note,
     })),

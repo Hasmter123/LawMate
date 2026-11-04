@@ -74,10 +74,14 @@ export async function setReviewStatus(
 ): Promise<void> {
   const q = await db.questions.get(id);
   if (!q) throw new Error(`题目不存在：${id}`);
+  const now = Date.now();
   await db.questions.update(id, {
     reviewStatus,
     status: reviewStatus === 'reviewed' ? 'active' : 'draft',
-    updatedAt: Date.now(),
+    // 审核动作必须留痕：时间 + 来源。撤回时清空，避免"撤回后仍显示上次审核时间"造成误解。
+    reviewedAt: reviewStatus === 'reviewed' ? now : null,
+    reviewedBy: reviewStatus === 'reviewed' ? 'manual' : null,
+    updatedAt: now,
   });
 }
 
@@ -104,6 +108,8 @@ export async function bulkSetReviewStatusByFilter(
       await db.questions.update(row.id, {
         reviewStatus,
         status: reviewStatus === 'reviewed' ? 'active' : 'draft',
+        reviewedAt: reviewStatus === 'reviewed' ? now : null,
+        reviewedBy: reviewStatus === 'reviewed' ? 'bulk' : null,
         updatedAt: now,
       });
     }
