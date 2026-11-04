@@ -73,26 +73,26 @@ describe('selection', () => {
     makeQuestion('q1', { subjectId: 'criminal-law', tags: ['x'] }),
     makeQuestion('q2', { subjectId: 'civil-law' }),
     makeQuestion('q3', { subjectId: 'criminal-law', type: 'multi', answerKeys: ['A', 'B'] }),
-    makeQuestion('q4', { subjectId: 'criminal-law', status: 'draft' }),
+    makeQuestion('q4', { subjectId: 'criminal-law', status: 'retired' }),
     makeQuestion('q5', { subjectId: 'criminal-law', reviewStatus: 'draft' }),
     makeQuestion('q6', { subjectId: 'criminal-law', disputed: true }),
   ];
 
-  it('只抽 active 且 reviewed 的题', () => {
+  it('只抽未退役的题；审核状态不再影响抽题', () => {
     const r = pickQuestions(pool, { subjectId: 'criminal-law' }, 10, () => 0);
-    expect(r.picked.map((q) => q.id).sort()).toEqual(['q1', 'q3', 'q6']);
+    expect(r.picked.map((q) => q.id).sort()).toEqual(['q1', 'q3', 'q5', 'q6']);
   });
 
   it('排除争议题时生效', () => {
     const r = pickQuestions(pool, { subjectId: 'criminal-law', includeDisputed: false }, 10, () => 0);
-    expect(r.picked.map((q) => q.id).sort()).toEqual(['q1', 'q3']);
+    expect(r.picked.map((q) => q.id).sort()).toEqual(['q1', 'q3', 'q5']);
   });
 
   it('题量不足时如实报告缺口，而不是悄悄少给', () => {
-    const r = pickQuestions(pool, { subjectId: 'criminal-law' }, 5, () => 0);
-    expect(r.picked).toHaveLength(3);
+    const r = pickQuestions(pool, { subjectId: 'criminal-law' }, 6, () => 0);
+    expect(r.picked).toHaveLength(4);
     expect(r.shortfall).toBe(2);
-    expect(r.available).toBe(3);
+    expect(r.available).toBe(4);
   });
 
   it('题型筛选生效', () => {
@@ -107,9 +107,9 @@ describe('selection', () => {
     expect(out).toHaveLength(4);
   });
 
-  it('matchesFilter 对 active/reviewed 的判断与抽题一致', () => {
-    expect(matchesFilter(pool[3]!, {})).toBe(false);
-    expect(matchesFilter(pool[4]!, {})).toBe(false);
+  it('matchesFilter 与抽题口径一致：退役题排除，未审核的题照常纳入', () => {
+    expect(matchesFilter(pool[3]!, {})).toBe(false); // retired
+    expect(matchesFilter(pool[4]!, {})).toBe(true); // reviewStatus=draft 但仍可用
     expect(matchesFilter(pool[0]!, {})).toBe(true);
   });
 });

@@ -18,12 +18,9 @@ export default function Practice() {
   const settings = useLiveQuery(() => getSettings(), []);
   const available = useLiveQuery(async () => {
     const rows = await db.questions.toArray();
-    return rows.filter(
-      (q) =>
-        q.status === 'active' &&
-        q.reviewStatus === 'reviewed' &&
-        (subjectId ? q.subjectId === subjectId : true),
-    ).length;
+    // 审核机制已取消：不再要求 reviewStatus，只排除退役题
+    return rows.filter((q) => q.status !== 'retired' && (subjectId ? q.subjectId === subjectId : true))
+      .length;
   }, [subjectId], 0);
 
   async function handleStart() {

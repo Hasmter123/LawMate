@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { db } from '@/db/db';
 import { CURRENT_SCHEMA_VERSION } from '@/db/migrations';
 
-const EMPTY = { questions: 0, reviewed: 0, wrong: 0, sessions: 0, attempts: 0, correct: 0 };
+const EMPTY = { questions: 0, practiced: 0, wrong: 0, sessions: 0, attempts: 0, correct: 0 };
 
 const PHASE_CHECKS = [
   { id: 'T1.1', label: '判分纯函数（四题型 × 三档口径，24 条用例）' },
@@ -21,16 +21,16 @@ const PHASE_CHECKS = [
 
 export default function Dashboard() {
   const stats = useLiveQuery(async () => {
-    const [questions, reviewed, wrong, sessions, attempts] = await Promise.all([
+    const [questions, practiced, wrong, sessions, attempts] = await Promise.all([
       db.questions.count(),
-      db.questions.where('reviewStatus').equals('reviewed').count(),
+      db.questions.filter((q) => q.stats.attempts > 0).count(),
       db.wrongItems.where('status').equals('open').count(),
       db.sessions.count(),
       db.attempts.toArray(),
     ]);
     return {
       questions,
-      reviewed,
+      practiced,
       wrong,
       sessions,
       attempts: attempts.length,
@@ -53,7 +53,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           { label: '题目总数', value: stats.questions },
-          { label: '已审核', value: stats.reviewed },
+          { label: '已练过', value: stats.practiced },
           { label: '待消错题', value: stats.wrong },
           { label: '累计作答', value: stats.attempts },
         ].map((item) => (

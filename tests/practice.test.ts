@@ -58,7 +58,7 @@ describe('开会话', () => {
     ).rejects.toThrow(/没有符合条件的题目/);
   });
 
-  it('只抽 active + reviewed 的题，并如实报告缺口', async () => {
+  it('审核状态不再限制抽题，只有退役题被排除', async () => {
     await db.questions.put(row('q4', { reviewStatus: 'draft' }));
     const { session, shortfall } = await startSession({
       mode: 'practice',
@@ -66,8 +66,8 @@ describe('开会话', () => {
       policy: 'all-or-nothing',
       instantFeedback: true,
     });
-    expect(session.questionIds).toHaveLength(3);
-    expect(shortfall).toBe(7);
+    expect(session.questionIds).toHaveLength(4);
+    expect(shortfall).toBe(6);
   });
 
   it('会话锁定当时的口径', async () => {

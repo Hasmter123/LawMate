@@ -22,8 +22,8 @@ export interface SelectionResult {
 
 /** 判断某题是否满足筛选条件。抽题与列表筛选共用，避免两套口径。 */
 export function matchesFilter(q: Question, f: SelectionFilter): boolean {
-  if (q.status !== 'active') return false;
-  if (q.reviewStatus !== 'reviewed') return false;
+  // 审核机制已取消：导入即用，只有明确退役的题不参与抽题
+  if (q.status === 'retired') return false;
   if (f.subjectId && q.subjectId !== f.subjectId) return false;
   if (f.chapterId && q.chapterId !== f.chapterId) return false;
   if (f.type && q.type !== f.type) return false;

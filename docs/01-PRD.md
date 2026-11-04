@@ -36,8 +36,9 @@
 1. 题目、知识点均可挂多个来源；来源是结构化实体（`sources` 表），不是自由文本。
 2. 来源类型七种：`teacher_ppt`、`textbook`、`statute`、`judicial_interpretation`、`exam_system`、`ai_generated`、`personal_note`。
 3. 法律与司法解释类来源**必须**绑定 `lawVersionId`，用于追踪条文修订后的时效。
-4. 一切内容有 `reviewStatus`：`draft` / `reviewed` / `rejected`。练习抽题只取 `status=active` 且 `reviewStatus=reviewed`。
-5. AI 生成内容一律 `draft`，未人工审核不得进入正式练习。审核页必须并列显示所引法条原文。
+4. 一切内容有 `reviewStatus` 字段，但**自 2026-11-04 起不再作为练习闸门**：题目导入即可练。
+   该字段与 `reviewedAt`/`reviewedBy` 仅保留历史数据兼容，不再写入真实审核信息。
+5. AI 生成内容不再强制待审核，而是靠三件事保持诚实：来源类型标 `ai_generated`、解析末尾标注「AI 生成，需核对」、以及 `disputed` 争议标记。
 6. 答案或学理有争议的题标 `disputed`，UI 显著标注，默认不进自动复习与正确率统计。
 7. **不得用编造题目充数**。种子题库的每一题都要有可核对的公开来源链接。
 

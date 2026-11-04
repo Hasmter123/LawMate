@@ -5,7 +5,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Badge } from '@/components/Badge';
 import { QuestionMeta } from '@/components/question/QuestionMeta';
 import { db } from '@/db/db';
-import { setDisputed, setReviewStatus } from '@/db/repos/questions';
+import { setDisputed } from '@/db/repos/questions';
 import { formatDateTime } from '@/lib/format';
 import { SOURCE_KIND_LABELS, SUBJECT_LABELS } from '@shared/constants';
 import type { Source } from '@/schemas';
@@ -42,18 +42,6 @@ export default function QuestionDetail() {
     );
   }
 
-  async function toggleReview(next: 'draft' | 'reviewed') {
-    setBusy(true);
-    setError(null);
-    try {
-      await setReviewStatus(questionId!, next);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function toggleDisputed() {
     setBusy(true);
     setError(null);
@@ -80,17 +68,7 @@ export default function QuestionDetail() {
         <QuestionMeta question={question} />
       </div>
 
-      <p className="mb-3 text-[11px] text-muted">
-        审核：
-        {question.reviewStatus === 'reviewed'
-          ? question.reviewedAt
-            ? `${formatDateTime(question.reviewedAt)} 由「${
-                question.reviewedBy === 'bulk' ? '批量通过' : question.reviewedBy === 'import' ? '导入自带' : '逐题核对'
-              }」放行`
-            : '已放行，但本次升级前审核、未留时间（早期数据）'
-          : '尚未审核，不能进入练习'}
-        {' · '}最后修改 {formatDateTime(question.updatedAt)}
-      </p>
+      <p className="mb-3 text-[11px] text-muted">最后修改 {formatDateTime(question.updatedAt)}</p>
 
       <h1 className="text-base leading-relaxed font-medium whitespace-pre-wrap">{question.stem}</h1>
 
@@ -165,23 +143,13 @@ export default function QuestionDetail() {
         <button
           type="button"
           disabled={busy}
-          onClick={() =>
-            void toggleReview(question.reviewStatus === 'reviewed' ? 'draft' : 'reviewed')
-          }
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
-        >
-          {question.reviewStatus === 'reviewed' ? '撤回为待审核' : '标记为已核对'}
-        </button>
-        <button
-          type="button"
-          disabled={busy}
           onClick={() => void toggleDisputed()}
           className="rounded-lg border border-line px-4 py-2 text-sm disabled:opacity-40"
         >
           {question.disputed ? '取消争议标记' : '标记为有争议'}
         </button>
         <span className="text-xs text-muted">
-          只有「已审核」的题才会进入练习；无来源的题导入时已强制为待审核。
+          题目导入即可练习，没有审核环节。发现答案或表述有问题，就标记争议——它会带红色提示，并在练习中出现。
         </span>
       </div>
 

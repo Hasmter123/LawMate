@@ -106,11 +106,13 @@ describe('preflight（纯函数）', () => {
     expect(existingRow.id).toBe('q_xf_0001');
   });
 
-  it('无来源的题被强制降为 draft 并计数', () => {
+  it('无来源的题照常可用，但会计入 unsourced 统计（不再因无来源被拦）', () => {
     const r = preflight(bank([q({ sourceIds: [], reviewStatus: 'reviewed' })]), emptyIndex);
     expect(r.tally.unsourced).toBe(1);
-    expect(r.items[0]?.row?.reviewStatus).toBe('draft');
-    expect(r.items[0]?.row?.status).toBe('draft');
+    expect(r.items[0]?.row?.status).toBe('active');
+    // 导入不放行"审核痕迹"：reviewedAt/reviewedBy 必须为空
+    expect(r.items[0]?.row?.reviewedAt).toBeNull();
+    expect(r.items[0]?.row?.reviewedBy).toBeNull();
   });
 
   it('引用未声明的来源只警告，不阻断导入（可能是库里已有的来源）', () => {

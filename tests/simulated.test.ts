@@ -12,7 +12,6 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { db } from '@/db/db';
-import { bulkSetReviewStatusByFilter } from '@/db/repos/questions';
 import { importBank, preflight } from '@/importers/questionBank';
 import { questionBankSchema } from '@/schemas';
 import { startSession } from '@/useCases/practice';
@@ -65,7 +64,7 @@ describe('AI 模拟题', () => {
     expect(total).toBeGreaterThanOrEqual(40);
   });
 
-  it('每条都声明为 AI 生成，且全部是 draft（不得伪装成真题或已核对内容）', () => {
+  it('每条都声明为 AI 生成（不得伪装成真题或教材）', () => {
     for (const f of files()) {
       const bank = questionBankSchema.parse(load(f));
       const aiIds = new Set(bank.sources.filter((s) => s.kind === 'ai_generated').map((s) => s.id));
@@ -76,8 +75,6 @@ describe('AI 模拟题', () => {
           const src = bank.sources.find((s) => s.id === sid);
           expect(src?.kind, `题目 ${q.stem.slice(0, 12)} 的来源不是 AI`).toBe('ai_generated');
         }
-        expect(q.status).toBe('draft');
-        expect(q.reviewStatus).toBe('draft');
         expect(q.analysis).toContain('AI');
       }
     }
@@ -97,7 +94,7 @@ describe('AI 模拟题', () => {
     }
   });
 
-  it('预检全部通过，且导入后仍为待审核（此时不可练习）', async () => {
+  it('预检全部通过，导入后即可开题（无审核环节）', async () => {
     for (const f of files()) {
       if (f.endsWith('all-subjects.json')) continue; // 合并文件与分科文件重复，只验一套
       const report = preflight(load(f), { ids: new Map(), hashes: new Set() });
@@ -108,18 +105,10 @@ describe('AI 模拟题', () => {
     }
     const rows = await db.questions.toArray();
     expect(rows.length).toBeGreaterThanOrEqual(40);
-    expect(rows.every((q) => q.reviewStatus === 'draft')).toBe(true);
+    // 导入即用，但不得留下"已审核"的假痕迹
+    expect(rows.every((q) => q.reviewStatus === 'reviewed' && q.status === 'active')).toBe(true);
+    expect(rows.every((q) => q.reviewedAt === null && q.reviewedBy === null)).toBe(true);
 
-    await expect(
-      startSession({ mode: 'practice', count: 5, policy: 'all-or-nothing', instantFeedback: true }),
-    ).rejects.toThrow(/没有符合条件/);
-  });
-
-  it('核对之后才可练（批量审核 → 能开题）', async () => {
-    const f = path.join(DIR, 'criminal-law.json');
-    await importBank(load(f), { fileName: 'criminal-law.json' });
-    const n = await bulkSetReviewStatusByFilter({}, 'reviewed');
-    expect(n).toBeGreaterThan(0);
     const { session } = await startSession({
       mode: 'practice',
       count: 1,

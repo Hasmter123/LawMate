@@ -9,8 +9,6 @@ export function QuestionMeta({ question }: { question: Question }) {
       <Badge tone="accent">{QUESTION_TYPE_LABELS[question.type]}</Badge>
       <Badge>{SUBJECT_LABELS[question.subjectId] ?? question.subjectId}</Badge>
       <Badge title="难度 1–5">难度 {question.difficulty}</Badge>
-      {question.reviewStatus === 'draft' ? <Badge tone="warn">待审核</Badge> : null}
-      {question.reviewStatus === 'rejected' ? <Badge tone="bad">已驳回</Badge> : null}
       {question.disputed ? (
         <Badge tone="bad" title={question.disputedNote || '该题存在学理或答案争议'}>
           有争议
