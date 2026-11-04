@@ -213,6 +213,338 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fzs_sim_005",
+      "subjectId": "chinese-legal-history",
+      "chapterId": null,
+      "type": "single",
+      "stem": "秦律判断刑事责任能力，主要依据是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "身高",
+          "explain": "对。以身高（如六尺）作为成年的标准。"
+        },
+        {
+          "key": "B",
+          "text": "年龄",
+          "explain": "错。秦律主要以身高为准。"
+        },
+        {
+          "key": "C",
+          "text": "财产",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "爵位",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "秦律以身高确定刑事责任能力，如身高六尺（约合今1.38米）以上为成年，负完全刑事责任，体现了早期刑法的直观标准。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_1"
+      ],
+      "tags": [
+        "秦律"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fzs_sim_006",
+      "subjectId": "chinese-legal-history",
+      "chapterId": null,
+      "type": "single",
+      "stem": "汉代“亲亲得相首匿”原则的含义是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "亲属之间犯罪必须相互告发",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "一定范围内的亲属之间相互隐匿犯罪，不追究刑事责任",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "官员可以隐匿亲属的犯罪",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "仅适用于谋反等重罪",
+          "explain": "错。谋反等重罪不适用。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "汉宣帝时确立“亲亲得相首匿”：子隐匿父母、妻隐匿夫、孙隐匿祖父母，不坐；体现了儒家伦理入律。谋反、大逆等重罪不适用。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_1"
+      ],
+      "tags": [
+        "汉代法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fzs_sim_007",
+      "subjectId": "chinese-legal-history",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "唐律规定的“五刑”包括：",
+      "options": [
+        {
+          "key": "A",
+          "text": "笞",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "杖",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "徒",
+          "explain": "对。"
+        },
+        {
+          "key": "D",
+          "text": "流",
+          "explain": "对。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "唐律五刑为笞、杖、徒、流、死，是隋唐以降封建制五刑体系，取代了此前的墨、劓、剕、宫、大辟。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_1"
+      ],
+      "tags": [
+        "唐律五刑"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fzs_sim_008",
+      "subjectId": "chinese-legal-history",
+      "chapterId": null,
+      "type": "single",
+      "stem": "宋代“翻异别勘”制度指的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "犯人翻供后，改由另一官员或另一司法机关重新审理",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "官员回避制度",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "死刑复核制度",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "上诉制度",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "翻异别勘是宋代重要的诉讼制度：囚犯推翻原供，或家属代诉称冤，案件须移交另一机构或由另一官员重审，以防冤滥。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_1"
+      ],
+      "tags": [
+        "宋代诉讼"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fzs_sim_009",
+      "subjectId": "chinese-legal-history",
+      "chapterId": null,
+      "type": "single",
+      "stem": "明太祖时期颁布、带有强烈威慑色彩的法外之刑典是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "《大诰》",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "《唐律疏议》",
+          "explain": "错。唐代。"
+        },
+        {
+          "key": "C",
+          "text": "《宋刑统》",
+          "explain": "错。宋代。"
+        },
+        {
+          "key": "D",
+          "text": "《大清律例》",
+          "explain": "错。清代。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "明太祖颁行《大诰》及《大诰武臣》，汇集严惩贪官、豪强的案例，量刑远重于《大明律》，具有法外用刑性质。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_1"
+      ],
+      "tags": [
+        "明代法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fzs_sim_010",
+      "subjectId": "chinese-legal-history",
+      "chapterId": null,
+      "type": "single",
+      "stem": "清代针对判处死刑监候的案件，由中央各部院长官会同复核的制度是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "秋审",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "朝审",
+          "explain": "错。朝审针对京师案件，秋审针对外省案件。"
+        },
+        {
+          "key": "C",
+          "text": "会审",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "三司会审",
+          "explain": "错。明代制度。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "清代秋审复核各省上报的斩监候、绞监候案件，分情实、缓决、可矜、留养承祀等类处理；京师的监候案件由朝审复核。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_1"
+      ],
+      "tags": [
+        "清代司法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fzs_sim_011",
+      "subjectId": "chinese-legal-history",
+      "chapterId": null,
+      "type": "single",
+      "stem": "近代列强在中国攫取的“领事裁判权”是指：",
+      "options": [
+        {
+          "key": "A",
+          "text": "外国人在中国犯罪由本国领事按其本国法律审判",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "中国人在外国犯罪由外国审判",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "外国人在中国享有免税权",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "外国军队可驻扎中国",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "领事裁判权（治外法权）指外国侨民在中国涉案时由本国领事依本国法律审理，中国司法主权因此受损，清末修律的重要动因之一即为收回此权。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_1"
+      ],
+      "tags": [
+        "领事裁判权"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
     }
   ]
 }

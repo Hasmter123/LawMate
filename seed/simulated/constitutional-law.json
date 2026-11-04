@@ -258,6 +258,383 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_006",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "宪法的修改，须由全国人民代表大会以全体代表的多少多数通过？",
+      "options": [
+        {
+          "key": "A",
+          "text": "过半数",
+          "explain": "错。那是普通法律。"
+        },
+        {
+          "key": "B",
+          "text": "三分之二以上",
+          "explain": "对。《宪法》第64条。"
+        },
+        {
+          "key": "C",
+          "text": "四分之三以上",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "全体一致",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第64条：宪法的修改，由全国人民代表大会常务委员会或者1/5以上的全国人民代表大会代表提议，并由全国人民代表大会以全体代表的2/3以上的多数通过。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "宪法修改"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_007",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "在我国，享有选举权的基本条件是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "年满18周岁、未被依法剥夺政治权利的中国公民",
+          "explain": "对。《宪法》第34条。"
+        },
+        {
+          "key": "B",
+          "text": "年满16周岁即可",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "必须具有高中以上文化程度",
+          "explain": "错。宪法明确不因教育程度受限。"
+        },
+        {
+          "key": "D",
+          "text": "必须有固定住所",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第34条：中华人民共和国年满18周岁的公民，不分民族、种族、性别、职业、家庭出身、宗教信仰、教育程度、财产状况、居住期限，都有选举权和被选举权；但是依照法律被剥夺政治权利的人除外。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "选举权"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_008",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "有权解释法律的机关是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人民代表大会",
+          "explain": "错。全国人大制定基本法律，解释权在常委会。"
+        },
+        {
+          "key": "B",
+          "text": "全国人民代表大会常务委员会",
+          "explain": "对。《宪法》第67条第4项。"
+        },
+        {
+          "key": "C",
+          "text": "最高人民法院",
+          "explain": "错。司法解释针对审判工作，不是立法解释。"
+        },
+        {
+          "key": "D",
+          "text": "国务院",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第67条：全国人民代表大会常务委员会行使下列职权：……（四）解释法律……（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "法律解释",
+        "国家机构"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_009",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "国务院的性质是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "最高国家权力机关",
+          "explain": "错。那是全国人大。"
+        },
+        {
+          "key": "B",
+          "text": "最高国家权力机关的执行机关，最高国家行政机关",
+          "explain": "对。《宪法》第85条。"
+        },
+        {
+          "key": "C",
+          "text": "最高国家监察机关",
+          "explain": "错。那是国家监察委员会。"
+        },
+        {
+          "key": "D",
+          "text": "最高国家审判机关",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第85条：中华人民共和国国务院，即中央人民政府，是最高国家权力机关的执行机关，是最高国家行政机关。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "国务院"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_010",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "下列属于我国公民基本义务的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "依法纳税",
+          "explain": "对。《宪法》第56条。"
+        },
+        {
+          "key": "B",
+          "text": "参加志愿者活动",
+          "explain": "错。属道德倡导，不是宪法义务。"
+        },
+        {
+          "key": "C",
+          "text": "每年体检",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "订阅报纸",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "宪法规定的公民基本义务包括：维护国家统一和全国各民族团结；遵守宪法和法律；维护国家安全、荣誉和利益；保卫祖国、依法服兵役；依法纳税等（第52—56条）。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "基本义务"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_011",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "特别行政区的设立及其制度由谁决定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国务院",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "全国人民代表大会",
+          "explain": "对。《宪法》第31条。"
+        },
+        {
+          "key": "C",
+          "text": "特别行政区自行决定",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "全国人大常委会",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第31条：国家在必要时得设立特别行政区。在特别行政区内实行的制度按照具体情况由全国人民代表大会以法律规定。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "特别行政区"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_012",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于公民的通信自由和通信秘密，下列表述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何机关都可以检查公民通信",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "除因国家安全或者追查刑事犯罪的需要，由公安机关或者检察机关依照法律规定的程序对通信进行检查外，任何组织或者个人不得以任何理由侵犯",
+          "explain": "对。《宪法》第40条。"
+        },
+        {
+          "key": "C",
+          "text": "只有法院可以检查通信",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "通信秘密不受宪法保护",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第40条：中华人民共和国公民的通信自由和通信秘密受法律的保护。除因国家安全或者追查刑事犯罪的需要，由公安机关或者检察机关依照法律规定的程序对通信进行检查外，任何组织或者个人不得以任何理由侵犯公民的通信自由和通信秘密。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "通信自由"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xfv_sim_013",
+      "subjectId": "constitutional-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "全国人民代表大会每届任期为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "3年",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "4年",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "5年",
+          "explain": "对。《宪法》第60条。"
+        },
+        {
+          "key": "D",
+          "text": "6年",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《宪法》第60条：全国人民代表大会每届任期5年。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xfv_1"
+      ],
+      "tags": [
+        "国家机构"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
     }
   ]
 }

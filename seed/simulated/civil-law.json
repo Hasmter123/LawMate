@@ -505,6 +505,479 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_011",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "自然人下落不明满多长时间，利害关系人可以申请宣告其失踪？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1年",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "2年",
+          "explain": "对。《民法典》第40条。"
+        },
+        {
+          "key": "C",
+          "text": "4年",
+          "explain": "错。那是宣告死亡的一般期间。"
+        },
+        {
+          "key": "D",
+          "text": "5年",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第40条：自然人下落不明满2年的，利害关系人可以向人民法院申请宣告该自然人为失踪人。宣告死亡一般为4年，因意外事件下落不明的为2年（第46条）。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_1"
+      ],
+      "tags": [
+        "宣告失踪"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_012",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "法人的分类中，下列属于特别法人的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "有限责任公司",
+          "explain": "错。营利法人。"
+        },
+        {
+          "key": "B",
+          "text": "基金会",
+          "explain": "错。非营利法人。"
+        },
+        {
+          "key": "C",
+          "text": "机关法人",
+          "explain": "对。《民法典》第96条。"
+        },
+        {
+          "key": "D",
+          "text": "社会团体",
+          "explain": "错。非营利法人。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《民法典》第96条：本节规定的机关法人、农村集体经济组织法人、城镇农村的合作经济组织法人、基层群众性自治组织法人，为特别法人。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_1"
+      ],
+      "tags": [
+        "法人"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_013",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲将一台机器卖给乙并交付，但未约定所有权保留。乙何时取得所有权？",
+      "options": [
+        {
+          "key": "A",
+          "text": "合同成立时",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "交付时",
+          "explain": "对。《民法典》第224条。"
+        },
+        {
+          "key": "C",
+          "text": "付款完成时",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "办理登记时",
+          "explain": "错。动产一般不需登记。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第224条：动产物权的设立和转让，自交付时发生效力，但是法律另有规定的除外。不动产则依第209条自登记时生效。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_1"
+      ],
+      "tags": [
+        "物权变动"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_014",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲为乙的债务提供保证，保证合同未约定保证方式。甲承担：",
+      "options": [
+        {
+          "key": "A",
+          "text": "连带责任保证",
+          "explain": "错。民法典改变了原担保法的推定。"
+        },
+        {
+          "key": "B",
+          "text": "一般保证",
+          "explain": "对。《民法典》第686条。"
+        },
+        {
+          "key": "C",
+          "text": "不承担保证责任",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "由债权人选择",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第686条：保证的方式包括一般保证和连带责任保证。当事人在保证合同中对保证方式没有约定或者约定不明确的，按照一般保证承担保证责任。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_1"
+      ],
+      "tags": [
+        "保证"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_015",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲误将乙的存款转入自己账户并取出消费。乙可以请求甲：",
+      "options": [
+        {
+          "key": "A",
+          "text": "承担违约责任",
+          "explain": "错。无合同关系。"
+        },
+        {
+          "key": "B",
+          "text": "返还不当得利",
+          "explain": "对。《民法典》第985条。"
+        },
+        {
+          "key": "C",
+          "text": "赔偿侵权损失",
+          "explain": "错。不当得利返还更直接。"
+        },
+        {
+          "key": "D",
+          "text": "承担缔约过失责任",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第985条：得利人没有法律根据取得不当利益的，受损失的人可以请求得利人返还取得的利益。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_1"
+      ],
+      "tags": [
+        "不当得利"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_016",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲见邻居乙家水管爆裂，主动请人修理并垫付费用。甲可以：",
+      "options": [
+        {
+          "key": "A",
+          "text": "要求乙支付报酬",
+          "explain": "错。无因管理不是有偿合同。"
+        },
+        {
+          "key": "B",
+          "text": "请求乙偿还因管理事务支出的必要费用",
+          "explain": "对。《民法典》第979条。"
+        },
+        {
+          "key": "C",
+          "text": "要求乙支付违约金",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "无权请求任何费用",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第979条：管理人没有法定的或者约定的义务，为避免他人利益受损失而管理他人事务的，可以请求受益人偿还因管理事务而支出的必要费用；管理人因管理事务受到损失的，可以请求受益人给予适当补偿。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_1"
+      ],
+      "tags": [
+        "无因管理"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_017",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲饲养的狗将路人乙咬伤，乙无任何过错。责任由：",
+      "options": [
+        {
+          "key": "A",
+          "text": "乙自负",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "甲承担，适用无过错责任",
+          "explain": "对。《民法典》第1245条。"
+        },
+        {
+          "key": "C",
+          "text": "甲承担，但能证明自己无过错则免责",
+          "explain": "错。饲养动物致害为无过错责任，只有法定抗辩事由才能减免。"
+        },
+        {
+          "key": "D",
+          "text": "双方分担",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1245条：饲养的动物造成他人损害的，动物饲养人或者管理人应当承担侵权责任；但是，能够证明损害是因被侵权人故意或者重大过失造成的，可以不承担或者减轻责任。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_1"
+      ],
+      "tags": [
+        "饲养动物致害",
+        "侵权责任"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_018",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲在婚姻关系存续期间以个人名义为家庭日常生活需要向乙借款，该债务：",
+      "options": [
+        {
+          "key": "A",
+          "text": "属于甲的个人债务",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "属于夫妻共同债务",
+          "explain": "对。《民法典》第1064条。"
+        },
+        {
+          "key": "C",
+          "text": "由甲与乙分担",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "需甲配偶追认才成立共同债务",
+          "explain": "错。家庭日常生活需要范围内的不需要另行追认。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1064条：夫妻一方在婚姻关系存续期间以个人名义为家庭日常生活需要所负的债务，属于夫妻共同债务；超出家庭日常生活需要所负的债务，债权人能够证明用于夫妻共同生活、共同生产经营或者基于夫妻双方共同意思表示的，也属于共同债务。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_1"
+      ],
+      "tags": [
+        "夫妻共同债务"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_019",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲以自有房屋为乙的债务设定抵押并办理登记。后甲将房屋卖给丙。下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "抵押权因转让而消灭",
+          "explain": "错。抵押权具有追及效力。"
+        },
+        {
+          "key": "B",
+          "text": "抵押权不受影响，乙仍可对房屋行使抵押权",
+          "explain": "对。《民法典》第406条。"
+        },
+        {
+          "key": "C",
+          "text": "转让必须经乙同意，否则无效",
+          "explain": "错。抵押期间可以转让，但应及时通知抵押权人。"
+        },
+        {
+          "key": "D",
+          "text": "丙取得的是无抵押负担的所有权",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第406条：抵押期间，抵押人可以转让抵押财产。当事人另有约定的，按照其约定。抵押财产转让的，抵押权不受影响。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_1"
+      ],
+      "tags": [
+        "抵押权",
+        "抵押物转让"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_020",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "限制民事行为能力人实施的、与其年龄智力不相适应的民事法律行为，其效力是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "有效",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "无效",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "效力待定，经法定代理人同意或追认后有效",
+          "explain": "对。《民法典》第145条。"
+        },
+        {
+          "key": "D",
+          "text": "可撤销",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《民法典》第145条：限制民事行为能力人实施的纯获利益的民事法律行为或者与其年龄、智力、精神健康状况相适应的民事法律行为有效；实施的其他民事法律行为经法定代理人同意或者追认后有效。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_1"
+      ],
+      "tags": [
+        "民事行为能力",
+        "效力待定"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
     }
   ]
 }

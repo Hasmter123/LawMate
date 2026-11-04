@@ -260,6 +260,386 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_006",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于行政许可的设定，下列表述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "地方性法规可以设定国家统一确定的公民资格、资质的行政许可",
+          "explain": "错。行政许可法第15条第2款禁止。"
+        },
+        {
+          "key": "B",
+          "text": "部门规章可以设定非临时性的行政许可",
+          "explain": "错。规章只能设定临时性许可。"
+        },
+        {
+          "key": "C",
+          "text": "法律可以设定行政许可",
+          "explain": "对。《行政许可法》第14条。"
+        },
+        {
+          "key": "D",
+          "text": "县政府文件可以设定行政许可",
+          "explain": "错。无权设定。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政许可法》第14条：本法第12条所列事项，法律可以设定行政许可。尚未制定法律的，行政法规可以设定行政许可。第15条：尚未制定法律、行政法规的，地方性法规可以设定行政许可；尚未制定法律、行政法规和地方性法规的，因行政管理的需要，确需立即实施行政许可的，省、自治区、直辖市人民政府规章可以设定临时性的行政许可。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "行政许可"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_007",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "行政行为的效力通常包括：",
+      "options": [
+        {
+          "key": "A",
+          "text": "公定力",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "确定力",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "拘束力",
+          "explain": "对。"
+        },
+        {
+          "key": "D",
+          "text": "执行力",
+          "explain": "对。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政行为的效力包括公定力（推定合法有效）、确定力（不可随意变更）、拘束力（对相对人与行政机关的约束）、执行力（可强制实现）。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "行政行为效力"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_008",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "当事人对下列哪一行为提起行政诉讼，人民法院不予受理？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政处罚",
+          "explain": "错。可诉。"
+        },
+        {
+          "key": "B",
+          "text": "行政强制措施",
+          "explain": "错。可诉。"
+        },
+        {
+          "key": "C",
+          "text": "行政法规、规章或者行政机关制定、发布的具有普遍约束力的决定、命令",
+          "explain": "对。《行政诉讼法》第13条。"
+        },
+        {
+          "key": "D",
+          "text": "行政许可决定",
+          "explain": "错。可诉。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政诉讼法》第13条：人民法院不受理公民、法人或者其他组织对下列事项提起的诉讼：（一）国防、外交等国家行为；（二）行政法规、规章或者行政机关制定、发布的具有普遍约束力的决定、命令；（三）行政机关对行政机关工作人员的奖惩、任免等决定；（四）法律规定由行政机关最终裁决的行政行为。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "受案范围",
+        "抽象行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_009",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "在行政诉讼中，对被诉行政行为的合法性负举证责任的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "原告",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "被告行政机关",
+          "explain": "对。《行政诉讼法》第34条。"
+        },
+        {
+          "key": "C",
+          "text": "第三人",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "法院",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第34条：被告对作出的行政行为负有举证责任，应当提供作出该行政行为的证据和所依据的规范性文件。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "举证责任"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_010",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "公民、法人或者其他组织申请行政复议，一般应当自知道该行政行为之日起几日内提出？",
+      "options": [
+        {
+          "key": "A",
+          "text": "30日",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "60日",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "90日",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "6个月",
+          "explain": "错。那是直接起诉的期限。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政复议法》规定申请行政复议的期限一般为60日，自知道或者应当知道该行政行为之日起计算；法律规定超过60日的除外。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "行政复议"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_011",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "违法行为在多少年内未被发现的，一般不再给予行政处罚（涉及公民生命健康安全等并有危害后果的除外）？",
+      "options": [
+        {
+          "key": "A",
+          "text": "6个月",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "1年",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "2年",
+          "explain": "对。《行政处罚法》第36条。"
+        },
+        {
+          "key": "D",
+          "text": "5年",
+          "explain": "错。那是涉及生命健康安全、金融安全且有危害后果情形的期限。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政处罚法》第36条：违法行为在二年内未被发现的，不再给予行政处罚；涉及公民生命健康安全、金融安全且有危害后果的，上述期限延长至五年。法律另有规定的除外。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "行政处罚时效"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_012",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "行政机关及其工作人员行使行政职权侵犯公民合法权益造成损害的，赔偿义务机关是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "该行政机关",
+          "explain": "对。《国家赔偿法》第7条。"
+        },
+        {
+          "key": "B",
+          "text": "同级人民政府财政部门",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "上一级行政机关",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "国家，无需具体机关",
+          "explain": "错。赔偿义务机关是具体机关。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《国家赔偿法》第7条：行政机关及其工作人员行使行政职权侵犯公民、法人和其他组织的合法权益造成损害的，该行政机关为赔偿义务机关。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "国家赔偿"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_sim_013",
+      "subjectId": "administrative-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "行政机关对当事人逾期不履行金钱给付义务的，可以：",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接查封其住宅并拍卖",
+          "explain": "错。须依法定程序。"
+        },
+        {
+          "key": "B",
+          "text": "依法加处罚款或者滞纳金",
+          "explain": "对。《行政强制法》第45条。"
+        },
+        {
+          "key": "C",
+          "text": "自行决定拘留当事人",
+          "explain": "错。行政拘留须有法律依据。"
+        },
+        {
+          "key": "D",
+          "text": "吊销其营业执照作为处罚",
+          "explain": "错。手段与目的不匹配。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政强制法》第45条：行政机关依法作出金钱给付义务的行政决定，当事人逾期不履行的，行政机关可以依法加处罚款或者滞纳金。加处罚款或者滞纳金的标准应当告知当事人。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_1"
+      ],
+      "tags": [
+        "行政强制执行"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
     }
   ]
 }

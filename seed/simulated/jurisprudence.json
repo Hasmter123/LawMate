@@ -260,6 +260,338 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_sim_006",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "multi",
+      "stem": "法的规范作用包括：",
+      "options": [
+        {
+          "key": "A",
+          "text": "指引作用",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "评价作用",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "预测作用",
+          "explain": "对。"
+        },
+        {
+          "key": "D",
+          "text": "强制作用",
+          "explain": "对。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "法的规范作用通常概括为：指引、评价、预测、教育、强制五种。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "法的规范作用"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_sim_007",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于权利与义务的关系，下列表述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "权利与义务相互对立，不存在联系",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "权利与义务在总体上是一致的，没有无义务的权利，也没有无权利的义务",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "义务可以随意放弃",
+          "explain": "错。义务具有强制性。"
+        },
+        {
+          "key": "D",
+          "text": "权利只能由个人行使，不能由组织行使",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "权利与义务是相对应的范畴，具有一致性：权利的实现依赖义务的履行，义务的设定以保障权利为目的。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "权利义务"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_sim_008",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "single",
+      "stem": "法的运行过程通常包括：",
+      "options": [
+        {
+          "key": "A",
+          "text": "立法、执法、司法、守法",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "立法、司法两个环节",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "执法、守法两个环节",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "只包括立法",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法的运行包括法的创制（立法）、法的实施（执法、司法、守法）以及法律监督等环节。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "法的运行"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_sim_009",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "single",
+      "stem": "法官从“故意杀人者应受刑罚”和“甲故意杀人”推出“甲应受刑罚”，属于：",
+      "options": [
+        {
+          "key": "A",
+          "text": "演绎推理",
+          "explain": "对。三段论。"
+        },
+        {
+          "key": "B",
+          "text": "类比推理",
+          "explain": "错。"
+        },
+        {
+          "key": "C",
+          "text": "归纳推理",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "辩证推理",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "演绎推理是从一般到个别的推理，司法中最典型的形式是三段论：大前提（法律规范）、小前提（案件事实）、结论。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "法律推理"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_sim_010",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于大陆法系与英美法系的区别，下列表述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "大陆法系以判例法为主要渊源",
+          "explain": "错。那是英美法系。"
+        },
+        {
+          "key": "B",
+          "text": "英美法系重视成文法典化，法官作用较小",
+          "explain": "错。相反。"
+        },
+        {
+          "key": "C",
+          "text": "大陆法系以成文法为主要渊源，倾向法典化；英美法系以判例法为主要渊源",
+          "explain": "对。"
+        },
+        {
+          "key": "D",
+          "text": "两大法系在诉讼程序上没有差别",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "大陆法系（罗马法系）以成文法典为主，法官主要适用法律；英美法系以判例法为主，遵循先例，法官造法作用明显。二者在诉讼模式（职权主义/当事人主义）上也不同。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "法系"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_sim_011",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "single",
+      "stem": "“法治”与“法制”的区别在于：",
+      "options": [
+        {
+          "key": "A",
+          "text": "二者完全相同",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "法制指法律制度，法治强调依法治国的原则与状态，要求法律至上、权力受约束",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "法治只存在于资本主义国家",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "法制包括法治的全部内容",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法制（法律制度）是静态的制度存在；法治是动态的治理方式与价值追求，核心是法律至上、良法之治、权力制约与权利保障。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "法治"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_sim_012",
+      "subjectId": "jurisprudence",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于正当法律程序的价值，下列表述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "程序只具有工具价值，服务实体结果",
+          "explain": "错。程序也有独立价值。"
+        },
+        {
+          "key": "B",
+          "text": "程序正义具有独立价值，可以增强裁判的可接受性与正当性",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "只要实体正确，程序违法不影响结果",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "程序规则可以由行政机关任意变更",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "正当程序具有工具价值（保障实体正确）与独立价值（尊重人格尊严、限制恣意、提升裁判可接受性）。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_1"
+      ],
+      "tags": [
+        "法律程序"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
     }
   ]
 }

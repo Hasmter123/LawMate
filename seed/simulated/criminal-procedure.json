@@ -307,6 +307,478 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_007",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "公安机关决定立案的条件是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "有报案即可立案",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "认为有犯罪事实需要追究刑事责任",
+          "explain": "对。《刑事诉讼法》第112条。"
+        },
+        {
+          "key": "C",
+          "text": "已经查清犯罪嫌疑人",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "被害人提出书面申请",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第112条：人民法院、人民检察院或者公安机关对于报案、控告、举报，应当迅速审查，认为有犯罪事实需要追究刑事责任的，应当立案。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "立案"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_008",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "公安机关对被拘留的人，认为需要逮捕的，一般应当在拘留后几日内提请人民检察院审查批准？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3日",
+          "explain": "对。特殊情况下可延长1至4日。"
+        },
+        {
+          "key": "B",
+          "text": "7日",
+          "explain": "错。那是检察院审查批捕的期限。"
+        },
+        {
+          "key": "C",
+          "text": "15日",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "30日",
+          "explain": "错。仅对流窜、多次、结伙作案的重大嫌疑分子可延长至30日。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《刑事诉讼法》第91条：公安机关对被拘留的人，认为需要逮捕的，应当在拘留后的3日以内，提请人民检察院审查批准。特殊情况下，提请审查批准的时间可以延长1日至4日。对于流窜作案、多次作案、结伙作案的重大嫌疑分子，提请审查批准的时间可以延长至30日。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "拘留",
+        "逮捕"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_009",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "逮捕的条件不包括：",
+      "options": [
+        {
+          "key": "A",
+          "text": "有证据证明有犯罪事实",
+          "explain": "错。属于法定条件。"
+        },
+        {
+          "key": "B",
+          "text": "可能判处徒刑以上刑罚",
+          "explain": "错。属于法定条件。"
+        },
+        {
+          "key": "C",
+          "text": "采取取保候审尚不足以防止发生社会危险性",
+          "explain": "错。属于法定条件。"
+        },
+        {
+          "key": "D",
+          "text": "犯罪嫌疑人已认罪",
+          "explain": "对。认罪不是逮捕的法定条件。"
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《刑事诉讼法》第81条：对有证据证明有犯罪事实，可能判处徒刑以上刑罚的犯罪嫌疑人、被告人，采取取保候审尚不足以防止发生下列社会危险性的，应当予以逮捕。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "逮捕条件"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_010",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "人民检察院审查起诉阶段退回补充侦查，最多可以：",
+      "options": [
+        {
+          "key": "A",
+          "text": "1次，每次1个月",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "2次，每次1个月",
+          "explain": "对。《刑事诉讼法》第175条。"
+        },
+        {
+          "key": "C",
+          "text": "3次，每次2个月",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "不限次数",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第175条：人民检察院审查案件，可以要求公安机关提供法庭审判所必需的证据材料；对于补充侦查的案件，应当在一个月以内补充侦查完毕。补充侦查以二次为限。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "补充侦查"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_011",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "人民法院审理公诉案件，一般应当在受理后多长时间内宣判？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1个月",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "2个月，至迟不得超过3个月",
+          "explain": "对。《刑事诉讼法》第208条。"
+        },
+        {
+          "key": "C",
+          "text": "6个月",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "无期限限制",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第208条：人民法院审理公诉案件，应当在受理后2个月以内宣判，至迟不得超过3个月。对于可能判处死刑的案件或者附带民事诉讼的案件，以及有本法第158条规定情形之一的，经上一级人民法院批准，可以延长3个月。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "一审审限"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_012",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "适用简易程序审理案件，应当符合的条件不包括：",
+      "options": [
+        {
+          "key": "A",
+          "text": "基层人民法院管辖",
+          "explain": "错。属于条件。"
+        },
+        {
+          "key": "B",
+          "text": "案件事实清楚、证据充分",
+          "explain": "错。属于条件。"
+        },
+        {
+          "key": "C",
+          "text": "被告人承认自己所犯罪行，对指控的犯罪事实没有异议",
+          "explain": "错。属于条件。"
+        },
+        {
+          "key": "D",
+          "text": "被告人必须委托辩护律师",
+          "explain": "对。不是条件，未委托的应通知值班律师提供法律帮助。"
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《刑事诉讼法》第214条：基层人民法院管辖的案件，符合下列条件的，可以适用简易程序审判：（一）案件事实清楚、证据充分的；（二）被告人承认自己所犯罪行，对指控的犯罪事实没有异议的；（三）被告人对适用简易程序没有异议的。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "简易程序"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_013",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "不服地方人民法院第一审判决的上诉期限是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "5日",
+          "explain": "错。那是裁定。"
+        },
+        {
+          "key": "B",
+          "text": "10日",
+          "explain": "对。《刑事诉讼法》第230条。"
+        },
+        {
+          "key": "C",
+          "text": "15日",
+          "explain": "错。那是民事、行政判决的上诉期。"
+        },
+        {
+          "key": "D",
+          "text": "30日",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第230条：不服判决的上诉和抗诉的期限为10日，不服裁定的上诉和抗诉的期限为5日，从接到判决书、裁定书的第二日起算。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "上诉期限"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_014",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "死刑立即执行案件的核准机关是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "高级人民法院",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "最高人民法院",
+          "explain": "对。《刑事诉讼法》第246条。"
+        },
+        {
+          "key": "C",
+          "text": "省级人民检察院",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "公安部",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第246条：死刑由最高人民法院核准。中级人民法院判处死刑缓期二年执行的案件，由高级人民法院核准。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "死刑复核"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_015",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "在法庭审理中，对证据收集的合法性由谁承担证明责任？",
+      "options": [
+        {
+          "key": "A",
+          "text": "被告人",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "人民检察院",
+          "explain": "对。《刑事诉讼法》第58条。"
+        },
+        {
+          "key": "C",
+          "text": "辩护人",
+          "explain": "错。"
+        },
+        {
+          "key": "D",
+          "text": "法庭自行调查，无需证明",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第58条：对于经过法庭审理，确认或者不能排除存在本法第56条规定的以非法方法收集证据情形的，对有关证据应当予以排除。第57条规定人民检察院应当对证据收集的合法性加以证明。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "非法证据排除"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xsf_sim_016",
+      "subjectId": "criminal-procedure",
+      "chapterId": null,
+      "type": "single",
+      "stem": "犯罪嫌疑人没有委托辩护人，且属于应当提供法律援助情形的，人民法院、人民检察院、公安机关应当：",
+      "options": [
+        {
+          "key": "A",
+          "text": "不予审理",
+          "explain": "错。"
+        },
+        {
+          "key": "B",
+          "text": "通知法律援助机构指派律师为其提供辩护",
+          "explain": "对。《刑事诉讼法》第35条。"
+        },
+        {
+          "key": "C",
+          "text": "指定值班律师即可，不必指派辩护人",
+          "explain": "错。应当指定辩护的情形须指派辩护律师。"
+        },
+        {
+          "key": "D",
+          "text": "由办案人员代为辩护",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第35条：犯罪嫌疑人、被告人是盲、聋、哑人，或者是尚未完全丧失辨认或者控制自己行为能力的精神病人，没有委托辩护人的，人民法院、人民检察院、公安机关应当通知法律援助机构指派律师为其提供辩护。可能被判处无期徒刑、死刑而没有委托辩护人的，同样应当指派。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xsf_1"
+      ],
+      "tags": [
+        "法律援助",
+        "辩护"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
     }
   ]
 }
