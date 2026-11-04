@@ -1,11 +1,20 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { registerSW } from 'virtual:pwa-register';
 
 import App from '@/App';
 import { openDb } from '@/db/db';
 import { ensureDefaultSettings } from '@/db/repos/settings';
 
 import '@/styles/index.css';
+
+// PWA：注册 Service Worker（构建产物才有实际内容；开发模式下由插件提供空实现）
+registerSW({
+  immediate: true,
+  onOfflineReady() {
+    console.info('[pwa] 离线缓存已就绪');
+  },
+});
 
 /**
  * 启动流程：先开库、写入默认设置，再渲染。

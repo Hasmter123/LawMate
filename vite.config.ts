@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig, type Plugin } from 'vitest/config';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
@@ -81,7 +82,53 @@ function seedAssets(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), seedAssets()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    seedAssets(),
+    VitePWA({
+      // 自动更新：新版本就绪后下次打开即生效，不弹窗打断做题
+      registerType: 'autoUpdate',
+      includeAssets: ['icons/icon.svg', 'icons/apple-touch-icon.png'],
+      manifest: {
+        name: 'LawMate 法学学习',
+        short_name: 'LawMate',
+        description: '个人法学学习系统：题库、知识点、错题、间隔重复',
+        lang: 'zh-CN',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#14151a',
+        theme_color: '#14151a',
+        icons: [
+          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        // 应用壳预缓存：JS/CSS/HTML/图标，断网也能打开
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        navigateFallback: '/index.html',
+        // 单页路由（/bank、/review…）都回落到 index.html，但不能劫持 /seed 的资源请求
+        navigateFallbackDenylist: [/^\/seed\//],
+        runtimeCaching: [
+          {
+            // 内置题库 JSON：在线取最新，断网用缓存（导入过一次就够用）
+            urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/seed/'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'seed-json',
+              networkTimeoutSeconds: 3,
+              expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+        ],
+      },
+      devOptions: { enabled: false },
+    }),
+  ],
   resolve: {
     alias: {
       '@': path.resolve(rootDir, 'src'),
@@ -91,6 +138,9 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+    // 允许通过隧道域名与 Tailscale MagicDNS 名称访问（Vite 6 默认拦截未声明的 Host；
+    // 直接用 IP 访问不受限制，用主机名访问必须在这里列出）
+    allowedHosts: ['.trycloudflare.com', 'lawmate', 'lawmate.tail0cad91.ts.net'],
   },
   build: {
     target: 'es2022',

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="0" fill="#14151a"/>
+  <circle cx="256" cy="256" r="212" fill="none" stroke="#c9965f" stroke-opacity="0.45" stroke-width="6"/>
+  <text x="256" y="332" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif"
+        font-size="260" font-weight="600" fill="#e9d7bf" text-anchor="middle">法</text>
+</svg>
