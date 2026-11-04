@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
+    "serve:phone": "vite preview --port 4173 --host",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write \"{src,shared,tests,docs}/**/*.{ts,tsx,css,md,json}\"",

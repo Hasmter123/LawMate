@@ -21,3 +21,7 @@ backups/
 exports/
 *.backup.json
 tools/
+
+# Tailscale 证书（含私钥，绝不入库）
+*.crt
+*.key
