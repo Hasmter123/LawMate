@@ -2,10 +2,10 @@
   "spec": "lawmate.questionbank",
   "specVersion": 1,
   "meta": {
-    "title": "七科 · AI 基础模拟题（全部批次）",
+    "title": "七科 · AI 基础模拟题（含章节覆盖）",
     "exportedAt": "2026-11-07T00:00:00+08:00",
     "generator": "lawmate-ai/0.1",
-    "note": "依据现行法与法考通说生成的模拟题，用于基础复习；不是真题。"
+    "note": "按章节覆盖的模拟题；不是真题。"
   },
   "sources": [
     {
@@ -22,6 +22,19 @@
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
     },
     {
+      "id": "src_ai_xzf_2",
+      "kind": "ai_generated",
+      "title": "行政法 · 章节覆盖题（批次 6）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 6",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
       "id": "src_ai_fzs_1",
       "kind": "ai_generated",
       "title": "中国法制史 · AI 基础模拟题（批次 1）（AI 生成）",
@@ -33,6 +46,32 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    },
+    {
+      "id": "src_ai_fzs_2",
+      "kind": "ai_generated",
+      "title": "中国法制史 · 章节覆盖题（批次 6）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 6",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
+      "id": "src_ai_b7",
+      "kind": "ai_generated",
+      "title": "批次 7 · 薄弱章节补强（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 7",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     },
     {
       "id": "src_ai_mf_1",
@@ -61,6 +100,19 @@
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     },
     {
+      "id": "src_ai_mf_3",
+      "kind": "ai_generated",
+      "title": "民法 · 章节覆盖题（批次 4）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 4",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
       "id": "src_ai_xfv_1",
       "kind": "ai_generated",
       "title": "宪法 · AI 基础模拟题（批次 1）（AI 生成）",
@@ -72,6 +124,19 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    },
+    {
+      "id": "src_ai_xz_2",
+      "kind": "ai_generated",
+      "title": "宪法 · 章节覆盖题（批次 5）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 5",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     },
     {
       "id": "src_ai_xf_1",
@@ -100,6 +165,19 @@
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     },
     {
+      "id": "src_ai_xf_3",
+      "kind": "ai_generated",
+      "title": "刑法 · 章节覆盖题（批次 4）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 4",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
       "id": "src_ai_xsf_1",
       "kind": "ai_generated",
       "title": "刑事诉讼法 · AI 基础模拟题（批次 1）（AI 生成）",
@@ -113,6 +191,19 @@
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
     },
     {
+      "id": "src_ai_xs_2",
+      "kind": "ai_generated",
+      "title": "刑事诉讼法 · 章节覆盖题（批次 5）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 5",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
       "id": "src_ai_fl_1",
       "kind": "ai_generated",
       "title": "法理学 · AI 基础模拟题（批次 1）（AI 生成）",
@@ -124,13 +215,26 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    },
+    {
+      "id": "src_ai_fl_2",
+      "kind": "ai_generated",
+      "title": "法理学 · 章节覆盖题（批次 6）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 6",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
     {
       "id": "q_xzf_sim_001",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "multi",
       "stem": "根据《行政处罚法》，下列哪些属于行政处罚的种类？",
       "options": [
@@ -179,7 +283,7 @@
     {
       "id": "q_xzf_sim_002",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-04",
       "type": "single",
       "stem": "甲对县环保局的处罚决定申请复议，县政府维持了原处罚。甲起诉时被告是：",
       "options": [
@@ -226,7 +330,7 @@
     {
       "id": "q_xzf_sim_003",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-03",
       "type": "single",
       "stem": "当事人对行政机关的具体行政行为不服，原则上：",
       "options": [
@@ -273,7 +377,7 @@
     {
       "id": "q_xzf_sim_004",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "single",
       "stem": "行政机关查封涉案场所、扣押涉案财物的行为，性质上属于：",
       "options": [
@@ -320,7 +424,7 @@
     {
       "id": "q_xzf_sim_005",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-06",
       "type": "single",
       "stem": "我国国家赔偿的基本归责原则是：",
       "options": [
@@ -367,7 +471,7 @@
     {
       "id": "q_xzf_sim_006",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "single",
       "stem": "关于行政许可的设定，下列表述正确的是：",
       "options": [
@@ -414,7 +518,7 @@
     {
       "id": "q_xzf_sim_007",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "multi",
       "stem": "行政行为的效力通常包括：",
       "options": [
@@ -464,7 +568,7 @@
     {
       "id": "q_xzf_sim_008",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-04",
       "type": "single",
       "stem": "当事人对下列哪一行为提起行政诉讼，人民法院不予受理？",
       "options": [
@@ -512,7 +616,7 @@
     {
       "id": "q_xzf_sim_009",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-05",
       "type": "single",
       "stem": "在行政诉讼中，对被诉行政行为的合法性负举证责任的是：",
       "options": [
@@ -559,7 +663,7 @@
     {
       "id": "q_xzf_sim_010",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-03",
       "type": "single",
       "stem": "公民、法人或者其他组织申请行政复议，一般应当自知道该行政行为之日起几日内提出？",
       "options": [
@@ -606,7 +710,7 @@
     {
       "id": "q_xzf_sim_011",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "single",
       "stem": "违法行为在多少年内未被发现的，一般不再给予行政处罚（涉及公民生命健康安全等并有危害后果的除外）？",
       "options": [
@@ -653,7 +757,7 @@
     {
       "id": "q_xzf_sim_012",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-06",
       "type": "single",
       "stem": "行政机关及其工作人员行使行政职权侵犯公民合法权益造成损害的，赔偿义务机关是：",
       "options": [
@@ -700,7 +804,7 @@
     {
       "id": "q_xzf_sim_013",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "single",
       "stem": "行政机关对当事人逾期不履行金钱给付义务的，可以：",
       "options": [
@@ -745,9 +849,585 @@
       "note": "AI 模拟题｜基础复习用｜未经核对"
     },
     {
+      "id": "q_xzf_ch_001",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "行政机关作出影响相对人权益的决定前，应当告知事实、理由及依据，并听取陈述和申辩。这体现的是哪一原则？",
+      "options": [
+        {
+          "key": "A",
+          "text": "信赖保护原则",
+          "explain": "错。信赖保护针对的是相对人对行政行为存续的信赖。"
+        },
+        {
+          "key": "B",
+          "text": "正当程序原则",
+          "explain": "对。告知、听取陈述申辩、说明理由都是正当程序的要求。"
+        },
+        {
+          "key": "C",
+          "text": "比例原则",
+          "explain": "错。比例原则处理手段与目的的关系。"
+        },
+        {
+          "key": "D",
+          "text": "合法行政原则",
+          "explain": "错。合法行政强调职权法定与法律优位。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "正当程序原则包含回避、告知、听取意见、说明理由、送达等要求。违反法定程序可能导致行政行为被撤销。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "正当程序",
+        "行政法原则"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_002",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "甲已依法取得行政许可，后因公共利益需要行政机关撤回该许可，造成甲财产损失。下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政机关可以撤回，但应当给予补偿",
+          "explain": "对。《行政许可法》第8条体现信赖保护原则。"
+        },
+        {
+          "key": "B",
+          "text": "行政机关可以撤回且无需补偿",
+          "explain": "错。相对人的信赖利益应当保护。"
+        },
+        {
+          "key": "C",
+          "text": "许可一经作出永远不得撤回",
+          "explain": "错。法定情形下可以撤回。"
+        },
+        {
+          "key": "D",
+          "text": "只能由法院判决撤回",
+          "explain": "错。撤回是行政机关的行为。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《行政许可法》第8条：公民、法人或者其他组织依法取得的行政许可受法律保护，行政机关不得擅自改变已经生效的行政许可；行政许可所依据的法律法规规章修改或废止，或者准予许可所依据的客观情况发生重大变化的，为了公共利益的需要，行政机关可以依法变更或者撤回已经生效的行政许可，由此给公民、法人或者其他组织造成财产损失的，行政机关应当依法给予补偿。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "信赖保护",
+        "行政许可"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_003",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "关于行政处罚的设定，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政法规可以设定限制人身自由的处罚",
+          "explain": "错。限制人身自由的处罚只能由法律设定。"
+        },
+        {
+          "key": "B",
+          "text": "限制人身自由的行政处罚只能由法律设定",
+          "explain": "对。《行政处罚法》第10条。"
+        },
+        {
+          "key": "C",
+          "text": "地方政府规章可以设定吊销企业营业执照的处罚",
+          "explain": "错。规章不得设定吊销营业执照。"
+        },
+        {
+          "key": "D",
+          "text": "任何规范性文件都可以设定行政处罚",
+          "explain": "错。只有法律、法规、规章可以。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政处罚法》第10条：法律可以设定各种行政处罚；限制人身自由的行政处罚，只能由法律设定。第12至14条分别规定行政法规、地方性法规、规章的设定权限。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "行政处罚",
+        "设定权"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_004",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "甲的违法行为在二年内未被行政机关发现。关于追责期限，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一律不再给予行政处罚",
+          "explain": "错。涉及公民生命健康安全、金融安全且有危害后果的，期限为五年。"
+        },
+        {
+          "key": "B",
+          "text": "二年内未被发现的，不再给予行政处罚；涉及公民生命健康安全、金融安全且有危害后果的，期限延长至五年",
+          "explain": "对。《行政处罚法》第36条。"
+        },
+        {
+          "key": "C",
+          "text": "追责期限一律为五年",
+          "explain": "错。一般情形是二年。"
+        },
+        {
+          "key": "D",
+          "text": "没有追责期限限制",
+          "explain": "错。法律有明确规定。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政处罚法》第36条：违法行为在二年内未被发现的，不再给予行政处罚；涉及公民生命健康安全、金融安全且有危害后果的，上述期限延长至五年。期限从违法行为发生之日起计算，连续或继续状态的从行为终了之日起计算。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "行政处罚",
+        "追责期限"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_005",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "公民对行政机关的行政行为不服申请行政复议，申请期限一般为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自知道或应当知道该行政行为之日起60日",
+          "explain": "对。《行政复议法》规定为60日。"
+        },
+        {
+          "key": "B",
+          "text": "15日",
+          "explain": "错。15日是行政诉讼起诉期限的部分情形，不是复议期限。"
+        },
+        {
+          "key": "C",
+          "text": "6个月",
+          "explain": "错。6个月是行政诉讼的一般起诉期限。"
+        },
+        {
+          "key": "D",
+          "text": "2年",
+          "explain": "错。那是国家赔偿请求时效。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "行政复议申请期限为自知道或者应当知道该行政行为之日起60日内；法律规定超过60日的除外。行政诉讼的一般起诉期限为6个月。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "行政复议",
+        "申请期限"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_006",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "行政复议期间，被申请人的行政行为如何处理？",
+      "options": [
+        {
+          "key": "A",
+          "text": "原则上不停止执行",
+          "explain": "对。复议期间不停止执行是原则，法律规定的例外情形除外。"
+        },
+        {
+          "key": "B",
+          "text": "一律停止执行",
+          "explain": "错。那会架空行政效率。"
+        },
+        {
+          "key": "C",
+          "text": "由申请人自行决定是否执行",
+          "explain": "错。申请人无权决定。"
+        },
+        {
+          "key": "D",
+          "text": "自动失效",
+          "explain": "错。复议不当然使行为失效。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "行政复议期间行政行为不停止执行；但有法定情形（如被申请人认为需要停止、复议机关认为需要停止、申请人申请且复议机关同意等）可以停止执行。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "行政复议",
+        "不停止执行"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_007",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "下列哪一事项不属于行政诉讼的受案范围？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对行政拘留不服",
+          "explain": "错。属于受案范围。"
+        },
+        {
+          "key": "B",
+          "text": "对国防、外交等国家行为不服",
+          "explain": "对。《行政诉讼法》第13条排除国家行为。"
+        },
+        {
+          "key": "C",
+          "text": "对吊销许可证不服",
+          "explain": "错。属于受案范围。"
+        },
+        {
+          "key": "D",
+          "text": "对不履行保护人身权法定职责不服",
+          "explain": "错。属于受案范围。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第13条排除：国防、外交等国家行为；行政法规、规章或者行政机关制定发布的具有普遍约束力的决定、命令；行政机关对工作人员的奖惩、任免等决定；法律规定由行政机关最终裁决的行政行为。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "受案范围",
+        "行政诉讼"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_008",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "甲对县市场监管局的处罚决定申请复议，复议机关维持原行为。甲起诉时，哪些法院有管辖权？",
+      "options": [
+        {
+          "key": "A",
+          "text": "只能由县法院管辖",
+          "explain": "错。经复议的案件有更多选择。"
+        },
+        {
+          "key": "B",
+          "text": "原行政行为机关所在地法院，或复议机关所在地法院",
+          "explain": "对。《行政诉讼法》第18条。"
+        },
+        {
+          "key": "C",
+          "text": "只能由复议机关所在地法院管辖",
+          "explain": "错。原机关所在地法院也有管辖权。"
+        },
+        {
+          "key": "D",
+          "text": "只能由中级法院管辖",
+          "explain": "错。与级别管辖无关。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第18条：行政案件由最初作出行政行为的行政机关所在地人民法院管辖；经复议的案件，也可以由复议机关所在地人民法院管辖。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "管辖",
+        "经复议案件"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_009",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "在行政诉讼中，被诉行政行为合法性的举证责任由谁承担？",
+      "options": [
+        {
+          "key": "A",
+          "text": "原告",
+          "explain": "错。行政诉讼采被告负举证责任的规则。"
+        },
+        {
+          "key": "B",
+          "text": "被告行政机关",
+          "explain": "对。《行政诉讼法》第34条。"
+        },
+        {
+          "key": "C",
+          "text": "由法院依职权调查后确定",
+          "explain": "错。举证责任首先在被告。"
+        },
+        {
+          "key": "D",
+          "text": "由原告与被告平均分担",
+          "explain": "错。不是平均分担。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第34条：被告对作出的行政行为负有举证责任，应当提供作出该行政行为的证据和所依据的规范性文件。被告不提供或者无正当理由逾期提供证据，视为没有相应证据。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "举证责任",
+        "行政诉讼"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_010",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "法院认为行政机关的行政处罚明显不当，可以作出何种判决？",
+      "options": [
+        {
+          "key": "A",
+          "text": "判决变更",
+          "explain": "对。《行政诉讼法》第77条：行政处罚明显不当的，可以判决变更。"
+        },
+        {
+          "key": "B",
+          "text": "只能判决撤销",
+          "explain": "错。明显不当的处罚可以变更。"
+        },
+        {
+          "key": "C",
+          "text": "判决驳回诉讼请求",
+          "explain": "错。那是行为合法时的判决。"
+        },
+        {
+          "key": "D",
+          "text": "判决确认违法但不撤销",
+          "explain": "错。适用于不宜撤销的情形。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《行政诉讼法》第77条：行政处罚明显不当，或者其他行政行为涉及对款额的确定、认定确有错误的，人民法院可以判决变更。这是司法变更权有限适用的体现。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "变更判决",
+        "行政诉讼判决"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_011",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "行政机关工作人员在执行职务中违法侵害他人权益造成损害，赔偿义务机关是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "该工作人员个人",
+          "explain": "错。对外由机关赔偿，内部可追偿。"
+        },
+        {
+          "key": "B",
+          "text": "该行政机关",
+          "explain": "对。《国家赔偿法》第7条。"
+        },
+        {
+          "key": "C",
+          "text": "同级财政部门",
+          "explain": "错。财政部门只是经费保障。"
+        },
+        {
+          "key": "D",
+          "text": "上级行政机关",
+          "explain": "错。不是上级机关。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第7条：行政机关及其工作人员行使行政职权侵犯公民、法人和其他组织的合法权益造成损害的，该行政机关为赔偿义务机关。机关赔偿后，可向有故意或重大过失的工作人员追偿。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "国家赔偿",
+        "赔偿义务机关"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_012",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "赔偿请求人请求国家赔偿的时效是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1年",
+          "explain": "错。《国家赔偿法》规定为2年。"
+        },
+        {
+          "key": "B",
+          "text": "2年",
+          "explain": "对。《国家赔偿法》第39条。"
+        },
+        {
+          "key": "C",
+          "text": "3年",
+          "explain": "错。3年是民事普通诉讼时效。"
+        },
+        {
+          "key": "D",
+          "text": "5年",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第39条：赔偿请求人请求国家赔偿的时效为二年，自其知道或者应当知道国家机关及其工作人员行使职权时的行为侵犯其人身权、财产权之日起计算，但被羁押等限制人身自由期间不计算在内。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "国家赔偿",
+        "时效"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
       "id": "q_fzs_sim_001",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-01",
       "type": "single",
       "stem": "西周“礼”与“刑”的关系，通常概括为：",
       "options": [
@@ -794,7 +1474,7 @@
     {
       "id": "q_fzs_sim_002",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-03",
       "type": "multi",
       "stem": "下列哪些属于唐律“十恶”中的罪名？",
       "options": [
@@ -843,7 +1523,7 @@
     {
       "id": "q_fzs_sim_003",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-05",
       "type": "single",
       "stem": "中国历史上第一部近代意义上的专门刑法典是：",
       "options": [
@@ -890,7 +1570,7 @@
     {
       "id": "q_fzs_sim_004",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-02",
       "type": "single",
       "stem": "汉代“春秋决狱”的核心主张是：",
       "options": [
@@ -937,7 +1617,7 @@
     {
       "id": "q_fzs_sim_005",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-02",
       "type": "single",
       "stem": "秦律判断刑事责任能力，主要依据是：",
       "options": [
@@ -984,7 +1664,7 @@
     {
       "id": "q_fzs_sim_006",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-02",
       "type": "single",
       "stem": "汉代“亲亲得相首匿”原则的含义是：",
       "options": [
@@ -1031,7 +1711,7 @@
     {
       "id": "q_fzs_sim_007",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-03",
       "type": "multi",
       "stem": "唐律规定的“五刑”包括：",
       "options": [
@@ -1081,7 +1761,7 @@
     {
       "id": "q_fzs_sim_008",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-04",
       "type": "single",
       "stem": "宋代“翻异别勘”制度指的是：",
       "options": [
@@ -1128,7 +1808,7 @@
     {
       "id": "q_fzs_sim_009",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-04",
       "type": "single",
       "stem": "明太祖时期颁布、带有强烈威慑色彩的法外之刑典是：",
       "options": [
@@ -1175,7 +1855,7 @@
     {
       "id": "q_fzs_sim_010",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-04",
       "type": "single",
       "stem": "清代针对判处死刑监候的案件，由中央各部院长官会同复核的制度是：",
       "options": [
@@ -1222,7 +1902,7 @@
     {
       "id": "q_fzs_sim_011",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-05",
       "type": "single",
       "stem": "近代列强在中国攫取的“领事裁判权”是指：",
       "options": [
@@ -1267,9 +1947,585 @@
       "note": "AI 模拟题｜基础复习用｜未经核对"
     },
     {
+      "id": "q_fzs_ch_001",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "西周时期「礼」与「刑」的关系，通常概括为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "出礼入刑",
+          "explain": "对。礼禁于将然之前，刑禁于已然之后。"
+        },
+        {
+          "key": "B",
+          "text": "以刑为主、礼为辅",
+          "explain": "错。西周是礼治主导。"
+        },
+        {
+          "key": "C",
+          "text": "礼刑并用但互不相干",
+          "explain": "错。二者是互补关系。"
+        },
+        {
+          "key": "D",
+          "text": "废除礼制，专任刑罚",
+          "explain": "错。那是法家主张。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "西周确立「礼治」：礼是行为规范与等级秩序的总称，「出礼则入刑」，即行为越出礼的规范便由刑罚制裁。这奠定了中华法系礼法结合的传统。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "西周",
+        "礼刑关系"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_002",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "中国历史上第一部比较系统的封建成文法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《法经》",
+          "explain": "对。战国李悝所著，是中国历史上第一部比较系统的封建成文法典。"
+        },
+        {
+          "key": "B",
+          "text": "《九章律》",
+          "explain": "错。汉代萧何在《法经》基础上增订而成。"
+        },
+        {
+          "key": "C",
+          "text": "《唐律疏议》",
+          "explain": "错。是中华法系的代表作，但时代在后。"
+        },
+        {
+          "key": "D",
+          "text": "《大明律》",
+          "explain": "错。明代法典。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《法经》为战国时期魏国李悝编纂，分盗、贼、网、捕、杂、具六篇，是中国历史上第一部比较系统的封建成文法典，对后世影响深远。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "法经",
+        "封建成文法典"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_003",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "汉代在《法经》六篇基础上增加户、兴、厩三篇而形成的法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《九章律》",
+          "explain": "对。萧何在李悝《法经》基础上增加三篇而成。"
+        },
+        {
+          "key": "B",
+          "text": "《傍章律》",
+          "explain": "错。叔孙通所制，属礼仪性质。"
+        },
+        {
+          "key": "C",
+          "text": "《越宫律》",
+          "explain": "错。张汤所制。"
+        },
+        {
+          "key": "D",
+          "text": "《朝律》",
+          "explain": "错。赵禹所制。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "汉初萧何在《法经》六篇基础上增加户律、兴律、厩律三篇，合成《九章律》，是汉律的核心。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "九章律",
+        "汉代法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_004",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "「准五服以制罪」原则最早确立于哪部法典？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《晋律》",
+          "explain": "对。晋律首创「准五服以制罪」。"
+        },
+        {
+          "key": "B",
+          "text": "《北齐律》",
+          "explain": "错。北齐律首创「重罪十条」。"
+        },
+        {
+          "key": "C",
+          "text": "《唐律疏议》",
+          "explain": "错。唐律继承并完善该原则。"
+        },
+        {
+          "key": "D",
+          "text": "《宋刑统》",
+          "explain": "错。宋代法典。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《晋律》首创「准五服以制罪」，即依亲属服制远近确定罪责轻重，是法律儒家化的重要标志。北齐律则首创「重罪十条」，成为「十恶」之源。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "晋律",
+        "准五服以制罪"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_005",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "《唐律疏议》在中国法制史上的地位是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "中华法系的代表作，现存最早最完整的封建成文法典",
+          "explain": "对。律疏与律文具有同等法律效力。"
+        },
+        {
+          "key": "B",
+          "text": "中国历史上第一部成文法",
+          "explain": "错。成文法更早，如《法经》。"
+        },
+        {
+          "key": "C",
+          "text": "第一部资产阶级性质的法典",
+          "explain": "错。那是清末民初的事。"
+        },
+        {
+          "key": "D",
+          "text": "仅是一部法学著作，不具法律效力",
+          "explain": "错。疏议具有法律效力。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《唐律疏议》为永徽年间所修，律文与疏议合为一体，疏议具有同等法律效力。它是中华法系的代表作，对日本、朝鲜、越南等国的立法产生深远影响。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "唐律疏议",
+        "中华法系"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_006",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "《大明律》在体例上的重要变化是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "以名例律为首，按六部体例分篇",
+          "explain": "对。突破唐律十二篇体例，按吏户礼兵刑工分篇。"
+        },
+        {
+          "key": "B",
+          "text": "完全照搬唐律十二篇",
+          "explain": "错。明律体例有重大变化。"
+        },
+        {
+          "key": "C",
+          "text": "取消名例律",
+          "explain": "错。名例律仍然居首。"
+        },
+        {
+          "key": "D",
+          "text": "按十二时辰分篇",
+          "explain": "错。无此体例。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《大明律》一改唐律十二篇体例，以名例律为总则，按吏、户、礼、兵、刑、工六部分篇，共三十卷，体例为清律所继承。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "大明律",
+        "法典体例"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_007",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "宋代法律形式中，皇帝对特定事项发布的命令经汇编后称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "编敕",
+          "explain": "对。宋代编敕活动频繁，敕的效力往往高于律。"
+        },
+        {
+          "key": "B",
+          "text": "格",
+          "explain": "错。格是行政法规性质的规定。"
+        },
+        {
+          "key": "C",
+          "text": "式",
+          "explain": "错。式是公文程式。"
+        },
+        {
+          "key": "D",
+          "text": "例",
+          "explain": "错。例是判例或事例。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "宋代继承唐代律令格式体系，但「敕」的地位上升，编敕成为重要立法活动，出现「律敕并行、以敕代律」的趋势。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "编敕",
+        "宋代法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_008",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "中国历史上第一部宪法性文件是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《钦定宪法大纲》",
+          "explain": "对。1908年清政府颁布，是中国历史上第一部宪法性文件。"
+        },
+        {
+          "key": "B",
+          "text": "《中华民国临时约法》",
+          "explain": "错。1912年，是第一部资产阶级共和国宪法性文件。"
+        },
+        {
+          "key": "C",
+          "text": "《中华苏维埃共和国宪法大纲》",
+          "explain": "错。1931年，人民革命根据地宪法性文件。"
+        },
+        {
+          "key": "D",
+          "text": "《十九信条》",
+          "explain": "错。1911年，晚于宪法大纲。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "1908年清政府颁布《钦定宪法大纲》，是中国历史上第一部宪法性文件，确立「大权统于朝廷」的君主立宪框架。1912年《中华民国临时约法》则是中国第一部资产阶级共和国性质的宪法性文件。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "钦定宪法大纲",
+        "清末修律"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_009",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "清末修律中，中国第一部近代意义上的专门刑法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《大清现行刑律》",
+          "explain": "错。是过渡性法典，仍保留诸法合体痕迹。"
+        },
+        {
+          "key": "B",
+          "text": "《大清新刑律》",
+          "explain": "对。中国第一部近代意义上的专门刑法典。"
+        },
+        {
+          "key": "C",
+          "text": "《大清民律草案》",
+          "explain": "错。是民法典草案。"
+        },
+        {
+          "key": "D",
+          "text": "《法院编制法》",
+          "explain": "错。属法院组织法。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "1911年公布的《大清新刑律》是中国第一部近代意义上的专门刑法典，引入罪刑法定、主刑从刑等近代刑法原则与体例，虽未施行但影响深远。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "大清新刑律",
+        "清末修律"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_010",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "1931年通过的《中华苏维埃共和国宪法大纲》的性质是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "人民革命根据地的宪法性文件",
+          "explain": "对。是工农民主政权的根本法。"
+        },
+        {
+          "key": "B",
+          "text": "资产阶级共和国的宪法",
+          "explain": "错。性质完全不同。"
+        },
+        {
+          "key": "C",
+          "text": "清政府的宪法性文件",
+          "explain": "错。时代与性质均不符。"
+        },
+        {
+          "key": "D",
+          "text": "新中国的第一部宪法",
+          "explain": "错。1954年宪法才是新中国第一部宪法。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "1931年中华苏维埃第一次全国代表大会通过《中华苏维埃共和国宪法大纲》，是人民革命根据地第一部宪法性文件，为新中国宪政实践积累了经验。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "宪法大纲",
+        "根据地法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_b7_001",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "抗日战争时期在陕甘宁边区形成的、强调深入群众调查研究的审判方式被称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "马锡五审判方式",
+          "explain": "对。特点是深入群众、调查研究、就地审判、调解为主。"
+        },
+        {
+          "key": "B",
+          "text": "九卿会审",
+          "explain": "错。明代会审制度。"
+        },
+        {
+          "key": "C",
+          "text": "秋审",
+          "explain": "错。清代死刑复核制度。"
+        },
+        {
+          "key": "D",
+          "text": "三级三审制",
+          "explain": "错。属民国审级制度。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "马锡五审判方式是抗日根据地司法工作的代表：深入群众、调查研究、就地审判、手续简便、以调解为主，对新中国司法传统影响深远。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "马锡五审判方式",
+        "根据地法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_b7_002",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "1947年颁布的、规定废除封建土地制度的重要文件是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《中国土地法大纲》",
+          "explain": "对。1947年颁布，实行耕者有其田。"
+        },
+        {
+          "key": "B",
+          "text": "《井冈山土地法》",
+          "explain": "错。1928年，是早期土地法规。"
+        },
+        {
+          "key": "C",
+          "text": "《中华苏维埃共和国土地法》",
+          "explain": "错。1931年。"
+        },
+        {
+          "key": "D",
+          "text": "《五四指示》",
+          "explain": "错。1946年，是土地政策转变的标志，但本题问的是1947年的大纲。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "1947年《中国土地法大纲》明确规定废除封建性及半封建性剥削的土地制度，实行耕者有其田，是新民主主义革命时期最重要的土地立法之一。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "土地法大纲",
+        "根据地法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
       "id": "q_mf_sim_001",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-01",
       "type": "single",
       "stem": "自然人的民事权利能力起止时间是：",
       "options": [
@@ -1316,7 +2572,7 @@
     {
       "id": "q_mf_sim_002",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-01",
       "type": "single",
       "stem": "9周岁的甲接受叔叔赠与的一台电脑，该行为的效力是：",
       "options": [
@@ -1364,7 +2620,7 @@
     {
       "id": "q_mf_sim_003",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-02",
       "type": "multi",
       "stem": "下列哪些民事法律行为无效？",
       "options": [
@@ -1414,7 +2670,7 @@
     {
       "id": "q_mf_sim_004",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-02",
       "type": "single",
       "stem": "甲持乙公司盖章的空白合同书，以乙公司名义与善意无过失的丙签订合同。该合同：",
       "options": [
@@ -1462,7 +2718,7 @@
     {
       "id": "q_mf_sim_005",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-03",
       "type": "single",
       "stem": "向人民法院请求保护民事权利的普通诉讼时效期间为：",
       "options": [
@@ -1509,7 +2765,7 @@
     {
       "id": "q_mf_sim_006",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-04",
       "type": "multi",
       "stem": "善意取得应当具备下列哪些条件？",
       "options": [
@@ -1559,7 +2815,7 @@
     {
       "id": "q_mf_sim_007",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-04",
       "type": "single",
       "stem": "甲、乙、丙按份共有一辆汽车，甲欲将其份额转让给丁。乙、丙：",
       "options": [
@@ -1607,7 +2863,7 @@
     {
       "id": "q_mf_sim_008",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-05",
       "type": "multi",
       "stem": "下列哪些情形，当事人可以法定解除合同？",
       "options": [
@@ -1656,7 +2912,7 @@
     {
       "id": "q_mf_sim_009",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-05",
       "type": "single",
       "stem": "甲与乙约定：乙支付定金2万元，同时约定违约金3万元。后乙违约给甲造成损失4万元。甲可以：",
       "options": [
@@ -1704,7 +2960,7 @@
     {
       "id": "q_mf_sim_010",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-08",
       "type": "single",
       "stem": "甲死亡，未留遗嘱。下列属于第一顺序法定继承人的是：",
       "options": [
@@ -1751,7 +3007,7 @@
     {
       "id": "q_mf_sim_011",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-01",
       "type": "single",
       "stem": "自然人下落不明满多长时间，利害关系人可以申请宣告其失踪？",
       "options": [
@@ -1798,7 +3054,7 @@
     {
       "id": "q_mf_sim_012",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-01",
       "type": "single",
       "stem": "法人的分类中，下列属于特别法人的是：",
       "options": [
@@ -1845,7 +3101,7 @@
     {
       "id": "q_mf_sim_013",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-04",
       "type": "single",
       "stem": "甲将一台机器卖给乙并交付，但未约定所有权保留。乙何时取得所有权？",
       "options": [
@@ -1892,7 +3148,7 @@
     {
       "id": "q_mf_sim_014",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-05",
       "type": "single",
       "stem": "甲为乙的债务提供保证，保证合同未约定保证方式。甲承担：",
       "options": [
@@ -1939,7 +3195,7 @@
     {
       "id": "q_mf_sim_015",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-05",
       "type": "single",
       "stem": "甲误将乙的存款转入自己账户并取出消费。乙可以请求甲：",
       "options": [
@@ -1986,7 +3242,7 @@
     {
       "id": "q_mf_sim_016",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-05",
       "type": "single",
       "stem": "甲见邻居乙家水管爆裂，主动请人修理并垫付费用。甲可以：",
       "options": [
@@ -2033,7 +3289,7 @@
     {
       "id": "q_mf_sim_017",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-09",
       "type": "single",
       "stem": "甲饲养的狗将路人乙咬伤，乙无任何过错。责任由：",
       "options": [
@@ -2081,7 +3337,7 @@
     {
       "id": "q_mf_sim_018",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-07",
       "type": "single",
       "stem": "甲在婚姻关系存续期间以个人名义为家庭日常生活需要向乙借款，该债务：",
       "options": [
@@ -2128,7 +3384,7 @@
     {
       "id": "q_mf_sim_019",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-04",
       "type": "single",
       "stem": "甲以自有房屋为乙的债务设定抵押并办理登记。后甲将房屋卖给丙。下列说法正确的是：",
       "options": [
@@ -2176,7 +3432,7 @@
     {
       "id": "q_mf_sim_020",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-01",
       "type": "single",
       "stem": "限制民事行为能力人实施的、与其年龄智力不相适应的民事法律行为，其效力是：",
       "options": [
@@ -2224,7 +3480,7 @@
     {
       "id": "q_mf_sim_021",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-01",
       "type": "single",
       "stem": "根据《民法典》，下列哪一年龄段的人属于限制民事行为能力人？",
       "options": [
@@ -2271,7 +3527,7 @@
     {
       "id": "q_mf_sim_022",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-02",
       "type": "single",
       "stem": "9周岁的甲未经父母同意，将父亲价值8000元的手表送给同学乙。该行为的效力如何？",
       "options": [
@@ -2319,7 +3575,7 @@
     {
       "id": "q_mf_sim_023",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-02",
       "type": "single",
       "stem": "甲因重大误解与乙订立合同，甲欲撤销。撤销权的行使期限是？",
       "options": [
@@ -2367,7 +3623,7 @@
     {
       "id": "q_mf_sim_024",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-02",
       "type": "single",
       "stem": "甲持乙公司盖章的空白合同书，以乙公司名义与丙签订买卖合同，丙有理由相信甲有代理权。该合同效力如何？",
       "options": [
@@ -2415,7 +3671,7 @@
     {
       "id": "q_mf_sim_025",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-03",
       "type": "single",
       "stem": "甲向乙借款10万元，约定2020年1月1日还款，到期未还。乙主张权利的普通诉讼时效期间是？",
       "options": [
@@ -2462,7 +3718,7 @@
     {
       "id": "q_mf_sim_026",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-04",
       "type": "single",
       "stem": "甲将房屋卖给乙并交付钥匙，但未办理过户登记。房屋所有权何时转移？",
       "options": [
@@ -2510,7 +3766,7 @@
     {
       "id": "q_mf_sim_027",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-04",
       "type": "single",
       "stem": "甲将乙寄存的相机擅自卖给不知情的丙，丙支付合理价款并取得相机。下列哪一说法正确？",
       "options": [
@@ -2557,7 +3813,7 @@
     {
       "id": "q_mf_sim_028",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-05",
       "type": "single",
       "stem": "甲为乙的债务提供保证，保证合同未约定保证方式。甲承担何种保证责任？",
       "options": [
@@ -2605,7 +3861,7 @@
     {
       "id": "q_mf_sim_029",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-05",
       "type": "single",
       "stem": "甲违约给乙造成损失10万元，合同约定违约金30万元。甲可如何救济？",
       "options": [
@@ -2653,7 +3909,7 @@
     {
       "id": "q_mf_sim_030",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-09",
       "type": "single",
       "stem": "甲在动物园游览时被逃脱的猛兽咬伤，动物园主张已尽管理职责。责任如何承担？",
       "options": [
@@ -2701,7 +3957,7 @@
     {
       "id": "q_mf_sim_031",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-07",
       "type": "single",
       "stem": "甲在婚姻关系存续期间以个人名义借款200万元用于个人挥霍，未用于家庭生活。该债务如何认定？",
       "options": [
@@ -2749,7 +4005,7 @@
     {
       "id": "q_mf_sim_032",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-08",
       "type": "single",
       "stem": "甲死亡且未留遗嘱，其遗产的第一顺序法定继承人是？",
       "options": [
@@ -2796,7 +4052,7 @@
     {
       "id": "q_mf_sim_033",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-06",
       "type": "single",
       "stem": "甲在网络上捏造事实诽谤乙，导致乙社会评价显著降低。甲侵害了乙的何种权利？",
       "options": [
@@ -2844,7 +4100,7 @@
     {
       "id": "q_mf_sim_034",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-05",
       "type": "single",
       "stem": "甲误将应支付给乙的1万元货款转入自己账户并花掉。乙可向甲主张？",
       "options": [
@@ -2891,7 +4147,7 @@
     {
       "id": "q_mf_sim_035",
       "subjectId": "civil-law",
-      "chapterId": null,
+      "chapterId": "civ-05",
       "type": "single",
       "stem": "甲外出时见邻居乙家水管爆裂，为避免乙家被淹，自行雇人维修并垫付费用。甲的行为属于？",
       "options": [
@@ -2936,9 +4192,441 @@
       "note": "AI 模拟题｜基础复习用｜未经核对"
     },
     {
+      "id": "q_mf_ch_001",
+      "subjectId": "civil-law",
+      "chapterId": "civ-01",
+      "type": "single",
+      "stem": "关于胎儿的民事权利能力，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "胎儿一律不具有民事权利能力",
+          "explain": "错。涉及遗产继承、接受赠与等胎儿利益保护时视为具有。"
+        },
+        {
+          "key": "B",
+          "text": "涉及遗产继承、接受赠与等胎儿利益保护的，胎儿视为具有民事权利能力",
+          "explain": "对。《民法典》第16条。"
+        },
+        {
+          "key": "C",
+          "text": "胎儿娩出前即可独立实施法律行为",
+          "explain": "错。胎儿不具有行为能力。"
+        },
+        {
+          "key": "D",
+          "text": "胎儿娩出时为死体的，此前取得的利益由其父母继承",
+          "explain": "错。民事权利能力自始不存在，按原归属处理。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第16条：涉及遗产继承、接受赠与等胎儿利益保护的，胎儿视为具有民事权利能力；但胎儿娩出时为死体的，其民事权利能力自始不存在。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_3"
+      ],
+      "tags": [
+        "民事权利能力",
+        "胎儿"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_mf_ch_002",
+      "subjectId": "civil-law",
+      "chapterId": "civ-02",
+      "type": "single",
+      "stem": "甲向乙发出要约，乙未作任何表示。乙的沉默在何种情况下可以视为承诺？",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何情况下都可以",
+          "explain": "错。沉默原则上不是意思表示。"
+        },
+        {
+          "key": "B",
+          "text": "有法律规定、当事人约定或者符合当事人之间的交易习惯时",
+          "explain": "对。《民法典》第140条第2款。"
+        },
+        {
+          "key": "C",
+          "text": "只要要约人单方声明即可",
+          "explain": "错。单方声明不能给相对人强加义务。"
+        },
+        {
+          "key": "D",
+          "text": "沉默永远不构成意思表示",
+          "explain": "错。三种例外情形下可以视为意思表示。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第140条：意思表示可以明示或默示作出；沉默只有在有法律规定、当事人约定或者符合当事人之间交易习惯时，才可以视为意思表示。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_3"
+      ],
+      "tags": [
+        "意思表示",
+        "沉默"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_mf_ch_003",
+      "subjectId": "civil-law",
+      "chapterId": "civ-03",
+      "type": "single",
+      "stem": "甲的债权已过诉讼时效1年半，某日甲书面要求乙还款，乙签收。此举的法律效果是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "诉讼时效中断，期间重新计算",
+          "explain": "对。《民法典》第195条：权利人向义务人提出履行请求的，时效中断。"
+        },
+        {
+          "key": "B",
+          "text": "诉讼时效中止",
+          "explain": "错。中止是因不可抗力等障碍无法行使权利。"
+        },
+        {
+          "key": "C",
+          "text": "债权消灭",
+          "explain": "错。时效届满只产生抗辩权，债权不消灭。"
+        },
+        {
+          "key": "D",
+          "text": "没有任何法律效果",
+          "explain": "错。提出履行请求是法定中断事由。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《民法典》第195条的中断事由：权利人向义务人提出履行请求；义务人同意履行义务；权利人提起诉讼或申请仲裁；与提起诉讼、申请仲裁具有同等效力的其他情形。中断后期间重新计算。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_3"
+      ],
+      "tags": [
+        "诉讼时效",
+        "时效中断"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_mf_ch_004",
+      "subjectId": "civil-law",
+      "chapterId": "civ-04",
+      "type": "single",
+      "stem": "甲以自有汽车为乙的债务设定抵押，双方签订抵押合同但未办理登记。下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "抵押权未设立",
+          "explain": "错。动产抵押自合同生效时设立。"
+        },
+        {
+          "key": "B",
+          "text": "抵押权自抵押合同生效时设立，未登记不得对抗善意第三人",
+          "explain": "对。《民法典》第403条。"
+        },
+        {
+          "key": "C",
+          "text": "抵押权须登记才生效",
+          "explain": "错。那是针对不动产抵押的规则。"
+        },
+        {
+          "key": "D",
+          "text": "抵押合同无效",
+          "explain": "错。未登记不影响合同效力。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第403条采登记对抗主义：以动产抵押的，抵押权自抵押合同生效时设立；未经登记，不得对抗善意第三人。不动产抵押则采登记生效主义（第402条）。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_3"
+      ],
+      "tags": [
+        "抵押权",
+        "登记对抗"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_mf_ch_005",
+      "subjectId": "civil-law",
+      "chapterId": "civ-05",
+      "type": "single",
+      "stem": "下列哪一项在性质上属于要约邀请？",
+      "options": [
+        {
+          "key": "A",
+          "text": "拍卖公告",
+          "explain": "对。《民法典》第473条明确列举拍卖公告为要约邀请。"
+        },
+        {
+          "key": "B",
+          "text": "载明标的、数量、价款并承诺随时发货的订购单",
+          "explain": "错。内容具体确定，通常构成要约。"
+        },
+        {
+          "key": "C",
+          "text": "明确表示一经承诺即受约束的报价函",
+          "explain": "错。构成要约。"
+        },
+        {
+          "key": "D",
+          "text": "悬赏广告中承诺给付报酬的表示",
+          "explain": "错。通说认为悬赏广告构成要约或单方允诺。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《民法典》第473条列举：拍卖公告、招标公告、招股说明书、债券募集办法、基金招募说明书、商业广告和宣传、寄送的价目表等为要约邀请；但商业广告的内容符合要约条件的，构成要约。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_3"
+      ],
+      "tags": [
+        "要约",
+        "要约邀请"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_mf_ch_006",
+      "subjectId": "civil-law",
+      "chapterId": "civ-06",
+      "type": "single",
+      "stem": "下列哪种使用他人肖像的行为，可以不经肖像权人同意？",
+      "options": [
+        {
+          "key": "A",
+          "text": "为个人学习、艺术欣赏、课堂教学或科学研究，在必要范围内使用已公开的肖像",
+          "explain": "对。《民法典》第1020条的合理使用情形。"
+        },
+        {
+          "key": "B",
+          "text": "将他人肖像用于产品广告代言",
+          "explain": "错。属营利性使用，须经同意。"
+        },
+        {
+          "key": "C",
+          "text": "在社交媒体上恶搞他人照片取乐",
+          "explain": "错。可能同时侵害肖像权与名誉权。"
+        },
+        {
+          "key": "D",
+          "text": "擅自将他人肖像印制在商品包装上",
+          "explain": "错。须经同意。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《民法典》第1020条列举五项合理使用：个人学习欣赏教学科研必要范围内使用已公开肖像；实施新闻报道不可避免；依法履行职责必要范围内；展示特定公共环境不可避免；维护公共利益或肖像权人合法权益。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_3"
+      ],
+      "tags": [
+        "肖像权",
+        "合理使用"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_mf_ch_007",
+      "subjectId": "civil-law",
+      "chapterId": "civ-07",
+      "type": "single",
+      "stem": "根据《民法典》，下列哪一情形属于无效婚姻？",
+      "options": [
+        {
+          "key": "A",
+          "text": "受胁迫结婚",
+          "explain": "错。属可撤销婚姻。"
+        },
+        {
+          "key": "B",
+          "text": "未到法定婚龄结婚",
+          "explain": "对。《民法典》第1051条规定的无效情形之一。"
+        },
+        {
+          "key": "C",
+          "text": "一方隐瞒重大疾病",
+          "explain": "错。属可撤销婚姻。"
+        },
+        {
+          "key": "D",
+          "text": "双方性格不合",
+          "explain": "错。不是法定事由。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1051条：重婚、有禁止结婚的亲属关系、未到法定婚龄的，婚姻无效。受胁迫、隐瞒重大疾病属可撤销（第1052、1053条）。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_3"
+      ],
+      "tags": [
+        "婚姻无效",
+        "可撤销婚姻"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_mf_ch_008",
+      "subjectId": "civil-law",
+      "chapterId": "civ-08",
+      "type": "single",
+      "stem": "甲以打印形式立遗嘱，关于该遗嘱的形式要件，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "打印遗嘱无需见证人",
+          "explain": "错。须有两个以上见证人在场。"
+        },
+        {
+          "key": "B",
+          "text": "应当有两个以上见证人在场见证，遗嘱人和见证人应当在遗嘱每一页签名并注明年、月、日",
+          "explain": "对。《民法典》第1136条。"
+        },
+        {
+          "key": "C",
+          "text": "只需遗嘱人签名即可",
+          "explain": "错。缺见证人则形式要件不完整。"
+        },
+        {
+          "key": "D",
+          "text": "打印遗嘱一律无效",
+          "explain": "错。《民法典》新增了打印遗嘱这一形式。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1136条新增打印遗嘱：应当有两个以上见证人在场见证，遗嘱人和见证人应当在遗嘱每一页签名，注明年、月、日。形式瑕疵可能导致遗嘱无效，进而按法定继承处理。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_3"
+      ],
+      "tags": [
+        "遗嘱",
+        "打印遗嘱"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_mf_ch_009",
+      "subjectId": "civil-law",
+      "chapterId": "civ-09",
+      "type": "single",
+      "stem": "甲从高楼抛下酒瓶砸伤路人乙，经调查难以确定具体侵权人。下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "乙只能自认倒霉",
+          "explain": "错。法律设有补偿规则。"
+        },
+        {
+          "key": "B",
+          "text": "由可能加害的建筑物使用人给予补偿，能证明自己不是侵权人的除外",
+          "explain": "对。《民法典》第1254条。"
+        },
+        {
+          "key": "C",
+          "text": "由物业公司承担全部赔偿责任",
+          "explain": "错。物业未尽安全保障义务的承担相应责任，不是全部。"
+        },
+        {
+          "key": "D",
+          "text": "由公安机关承担赔偿责任",
+          "explain": "错。公安负责调查，不承担民事赔偿。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1254条：禁止从建筑物中抛掷物品；难以确定具体侵权人的，除能证明自己不是侵权人的外，由可能加害的建筑物使用人给予补偿。同时明确公安等机关应当依法及时调查，物业服务企业等应采取措施防止高空抛物。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_3"
+      ],
+      "tags": [
+        "高空抛物",
+        "侵权责任"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
       "id": "q_xfv_sim_001",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-01",
       "type": "single",
       "stem": "关于宪法的效力，下列表述正确的是：",
       "options": [
@@ -2985,7 +4673,7 @@
     {
       "id": "q_xfv_sim_002",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-04",
       "type": "single",
       "stem": "下列哪一项属于全国人民代表大会的职权？",
       "options": [
@@ -3032,7 +4720,7 @@
     {
       "id": "q_xfv_sim_003",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-01",
       "type": "single",
       "stem": "有权解释宪法的机关是：",
       "options": [
@@ -3079,7 +4767,7 @@
     {
       "id": "q_xfv_sim_004",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-03",
       "type": "single",
       "stem": "关于公民人身自由，下列表述正确的是：",
       "options": [
@@ -3126,7 +4814,7 @@
     {
       "id": "q_xfv_sim_005",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-02",
       "type": "single",
       "stem": "关于民族区域自治，下列表述正确的是：",
       "options": [
@@ -3173,7 +4861,7 @@
     {
       "id": "q_xfv_sim_006",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-01",
       "type": "single",
       "stem": "宪法的修改，须由全国人民代表大会以全体代表的多少多数通过？",
       "options": [
@@ -3220,7 +4908,7 @@
     {
       "id": "q_xfv_sim_007",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-03",
       "type": "single",
       "stem": "在我国，享有选举权的基本条件是：",
       "options": [
@@ -3267,7 +4955,7 @@
     {
       "id": "q_xfv_sim_008",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-01",
       "type": "single",
       "stem": "有权解释法律的机关是：",
       "options": [
@@ -3315,7 +5003,7 @@
     {
       "id": "q_xfv_sim_009",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-04",
       "type": "single",
       "stem": "国务院的性质是：",
       "options": [
@@ -3362,7 +5050,7 @@
     {
       "id": "q_xfv_sim_010",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-03",
       "type": "single",
       "stem": "下列属于我国公民基本义务的是：",
       "options": [
@@ -3409,7 +5097,7 @@
     {
       "id": "q_xfv_sim_011",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-02",
       "type": "single",
       "stem": "特别行政区的设立及其制度由谁决定？",
       "options": [
@@ -3456,7 +5144,7 @@
     {
       "id": "q_xfv_sim_012",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-03",
       "type": "single",
       "stem": "关于公民的通信自由和通信秘密，下列表述正确的是：",
       "options": [
@@ -3503,7 +5191,7 @@
     {
       "id": "q_xfv_sim_013",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-04",
       "type": "single",
       "stem": "全国人民代表大会每届任期为：",
       "options": [
@@ -3548,9 +5236,536 @@
       "note": "AI 模拟题｜基础复习用｜未经核对"
     },
     {
+      "id": "q_xz_ch_001",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "关于宪法的修改程序，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由全国人大以全体代表的过半数通过",
+          "explain": "错。修宪要求三分之二以上多数。"
+        },
+        {
+          "key": "B",
+          "text": "由全国人大常委会或者五分之一以上的全国人大代表提议，经全国人大以全体代表的三分之二以上多数通过",
+          "explain": "对。《宪法》第64条。"
+        },
+        {
+          "key": "C",
+          "text": "由国务院提议，全国人大通过",
+          "explain": "错。国务院没有修宪提案权。"
+        },
+        {
+          "key": "D",
+          "text": "由全国人大主席团决定即可",
+          "explain": "错。必须经过法定表决程序。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第64条：宪法的修改，由全国人民代表大会常务委员会或者五分之一以上的全国人民代表大会代表提议，并由全国人民代表大会以全体代表的三分之二以上的多数通过。法律的修改只需全体代表过半数通过。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "宪法修改",
+        "根本法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_002",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "宪法具有最高法律效力，其含义不包括下列哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一切法律、行政法规、地方性法规都不得同宪法相抵触",
+          "explain": "错。这是最高效力的当然内容。"
+        },
+        {
+          "key": "B",
+          "text": "宪法是一切组织和个人的根本活动准则",
+          "explain": "错。这是《宪法》序言与第5条的内容。"
+        },
+        {
+          "key": "C",
+          "text": "宪法的效力高于国际条约，国际条约一律无效",
+          "explain": "对。这是错误表述，故选它。"
+        },
+        {
+          "key": "D",
+          "text": "任何组织或者个人都不得有超越宪法和法律的特权",
+          "explain": "错。《宪法》第5条明确规定。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "宪法最高效力的表现：是普通法律的立法依据；任何法律法规不得与宪法抵触；是一切组织和个人的根本活动准则。我国对国际条约与宪法的关系并无「条约一律无效」的规则。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "宪法效力",
+        "根本法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_003",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "我国的国家结构形式是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "联邦制",
+          "explain": "错。我国不是联邦制国家。"
+        },
+        {
+          "key": "B",
+          "text": "单一制",
+          "explain": "对。我国是统一的多民族国家，实行单一制。"
+        },
+        {
+          "key": "C",
+          "text": "邦联制",
+          "explain": "错。邦联不是国家结构形式。"
+        },
+        {
+          "key": "D",
+          "text": "复合制",
+          "explain": "错。复合制是联邦制与邦联制的统称。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "我国是统一的多民族国家，国家结构形式为单一制；在单一制下实行民族区域自治制度和特别行政区制度，但不改变单一制性质。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "国家结构",
+        "单一制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_004",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "下列哪一地方属于民族自治地方？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自治区、自治州、自治县",
+          "explain": "对。《宪法》第30条与《民族区域自治法》。"
+        },
+        {
+          "key": "B",
+          "text": "民族乡",
+          "explain": "错。民族乡不是民族自治地方，不设自治机关。"
+        },
+        {
+          "key": "C",
+          "text": "直辖市",
+          "explain": "错。直辖市是普通行政区划。"
+        },
+        {
+          "key": "D",
+          "text": "特别行政区",
+          "explain": "错。特别行政区实行「一国两制」，不是民族自治地方。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "民族自治地方分为自治区、自治州、自治县三级；民族乡是与乡、镇同级的基层政权，但不属于民族自治地方。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "民族区域自治"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_005",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "关于公民人身自由的保护，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何公民，非经人民检察院批准或者决定或者人民法院决定，并由公安机关执行，不受逮捕",
+          "explain": "对。《宪法》第37条。"
+        },
+        {
+          "key": "B",
+          "text": "公安机关可以自行决定逮捕",
+          "explain": "错。逮捕须经检察院批准或法院决定。"
+        },
+        {
+          "key": "C",
+          "text": "村委会可以决定限制人身自由",
+          "explain": "错。任何组织无权非法限制人身自由。"
+        },
+        {
+          "key": "D",
+          "text": "人身自由不受任何法律限制",
+          "explain": "错。可依法限制，但须符合法定程序。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第37条：中华人民共和国公民的人身自由不受侵犯。任何公民，非经人民检察院批准或者决定或者人民法院决定，并由公安机关执行，不受逮捕。禁止非法拘禁和以其他方法非法剥夺或者限制公民的人身自由。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "人身自由",
+        "基本权利"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_006",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "既是公民的权利又是公民的义务的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动和受教育",
+          "explain": "对。《宪法》第42条、第46条。"
+        },
+        {
+          "key": "B",
+          "text": "选举权和被选举权",
+          "explain": "错。只是权利。"
+        },
+        {
+          "key": "C",
+          "text": "言论自由",
+          "explain": "错。只是权利。"
+        },
+        {
+          "key": "D",
+          "text": "依法纳税",
+          "explain": "错。只是义务。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第42条：公民有劳动的权利和义务。第46条：公民有受教育的权利和义务。其余基本权利多为单纯权利，纳税、服兵役等为单纯义务。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "基本权利",
+        "基本义务"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_007",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "下列哪一项属于全国人民代表大会常务委员会的职权？",
+      "options": [
+        {
+          "key": "A",
+          "text": "修改宪法",
+          "explain": "错。修宪权属于全国人民代表大会。"
+        },
+        {
+          "key": "B",
+          "text": "解释宪法，监督宪法的实施",
+          "explain": "对。《宪法》第67条第一项。"
+        },
+        {
+          "key": "C",
+          "text": "选举中华人民共和国主席、副主席",
+          "explain": "错。这属于全国人民代表大会的职权（《宪法》第62条）。"
+        },
+        {
+          "key": "D",
+          "text": "制定和修改刑事、民事基本法律",
+          "explain": "错。基本法律由全国人民代表大会制定。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第67条列举全国人大常委会职权：解释宪法、监督宪法实施；制定和修改除应当由全国人大制定的法律以外的其他法律；解释法律；撤销与宪法法律相抵触的行政法规等。选举国家主席、副主席以及制定刑事、民事基本法律，则属于全国人大的职权（第62条）。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "全国人大常委会",
+        "国家机构"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_008",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "国务院的性质是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "最高国家权力机关",
+          "explain": "错。全国人民代表大会是最高国家权力机关。"
+        },
+        {
+          "key": "B",
+          "text": "最高国家权力机关的执行机关，是最高国家行政机关",
+          "explain": "对。《宪法》第85条。"
+        },
+        {
+          "key": "C",
+          "text": "最高国家监察机关",
+          "explain": "错。国家监察委员会是最高监察机关。"
+        },
+        {
+          "key": "D",
+          "text": "最高国家审判机关",
+          "explain": "错。最高人民法院是最高审判机关。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第85条：中华人民共和国国务院，即中央人民政府，是最高国家权力机关的执行机关，是最高国家行政机关。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "国务院",
+        "国家机构"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_009",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "关于宪法宣誓制度，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国家工作人员就职时应当依照法律规定公开进行宪法宣誓",
+          "explain": "对。《宪法》第27条第3款。"
+        },
+        {
+          "key": "B",
+          "text": "只有法官、检察官需要宣誓",
+          "explain": "错。范围远大于此。"
+        },
+        {
+          "key": "C",
+          "text": "宣誓仪式可以秘密进行",
+          "explain": "错。法律要求公开进行。"
+        },
+        {
+          "key": "D",
+          "text": "宣誓只是倡导性规定",
+          "explain": "错。宪法作了明确规定。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第27条第3款：国家工作人员就职时应当依照法律规定公开进行宪法宣誓。这是2018年宪法修正案新增的内容，目的是强化宪法意识。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "宪法宣誓",
+        "宪法实施"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_b7_001",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "我国开展合宪性审查工作的专门机构是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人大宪法和法律委员会",
+          "explain": "对。2018 年由法律委员会更名而来，承担合宪性审查职责。"
+        },
+        {
+          "key": "B",
+          "text": "最高人民法院",
+          "explain": "错。我国法院不享有违宪审查权。"
+        },
+        {
+          "key": "C",
+          "text": "国务院法制办",
+          "explain": "错。已并入司法部，且不承担合宪性审查。"
+        },
+        {
+          "key": "D",
+          "text": "中央政法委",
+          "explain": "错。属党内机构，不是宪法审查机关。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "2018 年宪法修正案将全国人大法律委员会更名为全国人大宪法和法律委员会，明确其承担宪法监督与合宪性审查的职责，形成「人大主导」的合宪性审查体制。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "合宪性审查",
+        "宪法监督"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_b7_002",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "关于规范性文件的备案审查，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政法规应当报全国人民代表大会常务委员会备案",
+          "explain": "对。《立法法》规定的备案制度。"
+        },
+        {
+          "key": "B",
+          "text": "所有规范性文件都无需备案",
+          "explain": "错。备案审查是重要监督方式。"
+        },
+        {
+          "key": "C",
+          "text": "只有地方性法规需要备案",
+          "explain": "错。行政法规、规章等也需备案。"
+        },
+        {
+          "key": "D",
+          "text": "备案即意味着该文件自动有效",
+          "explain": "错。备案不等于审查通过。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《立法法》：行政法规报全国人大常委会备案；地方性法规报全国人大常委会和国务院备案；部门规章和地方政府规章报国务院备案。备案审查是事后监督的重要渠道。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "备案审查",
+        "宪法监督"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
       "id": "q_xf_sim_001",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-01",
       "type": "single",
       "stem": "关于罪刑法定原则，下列哪一说法是正确的？",
       "options": [
@@ -3597,7 +5812,7 @@
     {
       "id": "q_xf_sim_002",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-02",
       "type": "single",
       "stem": "甲15周岁，实施下列哪一行为应当负刑事责任？",
       "options": [
@@ -3644,7 +5859,7 @@
     {
       "id": "q_xf_sim_003",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-05",
       "type": "single",
       "stem": "乙持刀抢劫甲，甲夺刀反击将乙打成重伤。甲的行为如何定性？",
       "options": [
@@ -3692,7 +5907,7 @@
     {
       "id": "q_xf_sim_004",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-03",
       "type": "single",
       "stem": "甲深夜入室盗窃，正在翻找财物时听到警笛声，以为事情败露而翻窗逃走；事后查明那是救护车。甲的行为属于：",
       "options": [
@@ -3740,7 +5955,7 @@
     {
       "id": "q_xf_sim_005",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-04",
       "type": "single",
       "stem": "甲、乙共谋盗窃，乙在门外望风，甲入室窃得财物后二人平分。乙的行为：",
       "options": [
@@ -3788,7 +6003,7 @@
     {
       "id": "q_xf_sim_006",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-02",
       "type": "single",
       "stem": "甲欲杀乙，黑夜中误将丙认作乙而开枪将其杀死。甲的行为属于：",
       "options": [
@@ -3836,7 +6051,7 @@
     {
       "id": "q_xf_sim_007",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-02",
       "type": "single",
       "stem": "甲将乙打成轻伤，乙住院治疗期间因医院发生火灾死亡。关于甲的责任：",
       "options": [
@@ -3884,7 +6099,7 @@
     {
       "id": "q_xf_sim_008",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "single",
       "stem": "甲2018年因盗窃罪被判处有期徒刑3年，2021年5月刑满释放；2024年3月又犯抢劫罪，应判处有期徒刑5年。甲：",
       "options": [
@@ -3931,7 +6146,7 @@
     {
       "id": "q_xf_sim_009",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "single",
       "stem": "甲交通肇事致人重伤后逃逸，次日主动到公安机关投案并如实供述全部事实。甲：",
       "options": [
@@ -3979,7 +6194,7 @@
     {
       "id": "q_xf_sim_010",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "multi",
       "stem": "下列哪些属于附加刑？",
       "options": [
@@ -4028,7 +6243,7 @@
     {
       "id": "q_xf_sim_011",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-02",
       "type": "single",
       "stem": "甲夜间驾车撞伤乙后，为逃避责任将乙拖至路边草丛后离开，乙因未及时救治死亡。甲对乙的死亡：",
       "options": [
@@ -4076,7 +6291,7 @@
     {
       "id": "q_xf_sim_012",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-02",
       "type": "single",
       "stem": "关于单位犯罪，下列表述正确的是：",
       "options": [
@@ -4123,7 +6338,7 @@
     {
       "id": "q_xf_sim_013",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-03",
       "type": "single",
       "stem": "甲入室盗窃，翻找时听到楼下有脚步声，以为主人回来，遂跳窗逃走；实际上只是邻居经过。甲的行为：",
       "options": [
@@ -4171,7 +6386,7 @@
     {
       "id": "q_xf_sim_014",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-04",
       "type": "single",
       "stem": "甲教唆乙盗窃，乙答应后并未实施任何犯罪行为。对甲：",
       "options": [
@@ -4219,7 +6434,7 @@
     {
       "id": "q_xf_sim_015",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-05",
       "type": "single",
       "stem": "甲听说乙将在三天后殴打自己，遂提前持刀将乙砍伤。甲的行为：",
       "options": [
@@ -4267,7 +6482,7 @@
     {
       "id": "q_xf_sim_016",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-05",
       "type": "single",
       "stem": "关于紧急避险，下列表述正确的是：",
       "options": [
@@ -4314,7 +6529,7 @@
     {
       "id": "q_xf_sim_017",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "single",
       "stem": "甲因抢劫罪被判处有期徒刑5年，刑满释放后第6年又犯盗窃罪应判3年。甲：",
       "options": [
@@ -4361,7 +6576,7 @@
     {
       "id": "q_xf_sim_018",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "single",
       "stem": "甲被判处有期徒刑2年、缓刑3年。在缓刑考验期内，甲又犯盗窃罪。对甲应当：",
       "options": [
@@ -4408,7 +6623,7 @@
     {
       "id": "q_xf_sim_019",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "single",
       "stem": "关于假释，下列表述正确的是：",
       "options": [
@@ -4455,7 +6670,7 @@
     {
       "id": "q_xf_sim_020",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "single",
       "stem": "甲于2018年实施抢劫，2020年又犯盗窃罪。关于抢劫罪的追诉时效：",
       "options": [
@@ -4502,7 +6717,7 @@
     {
       "id": "q_xf_sim_021",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-01",
       "type": "single",
       "stem": "甲于2010年实施某行为，当时的刑法不认为是犯罪；2021年刑法修正后将该行为规定为犯罪。对甲应如何处理？",
       "options": [
@@ -4550,7 +6765,7 @@
     {
       "id": "q_xf_sim_022",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-02",
       "type": "single",
       "stem": "下列哪一项不能成为不作为犯罪中作为义务的来源？",
       "options": [
@@ -4598,7 +6813,7 @@
     {
       "id": "q_xf_sim_023",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-02",
       "type": "single",
       "stem": "甲殴打乙致其轻伤，乙自行前往医院，途中被违章驾驶的丙撞死。关于甲的刑事责任，下列哪一说法正确？",
       "options": [
@@ -4646,7 +6861,7 @@
     {
       "id": "q_xf_sim_024",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-05",
       "type": "single",
       "stem": "甲持刀抢劫乙，乙在搏斗中夺过刀将甲刺成重伤。乙的行为如何定性？",
       "options": [
@@ -4694,7 +6909,7 @@
     {
       "id": "q_xf_sim_025",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-03",
       "type": "single",
       "stem": "甲向乙开枪射击，见乙倒地流血后心生悔意，主动将乙送医，乙经抢救脱险。甲的行为属于？",
       "options": [
@@ -4742,7 +6957,7 @@
     {
       "id": "q_xf_sim_026",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-04",
       "type": "single",
       "stem": "甲教唆17周岁的乙实施盗窃。对甲应如何处理？",
       "options": [
@@ -4790,7 +7005,7 @@
     {
       "id": "q_xf_sim_027",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "single",
       "stem": "下列哪一项属于主刑？",
       "options": [
@@ -4838,7 +7053,7 @@
     {
       "id": "q_xf_sim_028",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "single",
       "stem": "甲因故意伤害罪被判处有期徒刑3年，刑满释放后第4年又犯抢劫罪，应判有期徒刑。甲是否构成累犯？",
       "options": [
@@ -4885,7 +7100,7 @@
     {
       "id": "q_xf_sim_029",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "single",
       "stem": "甲因涉嫌盗窃被逮捕，羁押期间主动交代司法机关尚未掌握的本人抢劫罪行。甲的行为如何认定？",
       "options": [
@@ -4933,7 +7148,7 @@
     {
       "id": "q_xf_sim_030",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "single",
       "stem": "关于缓刑适用，下列哪一说法正确？",
       "options": [
@@ -4980,7 +7195,7 @@
     {
       "id": "q_xf_sim_031",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-06",
       "type": "single",
       "stem": "甲犯盗窃罪，法定最高刑为3年有期徒刑。该罪的追诉时效是多久？",
       "options": [
@@ -5027,7 +7242,7 @@
     {
       "id": "q_xf_sim_032",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-08",
       "type": "single",
       "stem": "甲随身携带匕首抢夺乙的挎包，未使用暴力。甲的行为应如何定性？",
       "options": [
@@ -5075,7 +7290,7 @@
     {
       "id": "q_xf_sim_033",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-08",
       "type": "single",
       "stem": "关于盗窃罪，下列哪一说法正确？",
       "options": [
@@ -5122,7 +7337,7 @@
     {
       "id": "q_xf_sim_034",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-08",
       "type": "single",
       "stem": "甲将代为保管的乙的笔记本电脑擅自卖掉，得款后拒不退还，数额较大。甲的行为构成？",
       "options": [
@@ -5169,7 +7384,7 @@
     {
       "id": "q_xf_sim_035",
       "subjectId": "criminal-law",
-      "chapterId": null,
+      "chapterId": "crm-02",
       "type": "single",
       "stem": "关于单位犯罪，下列哪一说法正确？",
       "options": [
@@ -5214,9 +7429,728 @@
       "note": "AI 模拟题｜基础复习用｜未经核对"
     },
     {
+      "id": "q_xf_ch_001",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-01",
+      "type": "single",
+      "stem": "中国公民甲在境外实施我国刑法规定的某罪，该罪法定最高刑为3年有期徒刑。关于是否适用我国刑法，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一律不适用我国刑法",
+          "explain": "错。属人管辖原则下仍可适用。"
+        },
+        {
+          "key": "B",
+          "text": "适用我国刑法，但可以不予追究",
+          "explain": "对。《刑法》第7条：最高刑为3年以下有期徒刑的，可以不予追究。"
+        },
+        {
+          "key": "C",
+          "text": "必须适用我国刑法并从重处罚",
+          "explain": "错。法律用的是「可以不予追究」。"
+        },
+        {
+          "key": "D",
+          "text": "只能由犯罪地国管辖",
+          "explain": "错。属地管辖与属人管辖可以并存。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第7条采属人管辖：中国公民在境外犯本法规定之罪的，适用本法；但按本法规定最高刑为3年以下有期徒刑的，可以不予追究。国家工作人员和军人除外，一律追究。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_3"
+      ],
+      "tags": [
+        "属人管辖",
+        "刑法效力"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_ch_002",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-02",
+      "type": "single",
+      "stem": "甲欲杀乙，夜间误将丙认作乙而开枪，致丙死亡。甲的行为如何定性？",
+      "options": [
+        {
+          "key": "A",
+          "text": "故意杀人罪既遂",
+          "explain": "对。对象错误不影响故意的成立，生命法益同等，成立故意杀人既遂。"
+        },
+        {
+          "key": "B",
+          "text": "故意杀人罪未遂与过失致人死亡罪并罚",
+          "explain": "错。这是把对象错误当成打击错误处理了。"
+        },
+        {
+          "key": "C",
+          "text": "过失致人死亡罪",
+          "explain": "错。甲有杀人故意，只是认错了人。"
+        },
+        {
+          "key": "D",
+          "text": "不构成犯罪",
+          "explain": "错。已造成死亡结果且有故意。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "对象错误（认错人）在同一构成要件内，依具体符合说与法定符合说均成立故意杀人既遂。注意与打击错误（方法错误）区分：后者在具体符合说下可能成立未遂与过失的想象竞合。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_3"
+      ],
+      "tags": [
+        "认识错误",
+        "对象错误"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_ch_003",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-03",
+      "type": "single",
+      "stem": "甲为抢劫购买刀具并多次踩点，尚未着手实施即被抓获。甲的行为属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "犯罪预备",
+          "explain": "对。为犯罪准备工具、创造条件，因意志以外原因未能着手实行。"
+        },
+        {
+          "key": "B",
+          "text": "犯罪未遂",
+          "explain": "错。尚未着手实行。"
+        },
+        {
+          "key": "C",
+          "text": "犯罪中止",
+          "explain": "错。不是自动放弃。"
+        },
+        {
+          "key": "D",
+          "text": "不构成犯罪",
+          "explain": "错。预备行为也已进入刑法评价。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《刑法》第22条：为了犯罪，准备工具、制造条件的，是犯罪预备。对预备犯，可以比照既遂犯从轻、减轻处罚或者免除处罚。着手是区分预备与未遂的关键。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_3"
+      ],
+      "tags": [
+        "犯罪预备",
+        "着手"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_ch_004",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-04",
+      "type": "single",
+      "stem": "甲、乙共谋夜间入户盗窃，甲在门外望风，乙入室后临时起意强奸女主人。对甲应如何处理？",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲构成盗窃罪与强奸罪的共犯",
+          "explain": "错。强奸超出共同故意范围。"
+        },
+        {
+          "key": "B",
+          "text": "甲仅构成盗窃罪",
+          "explain": "对。乙的强奸行为属实行过限，甲不承担刑事责任。"
+        },
+        {
+          "key": "C",
+          "text": "甲构成强奸罪的帮助犯",
+          "explain": "错。甲对强奸既无故意也无帮助行为。"
+        },
+        {
+          "key": "D",
+          "text": "甲不构成犯罪",
+          "explain": "错。盗窃的共同故意仍然存在。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "共同犯罪以共同故意为限。实行犯超出共同故意实施的行为属「实行过限」，由实施者单独负责，其他共犯人不对过限部分负责。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_3"
+      ],
+      "tags": [
+        "共同犯罪",
+        "实行过限"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_ch_005",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-05",
+      "type": "single",
+      "stem": "关于紧急避险，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "避险行为造成的损害可以大于所避免的损害",
+          "explain": "错。必须小于所避免的损害，否则属避险过当。"
+        },
+        {
+          "key": "B",
+          "text": "职务上、业务上负有特定责任的人，不适用避免本人危险的避险",
+          "explain": "对。《刑法》第21条第3款。"
+        },
+        {
+          "key": "C",
+          "text": "紧急避险只能针对人的不法侵害",
+          "explain": "错。那是正当防卫；避险针对的是危险。"
+        },
+        {
+          "key": "D",
+          "text": "避险过当一律免除处罚",
+          "explain": "错。应当减轻或者免除处罚。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第21条：为使国家、公共利益、本人或他人的人身、财产等权利免受正在发生的危险，不得已采取的紧急避险行为，不负刑事责任。超过必要限度造成不应有损害的，应负刑事责任，但应当减轻或免除处罚。消防员、警察等不得为避免本人危险而避险。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_3"
+      ],
+      "tags": [
+        "紧急避险",
+        "避险过当"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_ch_006",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-06",
+      "type": "single",
+      "stem": "甲犯三罪，分别被判处有期徒刑15年、12年、11年，数罪并罚时决定执行的刑期最高不能超过多少年？",
+      "options": [
+        {
+          "key": "A",
+          "text": "20年",
+          "explain": "错。总和刑期不满35年的上限是20年。"
+        },
+        {
+          "key": "B",
+          "text": "25年",
+          "explain": "对。《刑法》第69条：总和刑期35年以上的，最高不能超过25年。"
+        },
+        {
+          "key": "C",
+          "text": "38年",
+          "explain": "错。有期徒刑数罪并罚有上限。"
+        },
+        {
+          "key": "D",
+          "text": "15年",
+          "explain": "错。这是其中最高个罪的刑期，不是并罚上限。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第69条：判决宣告以前一人犯数罪的，除判处死刑和无期徒刑的以外，应当在总和刑期以下、数刑中最高刑期以上酌情决定执行的刑期；有期徒刑总和刑期不满35年的最高不超过20年，35年以上的最高不超过25年。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_3"
+      ],
+      "tags": [
+        "数罪并罚"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_ch_007",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-07",
+      "type": "single",
+      "stem": "甲为索取乙欠其的赌债，将乙扣押在出租屋内三天，逼迫乙还钱。甲的行为构成？",
+      "options": [
+        {
+          "key": "A",
+          "text": "绑架罪",
+          "explain": "错。为索取债务扣押他人的，不以绑架论。"
+        },
+        {
+          "key": "B",
+          "text": "非法拘禁罪",
+          "explain": "对。《刑法》第238条第3款：为索取债务非法扣押、拘禁他人的，依非法拘禁罪处罚。"
+        },
+        {
+          "key": "C",
+          "text": "敲诈勒索罪",
+          "explain": "错。没有以恶害相通告索取额外财物。"
+        },
+        {
+          "key": "D",
+          "text": "抢劫罪",
+          "explain": "错。未当场使用暴力夺取财物。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "索债型扣押按非法拘禁处理，立法目的是把「事出有因」的索债行为与以勒索财物为目的的绑架区分开。注意：索要的数额明显超出债务范围的，超出部分可能另构他罪。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_3"
+      ],
+      "tags": [
+        "非法拘禁",
+        "绑架罪"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_ch_008",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-08",
+      "type": "single",
+      "stem": "甲谎称自己是乙公司员工、受乙委托来提货，仓库管理员丙信以为真并将货物交付给甲。甲的行为构成？",
+      "options": [
+        {
+          "key": "A",
+          "text": "盗窃罪",
+          "explain": "错。丙基于认识错误自愿交付，不是秘密窃取。"
+        },
+        {
+          "key": "B",
+          "text": "诈骗罪",
+          "explain": "对。甲虚构事实使有处分权限的人陷入错误认识并处分财产，属三角诈骗。"
+        },
+        {
+          "key": "C",
+          "text": "侵占罪",
+          "explain": "错。甲此前并未合法占有该货物。"
+        },
+        {
+          "key": "D",
+          "text": "职务侵占罪",
+          "explain": "错。甲不是公司人员。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "诈骗罪的核心结构：虚构事实或隐瞒真相 → 对方陷入错误认识 → 基于错误认识处分财产 → 行为人取得财产。受骗人与被害人不是同一人时称三角诈骗，只要受骗人有处分权限即可。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_3"
+      ],
+      "tags": [
+        "诈骗罪",
+        "三角诈骗"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_ch_009",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-09",
+      "type": "single",
+      "stem": "甲违章驾驶撞伤乙后驾车逃逸，乙因未得到及时救助而死亡。对甲的刑罚幅度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3年以下有期徒刑或者拘役",
+          "explain": "错。这是基本犯的幅度。"
+        },
+        {
+          "key": "B",
+          "text": "3年以上7年以下有期徒刑",
+          "explain": "错。这是交通肇事后逃逸的幅度。"
+        },
+        {
+          "key": "C",
+          "text": "7年以上有期徒刑",
+          "explain": "对。《刑法》第133条：因逃逸致人死亡的，处7年以上有期徒刑。"
+        },
+        {
+          "key": "D",
+          "text": "无期徒刑或者死刑",
+          "explain": "错。交通肇事罪没有死刑。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "交通肇事罪三档：基本犯3年以下或拘役；肇事后逃逸或有其他特别恶劣情节的3至7年；因逃逸致人死亡的7年以上。「因逃逸致人死亡」要求死亡结果与逃逸不救助之间有因果关系。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_3"
+      ],
+      "tags": [
+        "交通肇事罪",
+        "逃逸"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_b7_001",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-07",
+      "type": "single",
+      "stem": "甲与乙争执中持木棍击打乙腿部致其倒地，乙因颅脑损伤死亡（倒地时头部撞击台阶）。甲的行为如何定性？",
+      "options": [
+        {
+          "key": "A",
+          "text": "故意杀人罪",
+          "explain": "错。甲打击部位为腿部，无杀人故意。"
+        },
+        {
+          "key": "B",
+          "text": "故意伤害（致人死亡）罪",
+          "explain": "对。有伤害故意，对死亡结果至少存在过失。"
+        },
+        {
+          "key": "C",
+          "text": "过失致人死亡罪",
+          "explain": "错。甲有伤害故意，不止于过失。"
+        },
+        {
+          "key": "D",
+          "text": "不构成犯罪",
+          "explain": "错。已造成死亡结果。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "故意伤害致死与故意杀人的区分关键在于故意内容：打击部位、工具、力度、事后表现等综合判断。行为人只有伤害故意，对死亡有过失的，成立故意伤害（致人死亡）。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "故意伤害",
+        "故意杀人"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_b7_002",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-07",
+      "type": "single",
+      "stem": "甲为讨债将乙关在地下室三天，期间乙因缺氧昏迷造成重伤。对甲应如何处罚？",
+      "options": [
+        {
+          "key": "A",
+          "text": "仅按非法拘禁罪基本犯处罚",
+          "explain": "错。致人重伤属结果加重。"
+        },
+        {
+          "key": "B",
+          "text": "非法拘禁罪，致人重伤的处三年以上十年以下有期徒刑",
+          "explain": "对。《刑法》第238条第2款。"
+        },
+        {
+          "key": "C",
+          "text": "故意伤害罪",
+          "explain": "错。重伤是拘禁行为的加重结果，不是独立伤害故意。"
+        },
+        {
+          "key": "D",
+          "text": "绑架罪",
+          "explain": "错。索债型扣押按非法拘禁处理。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第238条：非法拘禁他人或者以其他方法非法剥夺他人人身自由的，处三年以下有期徒刑、拘役、管制或者剥夺政治权利；致人重伤的，处三年以上十年以下有期徒刑；致人死亡的，处十年以上有期徒刑。使用暴力致人伤残、死亡的，依故意伤害罪、故意杀人罪定罪处罚。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "非法拘禁",
+        "结果加重"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_b7_003",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-07",
+      "type": "single",
+      "stem": "甲绑架乙后，因乙认出自己而将乙杀害。对甲应如何处罚？",
+      "options": [
+        {
+          "key": "A",
+          "text": "绑架罪与故意杀人罪数罪并罚",
+          "explain": "错。杀害被绑架人是绑架罪的法定加重情节。"
+        },
+        {
+          "key": "B",
+          "text": "以绑架罪定罪，处无期徒刑或者死刑，并处没收财产",
+          "explain": "对。《刑法》第239条第2款。"
+        },
+        {
+          "key": "C",
+          "text": "仅按故意杀人罪处罚",
+          "explain": "错。仍以绑架罪评价。"
+        },
+        {
+          "key": "D",
+          "text": "绑架罪从重处罚即可",
+          "explain": "错。法律规定了更重的法定刑档次。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第239条：以勒索财物为目的绑架他人的，或者绑架他人作为人质的，处十年以上有期徒刑或者无期徒刑，并处罚金或者没收财产；情节较轻的，处五年以上十年以下有期徒刑，并处罚金。犯前款罪，杀害被绑架人的，或者故意伤害被绑架人致其重伤、死亡的，处无期徒刑或者死刑，并处没收财产。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "绑架罪",
+        "杀害被绑架人"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_b7_004",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-09",
+      "type": "single",
+      "stem": "关于放火罪的既遂标准，通说采？",
+      "options": [
+        {
+          "key": "A",
+          "text": "独立燃烧说：目的物被点燃并达到独立燃烧程度",
+          "explain": "对。这是我国通说的既遂标准。"
+        },
+        {
+          "key": "B",
+          "text": "严重后果说：必须造成人员伤亡",
+          "explain": "错。会造成既遂时点过晚。"
+        },
+        {
+          "key": "C",
+          "text": "点火说：只要点火即既遂",
+          "explain": "错。点火后未独立燃烧的可能是未遂。"
+        },
+        {
+          "key": "D",
+          "text": "行为人离开现场说",
+          "explain": "错。与既遂判断无关。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "放火罪侵害的是公共安全，通说以「独立燃烧说」为既遂标准：引燃目的物并使其达到能够独立燃烧的程度，即危害公共安全的具体危险已经形成。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "放火罪",
+        "既遂标准"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_b7_005",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-09",
+      "type": "single",
+      "stem": "下列哪一主体可以成为贪污罪的主体？",
+      "options": [
+        {
+          "key": "A",
+          "text": "受国家机关委托管理国有财产的普通公民",
+          "explain": "对。《刑法》第382条第2款：受委托管理、经营国有财产的人员，利用职务便利侵吞国有财产的，以贪污论。"
+        },
+        {
+          "key": "B",
+          "text": "私营企业的会计",
+          "explain": "错。可能构成职务侵占罪。"
+        },
+        {
+          "key": "C",
+          "text": "任何公民",
+          "explain": "错。贪污罪是特殊主体犯罪。"
+        },
+        {
+          "key": "D",
+          "text": "外国公务员",
+          "explain": "错。不属于我国刑法上的国家工作人员范畴。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "贪污罪主体：国家工作人员，以及受国家机关、国有公司、企业、事业单位、人民团体委托管理、经营国有财产的人员。后一类是法律拟制，按贪污论。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "贪污罪",
+        "主体"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xf_b7_006",
+      "subjectId": "criminal-law",
+      "chapterId": "crm-09",
+      "type": "single",
+      "stem": "关于受贿罪中「为他人谋取利益」的认定，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "必须实际为他人谋取到利益",
+          "explain": "错。不要求结果实际发生。"
+        },
+        {
+          "key": "B",
+          "text": "明知他人有具体请托事项而收受财物的，视为承诺为其谋取利益",
+          "explain": "对。许诺即可，包括明示与默示。"
+        },
+        {
+          "key": "C",
+          "text": "只有书面承诺才构成",
+          "explain": "错。口头、默示均可。"
+        },
+        {
+          "key": "D",
+          "text": "收受财物后未办事即不构成受贿",
+          "explain": "错。承诺谋利即可成立。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "「为他人谋取利益」包括承诺、实施、实现三个阶段，只要具备其一即可；承诺可以是明示也可以是默示。明知他人有具体请托事项而收受财物，视为承诺。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "受贿罪",
+        "为他人谋利"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
       "id": "q_xsf_sim_001",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-01",
       "type": "single",
       "stem": "关于“未经人民法院依法判决，对任何人都不得确定有罪”，下列理解正确的是：",
       "options": [
@@ -5263,7 +8197,7 @@
     {
       "id": "q_xsf_sim_002",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-01",
       "type": "single",
       "stem": "侦查人员刑讯逼供取得犯罪嫌疑人供述，该供述：",
       "options": [
@@ -5310,7 +8244,7 @@
     {
       "id": "q_xsf_sim_003",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-04",
       "type": "single",
       "stem": "取保候审、监视居住的最长期限分别是：",
       "options": [
@@ -5357,7 +8291,7 @@
     {
       "id": "q_xsf_sim_004",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-06",
       "type": "single",
       "stem": "第二审人民法院审理上诉案件，审查范围是：",
       "options": [
@@ -5404,7 +8338,7 @@
     {
       "id": "q_xsf_sim_005",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-05",
       "type": "multi",
       "stem": "我国刑事诉讼法规定的不起诉包括下列哪些类型？",
       "options": [
@@ -5453,7 +8387,7 @@
     {
       "id": "q_xsf_sim_006",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-03",
       "type": "single",
       "stem": "在侦查期间，辩护律师会见在押犯罪嫌疑人须经侦查机关许可的案件是：",
       "options": [
@@ -5500,7 +8434,7 @@
     {
       "id": "q_xsf_sim_007",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-05",
       "type": "single",
       "stem": "公安机关决定立案的条件是：",
       "options": [
@@ -5547,7 +8481,7 @@
     {
       "id": "q_xsf_sim_008",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-04",
       "type": "single",
       "stem": "公安机关对被拘留的人，认为需要逮捕的，一般应当在拘留后几日内提请人民检察院审查批准？",
       "options": [
@@ -5595,7 +8529,7 @@
     {
       "id": "q_xsf_sim_009",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-04",
       "type": "single",
       "stem": "逮捕的条件不包括：",
       "options": [
@@ -5642,7 +8576,7 @@
     {
       "id": "q_xsf_sim_010",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-05",
       "type": "single",
       "stem": "人民检察院审查起诉阶段退回补充侦查，最多可以：",
       "options": [
@@ -5689,7 +8623,7 @@
     {
       "id": "q_xsf_sim_011",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-06",
       "type": "single",
       "stem": "人民法院审理公诉案件，一般应当在受理后多长时间内宣判？",
       "options": [
@@ -5736,7 +8670,7 @@
     {
       "id": "q_xsf_sim_012",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-06",
       "type": "single",
       "stem": "适用简易程序审理案件，应当符合的条件不包括：",
       "options": [
@@ -5783,7 +8717,7 @@
     {
       "id": "q_xsf_sim_013",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-06",
       "type": "single",
       "stem": "不服地方人民法院第一审判决的上诉期限是：",
       "options": [
@@ -5830,7 +8764,7 @@
     {
       "id": "q_xsf_sim_014",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-07",
       "type": "single",
       "stem": "死刑立即执行案件的核准机关是：",
       "options": [
@@ -5877,7 +8811,7 @@
     {
       "id": "q_xsf_sim_015",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-01",
       "type": "single",
       "stem": "在法庭审理中，对证据收集的合法性由谁承担证明责任？",
       "options": [
@@ -5924,7 +8858,7 @@
     {
       "id": "q_xsf_sim_016",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-03",
       "type": "single",
       "stem": "犯罪嫌疑人没有委托辩护人，且属于应当提供法律援助情形的，人民法院、人民检察院、公安机关应当：",
       "options": [
@@ -5970,9 +8904,537 @@
       "note": "AI 模拟题｜基础复习用｜未经核对"
     },
     {
+      "id": "q_xs_ch_001",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-01",
+      "type": "single",
+      "stem": "「未经人民法院依法判决，对任何人都不得确定有罪」这一原则，下列哪一表述最准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "它意味着法院判决前任何人都不是犯罪嫌疑人",
+          "explain": "错。侦查、审查起诉阶段仍可称犯罪嫌疑人。"
+        },
+        {
+          "key": "B",
+          "text": "它确立了法院定罪权的专属性",
+          "explain": "对。定罪权只能由法院通过判决行使。"
+        },
+        {
+          "key": "C",
+          "text": "它要求所有案件都必须开庭审理",
+          "explain": "错。二者不是同一问题。"
+        },
+        {
+          "key": "D",
+          "text": "它只适用于公诉案件",
+          "explain": "错。自诉案件同样适用。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第12条体现无罪推定精神与定罪权专属：只有人民法院通过依法判决才能确定有罪，其他机关无权定罪。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "无罪推定",
+        "定罪权"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_002",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-01",
+      "type": "single",
+      "stem": "关于人民法院、人民检察院、公安机关的关系，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "三者是上下级领导关系",
+          "explain": "错。公安与检察院、法院之间不是领导关系。"
+        },
+        {
+          "key": "B",
+          "text": "分工负责、互相配合、互相制约",
+          "explain": "对。《刑事诉讼法》第7条。"
+        },
+        {
+          "key": "C",
+          "text": "检察院对法院有领导权",
+          "explain": "错。检察院是法律监督机关，但不能领导法院审判。"
+        },
+        {
+          "key": "D",
+          "text": "法院可以指挥公安机关侦查",
+          "explain": "错。侦查由公安机关负责。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第7条：人民法院、人民检察院和公安机关进行刑事诉讼，应当分工负责、互相配合、互相制约，以保证准确有效地执行法律。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "专门机关",
+        "分工制约"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_003",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-02",
+      "type": "single",
+      "stem": "下列哪一类第一审刑事案件由中级人民法院管辖？",
+      "options": [
+        {
+          "key": "A",
+          "text": "可能判处无期徒刑、死刑的案件",
+          "explain": "对。《刑事诉讼法》第21条。"
+        },
+        {
+          "key": "B",
+          "text": "所有盗窃案件",
+          "explain": "错。一般由基层法院管辖。"
+        },
+        {
+          "key": "C",
+          "text": "所有外国人犯罪的案件",
+          "explain": "错。外国人犯罪不再是中级法院管辖的当然事由。"
+        },
+        {
+          "key": "D",
+          "text": "所有自诉案件",
+          "explain": "错。自诉案件一般由基层法院管辖。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《刑事诉讼法》第21条：中级人民法院管辖的第一审刑事案件包括危害国家安全、恐怖活动案件，以及可能判处无期徒刑、死刑的案件。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "级别管辖",
+        "中级法院"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_004",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-02",
+      "type": "single",
+      "stem": "审判人员与本案当事人是近亲属，应当回避。其回避由谁决定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由审判长决定",
+          "explain": "错。审判长的回避由院长决定。"
+        },
+        {
+          "key": "B",
+          "text": "由本院院长决定",
+          "explain": "对。《刑事诉讼法》第31条：审判人员的回避，由院长决定。"
+        },
+        {
+          "key": "C",
+          "text": "由检察委员会决定",
+          "explain": "错。适用于检察长回避的情形。"
+        },
+        {
+          "key": "D",
+          "text": "由上一级法院决定",
+          "explain": "错。院长的回避由本院审判委员会决定。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第31条：审判人员、检察人员、侦查人员的回避，分别由院长、检察长、公安机关负责人决定；院长的回避由本院审判委员会决定；检察长和公安机关负责人的回避，由同级检察院检察委员会决定。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "回避",
+        "决定主体"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_005",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-03",
+      "type": "single",
+      "stem": "在侦查期间，犯罪嫌疑人可以委托谁担任辩护人？",
+      "options": [
+        {
+          "key": "A",
+          "text": "只能是律师",
+          "explain": "对。《刑事诉讼法》第34条：侦查期间只能委托律师作为辩护人。"
+        },
+        {
+          "key": "B",
+          "text": "律师、人民团体推荐的人均可",
+          "explain": "错。那是审查起诉、审判阶段的范围。"
+        },
+        {
+          "key": "C",
+          "text": "近亲属即可，无需律师",
+          "explain": "错。近亲属可代为委托，但侦查阶段辩护人须是律师。"
+        },
+        {
+          "key": "D",
+          "text": "任何公民均可",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《刑事诉讼法》第34条：犯罪嫌疑人自被侦查机关第一次讯问或者采取强制措施之日起，有权委托辩护人；在侦查期间，只能委托律师作为辩护人。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "辩护",
+        "侦查阶段"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_006",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-04",
+      "type": "single",
+      "stem": "拘传持续的时间一般不得超过多少小时？",
+      "options": [
+        {
+          "key": "A",
+          "text": "6小时",
+          "explain": "错。一般情形是12小时。"
+        },
+        {
+          "key": "B",
+          "text": "12小时；案情特别重大、复杂，需要采取拘留、逮捕措施的，不得超过24小时",
+          "explain": "对。《刑事诉讼法》第119条第2款。"
+        },
+        {
+          "key": "C",
+          "text": "48小时",
+          "explain": "错。没有这一档。"
+        },
+        {
+          "key": "D",
+          "text": "没有时间限制",
+          "explain": "错。法律有明确上限。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第119条第2款：传唤、拘传持续的时间不得超过12小时；案情特别重大、复杂，需要采取拘留、逮捕措施的，传唤、拘传持续的时间不得超过24小时。不得以连续传唤、拘传的形式变相拘禁。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "拘传",
+        "强制措施"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_007",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-04",
+      "type": "single",
+      "stem": "取保候审最长不得超过多长时间？",
+      "options": [
+        {
+          "key": "A",
+          "text": "6个月",
+          "explain": "错。6个月是监视居住的上限。"
+        },
+        {
+          "key": "B",
+          "text": "12个月",
+          "explain": "对。《刑事诉讼法》第79条：取保候审最长不得超过12个月。"
+        },
+        {
+          "key": "C",
+          "text": "24个月",
+          "explain": "错。没有这一档。"
+        },
+        {
+          "key": "D",
+          "text": "由办案机关自行决定，无上限",
+          "explain": "错。法律有明确上限。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第79条：人民法院、人民检察院和公安机关对犯罪嫌疑人、被告人取保候审最长不得超过12个月，监视居住最长不得超过6个月。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "取保候审",
+        "监视居住"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_008",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-05",
+      "type": "single",
+      "stem": "人民检察院审查起诉时退回补充侦查，最多可以退回几次？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1次",
+          "explain": "错。法律规定以二次为限。"
+        },
+        {
+          "key": "B",
+          "text": "2次",
+          "explain": "对。《刑事诉讼法》第175条第2款：补充侦查以二次为限。"
+        },
+        {
+          "key": "C",
+          "text": "3次",
+          "explain": "错。超过二次即为违法。"
+        },
+        {
+          "key": "D",
+          "text": "不限次数",
+          "explain": "错。会导致无限期羁押，法律明确限制次数。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第175条第2款：人民检察院审查案件，可以要求公安机关提供法庭审判所必需的证据材料；需要补充侦查的，可以退回公安机关补充侦查，也可以自行侦查。补充侦查以二次为限，每次不超过一个月。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "补充侦查",
+        "审查起诉"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_009",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-05",
+      "type": "single",
+      "stem": "犯罪情节轻微，依照刑法规定不需要判处刑罚或者免除刑罚的，人民检察院可以作出何种处理？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法定不起诉",
+          "explain": "错。法定不起诉适用于没有犯罪事实、情节显著轻微不认为是犯罪等情形。"
+        },
+        {
+          "key": "B",
+          "text": "酌定不起诉（相对不起诉）",
+          "explain": "对。《刑事诉讼法》第177条第2款。"
+        },
+        {
+          "key": "C",
+          "text": "附条件不起诉",
+          "explain": "错。那仅适用于未成年人特定案件。"
+        },
+        {
+          "key": "D",
+          "text": "撤销案件",
+          "explain": "错。撤销案件是侦查机关的处理方式。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "酌定不起诉的前提是「犯罪情节轻微，依照刑法规定不需要判处刑罚或者免除刑罚」，属于检察院的裁量权；法定不起诉（第177条第1款）则是应当不起诉。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "不起诉",
+        "酌定不起诉"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_010",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-06",
+      "type": "single",
+      "stem": "基层人民法院审理可能判处三年有期徒刑以下刑罚的案件，事实清楚、证据充分，被告人认罪认罚并同意适用的，可以适用何种程序？",
+      "options": [
+        {
+          "key": "A",
+          "text": "简易程序，可以由审判员一人独任审判",
+          "explain": "对。《刑事诉讼法》第214条、第216条。"
+        },
+        {
+          "key": "B",
+          "text": "必须组成合议庭审理",
+          "explain": "错。此类案件可以独任审判。"
+        },
+        {
+          "key": "C",
+          "text": "只能适用速裁程序",
+          "explain": "错。速裁程序是另一套更简化的程序，适用条件更严。"
+        },
+        {
+          "key": "D",
+          "text": "一律公开审判且不得简化",
+          "explain": "错。简易程序正是为简化而设。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《刑事诉讼法》第214条：基层人民法院管辖的、案件事实清楚证据充分、被告人认罪认罚并同意适用的，可以适用简易程序。第216条：可能判处三年有期徒刑以下刑罚的，可以由审判员一人独任审判。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "简易程序",
+        "独任审判"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_011",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-07",
+      "type": "single",
+      "stem": "下列哪一情形不属于可以暂予监外执行的情形？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有严重疾病需要保外就医",
+          "explain": "错。属于法定情形。"
+        },
+        {
+          "key": "B",
+          "text": "怀孕或者正在哺乳自己婴儿的妇女",
+          "explain": "错。属于法定情形。"
+        },
+        {
+          "key": "C",
+          "text": "生活不能自理，适用暂予监外执行不致危害社会",
+          "explain": "错。属于法定情形。"
+        },
+        {
+          "key": "D",
+          "text": "罪犯本人表示愿意回家服刑",
+          "explain": "对。本人意愿不是法定事由。"
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《刑事诉讼法》第265条：对被判处有期徒刑或者拘役的罪犯，有严重疾病需要保外就医的、怀孕或者正在哺乳自己婴儿的妇女、生活不能自理适用暂予监外执行不致危害社会的，可以暂予监外执行。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "暂予监外执行",
+        "执行"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
       "id": "q_fl_sim_001",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-02",
       "type": "single",
       "stem": "下列规范性文件的效力层级由高到低排列正确的是：",
       "options": [
@@ -6019,7 +9481,7 @@
     {
       "id": "q_fl_sim_002",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-03",
       "type": "multi",
       "stem": "法律关系的构成要素包括：",
       "options": [
@@ -6068,7 +9530,7 @@
     {
       "id": "q_fl_sim_003",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-01",
       "type": "single",
       "stem": "关于法律责任与法律制裁，下列表述正确的是：",
       "options": [
@@ -6115,7 +9577,7 @@
     {
       "id": "q_fl_sim_004",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-02",
       "type": "single",
       "stem": "“从旧兼从轻”原则主要适用于：",
       "options": [
@@ -6162,7 +9624,7 @@
     {
       "id": "q_fl_sim_005",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-05",
       "type": "single",
       "stem": "法律解释方法发生冲突时，通常应优先采用：",
       "options": [
@@ -6209,7 +9671,7 @@
     {
       "id": "q_fl_sim_006",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-01",
       "type": "multi",
       "stem": "法的规范作用包括：",
       "options": [
@@ -6259,7 +9721,7 @@
     {
       "id": "q_fl_sim_007",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-03",
       "type": "single",
       "stem": "关于权利与义务的关系，下列表述正确的是：",
       "options": [
@@ -6306,7 +9768,7 @@
     {
       "id": "q_fl_sim_008",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-04",
       "type": "single",
       "stem": "法的运行过程通常包括：",
       "options": [
@@ -6353,7 +9815,7 @@
     {
       "id": "q_fl_sim_009",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-05",
       "type": "single",
       "stem": "法官从“故意杀人者应受刑罚”和“甲故意杀人”推出“甲应受刑罚”，属于：",
       "options": [
@@ -6400,7 +9862,7 @@
     {
       "id": "q_fl_sim_010",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-02",
       "type": "single",
       "stem": "关于大陆法系与英美法系的区别，下列表述正确的是：",
       "options": [
@@ -6447,7 +9909,7 @@
     {
       "id": "q_fl_sim_011",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-06",
       "type": "single",
       "stem": "“法治”与“法制”的区别在于：",
       "options": [
@@ -6494,7 +9956,7 @@
     {
       "id": "q_fl_sim_012",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-04",
       "type": "single",
       "stem": "关于正当法律程序的价值，下列表述正确的是：",
       "options": [
@@ -6537,6 +9999,534 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_001",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "法律规则的逻辑结构通常包括哪三部分？",
+      "options": [
+        {
+          "key": "A",
+          "text": "假定条件、行为模式、法律后果",
+          "explain": "对。这是通行的三要素说。"
+        },
+        {
+          "key": "B",
+          "text": "主体、客体、内容",
+          "explain": "错。那是法律关系的构成要素。"
+        },
+        {
+          "key": "C",
+          "text": "权利、义务、责任",
+          "explain": "错。不是规则的结构。"
+        },
+        {
+          "key": "D",
+          "text": "总则、分则、附则",
+          "explain": "错。那是法律文本的编排体例。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法律规则的逻辑结构：假定条件（适用该规则的条件）、行为模式（允许、禁止或要求的行为）、法律后果（肯定性或否定性后果）。注意区分「规则的逻辑结构」与「法律关系的构成要素」。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法律规则",
+        "逻辑结构"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_002",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "关于法律原则与法律规则的适用关系，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有规则时必须优先适用规则，穷尽规则后才可适用原则",
+          "explain": "对。这是原则适用的基本条件之一。"
+        },
+        {
+          "key": "B",
+          "text": "原则的效力低于规则，永远不能适用",
+          "explain": "错。原则在特定情形下可以适用。"
+        },
+        {
+          "key": "C",
+          "text": "原则可以随意取代规则",
+          "explain": "错。会破坏法的确定性。"
+        },
+        {
+          "key": "D",
+          "text": "规则与原则没有区别",
+          "explain": "错。二者在内容明确性、适用方式上均不同。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法律原则适用的三个条件：穷尽法律规则方得适用法律原则；除非为了实现个案正义，否则不得舍弃规则而直接适用原则；没有更强理由，不得径行适用原则。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法律原则",
+        "规则优先"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_003",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "「法不溯及既往」原则在我国刑法中的体现是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一律适用新法",
+          "explain": "错。违反溯及力原则。"
+        },
+        {
+          "key": "B",
+          "text": "从旧兼从轻",
+          "explain": "对。《刑法》第12条。"
+        },
+        {
+          "key": "C",
+          "text": "从新兼从重",
+          "explain": "错。与有利于被告人原则相反。"
+        },
+        {
+          "key": "D",
+          "text": "由法官自由选择",
+          "explain": "错。有法定规则。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法不溯及既往是法治的基本要求，其例外是有利于当事人的溯及（从旧兼从轻）。刑法领域体现得最典型：原则上适用行为时法，新法不认为是犯罪或处刑较轻时适用新法。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法的溯及力",
+        "法的效力"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_004",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "下列哪一项不属于我国法的正式渊源？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政法规",
+          "explain": "错。属于正式渊源。"
+        },
+        {
+          "key": "B",
+          "text": "地方性法规",
+          "explain": "错。属于正式渊源。"
+        },
+        {
+          "key": "C",
+          "text": "法学教科书中的通说",
+          "explain": "对。属非正式渊源（学理），不能直接作为裁判依据。"
+        },
+        {
+          "key": "D",
+          "text": "自治条例和单行条例",
+          "explain": "错。属于正式渊源。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "我国法的正式渊源：宪法、法律、行政法规、地方性法规、自治条例和单行条例、规章、特别行政区法律、我国缔结或参加的国际条约。学理、习惯、判例、政策等属非正式渊源。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法的渊源",
+        "正式渊源"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_005",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "下列哪一项属于法律事实中的「事件」？",
+      "options": [
+        {
+          "key": "A",
+          "text": "签订买卖合同",
+          "explain": "错。属行为。"
+        },
+        {
+          "key": "B",
+          "text": "地震导致房屋倒塌",
+          "explain": "对。不以人的意志为转移，属事件。"
+        },
+        {
+          "key": "C",
+          "text": "实施侵权行为",
+          "explain": "错。属行为。"
+        },
+        {
+          "key": "D",
+          "text": "作出行政处罚决定",
+          "explain": "错。属行为。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法律事实分为事件与行为：事件是不以当事人意志为转移、能引起法律关系产生变更消灭的客观情况（自然灾害、人的出生死亡、时间经过）；行为是人有意识的活动。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法律事实",
+        "事件"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_006",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "法律关系的构成要素是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "主体、客体、内容",
+          "explain": "对。内容是权利义务。"
+        },
+        {
+          "key": "B",
+          "text": "假定、模式、后果",
+          "explain": "错。那是法律规则的结构。"
+        },
+        {
+          "key": "C",
+          "text": "权利、义务、责任",
+          "explain": "错。责任不是法律关系的构成要素。"
+        },
+        {
+          "key": "D",
+          "text": "人、物、行为",
+          "explain": "错。只是客体的部分类型。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法律关系三要素：主体（权利能力与行为能力）、客体（物、人身利益、精神产品、行为）、内容（法律上的权利与义务）。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法律关系",
+        "构成要素"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_007",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "司法与行政相比，最突出的特征是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "被动性（不告不理）",
+          "explain": "对。司法权原则上只能由当事人请求启动。"
+        },
+        {
+          "key": "B",
+          "text": "主动出击、积极干预",
+          "explain": "错。那是行政权的特点。"
+        },
+        {
+          "key": "C",
+          "text": "不受任何监督",
+          "explain": "错。司法受监督。"
+        },
+        {
+          "key": "D",
+          "text": "可以任意创制法律",
+          "explain": "错。司法受法律约束。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "司法的特征：被动性（不告不理）、独立性、程序性、终局性、专属性。行政的特征是主动性、单方性、优益性。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "司法",
+        "法的运行"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_008",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "关于立法权限，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "涉及对公民政治权利的剥夺、限制人身自由的强制措施和处罚，只能制定法律",
+          "explain": "对。属于法律保留事项。"
+        },
+        {
+          "key": "B",
+          "text": "地方政府规章可以设定限制人身自由的措施",
+          "explain": "错。属法律绝对保留。"
+        },
+        {
+          "key": "C",
+          "text": "行政法规可以规定犯罪与刑罚",
+          "explain": "错。属法律绝对保留。"
+        },
+        {
+          "key": "D",
+          "text": "立法权限由行政机关自行划分",
+          "explain": "错。由宪法和立法法规定。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《立法法》规定只能制定法律的事项（法律保留），包括国家主权事项、犯罪与刑罚、对公民政治权利的剥夺、限制人身自由的强制措施和处罚、民事基本制度等。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "立法权限",
+        "法律保留"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_009",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "法律解释方法中，通常应当优先采用的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "文义解释",
+          "explain": "对。从法条文字的可能含义出发是解释的起点。"
+        },
+        {
+          "key": "B",
+          "text": "目的解释",
+          "explain": "错。通常在文义解释之后考虑。"
+        },
+        {
+          "key": "C",
+          "text": "社会学解释",
+          "explain": "错。属较后位的方法。"
+        },
+        {
+          "key": "D",
+          "text": "任意选择",
+          "explain": "错。解释方法有适用顺序。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "解释方法的位阶大体为：文义解释 → 体系解释 → 立法者目的/历史解释 → 客观目的解释 → 合宪性解释。文义解释划定了解释的最大边界，超出即属类推。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法律解释",
+        "文义解释"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_010",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "将某一法律条文放在整部法律乃至整个法律体系中来理解其含义，属于哪种解释方法？",
+      "options": [
+        {
+          "key": "A",
+          "text": "体系解释",
+          "explain": "对。以法律条文的体系位置与关联为解释依据。"
+        },
+        {
+          "key": "B",
+          "text": "文义解释",
+          "explain": "错。着眼点是文字通常含义。"
+        },
+        {
+          "key": "C",
+          "text": "历史解释",
+          "explain": "错。着眼立法背景与沿革。"
+        },
+        {
+          "key": "D",
+          "text": "限缩解释",
+          "explain": "错。那是解释结果而非方法类型。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "体系解释（系统解释）要求把条文置于法律文本整体中，考虑相关条文的关联与法律秩序的统一，避免得出自相矛盾的结论。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "体系解释",
+        "法律解释"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_011",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "「法治」与「法制」的主要区别在于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法治强调法律至上与权力制约，法制侧重法律制度的有无",
+          "explain": "对。这是通行的区分。"
+        },
+        {
+          "key": "B",
+          "text": "二者完全同义",
+          "explain": "错。混同会丢掉法治的价值内涵。"
+        },
+        {
+          "key": "C",
+          "text": "法制包含法治，法治是其中一部分",
+          "explain": "错。方向相反。"
+        },
+        {
+          "key": "D",
+          "text": "法治只适用于大陆法系",
+          "explain": "错。法治是普遍的政治理念。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法制（rule by law）侧重「有法可依」的制度存在；法治（rule of law）强调法律至上、权力受制约、权利受保障。有法制不等于有法治。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法治",
+        "法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
     }
   ]
 }

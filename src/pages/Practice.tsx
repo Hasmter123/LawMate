@@ -5,11 +5,12 @@ import { useNavigate } from 'react-router-dom';
 import { db } from '@/db/db';
 import { getSettings } from '@/db/repos/settings';
 import { startSession } from '@/useCases/practice';
-import { SCORING_POLICY_LABELS, SUBJECTS } from '@shared/constants';
+import { SCORING_POLICY_LABELS, SUBJECTS, CHAPTERS } from '@shared/constants';
 
 export default function Practice() {
   const navigate = useNavigate();
   const [subjectId, setSubjectId] = useState('');
+  const [chapterId, setChapterId] = useState('');
   const [count, setCount] = useState(10);
   const [mode, setMode] = useState<'practice' | 'exam'>('practice');
   const [busy, setBusy] = useState(false);
@@ -17,20 +18,27 @@ export default function Practice() {
 
   const settings = useLiveQuery(() => getSettings(), []);
 
-  // 一次读出各科存量：科目卡片上直接显示"这科有多少题"，不用先点进去试。
+  // 一次读出各科、各章存量：卡片上直接显示"这科/这章有多少题"，不用先点进去试。
   const counts = useLiveQuery(async () => {
     const rows = await db.questions.toArray();
     const bySubject: Record<string, number> = {};
+    const byChapter: Record<string, number> = {};
     let all = 0;
     for (const q of rows) {
       if (q.status === 'retired') continue;
       bySubject[q.subjectId] = (bySubject[q.subjectId] ?? 0) + 1;
+      if (q.chapterId) byChapter[q.chapterId] = (byChapter[q.chapterId] ?? 0) + 1;
       all += 1;
     }
-    return { all, bySubject };
-  }, [], { all: 0, bySubject: {} as Record<string, number> });
+    return { all, bySubject, byChapter };
+  }, [], { all: 0, bySubject: {} as Record<string, number>, byChapter: {} as Record<string, number> });
 
-  const available = subjectId ? (counts.bySubject[subjectId] ?? 0) : counts.all;
+  const chapters = subjectId ? (CHAPTERS[subjectId] ?? []) : [];
+  const available = chapterId
+    ? (counts.byChapter[chapterId] ?? 0)
+    : subjectId
+      ? (counts.bySubject[subjectId] ?? 0)
+      : counts.all;
 
   async function handleStart() {
     if (!settings) return;
@@ -40,6 +48,7 @@ export default function Practice() {
       const { session } = await startSession({
         mode,
         ...(subjectId ? { subjectId: subjectId as (typeof SUBJECTS)[number]['code'] } : {}),
+        ...(chapterId ? { chapterId } : {}),
         count,
         policy: settings.scoringPolicy,
         instantFeedback: mode === 'practice',
@@ -71,7 +80,10 @@ export default function Practice() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <button
               type="button"
-              onClick={() => setSubjectId('')}
+              onClick={() => {
+                setSubjectId('');
+                setChapterId('');
+              }}
               className={`rounded-xl border px-3 py-2.5 text-left text-sm transition-colors ${
                 subjectId === '' ? 'border-accent bg-accent-soft' : 'border-line hover:bg-surface-2/60'
               }`}
@@ -87,7 +99,10 @@ export default function Practice() {
                 <button
                   key={s.code}
                   type="button"
-                  onClick={() => setSubjectId(s.code)}
+                  onClick={() => {
+                    setSubjectId(s.code);
+                    setChapterId('');
+                  }}
                   className={`rounded-xl border px-3 py-2.5 text-left text-sm transition-colors ${
                     subjectId === s.code
                       ? 'border-accent bg-accent-soft'
@@ -101,6 +116,47 @@ export default function Practice() {
             })}
           </div>
         </div>
+
+        {chapters.length > 0 ? (
+          <div>
+            <div className="mb-2 flex items-baseline justify-between">
+              <span className="text-sm text-muted">章节</span>
+              <span className="text-xs text-muted">不选则练整科</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setChapterId('')}
+                className={`rounded-lg border px-2.5 py-1 text-xs ${
+                  chapterId === '' ? 'border-accent bg-accent-soft font-medium' : 'border-line'
+                }`}
+              >
+                全部章节
+                <span className="ml-1 text-muted tabular-nums">
+                  {counts.bySubject[subjectId] ?? 0}
+                </span>
+              </button>
+              {chapters.map((c) => {
+                const n = counts.byChapter[c.code] ?? 0;
+                return (
+                  <button
+                    key={c.code}
+                    type="button"
+                    onClick={() => setChapterId(c.code)}
+                    className={`rounded-lg border px-2.5 py-1 text-xs ${
+                      chapterId === c.code
+                        ? 'border-accent bg-accent-soft font-medium'
+                        : 'border-line'
+                    } ${n === 0 ? 'opacity-50' : ''}`}
+                  >
+                    {c.name}
+                    <span className="ml-1 text-muted tabular-nums">{n}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
 
         <div>
           <span className="text-sm text-muted">题量</span>

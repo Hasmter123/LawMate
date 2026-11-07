@@ -31,6 +31,85 @@ export const QUESTION_TYPE_LABELS = {
   tf: '判断题',
 } as const;
 
+/**
+ * 章节骨架（按本科教材 + 法考大纲的通行分法）。
+ *
+ * 为什么写死在前端常量里：章节是"稳定坐标"，题目的 chapterId 直接引用这些 code。
+ * 一旦某个 code 写进题库就不能再改，只能新增——与科目 code 同一规则。
+ * 这里只放"章"这一层，节/目等更细的层级留给知识点表（knowledgeNodes）承担。
+ */
+export const CHAPTERS: Record<string, { code: string; name: string }[]> = {
+  'criminal-law': [
+    { code: 'crm-01', name: '刑法基本原则与效力' },
+    { code: 'crm-02', name: '犯罪构成' },
+    { code: 'crm-03', name: '故意犯罪的停止形态' },
+    { code: 'crm-04', name: '共同犯罪' },
+    { code: 'crm-05', name: '正当行为' },
+    { code: 'crm-06', name: '刑罚论' },
+    { code: 'crm-07', name: '分则：人身权利犯罪' },
+    { code: 'crm-08', name: '分则：财产犯罪' },
+    { code: 'crm-09', name: '分则：公共安全与职务犯罪' },
+  ],
+  'civil-law': [
+    { code: 'civ-01', name: '总则：民事主体与行为能力' },
+    { code: 'civ-02', name: '总则：意思表示与代理' },
+    { code: 'civ-03', name: '总则：诉讼时效与期间' },
+    { code: 'civ-04', name: '物权' },
+    { code: 'civ-05', name: '合同' },
+    { code: 'civ-06', name: '人格权' },
+    { code: 'civ-07', name: '婚姻家庭' },
+    { code: 'civ-08', name: '继承' },
+    { code: 'civ-09', name: '侵权责任' },
+  ],
+  'criminal-procedure': [
+    { code: 'cpp-01', name: '基本原则与专门机关' },
+    { code: 'cpp-02', name: '管辖与回避' },
+    { code: 'cpp-03', name: '辩护与代理' },
+    { code: 'cpp-04', name: '强制措施' },
+    { code: 'cpp-05', name: '侦查与审查起诉' },
+    { code: 'cpp-06', name: '审判程序' },
+    { code: 'cpp-07', name: '执行与特别程序' },
+  ],
+  'constitutional-law': [
+    { code: 'con-01', name: '宪法基本理论' },
+    { code: 'con-02', name: '国家基本制度' },
+    { code: 'con-03', name: '公民基本权利与义务' },
+    { code: 'con-04', name: '国家机构' },
+    { code: 'con-05', name: '宪法实施与监督' },
+  ],
+  'administrative-law': [
+    { code: 'adm-01', name: '行政法基本原则' },
+    { code: 'adm-02', name: '行政行为：许可、处罚、强制' },
+    { code: 'adm-03', name: '行政复议' },
+    { code: 'adm-04', name: '行政诉讼受案范围与管辖' },
+    { code: 'adm-05', name: '行政诉讼程序与判决' },
+    { code: 'adm-06', name: '国家赔偿' },
+  ],
+  jurisprudence: [
+    { code: 'jur-01', name: '法的概念与要素' },
+    { code: 'jur-02', name: '法的效力与渊源' },
+    { code: 'jur-03', name: '法律关系' },
+    { code: 'jur-04', name: '法的运行：立法、执法、司法' },
+    { code: 'jur-05', name: '法律解释与推理' },
+    { code: 'jur-06', name: '法治与法治理念' },
+  ],
+  'chinese-legal-history': [
+    { code: 'clh-01', name: '夏商周法制' },
+    { code: 'clh-02', name: '秦汉法制' },
+    { code: 'clh-03', name: '魏晋至隋唐法制' },
+    { code: 'clh-04', name: '宋元明清法制' },
+    { code: 'clh-05', name: '清末修律与民国法制' },
+    { code: 'clh-06', name: '革命根据地法制' },
+  ],
+};
+
+/** 章节名（未知 code 时回退为 code 本身，避免界面出现空白）。 */
+export const CHAPTER_LABELS: Record<string, string> = Object.fromEntries(
+  Object.values(CHAPTERS)
+    .flat()
+    .map((c) => [c.code, c.name]),
+);
+
 export const SOURCE_KIND_LABELS = {
   teacher_ppt: '教师课件',
   textbook: '教材',

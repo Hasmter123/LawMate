@@ -21,13 +21,39 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    },
+    {
+      "id": "src_ai_xz_2",
+      "kind": "ai_generated",
+      "title": "宪法 · 章节覆盖题（批次 5）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 5",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
+      "id": "src_ai_b7",
+      "kind": "ai_generated",
+      "title": "批次 7 · 薄弱章节补强（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 7",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
     {
       "id": "q_xfv_sim_001",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-01",
       "type": "single",
       "stem": "关于宪法的效力，下列表述正确的是：",
       "options": [
@@ -74,7 +100,7 @@
     {
       "id": "q_xfv_sim_002",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-04",
       "type": "single",
       "stem": "下列哪一项属于全国人民代表大会的职权？",
       "options": [
@@ -121,7 +147,7 @@
     {
       "id": "q_xfv_sim_003",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-01",
       "type": "single",
       "stem": "有权解释宪法的机关是：",
       "options": [
@@ -168,7 +194,7 @@
     {
       "id": "q_xfv_sim_004",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-03",
       "type": "single",
       "stem": "关于公民人身自由，下列表述正确的是：",
       "options": [
@@ -215,7 +241,7 @@
     {
       "id": "q_xfv_sim_005",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-02",
       "type": "single",
       "stem": "关于民族区域自治，下列表述正确的是：",
       "options": [
@@ -262,7 +288,7 @@
     {
       "id": "q_xfv_sim_006",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-01",
       "type": "single",
       "stem": "宪法的修改，须由全国人民代表大会以全体代表的多少多数通过？",
       "options": [
@@ -309,7 +335,7 @@
     {
       "id": "q_xfv_sim_007",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-03",
       "type": "single",
       "stem": "在我国，享有选举权的基本条件是：",
       "options": [
@@ -356,7 +382,7 @@
     {
       "id": "q_xfv_sim_008",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-01",
       "type": "single",
       "stem": "有权解释法律的机关是：",
       "options": [
@@ -404,7 +430,7 @@
     {
       "id": "q_xfv_sim_009",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-04",
       "type": "single",
       "stem": "国务院的性质是：",
       "options": [
@@ -451,7 +477,7 @@
     {
       "id": "q_xfv_sim_010",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-03",
       "type": "single",
       "stem": "下列属于我国公民基本义务的是：",
       "options": [
@@ -498,7 +524,7 @@
     {
       "id": "q_xfv_sim_011",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-02",
       "type": "single",
       "stem": "特别行政区的设立及其制度由谁决定？",
       "options": [
@@ -545,7 +571,7 @@
     {
       "id": "q_xfv_sim_012",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-03",
       "type": "single",
       "stem": "关于公民的通信自由和通信秘密，下列表述正确的是：",
       "options": [
@@ -592,7 +618,7 @@
     {
       "id": "q_xfv_sim_013",
       "subjectId": "constitutional-law",
-      "chapterId": null,
+      "chapterId": "con-04",
       "type": "single",
       "stem": "全国人民代表大会每届任期为：",
       "options": [
@@ -635,6 +661,533 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_001",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "关于宪法的修改程序，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由全国人大以全体代表的过半数通过",
+          "explain": "错。修宪要求三分之二以上多数。"
+        },
+        {
+          "key": "B",
+          "text": "由全国人大常委会或者五分之一以上的全国人大代表提议，经全国人大以全体代表的三分之二以上多数通过",
+          "explain": "对。《宪法》第64条。"
+        },
+        {
+          "key": "C",
+          "text": "由国务院提议，全国人大通过",
+          "explain": "错。国务院没有修宪提案权。"
+        },
+        {
+          "key": "D",
+          "text": "由全国人大主席团决定即可",
+          "explain": "错。必须经过法定表决程序。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第64条：宪法的修改，由全国人民代表大会常务委员会或者五分之一以上的全国人民代表大会代表提议，并由全国人民代表大会以全体代表的三分之二以上的多数通过。法律的修改只需全体代表过半数通过。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "宪法修改",
+        "根本法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_002",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "宪法具有最高法律效力，其含义不包括下列哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一切法律、行政法规、地方性法规都不得同宪法相抵触",
+          "explain": "错。这是最高效力的当然内容。"
+        },
+        {
+          "key": "B",
+          "text": "宪法是一切组织和个人的根本活动准则",
+          "explain": "错。这是《宪法》序言与第5条的内容。"
+        },
+        {
+          "key": "C",
+          "text": "宪法的效力高于国际条约，国际条约一律无效",
+          "explain": "对。这是错误表述，故选它。"
+        },
+        {
+          "key": "D",
+          "text": "任何组织或者个人都不得有超越宪法和法律的特权",
+          "explain": "错。《宪法》第5条明确规定。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "宪法最高效力的表现：是普通法律的立法依据；任何法律法规不得与宪法抵触；是一切组织和个人的根本活动准则。我国对国际条约与宪法的关系并无「条约一律无效」的规则。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "宪法效力",
+        "根本法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_003",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "我国的国家结构形式是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "联邦制",
+          "explain": "错。我国不是联邦制国家。"
+        },
+        {
+          "key": "B",
+          "text": "单一制",
+          "explain": "对。我国是统一的多民族国家，实行单一制。"
+        },
+        {
+          "key": "C",
+          "text": "邦联制",
+          "explain": "错。邦联不是国家结构形式。"
+        },
+        {
+          "key": "D",
+          "text": "复合制",
+          "explain": "错。复合制是联邦制与邦联制的统称。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "我国是统一的多民族国家，国家结构形式为单一制；在单一制下实行民族区域自治制度和特别行政区制度，但不改变单一制性质。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "国家结构",
+        "单一制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_004",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "下列哪一地方属于民族自治地方？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自治区、自治州、自治县",
+          "explain": "对。《宪法》第30条与《民族区域自治法》。"
+        },
+        {
+          "key": "B",
+          "text": "民族乡",
+          "explain": "错。民族乡不是民族自治地方，不设自治机关。"
+        },
+        {
+          "key": "C",
+          "text": "直辖市",
+          "explain": "错。直辖市是普通行政区划。"
+        },
+        {
+          "key": "D",
+          "text": "特别行政区",
+          "explain": "错。特别行政区实行「一国两制」，不是民族自治地方。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "民族自治地方分为自治区、自治州、自治县三级；民族乡是与乡、镇同级的基层政权，但不属于民族自治地方。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "民族区域自治"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_005",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "关于公民人身自由的保护，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何公民，非经人民检察院批准或者决定或者人民法院决定，并由公安机关执行，不受逮捕",
+          "explain": "对。《宪法》第37条。"
+        },
+        {
+          "key": "B",
+          "text": "公安机关可以自行决定逮捕",
+          "explain": "错。逮捕须经检察院批准或法院决定。"
+        },
+        {
+          "key": "C",
+          "text": "村委会可以决定限制人身自由",
+          "explain": "错。任何组织无权非法限制人身自由。"
+        },
+        {
+          "key": "D",
+          "text": "人身自由不受任何法律限制",
+          "explain": "错。可依法限制，但须符合法定程序。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第37条：中华人民共和国公民的人身自由不受侵犯。任何公民，非经人民检察院批准或者决定或者人民法院决定，并由公安机关执行，不受逮捕。禁止非法拘禁和以其他方法非法剥夺或者限制公民的人身自由。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "人身自由",
+        "基本权利"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_006",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "既是公民的权利又是公民的义务的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动和受教育",
+          "explain": "对。《宪法》第42条、第46条。"
+        },
+        {
+          "key": "B",
+          "text": "选举权和被选举权",
+          "explain": "错。只是权利。"
+        },
+        {
+          "key": "C",
+          "text": "言论自由",
+          "explain": "错。只是权利。"
+        },
+        {
+          "key": "D",
+          "text": "依法纳税",
+          "explain": "错。只是义务。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第42条：公民有劳动的权利和义务。第46条：公民有受教育的权利和义务。其余基本权利多为单纯权利，纳税、服兵役等为单纯义务。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "基本权利",
+        "基本义务"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_007",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "下列哪一项属于全国人民代表大会常务委员会的职权？",
+      "options": [
+        {
+          "key": "A",
+          "text": "修改宪法",
+          "explain": "错。修宪权属于全国人民代表大会。"
+        },
+        {
+          "key": "B",
+          "text": "解释宪法，监督宪法的实施",
+          "explain": "对。《宪法》第67条第一项。"
+        },
+        {
+          "key": "C",
+          "text": "选举中华人民共和国主席、副主席",
+          "explain": "错。这属于全国人民代表大会的职权（《宪法》第62条）。"
+        },
+        {
+          "key": "D",
+          "text": "制定和修改刑事、民事基本法律",
+          "explain": "错。基本法律由全国人民代表大会制定。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第67条列举全国人大常委会职权：解释宪法、监督宪法实施；制定和修改除应当由全国人大制定的法律以外的其他法律；解释法律；撤销与宪法法律相抵触的行政法规等。选举国家主席、副主席以及制定刑事、民事基本法律，则属于全国人大的职权（第62条）。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "全国人大常委会",
+        "国家机构"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_008",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "国务院的性质是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "最高国家权力机关",
+          "explain": "错。全国人民代表大会是最高国家权力机关。"
+        },
+        {
+          "key": "B",
+          "text": "最高国家权力机关的执行机关，是最高国家行政机关",
+          "explain": "对。《宪法》第85条。"
+        },
+        {
+          "key": "C",
+          "text": "最高国家监察机关",
+          "explain": "错。国家监察委员会是最高监察机关。"
+        },
+        {
+          "key": "D",
+          "text": "最高国家审判机关",
+          "explain": "错。最高人民法院是最高审判机关。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第85条：中华人民共和国国务院，即中央人民政府，是最高国家权力机关的执行机关，是最高国家行政机关。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "国务院",
+        "国家机构"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_ch_009",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "关于宪法宣誓制度，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国家工作人员就职时应当依照法律规定公开进行宪法宣誓",
+          "explain": "对。《宪法》第27条第3款。"
+        },
+        {
+          "key": "B",
+          "text": "只有法官、检察官需要宣誓",
+          "explain": "错。范围远大于此。"
+        },
+        {
+          "key": "C",
+          "text": "宣誓仪式可以秘密进行",
+          "explain": "错。法律要求公开进行。"
+        },
+        {
+          "key": "D",
+          "text": "宣誓只是倡导性规定",
+          "explain": "错。宪法作了明确规定。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第27条第3款：国家工作人员就职时应当依照法律规定公开进行宪法宣誓。这是2018年宪法修正案新增的内容，目的是强化宪法意识。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xz_2"
+      ],
+      "tags": [
+        "宪法宣誓",
+        "宪法实施"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_b7_001",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "我国开展合宪性审查工作的专门机构是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人大宪法和法律委员会",
+          "explain": "对。2018 年由法律委员会更名而来，承担合宪性审查职责。"
+        },
+        {
+          "key": "B",
+          "text": "最高人民法院",
+          "explain": "错。我国法院不享有违宪审查权。"
+        },
+        {
+          "key": "C",
+          "text": "国务院法制办",
+          "explain": "错。已并入司法部，且不承担合宪性审查。"
+        },
+        {
+          "key": "D",
+          "text": "中央政法委",
+          "explain": "错。属党内机构，不是宪法审查机关。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "2018 年宪法修正案将全国人大法律委员会更名为全国人大宪法和法律委员会，明确其承担宪法监督与合宪性审查的职责，形成「人大主导」的合宪性审查体制。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "合宪性审查",
+        "宪法监督"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xz_b7_002",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "关于规范性文件的备案审查，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政法规应当报全国人民代表大会常务委员会备案",
+          "explain": "对。《立法法》规定的备案制度。"
+        },
+        {
+          "key": "B",
+          "text": "所有规范性文件都无需备案",
+          "explain": "错。备案审查是重要监督方式。"
+        },
+        {
+          "key": "C",
+          "text": "只有地方性法规需要备案",
+          "explain": "错。行政法规、规章等也需备案。"
+        },
+        {
+          "key": "D",
+          "text": "备案即意味着该文件自动有效",
+          "explain": "错。备案不等于审查通过。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《立法法》：行政法规报全国人大常委会备案；地方性法规报全国人大常委会和国务院备案；部门规章和地方政府规章报国务院备案。备案审查是事后监督的重要渠道。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "备案审查",
+        "宪法监督"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
     }
   ]
 }

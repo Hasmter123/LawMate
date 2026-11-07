@@ -21,13 +21,26 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    },
+    {
+      "id": "src_ai_fl_2",
+      "kind": "ai_generated",
+      "title": "法理学 · 章节覆盖题（批次 6）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 6",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
     {
       "id": "q_fl_sim_001",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-02",
       "type": "single",
       "stem": "下列规范性文件的效力层级由高到低排列正确的是：",
       "options": [
@@ -74,7 +87,7 @@
     {
       "id": "q_fl_sim_002",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-03",
       "type": "multi",
       "stem": "法律关系的构成要素包括：",
       "options": [
@@ -123,7 +136,7 @@
     {
       "id": "q_fl_sim_003",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-01",
       "type": "single",
       "stem": "关于法律责任与法律制裁，下列表述正确的是：",
       "options": [
@@ -170,7 +183,7 @@
     {
       "id": "q_fl_sim_004",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-02",
       "type": "single",
       "stem": "“从旧兼从轻”原则主要适用于：",
       "options": [
@@ -217,7 +230,7 @@
     {
       "id": "q_fl_sim_005",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-05",
       "type": "single",
       "stem": "法律解释方法发生冲突时，通常应优先采用：",
       "options": [
@@ -264,7 +277,7 @@
     {
       "id": "q_fl_sim_006",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-01",
       "type": "multi",
       "stem": "法的规范作用包括：",
       "options": [
@@ -314,7 +327,7 @@
     {
       "id": "q_fl_sim_007",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-03",
       "type": "single",
       "stem": "关于权利与义务的关系，下列表述正确的是：",
       "options": [
@@ -361,7 +374,7 @@
     {
       "id": "q_fl_sim_008",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-04",
       "type": "single",
       "stem": "法的运行过程通常包括：",
       "options": [
@@ -408,7 +421,7 @@
     {
       "id": "q_fl_sim_009",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-05",
       "type": "single",
       "stem": "法官从“故意杀人者应受刑罚”和“甲故意杀人”推出“甲应受刑罚”，属于：",
       "options": [
@@ -455,7 +468,7 @@
     {
       "id": "q_fl_sim_010",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-02",
       "type": "single",
       "stem": "关于大陆法系与英美法系的区别，下列表述正确的是：",
       "options": [
@@ -502,7 +515,7 @@
     {
       "id": "q_fl_sim_011",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-06",
       "type": "single",
       "stem": "“法治”与“法制”的区别在于：",
       "options": [
@@ -549,7 +562,7 @@
     {
       "id": "q_fl_sim_012",
       "subjectId": "jurisprudence",
-      "chapterId": null,
+      "chapterId": "jur-04",
       "type": "single",
       "stem": "关于正当法律程序的价值，下列表述正确的是：",
       "options": [
@@ -592,6 +605,534 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_001",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "法律规则的逻辑结构通常包括哪三部分？",
+      "options": [
+        {
+          "key": "A",
+          "text": "假定条件、行为模式、法律后果",
+          "explain": "对。这是通行的三要素说。"
+        },
+        {
+          "key": "B",
+          "text": "主体、客体、内容",
+          "explain": "错。那是法律关系的构成要素。"
+        },
+        {
+          "key": "C",
+          "text": "权利、义务、责任",
+          "explain": "错。不是规则的结构。"
+        },
+        {
+          "key": "D",
+          "text": "总则、分则、附则",
+          "explain": "错。那是法律文本的编排体例。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法律规则的逻辑结构：假定条件（适用该规则的条件）、行为模式（允许、禁止或要求的行为）、法律后果（肯定性或否定性后果）。注意区分「规则的逻辑结构」与「法律关系的构成要素」。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法律规则",
+        "逻辑结构"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_002",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "关于法律原则与法律规则的适用关系，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有规则时必须优先适用规则，穷尽规则后才可适用原则",
+          "explain": "对。这是原则适用的基本条件之一。"
+        },
+        {
+          "key": "B",
+          "text": "原则的效力低于规则，永远不能适用",
+          "explain": "错。原则在特定情形下可以适用。"
+        },
+        {
+          "key": "C",
+          "text": "原则可以随意取代规则",
+          "explain": "错。会破坏法的确定性。"
+        },
+        {
+          "key": "D",
+          "text": "规则与原则没有区别",
+          "explain": "错。二者在内容明确性、适用方式上均不同。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法律原则适用的三个条件：穷尽法律规则方得适用法律原则；除非为了实现个案正义，否则不得舍弃规则而直接适用原则；没有更强理由，不得径行适用原则。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法律原则",
+        "规则优先"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_003",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "「法不溯及既往」原则在我国刑法中的体现是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一律适用新法",
+          "explain": "错。违反溯及力原则。"
+        },
+        {
+          "key": "B",
+          "text": "从旧兼从轻",
+          "explain": "对。《刑法》第12条。"
+        },
+        {
+          "key": "C",
+          "text": "从新兼从重",
+          "explain": "错。与有利于被告人原则相反。"
+        },
+        {
+          "key": "D",
+          "text": "由法官自由选择",
+          "explain": "错。有法定规则。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法不溯及既往是法治的基本要求，其例外是有利于当事人的溯及（从旧兼从轻）。刑法领域体现得最典型：原则上适用行为时法，新法不认为是犯罪或处刑较轻时适用新法。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法的溯及力",
+        "法的效力"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_004",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "下列哪一项不属于我国法的正式渊源？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政法规",
+          "explain": "错。属于正式渊源。"
+        },
+        {
+          "key": "B",
+          "text": "地方性法规",
+          "explain": "错。属于正式渊源。"
+        },
+        {
+          "key": "C",
+          "text": "法学教科书中的通说",
+          "explain": "对。属非正式渊源（学理），不能直接作为裁判依据。"
+        },
+        {
+          "key": "D",
+          "text": "自治条例和单行条例",
+          "explain": "错。属于正式渊源。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "我国法的正式渊源：宪法、法律、行政法规、地方性法规、自治条例和单行条例、规章、特别行政区法律、我国缔结或参加的国际条约。学理、习惯、判例、政策等属非正式渊源。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法的渊源",
+        "正式渊源"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_005",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "下列哪一项属于法律事实中的「事件」？",
+      "options": [
+        {
+          "key": "A",
+          "text": "签订买卖合同",
+          "explain": "错。属行为。"
+        },
+        {
+          "key": "B",
+          "text": "地震导致房屋倒塌",
+          "explain": "对。不以人的意志为转移，属事件。"
+        },
+        {
+          "key": "C",
+          "text": "实施侵权行为",
+          "explain": "错。属行为。"
+        },
+        {
+          "key": "D",
+          "text": "作出行政处罚决定",
+          "explain": "错。属行为。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法律事实分为事件与行为：事件是不以当事人意志为转移、能引起法律关系产生变更消灭的客观情况（自然灾害、人的出生死亡、时间经过）；行为是人有意识的活动。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法律事实",
+        "事件"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_006",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "法律关系的构成要素是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "主体、客体、内容",
+          "explain": "对。内容是权利义务。"
+        },
+        {
+          "key": "B",
+          "text": "假定、模式、后果",
+          "explain": "错。那是法律规则的结构。"
+        },
+        {
+          "key": "C",
+          "text": "权利、义务、责任",
+          "explain": "错。责任不是法律关系的构成要素。"
+        },
+        {
+          "key": "D",
+          "text": "人、物、行为",
+          "explain": "错。只是客体的部分类型。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法律关系三要素：主体（权利能力与行为能力）、客体（物、人身利益、精神产品、行为）、内容（法律上的权利与义务）。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法律关系",
+        "构成要素"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_007",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "司法与行政相比，最突出的特征是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "被动性（不告不理）",
+          "explain": "对。司法权原则上只能由当事人请求启动。"
+        },
+        {
+          "key": "B",
+          "text": "主动出击、积极干预",
+          "explain": "错。那是行政权的特点。"
+        },
+        {
+          "key": "C",
+          "text": "不受任何监督",
+          "explain": "错。司法受监督。"
+        },
+        {
+          "key": "D",
+          "text": "可以任意创制法律",
+          "explain": "错。司法受法律约束。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "司法的特征：被动性（不告不理）、独立性、程序性、终局性、专属性。行政的特征是主动性、单方性、优益性。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "司法",
+        "法的运行"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_008",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "关于立法权限，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "涉及对公民政治权利的剥夺、限制人身自由的强制措施和处罚，只能制定法律",
+          "explain": "对。属于法律保留事项。"
+        },
+        {
+          "key": "B",
+          "text": "地方政府规章可以设定限制人身自由的措施",
+          "explain": "错。属法律绝对保留。"
+        },
+        {
+          "key": "C",
+          "text": "行政法规可以规定犯罪与刑罚",
+          "explain": "错。属法律绝对保留。"
+        },
+        {
+          "key": "D",
+          "text": "立法权限由行政机关自行划分",
+          "explain": "错。由宪法和立法法规定。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《立法法》规定只能制定法律的事项（法律保留），包括国家主权事项、犯罪与刑罚、对公民政治权利的剥夺、限制人身自由的强制措施和处罚、民事基本制度等。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "立法权限",
+        "法律保留"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_009",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "法律解释方法中，通常应当优先采用的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "文义解释",
+          "explain": "对。从法条文字的可能含义出发是解释的起点。"
+        },
+        {
+          "key": "B",
+          "text": "目的解释",
+          "explain": "错。通常在文义解释之后考虑。"
+        },
+        {
+          "key": "C",
+          "text": "社会学解释",
+          "explain": "错。属较后位的方法。"
+        },
+        {
+          "key": "D",
+          "text": "任意选择",
+          "explain": "错。解释方法有适用顺序。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "解释方法的位阶大体为：文义解释 → 体系解释 → 立法者目的/历史解释 → 客观目的解释 → 合宪性解释。文义解释划定了解释的最大边界，超出即属类推。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法律解释",
+        "文义解释"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_010",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "将某一法律条文放在整部法律乃至整个法律体系中来理解其含义，属于哪种解释方法？",
+      "options": [
+        {
+          "key": "A",
+          "text": "体系解释",
+          "explain": "对。以法律条文的体系位置与关联为解释依据。"
+        },
+        {
+          "key": "B",
+          "text": "文义解释",
+          "explain": "错。着眼点是文字通常含义。"
+        },
+        {
+          "key": "C",
+          "text": "历史解释",
+          "explain": "错。着眼立法背景与沿革。"
+        },
+        {
+          "key": "D",
+          "text": "限缩解释",
+          "explain": "错。那是解释结果而非方法类型。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "体系解释（系统解释）要求把条文置于法律文本整体中，考虑相关条文的关联与法律秩序的统一，避免得出自相矛盾的结论。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "体系解释",
+        "法律解释"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fl_ch_011",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "「法治」与「法制」的主要区别在于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法治强调法律至上与权力制约，法制侧重法律制度的有无",
+          "explain": "对。这是通行的区分。"
+        },
+        {
+          "key": "B",
+          "text": "二者完全同义",
+          "explain": "错。混同会丢掉法治的价值内涵。"
+        },
+        {
+          "key": "C",
+          "text": "法制包含法治，法治是其中一部分",
+          "explain": "错。方向相反。"
+        },
+        {
+          "key": "D",
+          "text": "法治只适用于大陆法系",
+          "explain": "错。法治是普遍的政治理念。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法制（rule by law）侧重「有法可依」的制度存在；法治（rule of law）强调法律至上、权力受制约、权利受保障。有法制不等于有法治。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fl_2"
+      ],
+      "tags": [
+        "法治",
+        "法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
     }
   ]
 }

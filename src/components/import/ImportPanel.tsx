@@ -161,7 +161,7 @@ export function ImportPanel({ onImported }: { onImported?: () => void }) {
             ))}
           </ul>
           <p className="mt-2 text-[11px] text-muted">
-            点击「导入」后先出预检报告，确认后才写库。模拟题为 AI 生成，导入后仍需核对。
+            点击「导入」后先出预检报告，确认后才写库。模拟题为 AI 生成，导入即可练，发现错题请标「有争议」。
           </p>
         </div>
       ) : null}

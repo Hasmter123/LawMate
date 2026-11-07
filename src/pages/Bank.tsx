@@ -6,13 +6,14 @@ import { ImportPanel } from '@/components/import/ImportPanel';
 import { QuestionMeta } from '@/components/question/QuestionMeta';
 import { listQuestions } from '@/db/repos/questions';
 import { downloadJson, exportBank } from '@/useCases/exportBank';
-import { QUESTION_TYPE_LABELS, SUBJECTS, SUBJECT_LABELS } from '@shared/constants';
+import { QUESTION_TYPE_LABELS, SUBJECTS, SUBJECT_LABELS, CHAPTERS, CHAPTER_LABELS } from '@shared/constants';
 import type { QuestionType } from '@/schemas';
 
 const PAGE_SIZE = 20;
 
 export default function Bank() {
   const [subject, setSubject] = useState('');
+  const [chapter, setChapter] = useState('');
   const [type, setType] = useState<'' | QuestionType>('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
@@ -24,13 +25,14 @@ export default function Bank() {
       listQuestions(
         {
           ...(subject ? { subjectId: subject } : {}),
+          ...(chapter ? { chapterId: chapter } : {}),
           ...(type ? { type } : {}),
           ...(search.trim() ? { search } : {}),
         },
         page,
         PAGE_SIZE,
       ),
-    [subject, type, search, page],
+    [subject, chapter, type, search, page],
     { rows: [], total: 0 },
   );
 
@@ -93,6 +95,7 @@ export default function Bank() {
           value={subject}
           onChange={(e) => {
             setSubject(e.target.value);
+            setChapter('');
             setPage(0);
           }}
           className="rounded-lg border border-line bg-surface px-2 py-1.5"
@@ -105,6 +108,25 @@ export default function Bank() {
             </option>
           ))}
         </select>
+
+        {subject && (CHAPTERS[subject]?.length ?? 0) > 0 ? (
+          <select
+            value={chapter}
+            onChange={(e) => {
+              setChapter(e.target.value);
+              setPage(0);
+            }}
+            className="rounded-lg border border-line bg-surface px-2 py-1.5"
+            aria-label="按章节筛选"
+          >
+            <option value="">全部章节</option>
+            {CHAPTERS[subject]!.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        ) : null}
 
         <select
           value={type}
@@ -157,6 +179,7 @@ export default function Bank() {
                 </div>
                 <p className="line-clamp-2 text-sm leading-relaxed">{q.stem}</p>
                 <p className="mt-1 text-[11px] text-muted">
+                  {q.chapterId ? `${CHAPTER_LABELS[q.chapterId] ?? q.chapterId} · ` : ''}
                   作答 {q.stats.attempts} 次 · 正确 {q.stats.correct} 次 ·{' '}
                   {SUBJECT_LABELS[q.subjectId] ?? q.subjectId}
                 </p>

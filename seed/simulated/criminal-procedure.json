@@ -21,13 +21,26 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    },
+    {
+      "id": "src_ai_xs_2",
+      "kind": "ai_generated",
+      "title": "刑事诉讼法 · 章节覆盖题（批次 5）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 5",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
     {
       "id": "q_xsf_sim_001",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-01",
       "type": "single",
       "stem": "关于“未经人民法院依法判决，对任何人都不得确定有罪”，下列理解正确的是：",
       "options": [
@@ -74,7 +87,7 @@
     {
       "id": "q_xsf_sim_002",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-01",
       "type": "single",
       "stem": "侦查人员刑讯逼供取得犯罪嫌疑人供述，该供述：",
       "options": [
@@ -121,7 +134,7 @@
     {
       "id": "q_xsf_sim_003",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-04",
       "type": "single",
       "stem": "取保候审、监视居住的最长期限分别是：",
       "options": [
@@ -168,7 +181,7 @@
     {
       "id": "q_xsf_sim_004",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-06",
       "type": "single",
       "stem": "第二审人民法院审理上诉案件，审查范围是：",
       "options": [
@@ -215,7 +228,7 @@
     {
       "id": "q_xsf_sim_005",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-05",
       "type": "multi",
       "stem": "我国刑事诉讼法规定的不起诉包括下列哪些类型？",
       "options": [
@@ -264,7 +277,7 @@
     {
       "id": "q_xsf_sim_006",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-03",
       "type": "single",
       "stem": "在侦查期间，辩护律师会见在押犯罪嫌疑人须经侦查机关许可的案件是：",
       "options": [
@@ -311,7 +324,7 @@
     {
       "id": "q_xsf_sim_007",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-05",
       "type": "single",
       "stem": "公安机关决定立案的条件是：",
       "options": [
@@ -358,7 +371,7 @@
     {
       "id": "q_xsf_sim_008",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-04",
       "type": "single",
       "stem": "公安机关对被拘留的人，认为需要逮捕的，一般应当在拘留后几日内提请人民检察院审查批准？",
       "options": [
@@ -406,7 +419,7 @@
     {
       "id": "q_xsf_sim_009",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-04",
       "type": "single",
       "stem": "逮捕的条件不包括：",
       "options": [
@@ -453,7 +466,7 @@
     {
       "id": "q_xsf_sim_010",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-05",
       "type": "single",
       "stem": "人民检察院审查起诉阶段退回补充侦查，最多可以：",
       "options": [
@@ -500,7 +513,7 @@
     {
       "id": "q_xsf_sim_011",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-06",
       "type": "single",
       "stem": "人民法院审理公诉案件，一般应当在受理后多长时间内宣判？",
       "options": [
@@ -547,7 +560,7 @@
     {
       "id": "q_xsf_sim_012",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-06",
       "type": "single",
       "stem": "适用简易程序审理案件，应当符合的条件不包括：",
       "options": [
@@ -594,7 +607,7 @@
     {
       "id": "q_xsf_sim_013",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-06",
       "type": "single",
       "stem": "不服地方人民法院第一审判决的上诉期限是：",
       "options": [
@@ -641,7 +654,7 @@
     {
       "id": "q_xsf_sim_014",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-07",
       "type": "single",
       "stem": "死刑立即执行案件的核准机关是：",
       "options": [
@@ -688,7 +701,7 @@
     {
       "id": "q_xsf_sim_015",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-01",
       "type": "single",
       "stem": "在法庭审理中，对证据收集的合法性由谁承担证明责任？",
       "options": [
@@ -735,7 +748,7 @@
     {
       "id": "q_xsf_sim_016",
       "subjectId": "criminal-procedure",
-      "chapterId": null,
+      "chapterId": "cpp-03",
       "type": "single",
       "stem": "犯罪嫌疑人没有委托辩护人，且属于应当提供法律援助情形的，人民法院、人民检察院、公安机关应当：",
       "options": [
@@ -779,6 +792,534 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_001",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-01",
+      "type": "single",
+      "stem": "「未经人民法院依法判决，对任何人都不得确定有罪」这一原则，下列哪一表述最准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "它意味着法院判决前任何人都不是犯罪嫌疑人",
+          "explain": "错。侦查、审查起诉阶段仍可称犯罪嫌疑人。"
+        },
+        {
+          "key": "B",
+          "text": "它确立了法院定罪权的专属性",
+          "explain": "对。定罪权只能由法院通过判决行使。"
+        },
+        {
+          "key": "C",
+          "text": "它要求所有案件都必须开庭审理",
+          "explain": "错。二者不是同一问题。"
+        },
+        {
+          "key": "D",
+          "text": "它只适用于公诉案件",
+          "explain": "错。自诉案件同样适用。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第12条体现无罪推定精神与定罪权专属：只有人民法院通过依法判决才能确定有罪，其他机关无权定罪。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "无罪推定",
+        "定罪权"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_002",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-01",
+      "type": "single",
+      "stem": "关于人民法院、人民检察院、公安机关的关系，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "三者是上下级领导关系",
+          "explain": "错。公安与检察院、法院之间不是领导关系。"
+        },
+        {
+          "key": "B",
+          "text": "分工负责、互相配合、互相制约",
+          "explain": "对。《刑事诉讼法》第7条。"
+        },
+        {
+          "key": "C",
+          "text": "检察院对法院有领导权",
+          "explain": "错。检察院是法律监督机关，但不能领导法院审判。"
+        },
+        {
+          "key": "D",
+          "text": "法院可以指挥公安机关侦查",
+          "explain": "错。侦查由公安机关负责。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第7条：人民法院、人民检察院和公安机关进行刑事诉讼，应当分工负责、互相配合、互相制约，以保证准确有效地执行法律。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "专门机关",
+        "分工制约"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_003",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-02",
+      "type": "single",
+      "stem": "下列哪一类第一审刑事案件由中级人民法院管辖？",
+      "options": [
+        {
+          "key": "A",
+          "text": "可能判处无期徒刑、死刑的案件",
+          "explain": "对。《刑事诉讼法》第21条。"
+        },
+        {
+          "key": "B",
+          "text": "所有盗窃案件",
+          "explain": "错。一般由基层法院管辖。"
+        },
+        {
+          "key": "C",
+          "text": "所有外国人犯罪的案件",
+          "explain": "错。外国人犯罪不再是中级法院管辖的当然事由。"
+        },
+        {
+          "key": "D",
+          "text": "所有自诉案件",
+          "explain": "错。自诉案件一般由基层法院管辖。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《刑事诉讼法》第21条：中级人民法院管辖的第一审刑事案件包括危害国家安全、恐怖活动案件，以及可能判处无期徒刑、死刑的案件。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "级别管辖",
+        "中级法院"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_004",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-02",
+      "type": "single",
+      "stem": "审判人员与本案当事人是近亲属，应当回避。其回避由谁决定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由审判长决定",
+          "explain": "错。审判长的回避由院长决定。"
+        },
+        {
+          "key": "B",
+          "text": "由本院院长决定",
+          "explain": "对。《刑事诉讼法》第31条：审判人员的回避，由院长决定。"
+        },
+        {
+          "key": "C",
+          "text": "由检察委员会决定",
+          "explain": "错。适用于检察长回避的情形。"
+        },
+        {
+          "key": "D",
+          "text": "由上一级法院决定",
+          "explain": "错。院长的回避由本院审判委员会决定。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第31条：审判人员、检察人员、侦查人员的回避，分别由院长、检察长、公安机关负责人决定；院长的回避由本院审判委员会决定；检察长和公安机关负责人的回避，由同级检察院检察委员会决定。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "回避",
+        "决定主体"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_005",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-03",
+      "type": "single",
+      "stem": "在侦查期间，犯罪嫌疑人可以委托谁担任辩护人？",
+      "options": [
+        {
+          "key": "A",
+          "text": "只能是律师",
+          "explain": "对。《刑事诉讼法》第34条：侦查期间只能委托律师作为辩护人。"
+        },
+        {
+          "key": "B",
+          "text": "律师、人民团体推荐的人均可",
+          "explain": "错。那是审查起诉、审判阶段的范围。"
+        },
+        {
+          "key": "C",
+          "text": "近亲属即可，无需律师",
+          "explain": "错。近亲属可代为委托，但侦查阶段辩护人须是律师。"
+        },
+        {
+          "key": "D",
+          "text": "任何公民均可",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《刑事诉讼法》第34条：犯罪嫌疑人自被侦查机关第一次讯问或者采取强制措施之日起，有权委托辩护人；在侦查期间，只能委托律师作为辩护人。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "辩护",
+        "侦查阶段"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_006",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-04",
+      "type": "single",
+      "stem": "拘传持续的时间一般不得超过多少小时？",
+      "options": [
+        {
+          "key": "A",
+          "text": "6小时",
+          "explain": "错。一般情形是12小时。"
+        },
+        {
+          "key": "B",
+          "text": "12小时；案情特别重大、复杂，需要采取拘留、逮捕措施的，不得超过24小时",
+          "explain": "对。《刑事诉讼法》第119条第2款。"
+        },
+        {
+          "key": "C",
+          "text": "48小时",
+          "explain": "错。没有这一档。"
+        },
+        {
+          "key": "D",
+          "text": "没有时间限制",
+          "explain": "错。法律有明确上限。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第119条第2款：传唤、拘传持续的时间不得超过12小时；案情特别重大、复杂，需要采取拘留、逮捕措施的，传唤、拘传持续的时间不得超过24小时。不得以连续传唤、拘传的形式变相拘禁。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "拘传",
+        "强制措施"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_007",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-04",
+      "type": "single",
+      "stem": "取保候审最长不得超过多长时间？",
+      "options": [
+        {
+          "key": "A",
+          "text": "6个月",
+          "explain": "错。6个月是监视居住的上限。"
+        },
+        {
+          "key": "B",
+          "text": "12个月",
+          "explain": "对。《刑事诉讼法》第79条：取保候审最长不得超过12个月。"
+        },
+        {
+          "key": "C",
+          "text": "24个月",
+          "explain": "错。没有这一档。"
+        },
+        {
+          "key": "D",
+          "text": "由办案机关自行决定，无上限",
+          "explain": "错。法律有明确上限。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第79条：人民法院、人民检察院和公安机关对犯罪嫌疑人、被告人取保候审最长不得超过12个月，监视居住最长不得超过6个月。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "取保候审",
+        "监视居住"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_008",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-05",
+      "type": "single",
+      "stem": "人民检察院审查起诉时退回补充侦查，最多可以退回几次？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1次",
+          "explain": "错。法律规定以二次为限。"
+        },
+        {
+          "key": "B",
+          "text": "2次",
+          "explain": "对。《刑事诉讼法》第175条第2款：补充侦查以二次为限。"
+        },
+        {
+          "key": "C",
+          "text": "3次",
+          "explain": "错。超过二次即为违法。"
+        },
+        {
+          "key": "D",
+          "text": "不限次数",
+          "explain": "错。会导致无限期羁押，法律明确限制次数。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑事诉讼法》第175条第2款：人民检察院审查案件，可以要求公安机关提供法庭审判所必需的证据材料；需要补充侦查的，可以退回公安机关补充侦查，也可以自行侦查。补充侦查以二次为限，每次不超过一个月。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "补充侦查",
+        "审查起诉"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_009",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-05",
+      "type": "single",
+      "stem": "犯罪情节轻微，依照刑法规定不需要判处刑罚或者免除刑罚的，人民检察院可以作出何种处理？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法定不起诉",
+          "explain": "错。法定不起诉适用于没有犯罪事实、情节显著轻微不认为是犯罪等情形。"
+        },
+        {
+          "key": "B",
+          "text": "酌定不起诉（相对不起诉）",
+          "explain": "对。《刑事诉讼法》第177条第2款。"
+        },
+        {
+          "key": "C",
+          "text": "附条件不起诉",
+          "explain": "错。那仅适用于未成年人特定案件。"
+        },
+        {
+          "key": "D",
+          "text": "撤销案件",
+          "explain": "错。撤销案件是侦查机关的处理方式。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "酌定不起诉的前提是「犯罪情节轻微，依照刑法规定不需要判处刑罚或者免除刑罚」，属于检察院的裁量权；法定不起诉（第177条第1款）则是应当不起诉。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "不起诉",
+        "酌定不起诉"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_010",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-06",
+      "type": "single",
+      "stem": "基层人民法院审理可能判处三年有期徒刑以下刑罚的案件，事实清楚、证据充分，被告人认罪认罚并同意适用的，可以适用何种程序？",
+      "options": [
+        {
+          "key": "A",
+          "text": "简易程序，可以由审判员一人独任审判",
+          "explain": "对。《刑事诉讼法》第214条、第216条。"
+        },
+        {
+          "key": "B",
+          "text": "必须组成合议庭审理",
+          "explain": "错。此类案件可以独任审判。"
+        },
+        {
+          "key": "C",
+          "text": "只能适用速裁程序",
+          "explain": "错。速裁程序是另一套更简化的程序，适用条件更严。"
+        },
+        {
+          "key": "D",
+          "text": "一律公开审判且不得简化",
+          "explain": "错。简易程序正是为简化而设。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《刑事诉讼法》第214条：基层人民法院管辖的、案件事实清楚证据充分、被告人认罪认罚并同意适用的，可以适用简易程序。第216条：可能判处三年有期徒刑以下刑罚的，可以由审判员一人独任审判。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "简易程序",
+        "独任审判"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xs_ch_011",
+      "subjectId": "criminal-procedure",
+      "chapterId": "cpp-07",
+      "type": "single",
+      "stem": "下列哪一情形不属于可以暂予监外执行的情形？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有严重疾病需要保外就医",
+          "explain": "错。属于法定情形。"
+        },
+        {
+          "key": "B",
+          "text": "怀孕或者正在哺乳自己婴儿的妇女",
+          "explain": "错。属于法定情形。"
+        },
+        {
+          "key": "C",
+          "text": "生活不能自理，适用暂予监外执行不致危害社会",
+          "explain": "错。属于法定情形。"
+        },
+        {
+          "key": "D",
+          "text": "罪犯本人表示愿意回家服刑",
+          "explain": "对。本人意愿不是法定事由。"
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《刑事诉讼法》第265条：对被判处有期徒刑或者拘役的罪犯，有严重疾病需要保外就医的、怀孕或者正在哺乳自己婴儿的妇女、生活不能自理适用暂予监外执行不致危害社会的，可以暂予监外执行。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xs_2"
+      ],
+      "tags": [
+        "暂予监外执行",
+        "执行"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
     }
   ]
 }

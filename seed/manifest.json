@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "generatedAt": "2026-11-07",
   "files": [
     {
@@ -22,65 +22,65 @@
       "file": "simulated/all-subjects.json",
       "title": "七科 · AI 基础模拟题（批次 1+2+3）",
       "subject": "",
-      "count": 135,
+      "count": 216,
       "kind": "模拟题",
-      "note": "AI 生成，七科基础考点，核对后使用"
+      "note": "AI 生成，按章节覆盖，导入即可练"
     },
     {
       "file": "simulated/administrative-law.json",
-      "title": "行政法 · AI 基础模拟题（批次 1）",
+      "title": "行政法 · AI 基础模拟题（含章节覆盖）",
       "subject": "administrative-law",
-      "count": 13,
+      "count": 25,
       "kind": "模拟题",
-      "note": "AI 生成，单科"
+      "note": "AI 生成，按章节覆盖，导入即可练"
     },
     {
       "file": "simulated/chinese-legal-history.json",
-      "title": "中国法制史 · AI 基础模拟题（批次 1）",
+      "title": "中国法制史 · AI 基础模拟题（含章节覆盖）",
       "subject": "chinese-legal-history",
-      "count": 11,
+      "count": 23,
       "kind": "模拟题",
-      "note": "AI 生成，单科"
+      "note": "AI 生成，按章节覆盖，导入即可练"
     },
     {
       "file": "simulated/civil-law.json",
-      "title": "民法 · AI 基础模拟题（批次 1+3）",
+      "title": "民法 · AI 基础模拟题（含章节覆盖）",
       "subject": "civil-law",
-      "count": 35,
+      "count": 44,
       "kind": "模拟题",
-      "note": "AI 生成，单科"
+      "note": "AI 生成，按章节覆盖，导入即可练"
     },
     {
       "file": "simulated/constitutional-law.json",
-      "title": "宪法 · AI 基础模拟题（批次 1）",
+      "title": "宪法 · AI 基础模拟题（含章节覆盖）",
       "subject": "constitutional-law",
-      "count": 13,
+      "count": 24,
       "kind": "模拟题",
-      "note": "AI 生成，单科"
+      "note": "AI 生成，按章节覆盖，导入即可练"
     },
     {
       "file": "simulated/criminal-law.json",
-      "title": "刑法 · AI 基础模拟题（批次 1+3）",
+      "title": "刑法 · AI 基础模拟题（含章节覆盖）",
       "subject": "criminal-law",
-      "count": 35,
+      "count": 50,
       "kind": "模拟题",
-      "note": "AI 生成，单科"
+      "note": "AI 生成，按章节覆盖，导入即可练"
     },
     {
       "file": "simulated/criminal-procedure.json",
-      "title": "刑事诉讼法 · AI 基础模拟题（批次 1）",
+      "title": "刑事诉讼法 · AI 基础模拟题（含章节覆盖）",
       "subject": "criminal-procedure",
-      "count": 16,
+      "count": 27,
       "kind": "模拟题",
-      "note": "AI 生成，单科"
+      "note": "AI 生成，按章节覆盖，导入即可练"
     },
     {
       "file": "simulated/jurisprudence.json",
-      "title": "法理学 · AI 基础模拟题（批次 1）",
+      "title": "法理学 · AI 基础模拟题（含章节覆盖）",
       "subject": "jurisprudence",
-      "count": 12,
+      "count": 23,
       "kind": "模拟题",
-      "note": "AI 生成，单科"
+      "note": "AI 生成，按章节覆盖，导入即可练"
     }
   ]
 }

@@ -21,13 +21,39 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    },
+    {
+      "id": "src_ai_fzs_2",
+      "kind": "ai_generated",
+      "title": "中国法制史 · 章节覆盖题（批次 6）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 6",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
+      "id": "src_ai_b7",
+      "kind": "ai_generated",
+      "title": "批次 7 · 薄弱章节补强（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 7",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
     {
       "id": "q_fzs_sim_001",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-01",
       "type": "single",
       "stem": "西周“礼”与“刑”的关系，通常概括为：",
       "options": [
@@ -74,7 +100,7 @@
     {
       "id": "q_fzs_sim_002",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-03",
       "type": "multi",
       "stem": "下列哪些属于唐律“十恶”中的罪名？",
       "options": [
@@ -123,7 +149,7 @@
     {
       "id": "q_fzs_sim_003",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-05",
       "type": "single",
       "stem": "中国历史上第一部近代意义上的专门刑法典是：",
       "options": [
@@ -170,7 +196,7 @@
     {
       "id": "q_fzs_sim_004",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-02",
       "type": "single",
       "stem": "汉代“春秋决狱”的核心主张是：",
       "options": [
@@ -217,7 +243,7 @@
     {
       "id": "q_fzs_sim_005",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-02",
       "type": "single",
       "stem": "秦律判断刑事责任能力，主要依据是：",
       "options": [
@@ -264,7 +290,7 @@
     {
       "id": "q_fzs_sim_006",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-02",
       "type": "single",
       "stem": "汉代“亲亲得相首匿”原则的含义是：",
       "options": [
@@ -311,7 +337,7 @@
     {
       "id": "q_fzs_sim_007",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-03",
       "type": "multi",
       "stem": "唐律规定的“五刑”包括：",
       "options": [
@@ -361,7 +387,7 @@
     {
       "id": "q_fzs_sim_008",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-04",
       "type": "single",
       "stem": "宋代“翻异别勘”制度指的是：",
       "options": [
@@ -408,7 +434,7 @@
     {
       "id": "q_fzs_sim_009",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-04",
       "type": "single",
       "stem": "明太祖时期颁布、带有强烈威慑色彩的法外之刑典是：",
       "options": [
@@ -455,7 +481,7 @@
     {
       "id": "q_fzs_sim_010",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-04",
       "type": "single",
       "stem": "清代针对判处死刑监候的案件，由中央各部院长官会同复核的制度是：",
       "options": [
@@ -502,7 +528,7 @@
     {
       "id": "q_fzs_sim_011",
       "subjectId": "chinese-legal-history",
-      "chapterId": null,
+      "chapterId": "clh-05",
       "type": "single",
       "stem": "近代列强在中国攫取的“领事裁判权”是指：",
       "options": [
@@ -545,6 +571,582 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_001",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "西周时期「礼」与「刑」的关系，通常概括为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "出礼入刑",
+          "explain": "对。礼禁于将然之前，刑禁于已然之后。"
+        },
+        {
+          "key": "B",
+          "text": "以刑为主、礼为辅",
+          "explain": "错。西周是礼治主导。"
+        },
+        {
+          "key": "C",
+          "text": "礼刑并用但互不相干",
+          "explain": "错。二者是互补关系。"
+        },
+        {
+          "key": "D",
+          "text": "废除礼制，专任刑罚",
+          "explain": "错。那是法家主张。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "西周确立「礼治」：礼是行为规范与等级秩序的总称，「出礼则入刑」，即行为越出礼的规范便由刑罚制裁。这奠定了中华法系礼法结合的传统。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "西周",
+        "礼刑关系"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_002",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "中国历史上第一部比较系统的封建成文法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《法经》",
+          "explain": "对。战国李悝所著，是中国历史上第一部比较系统的封建成文法典。"
+        },
+        {
+          "key": "B",
+          "text": "《九章律》",
+          "explain": "错。汉代萧何在《法经》基础上增订而成。"
+        },
+        {
+          "key": "C",
+          "text": "《唐律疏议》",
+          "explain": "错。是中华法系的代表作，但时代在后。"
+        },
+        {
+          "key": "D",
+          "text": "《大明律》",
+          "explain": "错。明代法典。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《法经》为战国时期魏国李悝编纂，分盗、贼、网、捕、杂、具六篇，是中国历史上第一部比较系统的封建成文法典，对后世影响深远。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "法经",
+        "封建成文法典"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_003",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "汉代在《法经》六篇基础上增加户、兴、厩三篇而形成的法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《九章律》",
+          "explain": "对。萧何在李悝《法经》基础上增加三篇而成。"
+        },
+        {
+          "key": "B",
+          "text": "《傍章律》",
+          "explain": "错。叔孙通所制，属礼仪性质。"
+        },
+        {
+          "key": "C",
+          "text": "《越宫律》",
+          "explain": "错。张汤所制。"
+        },
+        {
+          "key": "D",
+          "text": "《朝律》",
+          "explain": "错。赵禹所制。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "汉初萧何在《法经》六篇基础上增加户律、兴律、厩律三篇，合成《九章律》，是汉律的核心。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "九章律",
+        "汉代法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_004",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "「准五服以制罪」原则最早确立于哪部法典？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《晋律》",
+          "explain": "对。晋律首创「准五服以制罪」。"
+        },
+        {
+          "key": "B",
+          "text": "《北齐律》",
+          "explain": "错。北齐律首创「重罪十条」。"
+        },
+        {
+          "key": "C",
+          "text": "《唐律疏议》",
+          "explain": "错。唐律继承并完善该原则。"
+        },
+        {
+          "key": "D",
+          "text": "《宋刑统》",
+          "explain": "错。宋代法典。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《晋律》首创「准五服以制罪」，即依亲属服制远近确定罪责轻重，是法律儒家化的重要标志。北齐律则首创「重罪十条」，成为「十恶」之源。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "晋律",
+        "准五服以制罪"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_005",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "《唐律疏议》在中国法制史上的地位是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "中华法系的代表作，现存最早最完整的封建成文法典",
+          "explain": "对。律疏与律文具有同等法律效力。"
+        },
+        {
+          "key": "B",
+          "text": "中国历史上第一部成文法",
+          "explain": "错。成文法更早，如《法经》。"
+        },
+        {
+          "key": "C",
+          "text": "第一部资产阶级性质的法典",
+          "explain": "错。那是清末民初的事。"
+        },
+        {
+          "key": "D",
+          "text": "仅是一部法学著作，不具法律效力",
+          "explain": "错。疏议具有法律效力。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《唐律疏议》为永徽年间所修，律文与疏议合为一体，疏议具有同等法律效力。它是中华法系的代表作，对日本、朝鲜、越南等国的立法产生深远影响。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "唐律疏议",
+        "中华法系"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_006",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "《大明律》在体例上的重要变化是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "以名例律为首，按六部体例分篇",
+          "explain": "对。突破唐律十二篇体例，按吏户礼兵刑工分篇。"
+        },
+        {
+          "key": "B",
+          "text": "完全照搬唐律十二篇",
+          "explain": "错。明律体例有重大变化。"
+        },
+        {
+          "key": "C",
+          "text": "取消名例律",
+          "explain": "错。名例律仍然居首。"
+        },
+        {
+          "key": "D",
+          "text": "按十二时辰分篇",
+          "explain": "错。无此体例。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《大明律》一改唐律十二篇体例，以名例律为总则，按吏、户、礼、兵、刑、工六部分篇，共三十卷，体例为清律所继承。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "大明律",
+        "法典体例"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_007",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "宋代法律形式中，皇帝对特定事项发布的命令经汇编后称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "编敕",
+          "explain": "对。宋代编敕活动频繁，敕的效力往往高于律。"
+        },
+        {
+          "key": "B",
+          "text": "格",
+          "explain": "错。格是行政法规性质的规定。"
+        },
+        {
+          "key": "C",
+          "text": "式",
+          "explain": "错。式是公文程式。"
+        },
+        {
+          "key": "D",
+          "text": "例",
+          "explain": "错。例是判例或事例。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "宋代继承唐代律令格式体系，但「敕」的地位上升，编敕成为重要立法活动，出现「律敕并行、以敕代律」的趋势。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "编敕",
+        "宋代法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_008",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "中国历史上第一部宪法性文件是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《钦定宪法大纲》",
+          "explain": "对。1908年清政府颁布，是中国历史上第一部宪法性文件。"
+        },
+        {
+          "key": "B",
+          "text": "《中华民国临时约法》",
+          "explain": "错。1912年，是第一部资产阶级共和国宪法性文件。"
+        },
+        {
+          "key": "C",
+          "text": "《中华苏维埃共和国宪法大纲》",
+          "explain": "错。1931年，人民革命根据地宪法性文件。"
+        },
+        {
+          "key": "D",
+          "text": "《十九信条》",
+          "explain": "错。1911年，晚于宪法大纲。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "1908年清政府颁布《钦定宪法大纲》，是中国历史上第一部宪法性文件，确立「大权统于朝廷」的君主立宪框架。1912年《中华民国临时约法》则是中国第一部资产阶级共和国性质的宪法性文件。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "钦定宪法大纲",
+        "清末修律"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_009",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "清末修律中，中国第一部近代意义上的专门刑法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《大清现行刑律》",
+          "explain": "错。是过渡性法典，仍保留诸法合体痕迹。"
+        },
+        {
+          "key": "B",
+          "text": "《大清新刑律》",
+          "explain": "对。中国第一部近代意义上的专门刑法典。"
+        },
+        {
+          "key": "C",
+          "text": "《大清民律草案》",
+          "explain": "错。是民法典草案。"
+        },
+        {
+          "key": "D",
+          "text": "《法院编制法》",
+          "explain": "错。属法院组织法。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "1911年公布的《大清新刑律》是中国第一部近代意义上的专门刑法典，引入罪刑法定、主刑从刑等近代刑法原则与体例，虽未施行但影响深远。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "大清新刑律",
+        "清末修律"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_ch_010",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "1931年通过的《中华苏维埃共和国宪法大纲》的性质是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "人民革命根据地的宪法性文件",
+          "explain": "对。是工农民主政权的根本法。"
+        },
+        {
+          "key": "B",
+          "text": "资产阶级共和国的宪法",
+          "explain": "错。性质完全不同。"
+        },
+        {
+          "key": "C",
+          "text": "清政府的宪法性文件",
+          "explain": "错。时代与性质均不符。"
+        },
+        {
+          "key": "D",
+          "text": "新中国的第一部宪法",
+          "explain": "错。1954年宪法才是新中国第一部宪法。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "1931年中华苏维埃第一次全国代表大会通过《中华苏维埃共和国宪法大纲》，是人民革命根据地第一部宪法性文件，为新中国宪政实践积累了经验。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_fzs_2"
+      ],
+      "tags": [
+        "宪法大纲",
+        "根据地法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_b7_001",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "抗日战争时期在陕甘宁边区形成的、强调深入群众调查研究的审判方式被称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "马锡五审判方式",
+          "explain": "对。特点是深入群众、调查研究、就地审判、调解为主。"
+        },
+        {
+          "key": "B",
+          "text": "九卿会审",
+          "explain": "错。明代会审制度。"
+        },
+        {
+          "key": "C",
+          "text": "秋审",
+          "explain": "错。清代死刑复核制度。"
+        },
+        {
+          "key": "D",
+          "text": "三级三审制",
+          "explain": "错。属民国审级制度。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "马锡五审判方式是抗日根据地司法工作的代表：深入群众、调查研究、就地审判、手续简便、以调解为主，对新中国司法传统影响深远。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "马锡五审判方式",
+        "根据地法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_fzs_b7_002",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "1947年颁布的、规定废除封建土地制度的重要文件是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《中国土地法大纲》",
+          "explain": "对。1947年颁布，实行耕者有其田。"
+        },
+        {
+          "key": "B",
+          "text": "《井冈山土地法》",
+          "explain": "错。1928年，是早期土地法规。"
+        },
+        {
+          "key": "C",
+          "text": "《中华苏维埃共和国土地法》",
+          "explain": "错。1931年。"
+        },
+        {
+          "key": "D",
+          "text": "《五四指示》",
+          "explain": "错。1946年，是土地政策转变的标志，但本题问的是1947年的大纲。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "1947年《中国土地法大纲》明确规定废除封建性及半封建性剥削的土地制度，实行耕者有其田，是新民主主义革命时期最重要的土地立法之一。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_b7"
+      ],
+      "tags": [
+        "土地法大纲",
+        "根据地法制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
     }
   ]
 }

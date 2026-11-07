@@ -21,13 +21,26 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    },
+    {
+      "id": "src_ai_xzf_2",
+      "kind": "ai_generated",
+      "title": "行政法 · 章节覆盖题（批次 6）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 6",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
     {
       "id": "q_xzf_sim_001",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "multi",
       "stem": "根据《行政处罚法》，下列哪些属于行政处罚的种类？",
       "options": [
@@ -76,7 +89,7 @@
     {
       "id": "q_xzf_sim_002",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-04",
       "type": "single",
       "stem": "甲对县环保局的处罚决定申请复议，县政府维持了原处罚。甲起诉时被告是：",
       "options": [
@@ -123,7 +136,7 @@
     {
       "id": "q_xzf_sim_003",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-03",
       "type": "single",
       "stem": "当事人对行政机关的具体行政行为不服，原则上：",
       "options": [
@@ -170,7 +183,7 @@
     {
       "id": "q_xzf_sim_004",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "single",
       "stem": "行政机关查封涉案场所、扣押涉案财物的行为，性质上属于：",
       "options": [
@@ -217,7 +230,7 @@
     {
       "id": "q_xzf_sim_005",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-06",
       "type": "single",
       "stem": "我国国家赔偿的基本归责原则是：",
       "options": [
@@ -264,7 +277,7 @@
     {
       "id": "q_xzf_sim_006",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "single",
       "stem": "关于行政许可的设定，下列表述正确的是：",
       "options": [
@@ -311,7 +324,7 @@
     {
       "id": "q_xzf_sim_007",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "multi",
       "stem": "行政行为的效力通常包括：",
       "options": [
@@ -361,7 +374,7 @@
     {
       "id": "q_xzf_sim_008",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-04",
       "type": "single",
       "stem": "当事人对下列哪一行为提起行政诉讼，人民法院不予受理？",
       "options": [
@@ -409,7 +422,7 @@
     {
       "id": "q_xzf_sim_009",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-05",
       "type": "single",
       "stem": "在行政诉讼中，对被诉行政行为的合法性负举证责任的是：",
       "options": [
@@ -456,7 +469,7 @@
     {
       "id": "q_xzf_sim_010",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-03",
       "type": "single",
       "stem": "公民、法人或者其他组织申请行政复议，一般应当自知道该行政行为之日起几日内提出？",
       "options": [
@@ -503,7 +516,7 @@
     {
       "id": "q_xzf_sim_011",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "single",
       "stem": "违法行为在多少年内未被发现的，一般不再给予行政处罚（涉及公民生命健康安全等并有危害后果的除外）？",
       "options": [
@@ -550,7 +563,7 @@
     {
       "id": "q_xzf_sim_012",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-06",
       "type": "single",
       "stem": "行政机关及其工作人员行使行政职权侵犯公民合法权益造成损害的，赔偿义务机关是：",
       "options": [
@@ -597,7 +610,7 @@
     {
       "id": "q_xzf_sim_013",
       "subjectId": "administrative-law",
-      "chapterId": null,
+      "chapterId": "adm-02",
       "type": "single",
       "stem": "行政机关对当事人逾期不履行金钱给付义务的，可以：",
       "options": [
@@ -640,6 +653,582 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_001",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "行政机关作出影响相对人权益的决定前，应当告知事实、理由及依据，并听取陈述和申辩。这体现的是哪一原则？",
+      "options": [
+        {
+          "key": "A",
+          "text": "信赖保护原则",
+          "explain": "错。信赖保护针对的是相对人对行政行为存续的信赖。"
+        },
+        {
+          "key": "B",
+          "text": "正当程序原则",
+          "explain": "对。告知、听取陈述申辩、说明理由都是正当程序的要求。"
+        },
+        {
+          "key": "C",
+          "text": "比例原则",
+          "explain": "错。比例原则处理手段与目的的关系。"
+        },
+        {
+          "key": "D",
+          "text": "合法行政原则",
+          "explain": "错。合法行政强调职权法定与法律优位。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "正当程序原则包含回避、告知、听取意见、说明理由、送达等要求。违反法定程序可能导致行政行为被撤销。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "正当程序",
+        "行政法原则"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_002",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "甲已依法取得行政许可，后因公共利益需要行政机关撤回该许可，造成甲财产损失。下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政机关可以撤回，但应当给予补偿",
+          "explain": "对。《行政许可法》第8条体现信赖保护原则。"
+        },
+        {
+          "key": "B",
+          "text": "行政机关可以撤回且无需补偿",
+          "explain": "错。相对人的信赖利益应当保护。"
+        },
+        {
+          "key": "C",
+          "text": "许可一经作出永远不得撤回",
+          "explain": "错。法定情形下可以撤回。"
+        },
+        {
+          "key": "D",
+          "text": "只能由法院判决撤回",
+          "explain": "错。撤回是行政机关的行为。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《行政许可法》第8条：公民、法人或者其他组织依法取得的行政许可受法律保护，行政机关不得擅自改变已经生效的行政许可；行政许可所依据的法律法规规章修改或废止，或者准予许可所依据的客观情况发生重大变化的，为了公共利益的需要，行政机关可以依法变更或者撤回已经生效的行政许可，由此给公民、法人或者其他组织造成财产损失的，行政机关应当依法给予补偿。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "信赖保护",
+        "行政许可"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_003",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "关于行政处罚的设定，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政法规可以设定限制人身自由的处罚",
+          "explain": "错。限制人身自由的处罚只能由法律设定。"
+        },
+        {
+          "key": "B",
+          "text": "限制人身自由的行政处罚只能由法律设定",
+          "explain": "对。《行政处罚法》第10条。"
+        },
+        {
+          "key": "C",
+          "text": "地方政府规章可以设定吊销企业营业执照的处罚",
+          "explain": "错。规章不得设定吊销营业执照。"
+        },
+        {
+          "key": "D",
+          "text": "任何规范性文件都可以设定行政处罚",
+          "explain": "错。只有法律、法规、规章可以。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政处罚法》第10条：法律可以设定各种行政处罚；限制人身自由的行政处罚，只能由法律设定。第12至14条分别规定行政法规、地方性法规、规章的设定权限。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "行政处罚",
+        "设定权"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_004",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "甲的违法行为在二年内未被行政机关发现。关于追责期限，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一律不再给予行政处罚",
+          "explain": "错。涉及公民生命健康安全、金融安全且有危害后果的，期限为五年。"
+        },
+        {
+          "key": "B",
+          "text": "二年内未被发现的，不再给予行政处罚；涉及公民生命健康安全、金融安全且有危害后果的，期限延长至五年",
+          "explain": "对。《行政处罚法》第36条。"
+        },
+        {
+          "key": "C",
+          "text": "追责期限一律为五年",
+          "explain": "错。一般情形是二年。"
+        },
+        {
+          "key": "D",
+          "text": "没有追责期限限制",
+          "explain": "错。法律有明确规定。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政处罚法》第36条：违法行为在二年内未被发现的，不再给予行政处罚；涉及公民生命健康安全、金融安全且有危害后果的，上述期限延长至五年。期限从违法行为发生之日起计算，连续或继续状态的从行为终了之日起计算。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "行政处罚",
+        "追责期限"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_005",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "公民对行政机关的行政行为不服申请行政复议，申请期限一般为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自知道或应当知道该行政行为之日起60日",
+          "explain": "对。《行政复议法》规定为60日。"
+        },
+        {
+          "key": "B",
+          "text": "15日",
+          "explain": "错。15日是行政诉讼起诉期限的部分情形，不是复议期限。"
+        },
+        {
+          "key": "C",
+          "text": "6个月",
+          "explain": "错。6个月是行政诉讼的一般起诉期限。"
+        },
+        {
+          "key": "D",
+          "text": "2年",
+          "explain": "错。那是国家赔偿请求时效。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "行政复议申请期限为自知道或者应当知道该行政行为之日起60日内；法律规定超过60日的除外。行政诉讼的一般起诉期限为6个月。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "行政复议",
+        "申请期限"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_006",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "行政复议期间，被申请人的行政行为如何处理？",
+      "options": [
+        {
+          "key": "A",
+          "text": "原则上不停止执行",
+          "explain": "对。复议期间不停止执行是原则，法律规定的例外情形除外。"
+        },
+        {
+          "key": "B",
+          "text": "一律停止执行",
+          "explain": "错。那会架空行政效率。"
+        },
+        {
+          "key": "C",
+          "text": "由申请人自行决定是否执行",
+          "explain": "错。申请人无权决定。"
+        },
+        {
+          "key": "D",
+          "text": "自动失效",
+          "explain": "错。复议不当然使行为失效。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "行政复议期间行政行为不停止执行；但有法定情形（如被申请人认为需要停止、复议机关认为需要停止、申请人申请且复议机关同意等）可以停止执行。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "行政复议",
+        "不停止执行"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_007",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "下列哪一事项不属于行政诉讼的受案范围？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对行政拘留不服",
+          "explain": "错。属于受案范围。"
+        },
+        {
+          "key": "B",
+          "text": "对国防、外交等国家行为不服",
+          "explain": "对。《行政诉讼法》第13条排除国家行为。"
+        },
+        {
+          "key": "C",
+          "text": "对吊销许可证不服",
+          "explain": "错。属于受案范围。"
+        },
+        {
+          "key": "D",
+          "text": "对不履行保护人身权法定职责不服",
+          "explain": "错。属于受案范围。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第13条排除：国防、外交等国家行为；行政法规、规章或者行政机关制定发布的具有普遍约束力的决定、命令；行政机关对工作人员的奖惩、任免等决定；法律规定由行政机关最终裁决的行政行为。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "受案范围",
+        "行政诉讼"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_008",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "甲对县市场监管局的处罚决定申请复议，复议机关维持原行为。甲起诉时，哪些法院有管辖权？",
+      "options": [
+        {
+          "key": "A",
+          "text": "只能由县法院管辖",
+          "explain": "错。经复议的案件有更多选择。"
+        },
+        {
+          "key": "B",
+          "text": "原行政行为机关所在地法院，或复议机关所在地法院",
+          "explain": "对。《行政诉讼法》第18条。"
+        },
+        {
+          "key": "C",
+          "text": "只能由复议机关所在地法院管辖",
+          "explain": "错。原机关所在地法院也有管辖权。"
+        },
+        {
+          "key": "D",
+          "text": "只能由中级法院管辖",
+          "explain": "错。与级别管辖无关。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第18条：行政案件由最初作出行政行为的行政机关所在地人民法院管辖；经复议的案件，也可以由复议机关所在地人民法院管辖。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "管辖",
+        "经复议案件"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_009",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "在行政诉讼中，被诉行政行为合法性的举证责任由谁承担？",
+      "options": [
+        {
+          "key": "A",
+          "text": "原告",
+          "explain": "错。行政诉讼采被告负举证责任的规则。"
+        },
+        {
+          "key": "B",
+          "text": "被告行政机关",
+          "explain": "对。《行政诉讼法》第34条。"
+        },
+        {
+          "key": "C",
+          "text": "由法院依职权调查后确定",
+          "explain": "错。举证责任首先在被告。"
+        },
+        {
+          "key": "D",
+          "text": "由原告与被告平均分担",
+          "explain": "错。不是平均分担。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第34条：被告对作出的行政行为负有举证责任，应当提供作出该行政行为的证据和所依据的规范性文件。被告不提供或者无正当理由逾期提供证据，视为没有相应证据。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "举证责任",
+        "行政诉讼"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_010",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "法院认为行政机关的行政处罚明显不当，可以作出何种判决？",
+      "options": [
+        {
+          "key": "A",
+          "text": "判决变更",
+          "explain": "对。《行政诉讼法》第77条：行政处罚明显不当的，可以判决变更。"
+        },
+        {
+          "key": "B",
+          "text": "只能判决撤销",
+          "explain": "错。明显不当的处罚可以变更。"
+        },
+        {
+          "key": "C",
+          "text": "判决驳回诉讼请求",
+          "explain": "错。那是行为合法时的判决。"
+        },
+        {
+          "key": "D",
+          "text": "判决确认违法但不撤销",
+          "explain": "错。适用于不宜撤销的情形。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《行政诉讼法》第77条：行政处罚明显不当，或者其他行政行为涉及对款额的确定、认定确有错误的，人民法院可以判决变更。这是司法变更权有限适用的体现。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "变更判决",
+        "行政诉讼判决"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_011",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "行政机关工作人员在执行职务中违法侵害他人权益造成损害，赔偿义务机关是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "该工作人员个人",
+          "explain": "错。对外由机关赔偿，内部可追偿。"
+        },
+        {
+          "key": "B",
+          "text": "该行政机关",
+          "explain": "对。《国家赔偿法》第7条。"
+        },
+        {
+          "key": "C",
+          "text": "同级财政部门",
+          "explain": "错。财政部门只是经费保障。"
+        },
+        {
+          "key": "D",
+          "text": "上级行政机关",
+          "explain": "错。不是上级机关。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第7条：行政机关及其工作人员行使行政职权侵犯公民、法人和其他组织的合法权益造成损害的，该行政机关为赔偿义务机关。机关赔偿后，可向有故意或重大过失的工作人员追偿。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "国家赔偿",
+        "赔偿义务机关"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_xzf_ch_012",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "赔偿请求人请求国家赔偿的时效是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1年",
+          "explain": "错。《国家赔偿法》规定为2年。"
+        },
+        {
+          "key": "B",
+          "text": "2年",
+          "explain": "对。《国家赔偿法》第39条。"
+        },
+        {
+          "key": "C",
+          "text": "3年",
+          "explain": "错。3年是民事普通诉讼时效。"
+        },
+        {
+          "key": "D",
+          "text": "5年",
+          "explain": "错。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第39条：赔偿请求人请求国家赔偿的时效为二年，自其知道或者应当知道国家机关及其工作人员行使职权时的行为侵犯其人身权、财产权之日起计算，但被羁押等限制人身自由期间不计算在内。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xzf_2"
+      ],
+      "tags": [
+        "国家赔偿",
+        "时效"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜章节覆盖｜未经核对"
     }
   ]
 }
