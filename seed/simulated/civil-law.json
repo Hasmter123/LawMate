@@ -21,6 +21,19 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    },
+    {
+      "id": "src_ai_mf_2",
+      "kind": "ai_generated",
+      "title": "民法 · AI 基础模拟题（批次 3）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 3",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
@@ -971,6 +984,720 @@
       "tags": [
         "民事行为能力",
         "效力待定"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_021",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "根据《民法典》，下列哪一年龄段的人属于限制民事行为能力人？",
+      "options": [
+        {
+          "key": "A",
+          "text": "不满8周岁的未成年人",
+          "explain": "错。属无民事行为能力人。"
+        },
+        {
+          "key": "B",
+          "text": "8周岁以上的未成年人",
+          "explain": "对。《民法典》第19条：8周岁以上的未成年人为限制民事行为能力人。"
+        },
+        {
+          "key": "C",
+          "text": "16周岁以上不满18周岁、以自己的劳动收入为主要生活来源的人",
+          "explain": "错。视为完全民事行为能力人。"
+        },
+        {
+          "key": "D",
+          "text": "所有未成年人",
+          "explain": "错。不满8周岁的为无民事行为能力人。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "三分法：不满8周岁无行为能力；8周岁以上未成年人为限制行为能力；18周岁以上（以及16周岁以上以自己劳动收入为主要生活来源者）为完全行为能力。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "民事行为能力"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_022",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "9周岁的甲未经父母同意，将父亲价值8000元的手表送给同学乙。该行为的效力如何？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有效",
+          "explain": "错。超出其年龄、智力相适应的范围。"
+        },
+        {
+          "key": "B",
+          "text": "效力待定，经法定代理人同意或追认后有效",
+          "explain": "对。《民法典》第145条：限制民事行为能力人实施的超出其年龄、智力相适应范围的行为，需法定代理人同意或追认。"
+        },
+        {
+          "key": "C",
+          "text": "无效",
+          "explain": "错。属效力待定而非当然无效。"
+        },
+        {
+          "key": "D",
+          "text": "可撤销",
+          "explain": "错。可撤销适用于重大误解、欺诈、胁迫等情形。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "限制行为能力人实施的单方行为（如立遗嘱、抛弃）无效；双方行为效力待定；纯获利益的行为有效。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "效力待定",
+        "民事行为能力"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_023",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲因重大误解与乙订立合同，甲欲撤销。撤销权的行使期限是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自知道或应当知道撤销事由之日起90日",
+          "explain": "对。《民法典》第152条：重大误解的当事人自知道或应当知道撤销事由之日起90日内行使撤销权。"
+        },
+        {
+          "key": "B",
+          "text": "1年",
+          "explain": "错。1年适用于欺诈、显失公平等情形。"
+        },
+        {
+          "key": "C",
+          "text": "3年",
+          "explain": "错。这是普通诉讼时效。"
+        },
+        {
+          "key": "D",
+          "text": "无期限限制",
+          "explain": "错。撤销权有除斥期间。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "撤销权除斥期间：重大误解90日；欺诈、显失公平为1年；受胁迫自胁迫行为终止之日起1年；最长不超过5年。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "撤销权",
+        "除斥期间"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_024",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲持乙公司盖章的空白合同书，以乙公司名义与丙签订买卖合同，丙有理由相信甲有代理权。该合同效力如何？",
+      "options": [
+        {
+          "key": "A",
+          "text": "效力待定，需乙公司追认",
+          "explain": "错。构成表见代理，合同直接有效。"
+        },
+        {
+          "key": "B",
+          "text": "对乙公司发生效力",
+          "explain": "对。《民法典》第172条：相对人有理由相信行为人有代理权的，代理行为有效。"
+        },
+        {
+          "key": "C",
+          "text": "因无权代理而无效",
+          "explain": "错。表见代理制度正是为了保护相对人的合理信赖。"
+        },
+        {
+          "key": "D",
+          "text": "仅对甲发生效力",
+          "explain": "错。丙可主张合同约束被代理人。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "表见代理要件：无权代理、存在权利外观、相对人善意无过失。效果归属被代理人，被代理人可向无权代理人追偿。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "表见代理",
+        "代理"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_025",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲向乙借款10万元，约定2020年1月1日还款，到期未还。乙主张权利的普通诉讼时效期间是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1年",
+          "explain": "错。普通时效为3年。"
+        },
+        {
+          "key": "B",
+          "text": "2年",
+          "explain": "错。旧法规定，现行法已改为3年。"
+        },
+        {
+          "key": "C",
+          "text": "3年",
+          "explain": "对。《民法典》第188条：向人民法院请求保护民事权利的诉讼时效期间为3年。"
+        },
+        {
+          "key": "D",
+          "text": "20年",
+          "explain": "错。20年是最长保护期限，自权利受到损害之日起算。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "普通诉讼时效3年，自权利人知道或应当知道权利受损害及义务人之日起算；最长20年。时效届满不消灭实体权利，只产生抗辩权。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "诉讼时效"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_026",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲将房屋卖给乙并交付钥匙，但未办理过户登记。房屋所有权何时转移？",
+      "options": [
+        {
+          "key": "A",
+          "text": "合同成立时",
+          "explain": "错。不动产以登记为生效要件。"
+        },
+        {
+          "key": "B",
+          "text": "交付钥匙时",
+          "explain": "错。交付是动产的公示方式。"
+        },
+        {
+          "key": "C",
+          "text": "办理不动产变更登记时",
+          "explain": "对。《民法典》第209条：不动产物权的设立、变更、转让和消灭，经依法登记发生效力。"
+        },
+        {
+          "key": "D",
+          "text": "乙实际入住满2年时",
+          "explain": "错。法律没有此种规定。"
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "不动产采登记生效主义；动产采交付生效主义。未办理登记不影响合同效力，但买受人不能取得所有权。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "物权变动",
+        "不动产登记"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_027",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲将乙寄存的相机擅自卖给不知情的丙，丙支付合理价款并取得相机。下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "丙取得所有权，乙可向甲请求赔偿损失",
+          "explain": "对。《民法典》第311条善意取得：受让人善意、合理价格、已交付。"
+        },
+        {
+          "key": "B",
+          "text": "丙不能取得所有权，因甲无处分权",
+          "explain": "错。善意取得正是对无处分权的例外。"
+        },
+        {
+          "key": "C",
+          "text": "相机归乙，丙只能向甲追偿",
+          "explain": "错。丙已善意取得，乙的所有权消灭。"
+        },
+        {
+          "key": "D",
+          "text": "买卖合同无效",
+          "explain": "错。无权处分不影响合同效力。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "善意取得三要件：受让人善意、以合理价格转让、动产已交付（不动产已登记）。原权利人可向无权处分人请求损害赔偿。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "善意取得"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_028",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲为乙的债务提供保证，保证合同未约定保证方式。甲承担何种保证责任？",
+      "options": [
+        {
+          "key": "A",
+          "text": "连带责任保证",
+          "explain": "错。约定不明推定为一般保证。"
+        },
+        {
+          "key": "B",
+          "text": "一般保证",
+          "explain": "对。《民法典》第686条：没有约定或约定不明确的，按照一般保证承担保证责任。"
+        },
+        {
+          "key": "C",
+          "text": "不承担保证责任",
+          "explain": "错。保证合同已成立。"
+        },
+        {
+          "key": "D",
+          "text": "由债权人选择",
+          "explain": "错。法律已作推定。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》改变了原《担保法》的推定规则：约定不明时按一般保证处理，保证人享有先诉抗辩权。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "保证",
+        "担保"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_029",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲违约给乙造成损失10万元，合同约定违约金30万元。甲可如何救济？",
+      "options": [
+        {
+          "key": "A",
+          "text": "请求法院或仲裁机构适当减少违约金",
+          "explain": "对。《民法典》第585条：约定的违约金过分高于造成的损失的，可请求予以适当减少。"
+        },
+        {
+          "key": "B",
+          "text": "主张违约金条款无效",
+          "explain": "错。条款有效，只是可以调整。"
+        },
+        {
+          "key": "C",
+          "text": "拒绝支付任何违约金",
+          "explain": "错。仍应承担与损失相当的违约责任。"
+        },
+        {
+          "key": "D",
+          "text": "只能另行起诉要求赔偿损失",
+          "explain": "错。可先请求调整违约金。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "违约金以补偿为主、惩罚为辅。司法实践通常以超过实际损失30%作为认定「过分高于」的参考标准。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "违约金",
+        "违约责任"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_030",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲在动物园游览时被逃脱的猛兽咬伤，动物园主张已尽管理职责。责任如何承担？",
+      "options": [
+        {
+          "key": "A",
+          "text": "动物园承担无过错责任",
+          "explain": "错。动物园适用过错推定。"
+        },
+        {
+          "key": "B",
+          "text": "动物园不能证明尽到管理职责时才承担责任",
+          "explain": "对。《民法典》第1248条：动物园的动物造成他人损害的，动物园能够证明尽到管理职责的，不承担责任。"
+        },
+        {
+          "key": "C",
+          "text": "一律由甲自行承担",
+          "explain": "错。动物园需举证免责。"
+        },
+        {
+          "key": "D",
+          "text": "适用公平责任分担",
+          "explain": "错。有明确的归责原则。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "动物致害分层：普通饲养动物无过错责任；动物园过错推定；禁止饲养的危险动物无过错且无免责事由。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "侵权责任",
+        "过错推定"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_031",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲在婚姻关系存续期间以个人名义借款200万元用于个人挥霍，未用于家庭生活。该债务如何认定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当然属于夫妻共同债务",
+          "explain": "错。超出家庭日常生活需要。"
+        },
+        {
+          "key": "B",
+          "text": "不属于夫妻共同债务，除非债权人能证明用于共同生活、共同生产经营或基于共同意思表示",
+          "explain": "对。《民法典》第1064条。"
+        },
+        {
+          "key": "C",
+          "text": "由夫妻双方平均分担",
+          "explain": "错。先要认定是否为共同债务。"
+        },
+        {
+          "key": "D",
+          "text": "一律由债权人自行承担",
+          "explain": "错。债权人仍可举证推翻。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "夫妻共同债务三条路径：共同签字或事后追认；为家庭日常生活需要；债权人证明用于共同生活或共同生产经营。举证责任在债权人。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "夫妻共同债务",
+        "婚姻家庭"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_032",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲死亡且未留遗嘱，其遗产的第一顺序法定继承人是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "配偶、子女、父母",
+          "explain": "对。《民法典》第1127条。"
+        },
+        {
+          "key": "B",
+          "text": "兄弟姐妹、祖父母、外祖父母",
+          "explain": "错。属第二顺序。"
+        },
+        {
+          "key": "C",
+          "text": "子女、兄弟姐妹",
+          "explain": "错。兄弟姐妹是第二顺序。"
+        },
+        {
+          "key": "D",
+          "text": "配偶、兄弟姐妹",
+          "explain": "错。混合了不同顺序。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "第一顺序：配偶、子女、父母；第二顺序：兄弟姐妹、祖父母、外祖父母。有第一顺序继承人时，第二顺序不继承。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "法定继承"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_033",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲在网络上捏造事实诽谤乙，导致乙社会评价显著降低。甲侵害了乙的何种权利？",
+      "options": [
+        {
+          "key": "A",
+          "text": "名誉权",
+          "explain": "对。《民法典》第1024条：任何组织或个人不得以侮辱、诽谤等方式侵害他人的名誉权。"
+        },
+        {
+          "key": "B",
+          "text": "肖像权",
+          "explain": "错。未涉及肖像的使用。"
+        },
+        {
+          "key": "C",
+          "text": "隐私权",
+          "explain": "错。捏造事实并传播、指向社会评价，属名誉权。"
+        },
+        {
+          "key": "D",
+          "text": "姓名权",
+          "explain": "错。未涉及姓名冒用。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "名誉权保护社会评价；隐私权保护私人生活安宁与私密信息。诽谤的核心是降低他人的社会评价。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "人格权",
+        "名誉权"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_034",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲误将应支付给乙的1万元货款转入自己账户并花掉。乙可向甲主张？",
+      "options": [
+        {
+          "key": "A",
+          "text": "返还不当得利",
+          "explain": "对。《民法典》第985条：得利人没有法律根据取得不当利益的，受损失的人可以请求返还。"
+        },
+        {
+          "key": "B",
+          "text": "支付违约金",
+          "explain": "错。双方无合同关系。"
+        },
+        {
+          "key": "C",
+          "text": "赔偿精神损害",
+          "explain": "错。财产损失不适用精神损害赔偿。"
+        },
+        {
+          "key": "D",
+          "text": "行使留置权",
+          "explain": "错。留置权需合法占有他人动产且债权到期。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "不当得利四要件：一方得利、他方受损、有因果关系、无法律根据。得利人恶意时还应返还孳息并赔偿损失。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "不当得利"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_mf_sim_035",
+      "subjectId": "civil-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲外出时见邻居乙家水管爆裂，为避免乙家被淹，自行雇人维修并垫付费用。甲的行为属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "无因管理",
+          "explain": "对。《民法典》第979条：没有法定或约定义务，为避免他人利益受损失而管理他人事务的，可以请求受益人偿还必要费用。"
+        },
+        {
+          "key": "B",
+          "text": "不当得利",
+          "explain": "错。乙并非无法律根据地取得利益，甲的支出也不是给付。"
+        },
+        {
+          "key": "C",
+          "text": "侵权行为",
+          "explain": "错。甲主观上为乙谋利益，且不违反乙的真实意思。"
+        },
+        {
+          "key": "D",
+          "text": "无权代理",
+          "explain": "错。不是以乙的名义实施法律行为。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "无因管理要件：无法定或约定义务、管理他人事务、有为他人谋利益的意思。管理人应尽适当管理义务，并有权请求偿还必要费用。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mf_2"
+      ],
+      "tags": [
+        "无因管理"
       ],
       "disputed": false,
       "disputedNote": "",

@@ -21,6 +21,19 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案；每题须人工核对后方可启用。"
+    },
+    {
+      "id": "src_ai_xf_2",
+      "kind": "ai_generated",
+      "title": "刑法 · AI 基础模拟题（批次 3）（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "AI 模拟题批次 3",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
@@ -968,6 +981,720 @@
       ],
       "tags": [
         "追诉时效"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_021",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲于2010年实施某行为，当时的刑法不认为是犯罪；2021年刑法修正后将该行为规定为犯罪。对甲应如何处理？",
+      "options": [
+        {
+          "key": "A",
+          "text": "适用2021年修正后的规定，认定为犯罪",
+          "explain": "错。违反从旧兼从轻原则。"
+        },
+        {
+          "key": "B",
+          "text": "适用行为时的法律，不认为是犯罪",
+          "explain": "对。《刑法》第12条：行为时法律不认为是犯罪的，适用当时的法律。"
+        },
+        {
+          "key": "C",
+          "text": "由司法机关在两种结论中自由裁量",
+          "explain": "错。溯及力有法定规则，不是裁量事项。"
+        },
+        {
+          "key": "D",
+          "text": "适用修正后规定，但免除处罚",
+          "explain": "错。仍然是有罪结论，与从旧原则不符。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第12条确立从旧兼从轻：原则上适用行为时的法律；只有新法不认为是犯罪或处刑较轻时，才适用新法。本案新法加重，故适用旧法。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "溯及力",
+        "罪刑法定"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_022",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "下列哪一项不能成为不作为犯罪中作为义务的来源？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律明文规定的义务",
+          "explain": "错。这是最典型的作为义务来源。"
+        },
+        {
+          "key": "B",
+          "text": "职务或业务上要求的义务",
+          "explain": "错。如消防员、医生在职务范围内的救助义务。"
+        },
+        {
+          "key": "C",
+          "text": "行为人先行行为引起的义务",
+          "explain": "错。自己的先行行为使法益陷入危险，产生救助义务。"
+        },
+        {
+          "key": "D",
+          "text": "单纯道义上的救助义务",
+          "explain": "对。通说认为纯粹的道德义务不能直接上升为刑法上的作为义务，否则处罚范围过宽。"
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "不作为犯的作为义务来源通说包括：法律规定、职务业务要求、先行行为、法律行为（如合同）以及紧密生活共同体关系。单纯道义义务不足以成立不作为犯。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "不作为",
+        "作为义务"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_023",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲殴打乙致其轻伤，乙自行前往医院，途中被违章驾驶的丙撞死。关于甲的刑事责任，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲构成故意伤害（致死）",
+          "explain": "错。死亡结果不能归责于甲。"
+        },
+        {
+          "key": "B",
+          "text": "甲仅对轻伤结果负责",
+          "explain": "对。丙的违章驾驶是异常介入因素，因果关系中断。"
+        },
+        {
+          "key": "C",
+          "text": "甲与丙构成共同犯罪",
+          "explain": "错。二人无共同故意，也无共同行为。"
+        },
+        {
+          "key": "D",
+          "text": "甲对死亡结果承担过失责任",
+          "explain": "错。介入因素异常且独立，死亡结果不能归责于甲。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "因果关系判断要看介入因素是否异常、是否独立导致结果。第三人重大过失的交通肇事属于异常介入，阻断先前行为的归责。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "因果关系",
+        "介入因素"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_024",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲持刀抢劫乙，乙在搏斗中夺过刀将甲刺成重伤。乙的行为如何定性？",
+      "options": [
+        {
+          "key": "A",
+          "text": "防卫过当，应负刑事责任",
+          "explain": "错。对严重危及人身安全的暴力犯罪防卫致人伤亡，不属于防卫过当。"
+        },
+        {
+          "key": "B",
+          "text": "属于特殊防卫，不负刑事责任",
+          "explain": "对。《刑法》第20条第3款：对正在进行行凶、杀人、抢劫、强奸、绑架等严重危及人身安全的暴力犯罪，防卫造成不法侵害人伤亡的，不属于防卫过当。"
+        },
+        {
+          "key": "C",
+          "text": "故意伤害罪，但可从轻处罚",
+          "explain": "错。性质上属正当防卫，不是犯罪。"
+        },
+        {
+          "key": "D",
+          "text": "属于紧急避险",
+          "explain": "错。针对的是人的不法侵害，属正当防卫而非紧急避险。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "特殊防卫（无过当防卫）针对抢劫等严重暴力犯罪，限度条件被放宽。但前提仍是「正在进行」的不法侵害。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "正当防卫",
+        "特殊防卫"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_025",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲向乙开枪射击，见乙倒地流血后心生悔意，主动将乙送医，乙经抢救脱险。甲的行为属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "犯罪未遂",
+          "explain": "错。未遂是「欲达目的而不能」。"
+        },
+        {
+          "key": "B",
+          "text": "犯罪中止",
+          "explain": "对。甲能继续实现结果而自动放弃，并有效防止结果发生，成立犯罪中止。"
+        },
+        {
+          "key": "C",
+          "text": "犯罪既遂",
+          "explain": "错。死亡结果未发生。"
+        },
+        {
+          "key": "D",
+          "text": "不构成犯罪",
+          "explain": "错。已着手实行，只是成立中止。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "中止的自动性判断采「能达目的而不欲」：行为人自认为仍可继续实施而主动放弃，并有效防止结果发生。造成损害的中止犯应当减轻处罚。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "犯罪中止",
+        "犯罪未遂"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_026",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲教唆17周岁的乙实施盗窃。对甲应如何处理？",
+      "options": [
+        {
+          "key": "A",
+          "text": "按盗窃罪从重处罚",
+          "explain": "对。《刑法》第29条第1款：教唆不满十八周岁的人犯罪的，应当从重处罚。"
+        },
+        {
+          "key": "B",
+          "text": "按盗窃罪从轻处罚",
+          "explain": "错。法律明确规定为从重。"
+        },
+        {
+          "key": "C",
+          "text": "不构成犯罪",
+          "explain": "错。教唆行为本身可罚。"
+        },
+        {
+          "key": "D",
+          "text": "仅承担民事赔偿责任",
+          "explain": "错。已构成教唆犯。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "教唆不满18周岁的人犯罪从重处罚，立法目的是加强对未成年人的保护、严惩幕后利用者。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "共同犯罪",
+        "教唆犯"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_027",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "下列哪一项属于主刑？",
+      "options": [
+        {
+          "key": "A",
+          "text": "罚金",
+          "explain": "错。罚金是附加刑。"
+        },
+        {
+          "key": "B",
+          "text": "管制",
+          "explain": "对。《刑法》第33条：主刑包括管制、拘役、有期徒刑、无期徒刑、死刑。"
+        },
+        {
+          "key": "C",
+          "text": "剥夺政治权利",
+          "explain": "错。属附加刑。"
+        },
+        {
+          "key": "D",
+          "text": "没收财产",
+          "explain": "错。属附加刑。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "主刑只能独立适用；附加刑可以独立或附加适用。记忆：管制、拘役、有期徒刑、无期徒刑、死刑为主刑；罚金、剥夺政治权利、没收财产、驱逐出境为附加刑。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "刑罚种类",
+        "主刑"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_028",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲因故意伤害罪被判处有期徒刑3年，刑满释放后第4年又犯抢劫罪，应判有期徒刑。甲是否构成累犯？",
+      "options": [
+        {
+          "key": "A",
+          "text": "构成一般累犯，应当从重处罚",
+          "explain": "对。前后均为故意犯罪、均被判有期徒刑以上、间隔在5年以内且年满18周岁。"
+        },
+        {
+          "key": "B",
+          "text": "不构成累犯，因间隔超过3年",
+          "explain": "错。一般累犯的间隔是5年。"
+        },
+        {
+          "key": "C",
+          "text": "不构成累犯，因后罪是暴力犯罪",
+          "explain": "错。罪名性质不影响累犯成立。"
+        },
+        {
+          "key": "D",
+          "text": "构成特别累犯",
+          "explain": "错。特别累犯限于危害国家安全、恐怖活动、黑社会性质组织犯罪。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "一般累犯要件：前后罪均为故意犯罪；均被判处有期徒刑以上刑罚；后罪发生在刑罚执行完毕或赦免后5年内；行为人年满18周岁。累犯不得缓刑、不得假释。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "累犯"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_029",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲因涉嫌盗窃被逮捕，羁押期间主动交代司法机关尚未掌握的本人抢劫罪行。甲的行为如何认定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "坦白",
+          "explain": "错。交代的是司法机关尚未掌握的罪行，超出坦白范围。"
+        },
+        {
+          "key": "B",
+          "text": "以自首论",
+          "explain": "对。《刑法》第67条第2款：被采取强制措施的犯罪嫌疑人如实供述司法机关还未掌握的本人其他罪行的，以自首论。"
+        },
+        {
+          "key": "C",
+          "text": "立功",
+          "explain": "错。立功是揭发他人犯罪或提供重要线索。"
+        },
+        {
+          "key": "D",
+          "text": "不构成任何从宽情节",
+          "explain": "错。属法定从宽情节。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "区分坦白与准自首的关键：供述的是同种罪行还是异种罪行。供述司法机关已掌握的罪行属坦白；供述尚未掌握的其他罪行，以自首论。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "自首",
+        "坦白"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_030",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于缓刑适用，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对累犯可以适用缓刑",
+          "explain": "错。累犯和犯罪集团首要分子不得缓刑。"
+        },
+        {
+          "key": "B",
+          "text": "对符合条件的不满18周岁的人应当宣告缓刑",
+          "explain": "对。《刑法》第72条：对不满18周岁的人、怀孕的妇女和已满75周岁的人，符合缓刑条件的，应当宣告缓刑。"
+        },
+        {
+          "key": "C",
+          "text": "缓刑适用于被判处5年以下有期徒刑的罪犯",
+          "explain": "错。是拘役、3年以下有期徒刑。"
+        },
+        {
+          "key": "D",
+          "text": "缓刑考验期满，原判刑罚视为执行完毕",
+          "explain": "错。缓刑考验期满，原判刑罚不再执行，与执行完毕的法律后果不同。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "缓刑条件：犯罪情节较轻、有悔罪表现、没有再犯罪危险、宣告缓刑对社区无重大不良影响；对象是拘役或3年以下有期徒刑。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "缓刑"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_031",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲犯盗窃罪，法定最高刑为3年有期徒刑。该罪的追诉时效是多久？",
+      "options": [
+        {
+          "key": "A",
+          "text": "5年",
+          "explain": "对。《刑法》第87条：法定最高刑不满5年有期徒刑的，经过5年不再追诉。"
+        },
+        {
+          "key": "B",
+          "text": "10年",
+          "explain": "错。适用于法定最高刑5年以上不满10年的情形。"
+        },
+        {
+          "key": "C",
+          "text": "15年",
+          "explain": "错。适用于法定最高刑10年以上的情形。"
+        },
+        {
+          "key": "D",
+          "text": "20年",
+          "explain": "错。适用于法定最高刑为无期徒刑、死刑的情形。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "追诉时效四档：不满5年→5年；5年以上不满10年→10年；10年以上→15年；无期或死刑→20年（须报最高检核准可延长）。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "追诉时效"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_032",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲随身携带匕首抢夺乙的挎包，未使用暴力。甲的行为应如何定性？",
+      "options": [
+        {
+          "key": "A",
+          "text": "抢夺罪",
+          "explain": "错。携带凶器抢夺的，法律拟制为抢劫。"
+        },
+        {
+          "key": "B",
+          "text": "抢劫罪",
+          "explain": "对。《刑法》第267条第2款：携带凶器抢夺的，依照抢劫罪定罪处罚。"
+        },
+        {
+          "key": "C",
+          "text": "盗窃罪",
+          "explain": "错。是公然夺取，不是秘密窃取。"
+        },
+        {
+          "key": "D",
+          "text": "不构成犯罪",
+          "explain": "错。已符合抢夺的构成，且因携带凶器升格为抢劫。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "这是法律拟制：不要求实际使用凶器，也不要求被害人感知，只要携带凶器抢夺即按抢劫处理。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "抢劫罪",
+        "抢夺罪"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_033",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于盗窃罪，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "入户盗窃必须达到数额较大才构成犯罪",
+          "explain": "错。入户盗窃不要求数额较大。"
+        },
+        {
+          "key": "B",
+          "text": "多次盗窃、入户盗窃、携带凶器盗窃、扒窃均不要求数额较大",
+          "explain": "对。《刑法》第264条将这几种情形与数额较大并列规定。"
+        },
+        {
+          "key": "C",
+          "text": "盗窃未遂一律不处罚",
+          "explain": "错。情节严重的未遂仍应处罚。"
+        },
+        {
+          "key": "D",
+          "text": "盗窃自己占有下的他人财物不构成盗窃",
+          "explain": "错。合法占有而拒不退还的可能构成侵占；非法占有的仍可构成盗窃。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《刑法》第264条列举五种入罪方式：数额较大、多次盗窃、入户盗窃、携带凶器盗窃、扒窃。后四种不设数额门槛。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "盗窃罪"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_034",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "甲将代为保管的乙的笔记本电脑擅自卖掉，得款后拒不退还，数额较大。甲的行为构成？",
+      "options": [
+        {
+          "key": "A",
+          "text": "盗窃罪",
+          "explain": "错。甲是合法占有，不存在秘密窃取。"
+        },
+        {
+          "key": "B",
+          "text": "侵占罪",
+          "explain": "对。《刑法》第270条：将代为保管的他人财物非法占为己有，数额较大，拒不退还的，构成侵占罪。"
+        },
+        {
+          "key": "C",
+          "text": "职务侵占罪",
+          "explain": "错。甲不具单位人员身份，也未利用职务便利。"
+        },
+        {
+          "key": "D",
+          "text": "诈骗罪",
+          "explain": "错。未实施虚构事实使他人处分财产的行为。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "侵占罪的核心是「合法占有转为非法所有」，且需「拒不退还」。注意侵占罪是告诉才处理的犯罪。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "侵占罪"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜基础复习用｜未经核对"
+    },
+    {
+      "id": "q_xf_sim_035",
+      "subjectId": "criminal-law",
+      "chapterId": null,
+      "type": "single",
+      "stem": "关于单位犯罪，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一律只处罚单位",
+          "explain": "错。以双罚制为原则。"
+        },
+        {
+          "key": "B",
+          "text": "原则上实行双罚制，即处罚单位并处罚直接负责的主管人员和其他直接责任人员",
+          "explain": "对。《刑法》第31条。"
+        },
+        {
+          "key": "C",
+          "text": "一律只处罚直接责任人员",
+          "explain": "错。分则另有规定时才采单罚。"
+        },
+        {
+          "key": "D",
+          "text": "不要求以单位名义、为单位利益实施",
+          "explain": "错。这是认定单位犯罪的重要标准。"
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "单位犯罪以双罚制为原则、单罚制为例外；认定时看是否以单位名义、体现单位意志、违法所得归单位。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_xf_2"
+      ],
+      "tags": [
+        "单位犯罪"
       ],
       "disputed": false,
       "disputedNote": "",

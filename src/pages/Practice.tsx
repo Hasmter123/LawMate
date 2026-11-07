@@ -16,12 +16,21 @@ export default function Practice() {
   const [error, setError] = useState<string | null>(null);
 
   const settings = useLiveQuery(() => getSettings(), []);
-  const available = useLiveQuery(async () => {
+
+  // 一次读出各科存量：科目卡片上直接显示"这科有多少题"，不用先点进去试。
+  const counts = useLiveQuery(async () => {
     const rows = await db.questions.toArray();
-    // 审核机制已取消：不再要求 reviewStatus，只排除退役题
-    return rows.filter((q) => q.status !== 'retired' && (subjectId ? q.subjectId === subjectId : true))
-      .length;
-  }, [subjectId], 0);
+    const bySubject: Record<string, number> = {};
+    let all = 0;
+    for (const q of rows) {
+      if (q.status === 'retired') continue;
+      bySubject[q.subjectId] = (bySubject[q.subjectId] ?? 0) + 1;
+      all += 1;
+    }
+    return { all, bySubject };
+  }, [], { all: 0, bySubject: {} as Record<string, number> });
+
+  const available = subjectId ? (counts.bySubject[subjectId] ?? 0) : counts.all;
 
   async function handleStart() {
     if (!settings) return;
@@ -45,43 +54,85 @@ export default function Practice() {
 
   return (
     <section className="mx-auto max-w-2xl">
-      <header className="mb-6">
+      <header className="mb-5">
         <p className="text-xs tracking-widest text-accent uppercase">练习</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">开始一组题</h1>
         <p className="mt-2 text-sm text-muted">
-          只抽「已审核」的题目。练习模式答完立即看解析，考试模式交卷后统一看结果。
+          练习模式每题提交后立即看对错与解析；考试模式交卷后统一看结果。
         </p>
       </header>
 
-      <div className="space-y-4">
-        <label className="block">
-          <span className="text-sm text-muted">科目</span>
-          <select
-            value={subjectId}
-            onChange={(e) => setSubjectId(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm"
-          >
-            <option value="">全部科目</option>
-            {SUBJECTS.map((s) => (
-              <option key={s.code} value={s.code}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-        </label>
+      <div className="space-y-5">
+        <div>
+          <div className="mb-2 flex items-baseline justify-between">
+            <span className="text-sm text-muted">科目</span>
+            <span className="text-xs text-muted tabular-nums">可用 {available} 题</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <button
+              type="button"
+              onClick={() => setSubjectId('')}
+              className={`rounded-xl border px-3 py-2.5 text-left text-sm transition-colors ${
+                subjectId === '' ? 'border-accent bg-accent-soft' : 'border-line hover:bg-surface-2/60'
+              }`}
+            >
+              <span className="block font-medium">全部</span>
+              <span className="mt-0.5 block text-[11px] text-muted tabular-nums">
+                {counts.all} 题
+              </span>
+            </button>
+            {SUBJECTS.map((s) => {
+              const n = counts.bySubject[s.code] ?? 0;
+              return (
+                <button
+                  key={s.code}
+                  type="button"
+                  onClick={() => setSubjectId(s.code)}
+                  className={`rounded-xl border px-3 py-2.5 text-left text-sm transition-colors ${
+                    subjectId === s.code
+                      ? 'border-accent bg-accent-soft'
+                      : 'border-line hover:bg-surface-2/60'
+                  } ${n === 0 ? 'opacity-55' : ''}`}
+                >
+                  <span className="block font-medium">{s.name}</span>
+                  <span className="mt-0.5 block text-[11px] text-muted tabular-nums">{n} 题</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-        <label className="block">
+        <div>
           <span className="text-sm text-muted">题量</span>
-          <input
-            type="number"
-            min={1}
-            max={100}
-            value={count}
-            onChange={(e) => setCount(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
-            className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm tabular-nums"
-          />
-          <span className="mt-1 block text-xs text-muted">当前条件下可用 {available} 题</span>
-        </label>
+          <div className="mt-1 flex flex-wrap gap-2">
+            {[10, 20, 30, 50].map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => setCount(n)}
+                className={`rounded-lg border px-3.5 py-1.5 text-sm tabular-nums ${
+                  count === n ? 'border-accent bg-accent-soft font-medium' : 'border-line'
+                }`}
+              >
+                {n} 题
+              </button>
+            ))}
+            <input
+              type="number"
+              min={1}
+              max={100}
+              value={count}
+              onChange={(e) => setCount(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
+              className="w-20 rounded-lg border border-line bg-surface px-2 py-1.5 text-sm tabular-nums"
+              aria-label="自定义题量"
+            />
+          </div>
+          {available > 0 && available < count ? (
+            <p className="mt-1.5 text-xs text-muted">
+              当前条件下只有 {available} 题，会全部给出，不足部分如实提示。
+            </p>
+          ) : null}
+        </div>
 
         <fieldset>
           <legend className="text-sm text-muted">模式</legend>
@@ -94,7 +145,7 @@ export default function Practice() {
             ).map(([value, label, desc]) => (
               <label
                 key={value}
-                className={`cursor-pointer rounded-lg border px-3 py-2.5 text-sm ${
+                className={`cursor-pointer rounded-xl border px-3 py-2.5 text-sm ${
                   mode === value ? 'border-accent bg-accent-soft' : 'border-line'
                 }`}
               >
@@ -120,18 +171,16 @@ export default function Practice() {
         {error ? <p className="text-sm text-bad">{error}</p> : null}
 
         {available === 0 ? (
-          <p className="text-sm text-bad">
-            没有可练的题。请先到「题库」导入 JSON，并把题目标记为已核对。
-          </p>
+          <p className="text-sm text-bad">没有可练的题。请先到「题库」导入 JSON 文件。</p>
         ) : null}
 
         <button
           type="button"
           disabled={busy || available === 0}
           onClick={() => void handleStart()}
-          className="w-full rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white disabled:opacity-40"
+          className="w-full rounded-xl bg-accent px-4 py-3 text-sm font-medium text-white disabled:opacity-40"
         >
-          {busy ? '创建会话…' : '开始'}
+          {busy ? '创建会话…' : `开始 · ${Math.min(count, available) || 0} 题`}
         </button>
       </div>
     </section>
