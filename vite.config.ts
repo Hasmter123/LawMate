@@ -87,8 +87,9 @@ export default defineConfig({
     tailwindcss(),
     seedAssets(),
     VitePWA({
-      // 自动更新：新版本就绪后下次打开即生效，不弹窗打断做题
-      registerType: 'autoUpdate',
+      // 更新策略：新版本进入 waiting 状态，由 <UpdatePrompt> 提示用户点一下刷新。
+      // 不用 autoUpdate——它会让新 SW 立刻接管，但页面里跑的还是旧 JS，用户看到的仍是旧界面。
+      registerType: 'prompt',
       includeAssets: ['icons/icon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
         name: 'LawMate 法学学习',

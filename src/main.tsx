@@ -1,20 +1,15 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { registerSW } from 'virtual:pwa-register';
 
 import App from '@/App';
+import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { openDb } from '@/db/db';
 import { ensureDefaultSettings } from '@/db/repos/settings';
 
 import '@/styles/index.css';
 
-// PWA：注册 Service Worker（构建产物才有实际内容；开发模式下由插件提供空实现）
-registerSW({
-  immediate: true,
-  onOfflineReady() {
-    console.info('[pwa] 离线缓存已就绪');
-  },
-});
+// PWA 的注册放在 <UpdatePrompt> 里（useRegisterSW），那边能拿到"有新版本"的状态。
+// 注意：这个文件里不要再单独调用 registerSW，否则会注册两次。
 
 /**
  * 启动流程：先开库、写入默认设置，再渲染。
@@ -44,6 +39,7 @@ async function bootstrap(): Promise<void> {
   createRoot(container).render(
     <StrictMode>
       <App />
+      <UpdatePrompt />
     </StrictMode>,
   );
 }
