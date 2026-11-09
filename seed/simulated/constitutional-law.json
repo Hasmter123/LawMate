@@ -47,6 +47,19 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
+      "id": "src_ai_bulk_constitutional_law",
+      "kind": "ai_generated",
+      "title": "constitutional-law · 按章节批量补题（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "批量补题",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
@@ -1188,6 +1201,3578 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_025",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "我国现行宪法是哪一年通过的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1954年",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "1975年",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "1978年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "1982年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "现行宪法为1982年宪法，后经五次修正。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_026",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "宪法的修改由全国人民代表大会以全体代表的多少多数通过？",
+      "options": [
+        {
+          "key": "A",
+          "text": "过半数",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "三分之二以上",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "四分之三以上",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "全体一致",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第64条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_027",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "我国宪法属于下列哪一类型？",
+      "options": [
+        {
+          "key": "A",
+          "text": "不成文宪法、柔性宪法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "成文宪法、刚性宪法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "不成文宪法、刚性宪法",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "成文宪法、柔性宪法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "我国宪法以统一法典形式存在且修改程序严于普通法律，属成文、刚性宪法。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_028",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "宪法规范区别于普通法律规范的特点不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "根本性",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "最高权威性",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "原则性",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "具体操作性",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "宪法规范具有根本性、最高权威性、原则性、纲领性和相对稳定性，通常不直接规定具体操作细则。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_029",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "「中华人民共和国的一切权力属于人民」体现的是哪一宪法原则？",
+      "options": [
+        {
+          "key": "A",
+          "text": "人民主权原则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "基本人权原则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法治原则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "分权制衡原则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第2条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_030",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "「国家尊重和保障人权」是何时写入宪法的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1982年",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "1988年",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "1999年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "2004年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "2004年宪法修正案增加该规定。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_031",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "「实行依法治国，建设社会主义法治国家」是何时写入宪法的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1993年",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "1999年",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "2004年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "2018年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "1999年宪法修正案。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_032",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "我国宪法的解释机关是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人民代表大会",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "全国人民代表大会常务委员会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "最高人民法院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国务院",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第67条：全国人大常委会解释宪法。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_033",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "我国宪法监督的机关是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "最高人民法院",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "全国人大及其常委会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "中央军委",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第62条、第67条规定全国人大及其常委会监督宪法的实施。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_034",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "新中国第一部宪法是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《共同纲领》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "1954年宪法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "1975年宪法",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "1982年宪法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "1954年宪法是新中国第一部宪法。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_035",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "关于宪法序言的法律效力，通说认为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "没有法律效力",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "具有法律效力",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "仅有宣示意义",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "需立法转化后有效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "通说认为宪法序言与正文同属宪法规范，具有法律效力。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_036",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "宪法与普通法律的关系是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "并列关系",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "宪法是母法，普通法律不得与宪法相抵触",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "普通法律优先",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "二者互不影响",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第5条：一切法律、行政法规和地方性法规都不得同宪法相抵触。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_037",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "我国宪法规定，中华人民共和国是下列哪一性质的国家？",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本主义国家",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "人民民主专政的社会主义国家",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "联邦制国家",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "君主立宪国家",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第1条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_038",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-01",
+      "type": "single",
+      "stem": "宪法修正案由下列哪一机关通过？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人大常委会",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "全国人民代表大会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国家主席",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第62条：全国人大行使修改宪法的职权。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_039",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "我国的政权组织形式（政体）是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "总统制",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "人民代表大会制度",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "议会制",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "联邦制",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "人民代表大会制度是我国的根本政治制度。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_040",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "我国的根本政治制度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "民族区域自治制度",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "人民代表大会制度",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "基层群众自治制度",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "多党合作和政治协商制度",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "同上。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_041",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "公民享有选举权的基本条件不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "年满十八周岁",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "具有中国国籍",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "依法享有政治权利",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "具有大专以上学历",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《宪法》第34条：年满十八周岁的公民，不分民族、种族、性别、职业、家庭出身、宗教信仰、教育程度、财产状况、居住期限，都有选举权和被选举权；依法被剥夺政治权利的人除外。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_042",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "依法被剥夺政治权利的人？",
+      "options": [
+        {
+          "key": "A",
+          "text": "仍有选举权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "没有选举权和被选举权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "可以委托他人投票",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "可以参加选举但不得被选举",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第34条但书。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_043",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "我国选举制度实行的原则不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "普遍性原则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "平等性原则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "直接选举与间接选举相结合",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "记名投票原则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "我国实行无记名投票原则。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_044",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "下列哪一级人民代表大会代表由选民直接选举产生？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人民代表大会",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "省人民代表大会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "县、乡两级人民代表大会",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "设区的市人民代表大会",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《选举法》规定县、自治县、不设区的市、市辖区、乡、民族乡、镇的人大代表由选民直接选举。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_045",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "全国人民代表大会代表由下一级人民代表大会选举产生，这属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接选举",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "间接选举",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "等额选举",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "委任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "全国人大、省人大、设区的市人大代表实行间接选举。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_046",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "原选区选民或者原选举单位对由其选出的代表，有权？",
+      "options": [
+        {
+          "key": "A",
+          "text": "随意撤换",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "依法罢免",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "要求辞职",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "直接改选他人",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第77条、第102条规定原选举单位和选民有权依法罢免自己选出的代表。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_047",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "我国的民族自治地方包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自治区、自治州、自治县",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "自治区、自治州、自治县、民族乡",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "省、市、县",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "自治区、特别行政区",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "民族乡不是民族自治地方。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_048",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "民族自治地方的自治机关是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自治地方的人民代表大会和人民政府",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "自治地方的人民法院",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "自治地方的人民检察院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "自治地方的党委",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第112条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_049",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "特别行政区的设立由哪一机关决定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国务院",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "全国人民代表大会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "全国人大常委会",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国家主席",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第31条、第62条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_050",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "我国社会主义经济制度的基础是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "生产资料的社会主义公有制",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "个体经济",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "外资经济",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "混合所有制",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第6条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_051",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "我国现阶段的分配制度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "按需分配",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "按劳分配为主体、多种分配方式并存",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "按资分配",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "平均分配",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第6条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_052",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "根据宪法规定，城市的土地属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国家所有",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "集体所有",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "个人所有",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国家与个人共有",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第10条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_053",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "农村和城市郊区的土地，除由法律规定属于国家所有的以外，属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国家所有",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "集体所有",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "村民个人所有",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "乡镇政府所有",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第10条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_054",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "下列哪一项自然资源专属于国家所有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "森林",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "山岭",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "矿藏",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "草原",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《宪法》第9条规定自然资源原则上属于国家所有，其中矿藏、水流专属于国家所有。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_055",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "我国基层群众性自治组织是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "街道办事处",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "居民委员会和村民委员会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "乡镇人民政府",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "社区服务中心",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第111条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_056",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-02",
+      "type": "single",
+      "stem": "国家机构的组织活动原则是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "三权分立",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "民主集中制",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "联邦制",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "议会至上",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第3条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_057",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "「中华人民共和国公民在法律面前一律平等」规定在宪法的哪一部分？",
+      "options": [
+        {
+          "key": "A",
+          "text": "序言",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "总纲",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "公民的基本权利和义务",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国家机构",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《宪法》第33条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_058",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "下列哪一项不属于公民的政治权利和自由？",
+      "options": [
+        {
+          "key": "A",
+          "text": "选举权和被选举权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "言论、出版自由",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "集会、结社、游行、示威自由",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "宗教信仰自由",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "宗教信仰自由属于精神自由，与政治权利并列。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_059",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "关于宗教信仰自由，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国家强制公民信仰宗教",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "不得强制公民信仰宗教或者不信仰宗教",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "禁止一切宗教活动",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "宗教团体须经国务院批准",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第36条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_060",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "公民的人身自由不受侵犯，逮捕必须经过？",
+      "options": [
+        {
+          "key": "A",
+          "text": "公安机关决定",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "人民检察院批准或者决定，或者人民法院决定，并由公安机关执行",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "居委会同意",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "单位批准",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第37条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_061",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "禁止用何种方法对公民进行侮辱、诽谤和诬告陷害？",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何方法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "仅限暴力方法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "仅限书面方法",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "仅限网络方法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第38条：禁止用任何方法对公民进行侮辱、诽谤和诬告陷害。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_062",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "禁止非法搜查或者非法侵入公民的住宅，这一权利属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "人身自由",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "住宅权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "财产权",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "通信自由",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第39条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_063",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "除因国家安全或者追查刑事犯罪的需要，由公安机关或者检察机关依照法定程序对通信进行检查外，任何组织或者个人不得侵犯公民的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "通信自由和通信秘密",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "言论自由",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "出版自由",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "集会自由",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第40条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_064",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "公民对于任何国家机关和国家工作人员，有提出批评和建议的权利，这属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "监督权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "选举权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "平等权",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "社会经济权利",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第41条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_065",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "公民对国家机关和国家工作人员的违法失职行为有申诉、控告或者检举的权利，但不得？",
+      "options": [
+        {
+          "key": "A",
+          "text": "署名",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "捏造或者歪曲事实进行诬告陷害",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "通过书面形式",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "向上级机关提出",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第41条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_066",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "由于国家机关和国家工作人员侵犯公民权利而受到损失的人，有依照法律规定取得什么的权利？",
+      "options": [
+        {
+          "key": "A",
+          "text": "补偿",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "赔偿",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "抚恤",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "救助",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第41条第3款。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_067",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "既是公民权利又是公民义务的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "选举权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "劳动和受教育",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "言论自由",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "宗教信仰自由",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第42条、第46条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_068",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "劳动者享有休息的权利，国家发展劳动者休息和休养的设施，规定职工的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "工资标准",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "工作时间和休假制度",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "福利标准",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "考核办法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第43条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_069",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "职工和国家机关工作人员在年老、疾病或者丧失劳动能力的情况下，有从国家和社会获得何种帮助的权利？",
+      "options": [
+        {
+          "key": "A",
+          "text": "物质帮助",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "就业安置",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "住房分配",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "子女入学",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第45条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_070",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "公民有进行科学研究、文学艺术创作和其他文化活动的自由，这属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "政治自由",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "文化教育权利",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "社会经济权利",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "人身权利",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第47条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_071",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "妇女在政治的、经济的、文化的、社会的和家庭的生活等各方面享有同男子平等的权利，这体现？",
+      "options": [
+        {
+          "key": "A",
+          "text": "平等权与特殊保护",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "选举权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "劳动权",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "受教育权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第48条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_072",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "婚姻、家庭、母亲和儿童受国家的保护，这一规定位于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "总纲",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "公民的基本权利和义务",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国家机构",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "序言",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第49条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_073",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "保护华侨的正当权利和利益、保护归侨和侨眷的合法权利和利益，体现了？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对特定主体的宪法保护",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "外交政策",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "经济制度",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "选举制度",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第50条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_074",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "下列哪一项属于公民的基本义务？",
+      "options": [
+        {
+          "key": "A",
+          "text": "依法纳税",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "参加选举",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "接受高等教育",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "自由迁徙",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第56条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_075",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "公民有维护国家统一和全国各民族团结的义务，这属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "基本权利",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "基本义务",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "政治自由",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "社会经济权利",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第52条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_076",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-03",
+      "type": "single",
+      "stem": "依照法律服兵役是公民的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "权利",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "义务",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "权利兼义务",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "自愿行为",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第55条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_077",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "全国人民代表大会的性质是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "最高国家行政机关",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "最高国家权力机关",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "最高国家审判机关",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "最高国家监察机关",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第57条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_078",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "全国人民代表大会每届任期是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3年",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "4年",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "5年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "6年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《宪法》第60条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_079",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "全国人民代表大会会议每年举行几次？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1次",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "2次",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "3次",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "根据需要",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第61条：每年举行一次，由全国人大常委会召集。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_080",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "下列哪一项不属于全国人民代表大会的职权？",
+      "options": [
+        {
+          "key": "A",
+          "text": "修改宪法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "监督宪法的实施",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "制定和修改基本法律",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "解释宪法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "解释宪法是全国人大常委会的职权。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_081",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "全国人民代表大会常务委员会的性质是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人大的常设机关",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "独立的国家机关",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院的组成部分",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "最高审判机关",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第57条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_082",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "全国人大常委会的组成人员不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "委员长",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "副委员长",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "秘书长",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国家主席",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "国家主席是独立的国家机关。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_083",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "下列哪一项属于全国人大常委会的职权？",
+      "options": [
+        {
+          "key": "A",
+          "text": "决定特赦",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "修改宪法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "选举国家主席",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "决定国务院总理人选",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第67条第17项。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_084",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "中华人民共和国主席、副主席由谁选举？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人民代表大会",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "全国人大常委会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "全国政协",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第62条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_085",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "国务院组成人员不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "总理",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "副总理",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务委员",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "最高人民法院院长",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《宪法》第86条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_086",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "我国的国家监察机关是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "人民检察院",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "监察委员会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "公安机关",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "审计署",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "2018年宪法修正案确立监察委员会为国家机构。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_087",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "人民法院是国家的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "审判机关",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律监督机关",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政机关",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "监察机关",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第128条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_088",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "人民检察院是国家的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "审判机关",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律监督机关",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政机关",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "监察机关",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第134条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_089",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "中央军事委员会的性质是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国家行政机关",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "领导全国武装力量的国家机构",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "审判机关",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "咨询机构",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第93条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_090",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "地方各级人民代表大会是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "地方国家权力机关",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "地方行政机关",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "地方审判机关",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "派出机构",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《宪法》第96条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_091",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "地方各级人民政府是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "地方国家权力机关",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "地方国家行政机关",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "地方审判机关",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "自治组织",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第105条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_092",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "地方各级人民政府实行的领导体制是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "合议制",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "首长负责制",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "委员会制",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "双重从属制",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第105条：实行省长、市长、县长、区长、乡长、镇长负责制。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_093",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "我国宪法监督的基本体制是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "司法审查制",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "立法机关监督制",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "专门机关监督制",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "分权监督制",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "由全国人大及其常委会监督宪法实施，属立法机关监督体制。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_094",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "承担合宪性审查具体工作的专门委员会是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人大宪法和法律委员会",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "全国人大财政经济委员会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "全国人大外事委员会",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "全国人大环境与资源保护委员会",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "2018年更名后明确承担合宪性审查职责。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_095",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "行政法规应当报下列哪一机关备案？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人民代表大会常务委员会",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "最高人民法院",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院办公厅",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "全国政协",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《立法法》规定的备案制度。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_096",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "我国宪法解释权属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人民代表大会",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "全国人民代表大会常务委员会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "最高人民法院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国务院",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第67条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_097",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "国家工作人员就职时应当依照法律规定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "签署承诺书",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "公开进行宪法宣誓",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "接受宪法考试",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "提交述职报告",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第27条第3款。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_098",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "宪法修改的提议主体是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何公民",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "全国人大常委会或者五分之一以上的全国人大代表",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "三分之一以上的全国人大代表",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第64条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_099",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-05",
+      "type": "single",
+      "stem": "宪法修正案须由全国人民代表大会以全体代表的多少通过？",
+      "options": [
+        {
+          "key": "A",
+          "text": "二分之一以上",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "三分之二以上",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "四分之三以上",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "全体一致",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第64条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_co_bulk_100",
+      "subjectId": "constitutional-law",
+      "chapterId": "con-04",
+      "type": "single",
+      "stem": "我国最高国家权力机关的常设机关是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国务院",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "全国人大常委会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "最高人民法院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国家监察委员会",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《宪法》第57条：全国人民代表大会的常设机关是全国人民代表大会常务委员会。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_constitutional_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
     }
   ]
 }

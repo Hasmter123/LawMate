@@ -34,6 +34,19 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
+      "id": "src_ai_bulk_administrative_law",
+      "kind": "ai_generated",
+      "title": "administrative-law · 按章节批量补题（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "批量补题",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
@@ -1229,6 +1242,3531 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_026",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "合法行政原则的核心要求是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律优先与法律保留",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "效率优先",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "自由裁量",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "便民服务",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "行政机关实施行政管理，应当依照法律、法规、规章的规定进行；没有依据不得作出减损权利或增加义务的决定。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_027",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "合理行政原则中，要求行政机关采取的措施与目的相适应、损害最小，这一要求属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "比例原则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "信赖保护原则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "正当程序原则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "权责统一原则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "比例原则包含适当性、必要性、均衡性三方面。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_028",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "正当程序原则通常不包括下列哪一项要求？",
+      "options": [
+        {
+          "key": "A",
+          "text": "回避",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "听取意见",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "说明理由",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "追求效率最大化",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "正当程序强调公开、公平、公正的程序保障，与效率最大化不是同一层面的要求。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_029",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "行政机关实施行政管理，应当遵守法定时限、积极履行职责、提供优质服务，这体现的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "高效便民原则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "合法行政原则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "合理行政原则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "权责统一原则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《全面推进依法行政实施纲要》提出的六项基本要求之一。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_030",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "行政机关违法行使职权应当承担法律责任，这体现的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "权责统一原则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "诚实守信原则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "程序正当原则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "高效便民原则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "有权必有责、用权受监督、违法受追究、侵权须赔偿。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_031",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "行政机关非因法定事由并经法定程序，不得撤销、变更已经生效的行政决定，这体现的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "诚实守信（信赖保护）原则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "合法行政原则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "比例原则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "权责统一原则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "因国家利益、公共利益需要撤回或变更的，应当补偿相对人损失。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_032",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "在我国行政法渊源中，效力最高的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "宪法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政法规",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "地方性法规",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "宪法具有最高法律效力，是行政法的根本渊源。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_033",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "依法行政的基本要求不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "合法行政",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "合理行政",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "程序正当",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "利润最大化",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "国务院《全面推进依法行政实施纲要》提出六项要求：合法行政、合理行政、程序正当、高效便民、诚实守信、权责统一。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_034",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "下列行政处罚中属于人身自由罚的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "警告",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "罚款",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政拘留",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "吊销许可证",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "行政拘留是限制人身自由的处罚，只能由法律设定。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_035",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "地方性法规可以设定行政处罚，但不得设定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "警告",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "罚款",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "限制人身自由、吊销营业执照",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "没收违法所得",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政处罚法》第12条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_036",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "部门规章可以设定的行政处罚是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何种类",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "警告、通报批评或者一定数额罚款",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政拘留",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "吊销许可证",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政处罚法》第13条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_037",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "对当事人的同一个违法行为，不得给予两次以上的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何行政处罚",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "罚款",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "警告",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "没收",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政处罚法》第29条规定的一事不再罚原则，特指罚款。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_038",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "当事人主动消除或者减轻违法行为危害后果的，应当？",
+      "options": [
+        {
+          "key": "A",
+          "text": "从轻或者减轻行政处罚",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "不予处罚",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "免除处罚",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "加重处罚",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《行政处罚法》第32条规定的从轻、减轻情形之一。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_039",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "不满十四周岁的未成年人有违法行为的，应当？",
+      "options": [
+        {
+          "key": "A",
+          "text": "从轻处罚",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "减轻处罚",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "不予行政处罚，责令监护人加以管教",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "照常处罚",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政处罚法》第30条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_040",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "违法行为轻微并及时改正，没有造成危害后果的，应当？",
+      "options": [
+        {
+          "key": "A",
+          "text": "从轻处罚",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "减轻处罚",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "不予行政处罚",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "加重处罚",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政处罚法》第33条第1款。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_041",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "初次违法且危害后果轻微并及时改正的，可以？",
+      "options": [
+        {
+          "key": "A",
+          "text": "不予行政处罚",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "从重处罚",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "加重处罚",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "移送司法机关",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《行政处罚法》第33条第1款。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_042",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "行政机关拟作出较大数额罚款、吊销许可证、责令停产停业等决定前，应当告知当事人有要求何种程序的权利？",
+      "options": [
+        {
+          "key": "A",
+          "text": "复议",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "听证",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "诉讼",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "仲裁",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政处罚法》第63条规定的听证范围。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_043",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "行政许可的设定权不包括下列哪一主体？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政法规",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院决定",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "县级人民政府",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "县级政府无权设定行政许可。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_044",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "行政机关作出行政许可决定的一般期限是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10日",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "20日，可延长10日",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "30日",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "60日",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政许可法》第42条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_045",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "下列哪一项属于行政强制措施？",
+      "options": [
+        {
+          "key": "A",
+          "text": "加处罚款",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "查封场所、设施或者财物",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "划拨存款",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "代履行",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政强制法》第9条列举的行政强制措施包括限制人身自由、查封、扣押、冻结。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_046",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "下列哪一项属于行政强制执行方式？",
+      "options": [
+        {
+          "key": "A",
+          "text": "查封",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "扣押",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "冻结存款",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "加处罚款或者滞纳金",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《行政强制法》第12条列举的行政强制执行方式。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_047",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "行政行为的效力内容不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "公定力",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "确定力",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "拘束力",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "任意变更力",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "行政行为具有公定力、确定力、拘束力、执行力，非依法定程序不得随意变更。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_048",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "下列哪一行为可以申请行政复议？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政机关对工作人员的处分",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政机关作出的罚款决定",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政机关制定的行政法规",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国防、外交等国家行为",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政复议法》规定的复议范围包括对行政处罚不服。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_049",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "下列哪一事项不属于行政复议范围？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对吊销许可证不服",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "对行政拘留不服",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政机关内部的人事处理决定",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "对查封财产不服",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "内部行政行为不属于复议范围。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_050",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "法律规定必须先申请行政复议、对复议决定不服才能起诉的，称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "复议前置",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "复议终局",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "选择复议",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "复议选择",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "如自然资源权属确认、纳税争议等案件。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_051",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "对县级以上地方各级人民政府工作部门的行政行为不服，应当向谁申请行政复议？",
+      "options": [
+        {
+          "key": "A",
+          "text": "该部门的上一级主管部门",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "该部门的本级人民政府",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "人民法院",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政复议法》规定由本级人民政府管辖。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_052",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "对地方各级人民政府的行政行为不服，应当向谁申请行政复议？",
+      "options": [
+        {
+          "key": "A",
+          "text": "本级人民政府",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "上一级人民政府",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "人民法院",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政复议法》规定由上一级人民政府管辖。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_053",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "公民申请行政复议的期限一般为自知道该行政行为之日起？",
+      "options": [
+        {
+          "key": "A",
+          "text": "15日",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "30日",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "60日",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "6个月",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政复议法》规定为60日。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_054",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "行政复议机关收到复议申请后，应当在几日内进行审查并决定是否受理？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3日",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "5日",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "7日",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "10日",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政复议法》规定的受理审查期限。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_055",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "行政复议机关应当自受理申请之日起多长时间内作出复议决定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "30日",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "60日，情况复杂可延长不超过30日",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "90日",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "6个月",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政复议法》规定的审理期限。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_056",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "行政复议机关认为被申请行政行为认定事实清楚、证据确凿、适用依据正确、程序合法、内容适当的，应当作出？",
+      "options": [
+        {
+          "key": "A",
+          "text": "撤销决定",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "变更决定",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "维持决定",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "确认违法决定",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "复议决定类型之一。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_057",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "行政复议机关认为被申请行政行为主要事实不清、证据不足的，应当作出？",
+      "options": [
+        {
+          "key": "A",
+          "text": "维持决定",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "撤销、变更或者确认违法决定",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "驳回决定",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "履行决定",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政复议法》规定的决定类型。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_058",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "关于行政复议费用，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "按标的额收费",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政复议机关不得向申请人收取任何费用",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "由被申请人承担",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "按件收取工本费",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政复议法》明确规定行政复议不收费。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_059",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "行政复议中，对行政赔偿事项可以？",
+      "options": [
+        {
+          "key": "A",
+          "text": "调解",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "仲裁",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "判决",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "不予处理",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "行政复议中可以就赔偿事项进行调解。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_060",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "有权申请行政复议的主体是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何公民",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "认为行政行为侵犯其合法权益的公民、法人或者其他组织",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "只有律师",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "只有人大代表",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "申请人须与行政行为有利害关系。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_061",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-03",
+      "type": "single",
+      "stem": "行政复议机关审理行政复议案件，应当以什么为依据？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律、法规、规章",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "领导指示",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "政策文件",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "学术观点",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "以事实为依据、以法律为准绳。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_062",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "下列哪一行为属于行政诉讼受案范围？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政机关制定普遍约束力的决定",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政机关对工作人员的任免",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政拘留",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国防、外交等国家行为",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "行政处罚属于典型受案范围。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_063",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "对行政机关制定的规范性文件不服，当事人可以？",
+      "options": [
+        {
+          "key": "A",
+          "text": "单独提起诉讼",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "在起诉具体行政行为时一并请求审查该规范性文件",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "申请仲裁",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "申请复议终局",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第53条规定的附带审查。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_064",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "对国务院部门或者县级以上地方人民政府所作的行政行为提起诉讼的第一审案件，由哪一级法院管辖？",
+      "options": [
+        {
+          "key": "A",
+          "text": "基层人民法院",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "中级人民法院",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "高级人民法院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "最高人民法院",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第15条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_065",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "行政案件原则上由哪一法院管辖？",
+      "options": [
+        {
+          "key": "A",
+          "text": "原告所在地法院",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "最初作出行政行为的行政机关所在地法院",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "被告上级机关所在地法院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "最高人民法院",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第18条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_066",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "经复议维持原行政行为的案件，被告是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "原行政机关",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "复议机关",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "原行政机关和复议机关为共同被告",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "由原告选择",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政诉讼法》第26条第2款。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_067",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "经复议改变原行政行为的案件，被告是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "原行政机关",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "复议机关",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "二者共同被告",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "上一级机关",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "同上。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_068",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "可以提起行政诉讼的原告是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何公民",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "与行政行为有利害关系的公民、法人或者其他组织",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "只有律师",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "只有人大代表",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第25条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_069",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "公民直接向人民法院提起行政诉讼的期限一般为自知道或者应当知道作出行政行为之日起？",
+      "options": [
+        {
+          "key": "A",
+          "text": "15日",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "3个月",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "6个月",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "2年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政诉讼法》第46条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_070",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "经复议的案件，申请人不服复议决定起诉的期限是收到复议决定书之日起？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10日",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "15日",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "30日",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "6个月",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第45条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_071",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "因不动产提起诉讼的案件，自行政行为作出之日起超过多少年起诉的，人民法院不予受理？",
+      "options": [
+        {
+          "key": "A",
+          "text": "5年",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "10年",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "20年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "30年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政诉讼法》第46条第2款。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_072",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "行政诉讼中，被告行政机关能否提起反诉？",
+      "options": [
+        {
+          "key": "A",
+          "text": "可以",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "不可以",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "经法院同意可以",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "可以要求赔偿",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "行政诉讼不设反诉制度。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_073",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "行政诉讼原则上不适用调解，但下列哪类案件可以调解？",
+      "options": [
+        {
+          "key": "A",
+          "text": "所有行政案件",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政赔偿、补偿以及行政机关行使自由裁量权的案件",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政处罚案件",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政许可案件",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第60条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_074",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "与提起诉讼的行政行为有利害关系但没有提起诉讼的公民、法人或者其他组织，可以？",
+      "options": [
+        {
+          "key": "A",
+          "text": "另行起诉",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "作为第三人申请参加诉讼",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "申请复议",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "要求赔偿",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第29条规定的第三人制度。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_075",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "single",
+      "stem": "诉讼期间，被诉行政行为的执行？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一律停止",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "原则上不停止执行，法律规定的例外情形除外",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "自动失效",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "由原告决定",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第56条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_076",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "行政诉讼中，被诉行政行为合法性的举证责任由谁承担？",
+      "options": [
+        {
+          "key": "A",
+          "text": "原告",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "被告",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "第三人",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "法院",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第34条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_077",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "被告应当在收到起诉状副本之日起多长时间内向法院提交证据？",
+      "options": [
+        {
+          "key": "A",
+          "text": "5日",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "10日",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "15日",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "30日",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政诉讼法》第67条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_078",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "行政诉讼中，原告应当对下列哪一事项承担举证责任？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政行为合法性",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "起诉符合法定条件",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政行为适当性",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政行为程序合法性",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "起诉条件等事项由原告举证。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_079",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "人民法院审理行政案件，原则上应当？",
+      "options": [
+        {
+          "key": "A",
+          "text": "书面审理",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "开庭审理",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "不公开审理",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "由审判员一人独任审理",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第54条：人民法院公开审理行政案件，但涉及国家秘密、个人隐私和法律另有规定的除外。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_080",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "适用简易程序的行政案件，由谁审理？",
+      "options": [
+        {
+          "key": "A",
+          "text": "合议庭",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "审判员一人独任审理",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "人民陪审员",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "院长",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第83条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_081",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "行政行为主要证据不足的，人民法院应当判决？",
+      "options": [
+        {
+          "key": "A",
+          "text": "驳回诉讼请求",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "撤销或者部分撤销，并可以判决被告重新作出行政行为",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "变更",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "确认无效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第70条列举的撤销情形之一。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_082",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "行政行为适用法律、法规错误的，人民法院应当判决？",
+      "options": [
+        {
+          "key": "A",
+          "text": "维持",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "撤销",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "驳回",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "确认有效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "同上。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_083",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "行政行为违反法定程序的，人民法院应当判决？",
+      "options": [
+        {
+          "key": "A",
+          "text": "维持",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "撤销",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "驳回",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "确认有效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "同上。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_084",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "行政机关超越职权的，人民法院应当判决？",
+      "options": [
+        {
+          "key": "A",
+          "text": "维持",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "撤销",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "驳回",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "变更",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "同上。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_085",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "行政行为明显不当的，人民法院应当判决？",
+      "options": [
+        {
+          "key": "A",
+          "text": "维持",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "撤销",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "驳回",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "确认无效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "同上。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_086",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "被告不履行法定职责的，人民法院应当判决？",
+      "options": [
+        {
+          "key": "A",
+          "text": "撤销",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "确认违法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "在一定期限内履行",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "变更",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《行政诉讼法》第72条规定的履行判决。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_087",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "行政行为依法应当撤销，但撤销会给国家利益、社会公共利益造成重大损害的，人民法院应当判决？",
+      "options": [
+        {
+          "key": "A",
+          "text": "撤销",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "确认违法，但不撤销行政行为",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "驳回",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "变更",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第74条规定的确认违法判决。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_088",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "行政行为有实施主体不具有行政主体资格或者没有依据等重大且明显违法情形的，人民法院应当判决？",
+      "options": [
+        {
+          "key": "A",
+          "text": "撤销",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "确认无效",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "驳回",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "变更",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第75条规定的确认无效判决。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_089",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "公民、法人或者其他组织对行政行为在法定期限内不提起诉讼又不履行的，行政机关可以？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自行强制执行或申请人民法院强制执行",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "直接拘留",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "扣押人质",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "停止办公",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《行政诉讼法》第97条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_090",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-05",
+      "type": "single",
+      "stem": "人民法院审理行政案件，发现行政机关工作人员有违法违纪行为的，可以？",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接处分",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "向监察机关或者该行政机关提出司法建议",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "予以拘留",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "罚款",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《行政诉讼法》第96条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_091",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "我国国家赔偿包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "仅行政赔偿",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政赔偿与刑事赔偿",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政赔偿与民事赔偿",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "仅刑事赔偿",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》规定的赔偿范围。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_092",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "下列哪一情形属于行政赔偿范围？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政机关工作人员的个人行为",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政机关违法拘留公民",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "公民自己的行为",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "不可抗力造成的损害",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第3条列举的侵犯人身权情形。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_093",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "下列哪一情形国家不承担赔偿责任？",
+      "options": [
+        {
+          "key": "A",
+          "text": "违法吊销许可证",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "违法查封财产",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政机关工作人员与行使职权无关的个人行为",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "违法征收财物",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《国家赔偿法》第5条规定的不予赔偿情形。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_094",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "赔偿请求人要求赔偿，应当先向谁提出？",
+      "options": [
+        {
+          "key": "A",
+          "text": "人民法院",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "赔偿义务机关",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "人民检察院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "财政部门",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第9条：赔偿请求人要求赔偿，应当先向赔偿义务机关提出，也可以在申请行政复议或提起行政诉讼时一并提出。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_095",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "国家赔偿的主要方式是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "支付赔偿金",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "恢复原状",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "赔礼道歉",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "安排工作",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《国家赔偿法》第32条：国家赔偿以支付赔偿金为主要方式，能够返还财产或者恢复原状的，予以返还财产或者恢复原状。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_096",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "侵犯公民人身自由的，每日赔偿金按照什么计算？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当地最低工资",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "国家上年度职工日平均工资",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "当地平均收入",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "双方协商",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第33条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_097",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "致人精神损害的，赔偿义务机关应当？",
+      "options": [
+        {
+          "key": "A",
+          "text": "仅支付赔偿金",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "在侵权行为影响的范围内，为受害人消除影响、恢复名誉、赔礼道歉，造成严重后果的支付精神损害抚慰金",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "不予处理",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "移送法院",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第35条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_098",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "赔偿义务机关赔偿后，可以向谁追偿？",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何工作人员",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "有故意或者重大过失的工作人员",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "上级机关",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "财政部门",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第16条、第31条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_099",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "国家赔偿费用应当？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由赔偿义务机关自筹",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "列入各级财政预算",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "由受害人分担",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "由社会保险支付",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第37条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_ad_bulk_100",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-06",
+      "type": "single",
+      "stem": "关于国家赔偿的归责原则，我国主要采用？",
+      "options": [
+        {
+          "key": "A",
+          "text": "无过错责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "违法归责原则为主，兼采结果归责",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "过错推定",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "公平责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《国家赔偿法》第2条以「违法行使职权」为基本归责标准。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_administrative_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "generatedAt": "2026-11-07",
   "files": [
     {
@@ -22,7 +22,7 @@
       "file": "simulated/all-subjects.json",
       "title": "七科 · AI 基础模拟题（批次 1+2+3）",
       "subject": "",
-      "count": 216,
+      "count": 440,
       "kind": "模拟题",
       "note": "AI 生成，按章节覆盖，导入即可练"
     },
@@ -30,7 +30,7 @@
       "file": "simulated/administrative-law.json",
       "title": "行政法 · AI 基础模拟题（含章节覆盖）",
       "subject": "administrative-law",
-      "count": 25,
+      "count": 100,
       "kind": "模拟题",
       "note": "AI 生成，按章节覆盖，导入即可练"
     },
@@ -54,7 +54,7 @@
       "file": "simulated/constitutional-law.json",
       "title": "宪法 · AI 基础模拟题（含章节覆盖）",
       "subject": "constitutional-law",
-      "count": 24,
+      "count": 100,
       "kind": "模拟题",
       "note": "AI 生成，按章节覆盖，导入即可练"
     },
@@ -70,7 +70,7 @@
       "file": "simulated/criminal-procedure.json",
       "title": "刑事诉讼法 · AI 基础模拟题（含章节覆盖）",
       "subject": "criminal-procedure",
-      "count": 27,
+      "count": 100,
       "kind": "模拟题",
       "note": "AI 生成，按章节覆盖，导入即可练"
     },
