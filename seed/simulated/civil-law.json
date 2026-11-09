@@ -47,6 +47,19 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
+      "id": "src_ai_bulk_civil_law",
+      "kind": "ai_generated",
+      "title": "civil-law · 按章节批量补题（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "批量补题",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
@@ -2150,6 +2163,2638 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_001",
+      "subjectId": "civil-law",
+      "chapterId": "civ-01",
+      "type": "single",
+      "stem": "宣告死亡的一般条件是自然人下落不明满？",
+      "options": [
+        {
+          "key": "A",
+          "text": "2年",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "3年",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "4年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "5年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《民法典》第46条；因意外事件下落不明的满2年即可申请。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_002",
+      "subjectId": "civil-law",
+      "chapterId": "civ-01",
+      "type": "single",
+      "stem": "未成年人的父母死亡或者没有监护能力的，下列哪一主体排在监护顺序的前列？",
+      "options": [
+        {
+          "key": "A",
+          "text": "祖父母、外祖父母",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "朋友",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "学校",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "居委会",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《民法典》第27条规定的监护顺序。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_003",
+      "subjectId": "civil-law",
+      "chapterId": "civ-01",
+      "type": "single",
+      "stem": "法人的法定代表人超越权限订立合同，相对人不知道且不应当知道其超越权限的，该行为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "无效",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "有效",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "效力待定",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "可撤销",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第61条第3款。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_004",
+      "subjectId": "civil-law",
+      "chapterId": "civ-01",
+      "type": "single",
+      "stem": "我国民法典将法人分为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "营利法人、非营利法人和特别法人",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "企业法人和事业法人",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "公法人和私法人",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "社团法人和财团法人",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《民法典》第76条、第87条、第96条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_005",
+      "subjectId": "civil-law",
+      "chapterId": "civ-01",
+      "type": "single",
+      "stem": "个体工商户的债务，家庭经营的，以什么财产承担？",
+      "options": [
+        {
+          "key": "A",
+          "text": "个人财产",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "家庭财产",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "注册资本",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "无需承担",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第56条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_006",
+      "subjectId": "civil-law",
+      "chapterId": "civ-02",
+      "type": "single",
+      "stem": "以对话方式作出的意思表示，自何时生效？",
+      "options": [
+        {
+          "key": "A",
+          "text": "发出时",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "相对人知道其内容时",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "到达第三人时",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "合同成立时",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第137条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_007",
+      "subjectId": "civil-law",
+      "chapterId": "civ-02",
+      "type": "single",
+      "stem": "一方以欺诈手段，使对方在违背真实意思的情况下实施的民事法律行为，受欺诈方？",
+      "options": [
+        {
+          "key": "A",
+          "text": "必须履行",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "有权请求撤销",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "只能要求赔偿",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "自动无效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第148条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_008",
+      "subjectId": "civil-law",
+      "chapterId": "civ-02",
+      "type": "single",
+      "stem": "一方或者第三人以胁迫手段，使对方在违背真实意思的情况下实施的民事法律行为，受胁迫方？",
+      "options": [
+        {
+          "key": "A",
+          "text": "必须履行",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "有权请求撤销",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "只能要求赔偿",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "自动无效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第150条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_009",
+      "subjectId": "civil-law",
+      "chapterId": "civ-02",
+      "type": "single",
+      "stem": "一方利用对方处于危困状态、缺乏判断能力等情形，致使民事法律行为成立时显失公平的，受损害方？",
+      "options": [
+        {
+          "key": "A",
+          "text": "必须履行",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "有权请求撤销",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "只能要求赔偿",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "自动无效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第151条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_010",
+      "subjectId": "civil-law",
+      "chapterId": "civ-02",
+      "type": "single",
+      "stem": "行为人与相对人恶意串通，损害他人合法权益的民事法律行为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有效",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "可撤销",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "无效",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "效力待定",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《民法典》第154条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_011",
+      "subjectId": "civil-law",
+      "chapterId": "civ-02",
+      "type": "single",
+      "stem": "无权代理中，相对人可以催告被代理人在多长时间内予以追认？",
+      "options": [
+        {
+          "key": "A",
+          "text": "15日",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "30日",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "60日",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "1年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第171条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_012",
+      "subjectId": "civil-law",
+      "chapterId": "civ-02",
+      "type": "single",
+      "stem": "代理人以被代理人的名义与自己实施民事法律行为，除被代理人同意或者追认外？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有效",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "无效",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "可撤销",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "效力待定",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第168条禁止自己代理。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_013",
+      "subjectId": "civil-law",
+      "chapterId": "civ-02",
+      "type": "single",
+      "stem": "代理人需要转委托第三人代理的，应当？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自行决定",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "取得被代理人的同意或者追认",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "通知相对人即可",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "经法院批准",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第169条；紧急情况下为维护被代理人利益可以转委托。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_014",
+      "subjectId": "civil-law",
+      "chapterId": "civ-03",
+      "type": "single",
+      "stem": "诉讼时效中止后，自中止时效的原因消除之日起满多长时间，诉讼时效期间届满？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3个月",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "6个月",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "1年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "2年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第194条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_015",
+      "subjectId": "civil-law",
+      "chapterId": "civ-03",
+      "type": "single",
+      "stem": "诉讼时效期间届满的，义务人可以？",
+      "options": [
+        {
+          "key": "A",
+          "text": "拒绝履行且无需说明",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "提出不履行义务的抗辩",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "请求撤销合同",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "主张合同无效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第192条，实体权利并不消灭。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_016",
+      "subjectId": "civil-law",
+      "chapterId": "civ-03",
+      "type": "single",
+      "stem": "关于除斥期间，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "适用中止",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "适用中断",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "不适用中止、中断和延长",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "适用延长",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《民法典》第199条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_017",
+      "subjectId": "civil-law",
+      "chapterId": "civ-03",
+      "type": "single",
+      "stem": "按照年、月、日计算期间的，开始的当日？",
+      "options": [
+        {
+          "key": "A",
+          "text": "计入",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "不计入，自下一日开始计算",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "按半天计",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "由当事人约定",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第201条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_018",
+      "subjectId": "civil-law",
+      "chapterId": "civ-03",
+      "type": "single",
+      "stem": "自权利受到损害之日起超过多长时间的，人民法院不予保护？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10年",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "15年",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "20年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "30年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《民法典》第188条第2款，有特殊情况可延长。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_019",
+      "subjectId": "civil-law",
+      "chapterId": "civ-03",
+      "type": "single",
+      "stem": "下列哪一请求权不适用诉讼时效？",
+      "options": [
+        {
+          "key": "A",
+          "text": "借款返还请求权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "请求支付租金",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "请求停止侵害、排除妨碍、消除危险",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "买卖合同价款请求权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《民法典》第196条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_020",
+      "subjectId": "civil-law",
+      "chapterId": "civ-04",
+      "type": "single",
+      "stem": "拾得遗失物，应当？",
+      "options": [
+        {
+          "key": "A",
+          "text": "据为己有",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "返还权利人，并及时通知领取或者送交公安等有关部门",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "变卖后交公",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "自行保管即可",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第314条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_021",
+      "subjectId": "civil-law",
+      "chapterId": "civ-04",
+      "type": "single",
+      "stem": "按份共有人对共有份额没有约定或者约定不明，且不能确定出资额的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "按人数均等",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "视为等额享有",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "归先占者",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "归国家",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第309条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_022",
+      "subjectId": "civil-law",
+      "chapterId": "civ-04",
+      "type": "single",
+      "stem": "不动产相邻权利人应当按照什么原则处理相邻关系？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有利生产、方便生活、团结互助、公平合理",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "先占优先",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "强者优先",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "登记优先",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《民法典》第288条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_023",
+      "subjectId": "civil-law",
+      "chapterId": "civ-04",
+      "type": "single",
+      "stem": "我国耕地的承包期为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10年",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "20年",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "30年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "50年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《民法典》第332条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_024",
+      "subjectId": "civil-law",
+      "chapterId": "civ-04",
+      "type": "single",
+      "stem": "农村村民一户可以拥有几处宅基地？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一处",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "两处",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "三处",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "不限",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《土地管理法》规定一户一宅。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_025",
+      "subjectId": "civil-law",
+      "chapterId": "civ-04",
+      "type": "single",
+      "stem": "动产质权自何时设立？",
+      "options": [
+        {
+          "key": "A",
+          "text": "质押合同成立时",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "出质人交付质押财产时",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "登记时",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "债务到期时",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第429条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_026",
+      "subjectId": "civil-law",
+      "chapterId": "civ-04",
+      "type": "single",
+      "stem": "债权人留置债务人的动产，应当符合的条件不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "合法占有债务人的动产",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "债权已到期",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "留置的动产与债权属于同一法律关系（企业之间除外）",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "动产已办理登记",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《民法典》第447条、第448条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_027",
+      "subjectId": "civil-law",
+      "chapterId": "civ-05",
+      "type": "single",
+      "stem": "当事人在订立合同过程中假借订立合同恶意进行磋商，给对方造成损失的，应当？",
+      "options": [
+        {
+          "key": "A",
+          "text": "不承担责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "承担缔约过失责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "承担违约责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "承担侵权责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第500条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_028",
+      "subjectId": "civil-law",
+      "chapterId": "civ-05",
+      "type": "single",
+      "stem": "提供格式条款的一方未履行提示或者说明义务，致使对方没有注意或者理解与其有重大利害关系的条款的，对方可以？",
+      "options": [
+        {
+          "key": "A",
+          "text": "主张该条款不成为合同的内容",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "主张合同无效",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "要求赔偿",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "解除合同",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《民法典》第496条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_029",
+      "subjectId": "civil-law",
+      "chapterId": "civ-05",
+      "type": "single",
+      "stem": "双务合同中，应当先履行债务的一方有确切证据证明对方经营状况严重恶化的，可以？",
+      "options": [
+        {
+          "key": "A",
+          "text": "解除合同",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "中止履行",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "拒绝履行全部义务",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "请求撤销",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第527条不安抗辩权。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_030",
+      "subjectId": "civil-law",
+      "chapterId": "civ-05",
+      "type": "single",
+      "stem": "因债务人怠于行使其债权，影响债权人的到期债权实现的，债权人可以？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自行扣押债务人财产",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "以自己的名义代位向相对人请求履行",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "请求法院撤销合同",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "要求债务人提前清偿",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第535条代位权。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_031",
+      "subjectId": "civil-law",
+      "chapterId": "civ-05",
+      "type": "single",
+      "stem": "债务人以明显不合理的低价转让财产，影响债权人的债权实现，且相对人知道该情形的，债权人可以？",
+      "options": [
+        {
+          "key": "A",
+          "text": "主张合同无效",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "请求人民法院撤销债务人的行为",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "自行追回财产",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "要求赔偿",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第539条撤销权。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_032",
+      "subjectId": "civil-law",
+      "chapterId": "civ-05",
+      "type": "single",
+      "stem": "保证合同对保证期间没有约定的，保证期间为主债务履行期限届满之日起？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3个月",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "6个月",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "1年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "2年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第692条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_033",
+      "subjectId": "civil-law",
+      "chapterId": "civ-06",
+      "type": "single",
+      "stem": "自然人享有生命权、身体权、健康权，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "只有生命权受保护",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "任何组织或者个人不得侵害他人的生命权、身体权和健康权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "健康权可以随意放弃",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "身体权不受法律保护",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1002至1004条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_034",
+      "subjectId": "civil-law",
+      "chapterId": "civ-06",
+      "type": "single",
+      "stem": "干涉、盗用、假冒他人姓名或者名称的，侵害的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "名誉权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "姓名权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "肖像权",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "隐私权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1014条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_035",
+      "subjectId": "civil-law",
+      "chapterId": "civ-06",
+      "type": "single",
+      "stem": "未经肖像权人同意，制作、使用、公开肖像权人的肖像的，原则上？",
+      "options": [
+        {
+          "key": "A",
+          "text": "合法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "构成侵害肖像权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "需支付费用即可",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "不影响",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1019条，法律另有规定的除外。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_036",
+      "subjectId": "civil-law",
+      "chapterId": "civ-06",
+      "type": "single",
+      "stem": "隐私权保护的客体是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会评价",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "私人生活安宁和不愿为他人知晓的私密空间、私密活动、私密信息",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "财产利益",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "商业信誉",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1032条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_037",
+      "subjectId": "civil-law",
+      "chapterId": "civ-06",
+      "type": "single",
+      "stem": "处理个人信息应当遵循的原则不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "合法、正当、必要",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "征得同意",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "过度收集以备用",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "公开处理规则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《民法典》第1035条禁止过度处理。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_038",
+      "subjectId": "civil-law",
+      "chapterId": "civ-06",
+      "type": "single",
+      "stem": "人格权受到侵害的，受害人可以请求？",
+      "options": [
+        {
+          "key": "A",
+          "text": "仅赔偿损失",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "停止侵害、消除影响、恢复名誉、赔礼道歉等",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "仅赔礼道歉",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "仅精神损害赔偿",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第995条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_039",
+      "subjectId": "civil-law",
+      "chapterId": "civ-07",
+      "type": "single",
+      "stem": "我国法定结婚年龄是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "男20周岁、女18周岁",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "男22周岁、女20周岁",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "男女均20周岁",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "男女均22周岁",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1047条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_040",
+      "subjectId": "civil-law",
+      "chapterId": "civ-07",
+      "type": "single",
+      "stem": "下列哪一财产属于夫妻一方的个人财产？",
+      "options": [
+        {
+          "key": "A",
+          "text": "工资",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "生产经营收益",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "一方因受到人身损害获得的赔偿或者补偿",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "知识产权收益",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《民法典》第1063条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_041",
+      "subjectId": "civil-law",
+      "chapterId": "civ-07",
+      "type": "single",
+      "stem": "协议离婚中，自婚姻登记机关收到离婚登记申请之日起多长时间内，任何一方可以撤回申请？",
+      "options": [
+        {
+          "key": "A",
+          "text": "15日",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "30日",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "60日",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "90日",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1077条离婚冷静期。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_042",
+      "subjectId": "civil-law",
+      "chapterId": "civ-07",
+      "type": "single",
+      "stem": "诉讼离婚中，人民法院判决准予离婚的法定标准是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "分居满一年",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "夫妻感情确已破裂，调解无效",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "一方不同意",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "双方同意",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1079条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_043",
+      "subjectId": "civil-law",
+      "chapterId": "civ-07",
+      "type": "single",
+      "stem": "离婚后，不满两周岁的子女，原则上由谁直接抚养？",
+      "options": [
+        {
+          "key": "A",
+          "text": "父亲",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "母亲",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "祖父母",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "双方轮流",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1084条第3款。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_044",
+      "subjectId": "civil-law",
+      "chapterId": "civ-07",
+      "type": "single",
+      "stem": "收养人应当具备的条件不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "无子女或者只有一名子女",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "有抚养、教育和保护被收养人的能力",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "年满三十周岁",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "必须已婚",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《民法典》第1098条并未要求必须已婚。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_045",
+      "subjectId": "civil-law",
+      "chapterId": "civ-08",
+      "type": "single",
+      "stem": "下列哪一种遗嘱形式要求有两个以上见证人在场见证？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自书遗嘱",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "代书遗嘱",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "公证遗嘱",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "口头遗嘱（非危急情况）",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1135条；打印遗嘱、录音录像遗嘱亦有见证要求。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_046",
+      "subjectId": "civil-law",
+      "chapterId": "civ-08",
+      "type": "single",
+      "stem": "受遗赠人应当在知道受遗赠后多长时间内作出接受或者放弃的表示？",
+      "options": [
+        {
+          "key": "A",
+          "text": "30日",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "60日",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "90日",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "1年",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1124条，到期没有表示的视为放弃。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_047",
+      "subjectId": "civil-law",
+      "chapterId": "civ-08",
+      "type": "single",
+      "stem": "继承开始后，遗产管理人的确定方式不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "遗嘱执行人担任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "继承人推选",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "民政部门担任（无继承人时）",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "由债权人指定",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "《民法典》第1145条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_048",
+      "subjectId": "civil-law",
+      "chapterId": "civ-08",
+      "type": "single",
+      "stem": "下列哪一情形导致继承人丧失继承权？",
+      "options": [
+        {
+          "key": "A",
+          "text": "继承人与被继承人关系不好",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "故意杀害被继承人",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "未尽赡养义务",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "放弃继承",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1125条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_049",
+      "subjectId": "civil-law",
+      "chapterId": "civ-08",
+      "type": "single",
+      "stem": "被继承人的子女先于被继承人死亡的，由该子女的晚辈直系血亲代位继承，这称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "转继承",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "代位继承",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "遗赠",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "遗赠扶养协议",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1128条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_050",
+      "subjectId": "civil-law",
+      "chapterId": "civ-08",
+      "type": "single",
+      "stem": "继承开始后，继承人没有表示放弃的，视为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "放弃",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "接受继承",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "需另行确认",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "待定",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1124条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_051",
+      "subjectId": "civil-law",
+      "chapterId": "civ-09",
+      "type": "single",
+      "stem": "一般侵权责任实行的归责原则是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "无过错责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "过错责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "过错推定",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "公平责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1165条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_052",
+      "subjectId": "civil-law",
+      "chapterId": "civ-09",
+      "type": "single",
+      "stem": "下列哪一情形适用无过错责任？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一般人身伤害",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "环境污染、生态破坏致害",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "邻里纠纷",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "名誉侵权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1229条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_053",
+      "subjectId": "civil-law",
+      "chapterId": "civ-09",
+      "type": "single",
+      "stem": "二人以上共同实施侵权行为造成他人损害的，应当承担？",
+      "options": [
+        {
+          "key": "A",
+          "text": "按份责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "连带责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "补充责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "不承担责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1168条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_054",
+      "subjectId": "civil-law",
+      "chapterId": "civ-09",
+      "type": "single",
+      "stem": "二人以上分别实施侵权行为造成同一损害，能够确定责任大小的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "承担连带责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "各自承担相应的责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "平均分担",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "不承担责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1172条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_055",
+      "subjectId": "civil-law",
+      "chapterId": "civ-09",
+      "type": "single",
+      "stem": "饲养的动物造成他人损害的，动物饲养人或者管理人应当承担？",
+      "options": [
+        {
+          "key": "A",
+          "text": "过错责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "无过错责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "公平责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "不承担责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《民法典》第1245条，能证明损害因被侵权人故意或重大过失造成的可以减轻或免除。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_civil_law_bulk_056",
+      "subjectId": "civil-law",
+      "chapterId": "civ-09",
+      "type": "single",
+      "stem": "因产品存在缺陷造成他人损害的，被侵权人可以向谁请求赔偿？",
+      "options": [
+        {
+          "key": "A",
+          "text": "只能向生产者",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "只能向销售者",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "产品的生产者或者销售者",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "只能向运输者",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《民法典》第1203条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_civil_law"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
     }
   ]
 }

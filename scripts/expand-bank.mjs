@@ -54,7 +54,16 @@ if (!existing.sources.some((s) => s.id === sourceId)) {
 const seen = new Set(
   existing.questions.map((q) => `${q.chapterId}|${q.stem.replace(/\s+/g, '')}`),
 );
-let nextId = existing.questions.length + 1;
+// id 里保留完整科目码：早期用「取前两个字母」，结果 criminal-law 和 criminal-procedure
+// 都变成 cr，两科的题合并时按 id 去重，会静默丢掉一半。科目码是唯一的，直接用。
+const idPrefix = `q_${subjectCode.replace(/-/g, '_')}_bulk_`;
+let nextId = 1;
+for (const q of existing.questions) {
+  if (q.id.startsWith(idPrefix)) {
+    const n = Number(q.id.slice(idPrefix.length));
+    if (Number.isFinite(n) && n >= nextId) nextId = n + 1;
+  }
+}
 let added = 0;
 let skipped = 0;
 
@@ -82,7 +91,7 @@ for (const line of lines) {
     continue;
   }
 
-  const id = `q_${subjectCode.split('-')[0].slice(0, 2)}_bulk_${String(nextId).padStart(3, '0')}`;
+  const id = `${idPrefix}${String(nextId).padStart(3, '0')}`;
   nextId += 1;
 
   existing.questions.push({

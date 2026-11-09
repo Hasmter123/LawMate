@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "generatedAt": "2026-11-07",
   "files": [
     {
@@ -22,7 +22,7 @@
       "file": "simulated/all-subjects.json",
       "title": "七科 · AI 基础模拟题（批次 1+2+3）",
       "subject": "",
-      "count": 440,
+      "count": 700,
       "kind": "模拟题",
       "note": "AI 生成，按章节覆盖，导入即可练"
     },
@@ -38,7 +38,7 @@
       "file": "simulated/chinese-legal-history.json",
       "title": "中国法制史 · AI 基础模拟题（含章节覆盖）",
       "subject": "chinese-legal-history",
-      "count": 23,
+      "count": 100,
       "kind": "模拟题",
       "note": "AI 生成，按章节覆盖，导入即可练"
     },
@@ -46,7 +46,7 @@
       "file": "simulated/civil-law.json",
       "title": "民法 · AI 基础模拟题（含章节覆盖）",
       "subject": "civil-law",
-      "count": 44,
+      "count": 100,
       "kind": "模拟题",
       "note": "AI 生成，按章节覆盖，导入即可练"
     },
@@ -62,7 +62,7 @@
       "file": "simulated/criminal-law.json",
       "title": "刑法 · AI 基础模拟题（含章节覆盖）",
       "subject": "criminal-law",
-      "count": 50,
+      "count": 100,
       "kind": "模拟题",
       "note": "AI 生成，按章节覆盖，导入即可练"
     },
@@ -78,7 +78,7 @@
       "file": "simulated/jurisprudence.json",
       "title": "法理学 · AI 基础模拟题（含章节覆盖）",
       "subject": "jurisprudence",
-      "count": 23,
+      "count": 100,
       "kind": "模拟题",
       "note": "AI 生成，按章节覆盖，导入即可练"
     }

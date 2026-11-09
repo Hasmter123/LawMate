@@ -47,6 +47,19 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
+      "id": "src_ai_bulk_chinese_legal_history",
+      "kind": "ai_generated",
+      "title": "chinese-legal-history · 按章节批量补题（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "批量补题",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
@@ -1147,6 +1160,3625 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_001",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "夏朝的法律通称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "禹刑",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "汤刑",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "九刑",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "吕刑",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "「禹刑」是夏朝法律的通称。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_002",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "商朝法律的通称是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "禹刑",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "汤刑",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法经",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "九章律",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "「汤刑」是商朝法律的通称。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_003",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "西周时期的主要刑罚体系是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "五刑（墨、劓、剕、宫、大辟）",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "笞、杖、徒、流、死",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "五罚",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "九刑",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "奴隶制五刑以肉刑和死刑为主。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_004",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "西周统治者提出的立法指导思想是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "明德慎罚",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "以法为教",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "德主刑辅",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "轻罪重刑",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "西周强调敬天保民、明德慎罚。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_005",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "「礼者，禁于将然之前；刑者，禁于已然之后」说明？",
+      "options": [
+        {
+          "key": "A",
+          "text": "礼刑并用、礼 preventive 刑 punitive",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "礼刑对立",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "废礼任刑",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "以刑为主",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "礼预防于先，刑制裁于后，二者配合。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_006",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "「刑不上大夫」反映的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律面前人人平等",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "宗法等级特权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "重刑主义",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "无为而治",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "贵族在适用刑罚上享有特权。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_007",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "西周婚姻成立须经过的程序称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "六礼",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "三书",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "七出",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "五听",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "纳采、问名、纳吉、纳征、请期、亲迎。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_008",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "西周婚姻解除制度中，丈夫可以休妻的七种理由称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "七出",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "三不去",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "六礼",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "五听",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "七出为无子、淫佚、不事舅姑、口舌、盗窃、妒忌、恶疾。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_009",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "西周「三不去」是对休妻的限制，其中不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有所取无所归",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "与更三年丧",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "前贫贱后富贵",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "妻子无子",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "无子属于七出之一，不在三不去之列。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_010",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "西周司法审判中通过观察当事人表情判断供述真伪的方法称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "五听",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "三刺",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "八辟",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "九卿会审",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "辞听、色听、气听、耳听、目听。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_011",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "西周关押轻罪犯人的场所称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "圜土",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "囹圄",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "监狱",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "牢城",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "圜土之制是中国早期的监狱制度。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_012",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "相传周穆王时命甫侯制定的赎刑法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《吕刑》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "禹刑",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "汤刑",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "九刑",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《吕刑》规定以铜赎罪，是中国较早的赎刑制度。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_013",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-01",
+      "type": "single",
+      "stem": "西周土地制度的基本形式是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "井田制",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "均田制",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "屯田制",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "租庸调制",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "井田制是西周土地国有制的表现形式。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_014",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "秦朝司法实践中作为判案依据的判例称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "廷行事",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "律",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "令",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "式",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "廷行事是秦朝的判例法形式。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_015",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "秦朝对法律条文进行解释问答的法律形式是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律答问",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "廷行事",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "封诊式",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "课",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《法律答问》以问答形式解释律文。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_016",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "秦朝强制罪犯从事劳役的刑罚称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "徒刑",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "赀刑",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "赎刑",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "迁刑",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "城旦舂、鬼薪白粲、隶臣妾等均属徒刑。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_017",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "秦朝诉讼中，官府必须受理的案件称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "公室告",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "非公室告",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "乞鞫",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "上诉",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "非公室告指家主对奴婢、父母对子女的控告，官府不予受理。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_018",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "秦朝当事人对判决不服请求重新审判的制度称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "乞鞫",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "复核",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "会审",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "录囚",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "乞鞫即申请再审。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_019",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "汉初刘邦入关与百姓「约法三章」的内容是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "杀人者死，伤人及盗抵罪",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "谋反者族",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "盗马者死",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "诬告反坐",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "「约法三章」是汉初立法的开端。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_020",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "汉代叔孙通制定的礼仪性法律是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《傍章律》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《九章律》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《越宫律》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《朝律》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《傍章》十八篇，主要规定礼仪制度。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_021",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "汉代以儒家经典的精神解释和适用法律的司法活动称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "春秋决狱",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "引经注律",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "以礼入法",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "秋审",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "由董仲舒倡导，以《春秋》大义断案。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_022",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "汉代确立的亲属间可以互相隐匿犯罪的原则是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "亲亲得相首匿",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "同居相隐",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "八议",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "上请",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "汉宣帝时确立，儒家化的标志之一。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_023",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "汉文帝时因缇萦上书而进行的改革是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "废除肉刑",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "废除死刑",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "废除连坐",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "废除宫刑",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "汉文帝十三年废除墨、劓、剕等肉刑，改以笞、杖等代替。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_024",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "汉代贵族官僚犯罪可先奏请皇帝裁定的制度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "上请",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "八议",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "官当",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "赎刑",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "上请制度始于汉高祖，是等级特权的体现。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_025",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "汉代皇帝或官员定期巡视监狱、审录囚徒的制度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "录囚",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "秋审",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "朝审",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "会审",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "录囚制度有利于平反冤狱。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_026",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-02",
+      "type": "single",
+      "stem": "汉代《越宫律》的制定者是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "张汤",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "萧何",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "叔孙通",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "赵禹",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "张汤制定《越宫律》二十七篇，规定宫廷警卫。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_027",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "「八议」制度最早正式入律是在？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《魏律》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "汉《九章律》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "唐律疏议",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《北齐律》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "曹魏《新律》首创八议入律。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_028",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "《晋律》（泰始律）首创的制度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "准五服以制罪",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "重罪十条",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "八议",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "官当",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "晋律以服制远近确定罪责轻重。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_029",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "首创「重罪十条」的法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《北齐律》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《晋律》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《魏律》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《开皇律》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "北齐律的重罪十条是隋唐「十恶」的直接来源。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_030",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "《北齐律》在中国法制史上的重要贡献是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "确立十二篇体例",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "首创五刑",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "首创八议",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "首创律疏",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "北齐律十二篇体例为隋唐律所继承。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_031",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "隋朝统一后制定的重要法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《开皇律》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《泰始律》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《大业律》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《贞观律》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《开皇律》确立十二篇、十恶与封建五刑。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_032",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "《唐律疏议》的正式名称是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《永徽律疏》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《贞观律》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《武德律》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《开元律》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "永徽四年由长孙无忌等撰定，后称《唐律疏议》。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_033",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "唐律十二篇中，相当于总则的一篇是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "名例律",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "职制律",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "贼盗律",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "断狱律",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "名例律规定五刑、十恶、八议等通则性内容。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_034",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "唐律规定的「十恶」不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "谋反",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "谋大逆",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "不孝",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "贪赃",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "十恶包括谋反、谋大逆、谋叛、恶逆、不道、大不敬、不孝、不睦、不义、内乱。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_035",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "唐律的法定五刑是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "笞、杖、徒、流、死",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "墨、劓、剕、宫、大辟",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "罚金、杖、徒、流、死",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "笞、杖、徒、徙、死",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "封建五刑自隋《开皇律》确立。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_036",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "唐律中「举重以明轻、举轻以明重」指的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "类推适用",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "比附援引",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "当然解释",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "法官造法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "唐律允许有限类推，处理律无明文的情形。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_037",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "唐律规定「化外人」相犯的处断原则是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "同类相犯依本俗法，异类相犯依唐律",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "一律依唐律",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "一律依本俗法",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "由皇帝裁决",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "体现了属人主义与属地主义的结合。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_038",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "唐代死刑执行前的复核程序是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "三复奏、五复奏",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "三司推事",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "秋审",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "朝审",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "京师五复奏，诸州三复奏，以示慎刑。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_039",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "唐代由大理寺、刑部、御史台共同审理重大案件的制度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "三司推事",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "九卿会审",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "秋审",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "朝审",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "三大司法机关联合审案。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_040",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-03",
+      "type": "single",
+      "stem": "唐律中允许亲属间相互隐瞒犯罪的规定是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "同居相隐",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "亲亲得相首匿",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "八议",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "上请",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "唐律将容隐范围扩大到同居者。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_041",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "中国历史上第一部刊印颁行的法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《宋刑统》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《唐律疏议》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《大明律》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《大清律例》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "宋太祖建隆四年颁行，刊版印刷。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_042",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "宋代将皇帝发布的敕令汇编成册的立法活动称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "编敕",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "编例",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "修律",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "纂修",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "宋代编敕频繁，敕的效力常高于律。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_043",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "宋代减轻刑罚、以杖代徒流的制度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "折杖法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "刺配",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "凌迟",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "充军",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "折杖法将笞、杖、徒、流折算为臀杖、脊杖。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_044",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "宋代将罪犯杖责后刺字并流放的刑罚是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "刺配",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "折杖",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "充军",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "发遣",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "刺配是宋代独具特色的刑罚。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_045",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "凌迟正式载入国家法典是在？",
+      "options": [
+        {
+          "key": "A",
+          "text": "南宋",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "北宋初年",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "唐代",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "明代",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "南宋《庆元条法事类》将凌迟列为法定死刑。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_046",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "宋代犯人翻供后改由另一机关重新审理的制度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "翻异别勘",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "录囚",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "三复奏",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "会审",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "体现宋代对死刑案件的审慎。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_047",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "元代重要的法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《大元通制》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《宋刑统》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《大明律》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《开皇律》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "元代另有《至元新格》。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_048",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "《大明律》的篇目体例是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "名例律加吏、户、礼、兵、刑、工六篇",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "十二篇",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "九篇",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "七篇",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "按六部体例分篇，为清律继承。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_049",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "明太祖朱元璋亲自编纂、以严刑峻法为特点的特别刑法是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《大诰》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "大明律",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "问刑条例",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "大清律例",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《大诰》以案例形式警示臣民。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_050",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "明代由宦官掌握的特务机关干预司法，其中不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "锦衣卫",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "东厂",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "西厂",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "大理寺",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "大理寺是正规司法机关，不属厂卫。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_051",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "明代由九卿共同审理重大疑难案件的制度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "九卿会审",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "朝审",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "秋审",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "三司推事",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "又称圆审。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_052",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "明代对已决囚犯进行复审的制度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "朝审",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "秋审",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "录囚",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "会审",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "朝审始于明英宗天顺年间。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_053",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-04",
+      "type": "single",
+      "stem": "清代最重要的基本法典是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《大清律例》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《大清会典》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《大清现行刑律》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《大清新刑律》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "乾隆五年定本，律例合编。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_054",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "清末「礼法之争」中，主张以礼教为本的一方代表是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳乃宣",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "沈家本",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "杨度",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "伍廷芳",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "沈家本、杨度主张采西方近代法理。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_055",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "1911年清政府颁布的《宪法重大信条十九条》的突出特点是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "缩小皇权、扩大国会权力",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "扩大皇权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "确立共和",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "废除君主",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《十九信条》采虚君立宪。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_056",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "清末作为过渡性刑法典颁布的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《大清现行刑律》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《大清新刑律》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《大清律例》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《暂行新刑律》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《大清现行刑律》删除酷刑，仍保留诸法合体痕迹。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_057",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "中国第一部近代意义上的民法典草案是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《大清民律草案》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《现行刑律》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《民律草案》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《六法全书》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "1911年完成，未及颁行。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_058",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "清末规定法院组织体系的法律是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《法院编制法》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《大理院审判编制法》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《刑事诉讼法》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《民事诉讼法》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "确立四级三审制。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_059",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "外国在华攫取的司法特权称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "领事裁判权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "治外法权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "会审权",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "观审权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "领事裁判权严重破坏中国司法主权。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_060",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "1864年设立于上海、由中外官员共同审理案件的机构是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "会审公廨",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "大理院",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "总检察厅",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "巡捕房",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "会审公廨是领事裁判权的产物。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_061",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "《中华民国临时约法》确立的政体是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "责任内阁制",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "总统制",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "君主立宪制",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "联邦制",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "为限制袁世凯权力，采责任内阁制。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_062",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "1914年袁世凯颁布的《中华民国约法》又称？",
+      "options": [
+        {
+          "key": "A",
+          "text": "袁记约法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "贿选宪法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "临时约法",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "训政时期约法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "该约法扩大总统权力。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_063",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "1923年曹锟颁布的宪法被称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "贿选宪法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "袁记约法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "临时约法",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "训政约法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "因曹锟贿选议员而得名。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_064",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "南京国民政府法律体系的核心被称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "六法全书",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "大清律例",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "现行刑律",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "约法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "包括宪法、民法、刑法、商法、民事诉讼法、刑事诉讼法等。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_065",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "1947年施行的《中华民国宪法》的特点是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "形式上的总统制与五权分立",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "责任内阁制",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "君主立宪",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "联邦制",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "实质上是国民党一党专政的工具。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_066",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "清末修律的总体评价是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "开启中国法律近代化、但保留大量封建残余",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "彻底实现法治",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "完全照搬英美法",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "毫无影响",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "修律引进大陆法系体例，具有近代化意义。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_067",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "抗日战争时期根据地政权实行的民主政权组织原则是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "三三制",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "议行合一",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "联邦制",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "总统制",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "共产党员、非党左派进步分子、中间派各占三分之一。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_068",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "1941年公布的陕甘宁边区施政纲领是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《陕甘宁边区施政纲领》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《中华苏维埃共和国宪法大纲》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《陕甘宁边区宪法原则》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《共同纲领》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "体现抗日民族统一战线的施政方针。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_069",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "1928年制定的早期土地法规是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《井冈山土地法》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《中国土地法大纲》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《五四指示》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《中华苏维埃共和国土地法》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "是革命根据地第一部土地法。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_070",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "1931年通过的苏区土地法规是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《中华苏维埃共和国土地法》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《井冈山土地法》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《中国土地法大纲》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《兴国土地法》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "规定没收地主土地分配给农民。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_071",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "1946年中共中央发出的、标志土地政策转变的文件是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《五四指示》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《中国土地法大纲》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《井冈山土地法》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《陕甘宁边区宪法原则》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "由减租减息转向没收地主土地分配给农民。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_072",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "1946年陕甘宁边区第三届参议会通过的宪法性文件是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "《陕甘宁边区宪法原则》",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "《陕甘宁边区施政纲领》",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "《中华苏维埃共和国宪法大纲》",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "《共同纲领》",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "为新中国宪政建设提供了经验。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_073",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "人民调解制度在根据地的发展特点是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "群众性、自愿性、合法性",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "强制性",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政化",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "商业化",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "调解与审判相结合，是人民司法的优良传统。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_074",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "根据地司法机关采用的便利群众的审判方式是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "巡回审判",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "书面审理",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "秘密审判",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "缺席审判",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "巡回审判就地办案，方便群众诉讼。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_075",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "1949年中共中央明确宣布废除的法律体系是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国民党六法全书",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "大清律例",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "中华民国临时约法",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "根据地法令",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "《关于废除国民党的六法全书与确定解放区的司法原则的指示》。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_076",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-06",
+      "type": "single",
+      "stem": "根据地监所制度中，对犯人进行教育改造的场所称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动感化院",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "看守所",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "监狱",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "集中营",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "强调教育与生产劳动相结合。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_chinese_legal_history_bulk_077",
+      "subjectId": "chinese-legal-history",
+      "chapterId": "clh-05",
+      "type": "single",
+      "stem": "清末修律中，主持修订法律、主张采西方近代法理的代表人物是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "沈家本",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "劳乃宣",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "张之洞",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "李鸿章",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "沈家本主持清末修律，被誉为中国法律近代化的开创者。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_chinese_legal_history"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
     }
   ]
 }

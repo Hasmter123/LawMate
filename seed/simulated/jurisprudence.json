@@ -34,6 +34,19 @@
       "lawVersionId": null,
       "reliability": 1,
       "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
+    },
+    {
+      "id": "src_ai_bulk_jurisprudence",
+      "kind": "ai_generated",
+      "title": "jurisprudence · 按章节批量补题（AI 生成）",
+      "author": "LawMate AI",
+      "publisher": "",
+      "edition": "",
+      "locator": "批量补题",
+      "url": "",
+      "lawVersionId": null,
+      "reliability": 1,
+      "note": "AI 依据现行法与教材通说生成，非真题、非官方答案。"
     }
   ],
   "questions": [
@@ -1133,6 +1146,3625 @@
       "reviewStatus": "draft",
       "examProfile": "fakao",
       "note": "AI 模拟题｜章节覆盖｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_001",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "法的要素通常包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "规则、原则、概念",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "主体、客体、内容",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "权利、义务、责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "假定、模式、后果",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法的要素通说为法律规则、法律原则、法律概念三类。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_002",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "法律规则与法律原则相比，最突出的特点是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "内容更宏观",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "适用上更具体明确、可操作性更强",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "不具有约束力",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "仅适用于法官",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "规则以具体的行为模式和法律后果为内容，适用方式是「全有或全无」。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_003",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "按照内容不同，法律规则可以分为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "授权性规则和义务性规则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "确定性规则和准用性规则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "强行性规则和任意性规则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "实体性规则和程序性规则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "依内容分为授权性、义务性（含禁止性）规则。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_004",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "没有明确规定行为规则的内容，而是指出可以援引其他规则加以确定的，属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "确定性规则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "准用性规则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "委任性规则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "任意性规则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "准用性规则指引参照其他条款。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_005",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "只规定某种原则，具体内容授权其他机关另行规定的，属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "确定性规则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "准用性规则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "委任性规则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "授权性规则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "委任性规则把具体内容委托给其他机关。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_006",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "法律原则按照来源不同，可分为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "公理性原则和政策性原则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "基本原则和具体原则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "实体性原则和程序性原则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国内法原则和国际法原则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "公理性原则来自社会关系的本质要求，政策性原则来自国家的政策选择。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_007",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "「法律面前人人平等」属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "政策性原则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "公理性原则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法律概念",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "法律规则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "它源于法的本质要求，属公理性原则。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_008",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "法律概念的功能主要是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "创制新的权利义务",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "认识法律、表达法律、适用法律",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "替代法律规则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "排除自由裁量",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法律概念是对各种法律事实进行概括、抽象出共同特征而形成的权威性范畴。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_009",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "关于权利与义务的关系，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "二者互不相干",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "结构上相关联、数量上等值、功能上互补",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "义务优先于权利",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "权利可以随意放弃所有义务",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "没有无义务的权利，也没有无权利的义务。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_010",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "依存在形态，权利可分为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "应有权利、习惯权利、法定权利和现实权利",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "基本权利和普通权利",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "绝对权利和相对权利",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "个人权利和集体权利",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "这是权利存在形态的经典分类。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_011",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "法律责任的种类不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "民事责任",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政责任",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "刑事责任",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "道德责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "道德责任不属于法律责任。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_012",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "法律责任的构成要素一般不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "责任主体",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "违法行为或违约行为",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "主观过错",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "社会舆论压力",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "通说为责任主体、违法行为、损害结果、因果关系、主观过错。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_013",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "免责是指？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律责任不存在",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "虽存在法律责任但依法免除承担",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "责任转移给他人",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "责任减轻一半",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "免责以法律责任存在为前提，如时效免责、自助免责、人道主义免责。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_014",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-01",
+      "type": "single",
+      "stem": "法律制裁是国家对违法者依其法律责任而实施的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "强制性惩罚或惩戒措施",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "道德谴责",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政指导",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "舆论监督",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法律制裁以法律责任为基础。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_015",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "我国法的效力等级中，居于最高位阶的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "宪法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政法规",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "地方性法规",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "宪法具有最高法律效力。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_016",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "行政法规的效力高于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "宪法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "地方性法规和规章",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国际条约",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "行政法规的效力低于宪法和法律，高于地方性法规与规章。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_017",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "同一机关制定的法律，特别规定与一般规定不一致时，适用？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一般规定",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "特别规定",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "由制定机关裁决",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "由法院选择",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "特别法优于一般法。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_018",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "同一机关制定的法律，新的规定与旧的规定不一致时，适用？",
+      "options": [
+        {
+          "key": "A",
+          "text": "旧的规定",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "新的规定",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "由制定机关解释",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "二者并用",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "新法优于旧法。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_019",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "关于法的溯及力，我国刑法采取的原则是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "从新原则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "从旧原则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "从旧兼从轻原则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "从新兼从轻原则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《刑法》第12条。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_020",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "法对人的效力，我国采取的原则是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "仅属地原则",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "仅属人原则",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "以属地原则为主，兼采属人和保护原则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "仅保护原则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "这是各国较通行的综合原则。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_021",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "法律汇编与法典编纂的主要区别是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "前者是立法活动，后者不是",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "前者不改变原有内容，后者是制定新法典的立法活动",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "二者完全相同",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "前者由法院进行",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法典编纂要删除、修改、补充规范，属立法活动。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_022",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "下列哪一项属于法的非正式渊源？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政法规",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "地方性法规",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "习惯与学理",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "自治条例",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "非正式渊源包括习惯、判例、政策、道德、学理等。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_023",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "大陆法系与英美法系最主要的区别在于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "是否成文",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律渊源中判例的地位不同",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "是否实行法治",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "是否有宪法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "英美法系以判例法为主要渊源，大陆法系以制定法为主。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_024",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "中华法系的最主要特点是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "诸法合体、礼法结合",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "判例至上",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "三权分立",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "联邦制",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "以唐律疏议为代表，礼法结合、民刑不分。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_025",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "「上位法优于下位法」解决的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "同位阶规范的冲突",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "不同位阶规范的冲突",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "新法与旧法的冲突",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "特别法与一般法的冲突",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "它处理的是效力等级不同的规范之间的冲突。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_026",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "法的空间效力一般及于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全世界",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "一国主权管辖的全部领域",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "仅首都",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "仅法院所在地",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "包括领陆、领水、领空以及驻外使领馆、船舶航空器等延伸领域。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_027",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-02",
+      "type": "single",
+      "stem": "法律生效的方式通常不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自公布之日起生效",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "公布后经过一定期限生效",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "规定具体生效日期",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "由法院决定生效时间",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "生效时间由法律自身或法定规则确定，不由法院决定。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_028",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "法律关系是指？",
+      "options": [
+        {
+          "key": "A",
+          "text": "人与人之间的所有社会关系",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律规范在调整人们行为过程中形成的权利义务关系",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国家与个人的关系",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "合同关系",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法律关系以法律规范为前提、以权利义务为内容。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_029",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "依产生的依据不同，法律关系可分为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "调整性法律关系和保护性法律关系",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "绝对法律关系和相对法律关系",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "平权型和隶属型法律关系",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "实体性和程序性法律关系",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "调整性关系由合法行为引起，保护性关系由违法行为引起。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_030",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "平权型法律关系与隶属型法律关系的区分标准是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "主体是否平等",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "内容是否涉及财产",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "是否为诉讼关系",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "是否具有涉外因素",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "民事关系多为平权型，行政关系多为隶属型。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_031",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "法律关系主体的权利能力是指？",
+      "options": [
+        {
+          "key": "A",
+          "text": "实施法律行为的能力",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "依法享有权利和承担义务的资格",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "承担责任的能力",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "诉讼能力",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "权利能力是资格，行为能力是实际实施行为的能力。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_032",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "下列哪一项不能成为法律关系的客体？",
+      "options": [
+        {
+          "key": "A",
+          "text": "物",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "人身利益",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "精神产品",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "法律关系主体本身",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "主体不能同时是客体。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_033",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "引起法律关系产生、变更、消灭的客观情况称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律事实",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律行为",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法律事件",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "法律后果",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法律事实分为事件与行为。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_034",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "依是否以人的意志为转移，法律事实可分为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "事件和行为",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "合法行为和违法行为",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "积极行为和消极行为",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "单方行为和双方行为",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "事件不以人的意志为转移，行为则是人有意识的活动。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_035",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "下列哪一项属于法律行为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "地震",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "人的死亡",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "签订合同",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "时间的经过",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "签订合同是人有意识的活动，属行为。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_036",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "法律关系的产生、变更和消灭，必须以什么为前提？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律规范和法律事实",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "当事人同意",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法院判决",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政机关批准",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法律规范提供依据，法律事实提供动因。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_037",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "禁止权利滥用原则的含义是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "权利可以任意行使",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行使权利不得损害国家利益、社会公共利益和他人合法权益",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "权利一律平等",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "权利不得转让",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "这是对权利行使的边界限制。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_038",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "关于权利与义务的数量关系，通说认为二者？",
+      "options": [
+        {
+          "key": "A",
+          "text": "总量上等值",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "完全无关",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "义务多于权利",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "权利多于义务",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "在总量上权利与义务是等值的。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_039",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-03",
+      "type": "single",
+      "stem": "事实行为与法律行为的区别在于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "是否产生法律后果",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "是否以意思表示为要素",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "是否由自然人实施",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "是否有偿",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法律行为以意思表示为要素，事实行为不以意思表示为要素。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_040",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "立法的实质是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政机关执法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "国家创制法律规范的活动",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法院解释法律",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "公民守法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "立法是有权的国家机关依照法定职权和程序创制、认可、修改、废止法律规范的活动。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_041",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "我国的立法体制是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一元多层次",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "二元制",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "联邦制",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "三权分立",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "全国人大及其常委会统一行使国家立法权，同时有多层次的立法主体。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_042",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "下列哪一事项只能制定法律？",
+      "options": [
+        {
+          "key": "A",
+          "text": "地方性事务管理",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "犯罪和刑罚",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "社区公约",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "企业内部规章",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "属法律保留事项。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_043",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "我国法律的制定程序一般包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "提案、审议、表决、公布",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "起草、试点、推广",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "协商、签约、备案",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "调查、调解、裁决",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "四阶段为通行的立法程序。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_044",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "全国人民代表大会通过的法律由谁签署公布？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人大常委会委员长",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "国家主席",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院总理",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "最高人民法院院长",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《立法法》规定由国家主席签署主席令予以公布。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_045",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "行政执法与司法相比，最突出的特征是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "被动性",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "主动性和单方性",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "终局性",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "中立性",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "行政机关依职权主动实施管理。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_046",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "司法活动的终局性意味着？",
+      "options": [
+        {
+          "key": "A",
+          "text": "司法可以随意改变",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "司法裁判是解决纠纷的最终方式",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "司法不受监督",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "司法可以代替立法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "生效裁判具有既判力，非经法定程序不得变更。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_047",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "守法的构成要素不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "守法主体",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "守法范围",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "守法内容",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "守法收益",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "守法包括主体、范围、内容和状态等要素。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_048",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "国家法律监督体系包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国家监督和社会监督",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "只有权力机关监督",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "只有检察机关监督",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "只有舆论监督",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "国家监督包括权力机关、行政机关、司法机关的监督。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_049",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "正当程序原则的核心价值在于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "提高效率",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "限制恣意、保障参与和公开",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "增加成本",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "强化管理",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "程序正义保障实体正义的实现。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_050",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "法的实现是指？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律文本的公布",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律规范在社会生活中被实际遵守和执行",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法律的修改",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "法律的废止",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "包括守法、执法、司法等环节。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_051",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "法律实效是指？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律的实际效果和实现程度",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律的效力等级",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法律的制定过程",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "法律的解释方法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "实效关注法在社会生活中的实际作用。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_052",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "违法行为的构成一般不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "违反法律规范",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "侵犯法律所保护的社会关系",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行为人主观上有过错",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行为人具有完全民事行为能力",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "违法构成不以民事行为能力为要件。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_053",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-04",
+      "type": "single",
+      "stem": "法律监督的对象主要是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "公民个人",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "国家机关及其工作人员的职务行为",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "社会组织",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "外国政府",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "重点是公权力的行使。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_054",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "法律解释的必要性主要在于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律条文含义总是明确",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律具有概括性、抽象性，需要适用于具体案件",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法官可以任意解释",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "立法机关要求",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法律只有经过解释才能适用于具体案件。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_055",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "法律解释方法通常的适用顺序是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "目的解释优先",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "文义解释优先，依次为体系、历史、目的、合宪性解释",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "任选一种",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "由当事人选择",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "文义解释划定解释的边界。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_056",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "根据立法时的背景资料探求立法者原意的解释方法是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "文义解释",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "历史解释",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "体系解释",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "目的解释",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "历史解释借助立法资料与沿革。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_057",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "按照法律所要实现的社会目的进行解释的方法是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "文义解释",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "目的解释",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "体系解释",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "文理解释",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "目的解释分为主观目的与客观目的。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_058",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "使法律解释符合宪法原则与精神的解释方法是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "合宪性解释",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "历史解释",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "文义解释",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "当然解释",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "合宪性解释是解释方法的最后一道检验。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_059",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "将法律条文的含义扩大到其文义可能范围之外的解释，属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "扩大解释",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "缩小解释",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "当然解释",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "反对解释",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "超出文义可能范围则属类推，不再是解释。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_060",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "「禁止携带宠物进入公园」当然包括禁止携带猛兽进入，这属于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当然解释",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "扩大解释",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "缩小解释",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "体系解释",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "当然解释以「举轻以明重」等事理为依据。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_061",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "法律推理中，从一般到个别的推理形式是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "演绎推理",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "归纳推理",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "类比推理",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "辩证推理",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "演绎推理是司法中最基本的推理形式。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_062",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "形式推理与实质推理的区别在于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "是否使用逻辑",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "是否涉及价值判断",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "是否由法官进行",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "是否公开",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "实质推理在规范冲突、含义模糊时引入价值衡量。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_063",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "类比推理在刑事司法中受到严格限制，主要因为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "效率低",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "与罪刑法定原则存在紧张关系",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法官不熟悉",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "当事人反对",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "不利的类推被禁止。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_064",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "法律解释的对象是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "案件事实",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律文本及其附随情况",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "当事人陈述",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "社会舆情",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "解释对象是法律规范。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_065",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-05",
+      "type": "single",
+      "stem": "法律解释与法律推理的关系是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "完全相同",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "解释是推理的前提之一",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "推理是解释的前提",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "二者互不相干",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "先明确规范含义，才能进行推理适用。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_066",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "法治的核心要求是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有法可依",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律至上、权力受制约、权利受保障",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "以法治民",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "扩大处罚",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法治强调公权力受法律约束。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_067",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "社会主义法治体系包括法律规范体系、法治实施体系、法治监督体系、法治保障体系和？",
+      "options": [
+        {
+          "key": "A",
+          "text": "党内法规体系",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "道德体系",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "政策体系",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "宗教体系",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "五大体系共同构成中国特色社会主义法治体系。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_068",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "全面依法治国的总目标是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "建设中国特色社会主义法治体系、建设社会主义法治国家",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "实现经济高速增长",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "扩大立法数量",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "加强行政管制",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "党的十九大报告明确的总目标。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_069",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "坚持依法治国首先要坚持？",
+      "options": [
+        {
+          "key": "A",
+          "text": "以德治国",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "依宪治国",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "依法行政",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "司法独立",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "宪法是国家的根本法。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_070",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "「科学立法、严格执法、公正司法、全民守法」体现的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法治工作的基本格局",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "立法程序",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "司法原则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政原则",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "这是全面依法治国的基本要求。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_071",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "法治与人治的根本区别在于？",
+      "options": [
+        {
+          "key": "A",
+          "text": "是否有法律",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律与个人意志何者至上",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "是否设立法院",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "是否制定宪法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法治要求法律至上，人治以个人意志为转移。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_072",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "法治思维的基本内容包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "规则思维、权利义务思维、程序思维、权力制约思维",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "效率思维、成本思维",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "人情思维、关系思维",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "管理思维、命令思维",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "法治思维强调依法办事、程序正当、权力受限。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_073",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "法治国家、法治政府、法治社会建设中，主体工程是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法治国家",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法治政府",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法治社会",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "法治乡村",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法治政府建设是重点任务和主体工程。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_074",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "权力制约原则要求？",
+      "options": [
+        {
+          "key": "A",
+          "text": "权力集中行使",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "权力分立与制衡",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "权力必须依法行使并受监督",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "取消权力",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "我国通过人大监督、监察监督、司法监督等实现制约。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_075",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "人权保障原则在我国宪法中的体现是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "国家尊重和保障人权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "人权高于主权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "人权不受限制",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "人权仅指财产权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "2004年入宪。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_076",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "关于道德与法律的关系，下列哪一说法正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "二者完全等同",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律是最低限度的道德，二者相互支持但不能互相替代",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "道德可以代替法律",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "法律可以解决一切道德问题",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "法律与道德在调整范围和实施方式上不同。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
+    },
+    {
+      "id": "q_jurisprudence_bulk_077",
+      "subjectId": "jurisprudence",
+      "chapterId": "jur-06",
+      "type": "single",
+      "stem": "法治社会建设的基础是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "严格执法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "全民守法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "公正司法",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "科学立法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "全民守法是法治社会的基础工程。（AI 生成，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_bulk_jurisprudence"
+      ],
+      "tags": [],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "examProfile": "fakao",
+      "note": "AI 模拟题｜按章节补题｜未经核对"
     }
   ]
 }
