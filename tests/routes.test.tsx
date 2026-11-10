@@ -12,14 +12,14 @@ function renderAt(path: string) {
 describe('路由与布局', () => {
   it('根路径渲染今日页，并显示导航', async () => {
     renderAt('/');
-    expect(await screen.findByRole('heading', { name: '今日概览' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: '今日' })).toBeInTheDocument();
     expect(screen.getAllByRole('navigation').length).toBeGreaterThan(0);
     expect(screen.getAllByText('题库').length).toBeGreaterThan(0);
   });
 
   it('每条主路由都能直达（不依赖点击跳转）', async () => {
     const cases: [string, string][] = [
-      ['/bank', '题目'],
+      ['/bank', '题库'],
       ['/practice', '开始一组题'],
       ['/knowledge', '知识中心'],
       ['/wrong', '错题中心'],

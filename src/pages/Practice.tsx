@@ -2,6 +2,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { PageHeader } from '@/components/PageHeader';
+import { btn, field } from '@/components/ui';
 import { db } from '@/db/db';
 import { getSettings } from '@/db/repos/settings';
 import { startSession } from '@/useCases/practice';
@@ -63,13 +65,10 @@ export default function Practice() {
 
   return (
     <section className="mx-auto max-w-2xl">
-      <header className="mb-5">
-        <p className="text-xs tracking-widest text-accent uppercase">练习</p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">开始一组题</h1>
-        <p className="mt-2 text-sm text-muted">
-          练习模式每题提交后立即看对错与解析；考试模式交卷后统一看结果。
-        </p>
-      </header>
+      <PageHeader
+        title="开始一组题"
+        description="练习模式每题提交后立刻看对错与解析；考试模式交卷后统一看结果。"
+      />
 
       <div className="space-y-5">
         <div>
@@ -173,15 +172,19 @@ export default function Practice() {
                 {n} 题
               </button>
             ))}
-            <input
-              type="number"
-              min={1}
-              max={100}
-              value={count}
-              onChange={(e) => setCount(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
-              className="w-20 rounded-lg border border-line bg-surface px-2 py-1.5 text-sm tabular-nums"
-              aria-label="自定义题量"
-            />
+            <label className="flex items-center gap-1.5 text-xs text-muted">
+              自定义
+              <input
+                type="number"
+                min={1}
+                max={100}
+                value={count}
+                onChange={(e) => setCount(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
+                className={`${field} w-16 text-center tabular-nums`}
+                aria-label="自定义题量"
+              />
+              题
+            </label>
           </div>
           {available > 0 && available < count ? (
             <p className="mt-1.5 text-xs text-muted">
@@ -227,16 +230,18 @@ export default function Practice() {
         {error ? <p className="text-sm text-bad">{error}</p> : null}
 
         {available === 0 ? (
-          <p className="text-sm text-bad">没有可练的题。请先到「题库」导入 JSON 文件。</p>
+          <p className="rounded-ctl border border-bad/40 bg-bad/5 px-3 py-2 text-sm text-bad">
+            还没有可练的题。先去「题库」导入一份 JSON 文件。
+          </p>
         ) : null}
 
         <button
           type="button"
           disabled={busy || available === 0}
           onClick={() => void handleStart()}
-          className="w-full rounded-xl bg-accent px-4 py-3 text-sm font-medium text-white disabled:opacity-40"
+          className={`${btn.primary} w-full py-3`}
         >
-          {busy ? '创建会话…' : `开始 · ${Math.min(count, available) || 0} 题`}
+          {busy ? '正在组卷…' : `开始 · ${Math.min(count, available) || 0} 题`}
         </button>
       </div>
     </section>

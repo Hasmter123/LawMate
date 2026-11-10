@@ -8,6 +8,11 @@ const PATHS = {
   stats: ['M5 20V10', 'M12 20V4', 'M19 20v-7'],
   settings: ['M4 7h9', 'M17 7h3', 'M4 17h3', 'M11 17h9', 'M15 5v4', 'M7 15v4'],
   more: ['M6 12h.01', 'M12 12h.01', 'M18 12h.01'],
+  check: ['M5 12.5l4.5 4.5L19 7'],
+  cross: ['M6.5 6.5l11 11', 'M17.5 6.5l-11 11'],
+  search: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z', 'M16.2 16.2L21 21'],
+  arrowLeft: ['M19 12H5', 'M11 18l-6-6 6-6'],
+  arrowRight: ['M5 12h14', 'M13 6l6 6-6 6'],
 } as const;
 
 export type IconName = keyof typeof PATHS;

@@ -3,43 +3,96 @@
 /*
  * 设计令牌：浅/深色仅靠 CSS 变量切换，组件里只用语义色（surface / ink / accent），
  * 不写死具体颜色值，避免以后调色要改一百处。
+ *
+ * 约定：
+ * - surface → surface-2（浅洼地）→ surface-3（按下 / 内嵌）三级由浅入深，不跳级使用。
+ * - 文本只有三档：ink（正文）、ink-2（次要标题 / 数值）、muted（辅助说明）。
+ * - 强调色底上的文字一律用 on-accent：浅色主题是白字，深色主题是深字。
  */
 :root {
+  color-scheme: light;
   --lm-surface: #ffffff;
   --lm-surface-2: #f7f6f3;
-  --lm-border: #e3e0d8;
+  --lm-surface-3: #efece4;
+  --lm-border: #e2dfd5;
+  --lm-border-strong: #cfc9bb;
   --lm-fg: #1b1c1e;
-  --lm-muted: #6d6b66;
+  --lm-fg-2: #46443f;
+  --lm-muted: #6a6862;
   --lm-accent: #8a5a2b;
-  --lm-accent-soft: #f4ece2;
-  --lm-good: #2f6d4f;
-  --lm-bad: #a33a34;
+  --lm-accent-hover: #774a20;
+  --lm-accent-soft: #f5ecdf;
+  --lm-on-accent: #ffffff;
+  --lm-good: #2c6a4c;
+  --lm-bad: #a0332d;
+  --lm-warn: #9a610d;
+  --lm-ring: #8a5a2b;
+  --lm-shadow-ink: rgb(27 28 30 / 0.1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --lm-surface: #14151a;
-    --lm-surface-2: #1b1d24;
-    --lm-border: #2c2f38;
-    --lm-fg: #e9e6e0;
-    --lm-muted: #9b978e;
-    --lm-accent: #c9965f;
-    --lm-accent-soft: #2a2119;
-    --lm-good: #6fb894;
-    --lm-bad: #e08279;
+    color-scheme: dark;
+    --lm-surface: #131418;
+    --lm-surface-2: #1a1c22;
+    --lm-surface-3: #22252d;
+    --lm-border: #2b2e37;
+    --lm-border-strong: #3a3e4a;
+    --lm-fg: #ece9e3;
+    --lm-fg-2: #c9c5bb;
+    --lm-muted: #a09c92;
+    --lm-accent: #d9a66e;
+    --lm-accent-hover: #e6b782;
+    --lm-accent-soft: #2b2016;
+    --lm-on-accent: #191309;
+    --lm-good: #77c6a0;
+    --lm-bad: #f2968c;
+    --lm-warn: #e0b166;
+    --lm-ring: #d9a66e;
+    --lm-shadow-ink: rgb(0 0 0 / 0.55);
   }
 }
 
 @theme inline {
   --color-surface: var(--lm-surface);
   --color-surface-2: var(--lm-surface-2);
+  --color-surface-3: var(--lm-surface-3);
   --color-line: var(--lm-border);
+  --color-line-strong: var(--lm-border-strong);
   --color-ink: var(--lm-fg);
+  --color-ink-2: var(--lm-fg-2);
   --color-muted: var(--lm-muted);
   --color-accent: var(--lm-accent);
+  --color-accent-hover: var(--lm-accent-hover);
   --color-accent-soft: var(--lm-accent-soft);
+  --color-on-accent: var(--lm-on-accent);
   --color-good: var(--lm-good);
   --color-bad: var(--lm-bad);
+  --color-warn: var(--lm-warn);
+
+  /* 字号阶梯：正文 15px，行高按中文放宽；标题档各提一档，让层级真正拉开 */
+  --text-xs: 0.78125rem;
+  --text-xs--line-height: 1.55;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.65;
+  --text-base: 1rem;
+  --text-base--line-height: 1.7;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.2;
+
+  /* 圆角两档：卡片 / 控件 */
+  --radius-card: 0.875rem;
+  --radius-ctl: 0.625rem;
+
+  /* 阴影带偏移与柔和模糊，不用零偏移光晕 */
+  --shadow-card: 0 1px 2px var(--lm-shadow-ink), 0 10px 30px -18px var(--lm-shadow-ink);
+  --shadow-pop: 0 2px 8px var(--lm-shadow-ink), 0 24px 60px -24px var(--lm-shadow-ink);
 }
 
 html,
@@ -54,8 +107,22 @@ body {
   color: var(--lm-fg);
   font-family:
     'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   font-feature-settings: 'tnum' 1;
+  caret-color: var(--lm-accent);
+}
+
+/* 焦点环：键盘操作才出现，两套主题都清楚可见 */
+:focus-visible {
+  outline: 2px solid var(--lm-ring);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 ::selection {
@@ -63,7 +130,66 @@ body {
   color: var(--lm-fg);
 }
 
+a,
+button {
+  text-underline-offset: 0.22em;
+}
+
+/* 滚动条也走调色板，别让系统白色滚动条打断暖纸底 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--lm-border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--lm-border-strong);
+  background-clip: content-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lm-muted);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 /* 移动端点击不要出现灰色高亮块 */
 * {
   -webkit-tap-highlight-color: transparent;
+}
+
+/* 唯一一处特意设计的动效：答题卡自下而上出现（桌面居中面板时位移看不出来） */
+@keyframes lm-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lm-sheet {
+  animation: lm-sheet-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

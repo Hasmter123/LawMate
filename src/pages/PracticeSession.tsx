@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Badge } from '@/components/Badge';
+import { Icon } from '@/components/Icon';
+import { btn } from '@/components/ui';
 import { AnswerSheet } from '@/components/question/AnswerSheet';
 import { grade } from '@/domain/scoring';
 import type { Attempt, Question, Session } from '@/schemas';
@@ -49,6 +51,16 @@ function QuestionPanel({
 
   const isLast = index === total - 1;
 
+  // 判分理由常常和结论同词（"回答正确"），重复一遍只会让面板变吵。
+  const verdictText =
+    feedback?.verdict === 'correct'
+      ? '回答正确'
+      : feedback?.verdict === 'partial'
+        ? '部分正确'
+        : feedback?.verdict === 'invalid'
+          ? '题目数据异常'
+          : '回答错误';
+
   function toggle(key: string) {
     if (attempt || feedback) return;
     if (question.type === 'multi' || question.type === 'indefinite') {
@@ -79,16 +91,18 @@ function QuestionPanel({
 
   return (
     <div>
-      <div className="mb-2 flex flex-wrap items-center gap-1.5">
+      <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
         <Badge tone="accent">{QUESTION_TYPE_LABELS[question.type]}</Badge>
         {question.type === 'multi' || question.type === 'indefinite' ? (
-          <Badge tone="warn">少选/多选/错选均不得分</Badge>
+          <Badge tone="warn">少选 / 多选 / 错选均不得分</Badge>
         ) : null}
         {question.disputed ? <Badge tone="bad">有争议</Badge> : null}
         {question.stats.attempts > 0 ? <Badge>历史作答 {question.stats.attempts} 次</Badge> : null}
       </div>
 
-      <h1 className="text-base leading-relaxed font-medium whitespace-pre-wrap">{question.stem}</h1>
+      <h1 className="text-lg leading-relaxed font-medium whitespace-pre-wrap text-ink">
+        {question.stem}
+      </h1>
 
       <ul className="mt-4 space-y-2">
         {question.options.map((o) => {
@@ -101,32 +115,36 @@ function QuestionPanel({
                 type="button"
                 disabled={Boolean(attempt) || feedback !== null}
                 onClick={() => toggle(o.key)}
-                className={`flex w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left text-sm transition-colors ${
+                className={`flex w-full items-start gap-3 rounded-ctl border px-3.5 py-3 text-left text-sm transition-colors ${
                   isCorrect
-                    ? 'border-good/60 bg-good/10'
+                    ? 'border-good/50 bg-good/10'
                     : isWrongPick
-                      ? 'border-bad/60 bg-bad/10'
+                      ? 'border-bad/50 bg-bad/10'
                       : isSelected
                         ? 'border-accent bg-accent-soft'
-                        : 'border-line hover:bg-surface-2/60'
+                        : 'border-line hover:border-line-strong hover:bg-surface-2/60'
                 } disabled:cursor-default`}
               >
                 <span
                   className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-medium ${
                     isCorrect
-                      ? 'border-good/60 bg-good/15 text-good'
+                      ? 'border-good/50 bg-good/15 text-good'
                       : isWrongPick
-                        ? 'border-bad/60 bg-bad/15 text-bad'
+                        ? 'border-bad/50 bg-bad/15 text-bad'
                         : isSelected
-                          ? 'border-accent bg-accent text-white'
+                          ? 'border-accent bg-accent text-on-accent'
                           : 'border-line text-muted'
                   }`}
                 >
                   {o.key}
                 </span>
                 <span className="flex-1 leading-relaxed whitespace-pre-wrap">{o.text}</span>
-                {isCorrect ? <span className="mt-px text-sm text-good">✓</span> : null}
-                {isWrongPick ? <span className="mt-px text-sm text-bad">✗</span> : null}
+                {isCorrect ? (
+                  <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-good" />
+                ) : null}
+                {isWrongPick ? (
+                  <Icon name="cross" className="mt-1 h-4 w-4 shrink-0 text-bad" />
+                ) : null}
               </button>
               {feedback && o.explain ? (
                 <p className="mt-1.5 ml-10 text-xs leading-relaxed text-muted">{o.explain}</p>
@@ -138,29 +156,45 @@ function QuestionPanel({
 
       {feedback ? (
         <div
-          className={`mt-4 rounded-xl border p-4 text-sm ${
-            feedback.verdict === 'correct' ? 'border-good/40' : 'border-bad/40'
+          className={`mt-4 rounded-card border px-4 py-3.5 text-sm ${
+            feedback.verdict === 'correct'
+              ? 'border-good/40 bg-good/5'
+              : feedback.verdict === 'partial'
+                ? 'border-warn/40 bg-warn/5'
+                : 'border-bad/40 bg-bad/5'
           }`}
         >
-          <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-medium">
+          <p className="flex items-center gap-2 font-medium">
+            <Icon
+              name={
+                feedback.verdict === 'correct'
+                  ? 'check'
+                  : feedback.verdict === 'partial'
+                    ? 'more'
+                    : 'cross'
+              }
+              className={`h-4 w-4 shrink-0 ${
+                feedback.verdict === 'correct'
+                  ? 'text-good'
+                  : feedback.verdict === 'partial'
+                    ? 'text-warn'
+                    : 'text-bad'
+              }`}
+            />
             <span
               className={
                 feedback.verdict === 'correct'
                   ? 'text-good'
                   : feedback.verdict === 'partial'
-                    ? 'text-amber-600 dark:text-amber-400'
+                    ? 'text-warn'
                     : 'text-bad'
               }
             >
-              {feedback.verdict === 'correct'
-                ? '✓ 回答正确'
-                : feedback.verdict === 'partial'
-                  ? '部分正确'
-                  : feedback.verdict === 'invalid'
-                    ? '题目数据异常'
-                    : '✗ 回答错误'}
+              {verdictText}
             </span>
-            <span className="text-xs font-normal text-muted">{feedback.reason}</span>
+            {feedback.reason && feedback.reason !== verdictText ? (
+              <span className="text-xs font-normal text-muted">{feedback.reason}</span>
+            ) : null}
           </p>
           <p className="mt-1.5 text-xs">
             <span className="text-muted">正确答案：</span>
@@ -168,12 +202,14 @@ function QuestionPanel({
             {attempt && attempt.selectedKeys.length > 0 ? (
               <>
                 <span className="ml-3 text-muted">你的答案：</span>
-                <span className="font-medium">{attempt.selectedKeys.join('、')}</span>
+                <span className="font-medium text-ink">{attempt.selectedKeys.join('、')}</span>
               </>
             ) : null}
           </p>
           {question.analysis ? (
-            <p className="mt-2 leading-relaxed whitespace-pre-wrap">{question.analysis}</p>
+            <p className="mt-2 leading-relaxed whitespace-pre-wrap text-ink-2">
+              {question.analysis}
+            </p>
           ) : null}
         </div>
       ) : null}
@@ -183,9 +219,10 @@ function QuestionPanel({
           <button
             type="button"
             onClick={onNext}
-            className="flex-1 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white sm:flex-none"
+            className={`${btn.primary} flex-1 py-2.5 sm:flex-none`}
           >
-            {isLast ? '完成并交卷' : '下一题 →'}
+            {isLast ? '完成并交卷' : '下一题'}
+            {isLast ? null : <Icon name="arrowRight" className="h-4 w-4" />}
           </button>
         ) : (
           <>
@@ -193,7 +230,7 @@ function QuestionPanel({
               type="button"
               disabled={busy || Boolean(attempt) || selected.length === 0}
               onClick={() => void submit(selected)}
-              className="flex-1 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white disabled:opacity-40 sm:flex-none"
+              className={`${btn.primary} flex-1 py-2.5 sm:flex-none`}
             >
               {attempt ? '已作答' : busy ? '提交中…' : '提交本题'}
             </button>
@@ -201,7 +238,7 @@ function QuestionPanel({
               type="button"
               disabled={busy || Boolean(attempt)}
               onClick={() => void submit([])}
-              className="rounded-xl border border-line px-4 py-2.5 text-sm disabled:opacity-40"
+              className={`${btn.outline} py-2.5`}
             >
               跳过
             </button>
@@ -212,9 +249,10 @@ function QuestionPanel({
           type="button"
           disabled={!hasPrev}
           onClick={onPrev}
-          className="ml-auto text-sm text-muted hover:text-ink disabled:opacity-40"
+          className={`${btn.quiet} ml-auto`}
         >
-          ← 上一题
+          <Icon name="arrowLeft" className="h-4 w-4" />
+          上一题
         </button>
       </div>
     </div>
@@ -241,7 +279,7 @@ export default function PracticeSession() {
       <div className="mx-auto max-w-2xl p-6">
         <p className="text-sm text-bad">会话不存在：{sessionId}</p>
         <Link to="/practice" className="mt-4 inline-block text-sm text-accent hover:underline">
-          ← 返回练习
+          返回练习
         </Link>
       </div>
     );
@@ -282,7 +320,7 @@ export default function PracticeSession() {
       <div className="mx-auto max-w-2xl p-6">
         <p className="text-sm text-bad">该会话没有题目。</p>
         <Link to="/practice" className="mt-4 inline-block text-sm text-accent hover:underline">
-          ← 返回练习
+          返回练习
         </Link>
       </div>
     );
@@ -291,15 +329,16 @@ export default function PracticeSession() {
   return (
     <div className="mx-auto max-w-2xl px-4 pt-4 pb-2">
       <header className="mb-4">
-        <div className="flex items-center justify-between gap-2 text-xs text-muted">
-          <span className="tabular-nums">
-            第 {index + 1} / {questions.length} 题 · 已答 {answered}
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-sm text-ink-2 tabular-nums">
+            第 {index + 1} / {questions.length} 题
+            <span className="ml-2 text-xs text-muted">已答 {answered}</span>
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
-              className="rounded-lg border border-line px-2.5 py-1 hover:bg-surface-2"
+              className={`${btn.outline} h-10`}
             >
               答题卡
             </button>
@@ -307,15 +346,15 @@ export default function PracticeSession() {
               type="button"
               disabled={busy}
               onClick={() => void handleFinish()}
-              className="text-accent hover:underline disabled:opacity-40"
+              className={`${btn.quiet} h-10`}
             >
               交卷
             </button>
           </div>
         </div>
-        <div className="mt-2 h-1 w-full overflow-hidden rounded bg-surface-2">
+        <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-surface-3">
           <div
-            className="h-full bg-accent transition-all"
+            className="h-full rounded-full bg-accent transition-[width] duration-300"
             style={{ width: `${Math.round((answered / questions.length) * 100)}%` }}
           />
         </div>

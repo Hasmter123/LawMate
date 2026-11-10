@@ -266,7 +266,7 @@ export function ImportPanel({ onImported }: { onImported?: () => void }) {
                   type="button"
                   disabled={stage === 'importing' || report.tally.create + report.tally.update === 0}
                   onClick={() => void handleImport()}
-                  className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
+                  className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent disabled:opacity-40"
                 >
                   {stage === 'importing' ? '写入中…' : `确认导入（${report.tally.create + report.tally.update} 题）`}
                 </button>

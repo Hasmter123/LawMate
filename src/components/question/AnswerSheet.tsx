@@ -13,7 +13,7 @@ export interface AnswerSheetItem {
 
 function cellClass(item: AnswerSheetItem, isCurrent: boolean): string {
   const base =
-    'relative flex aspect-square items-center justify-center rounded-lg border text-sm tabular-nums transition-colors';
+    'relative flex aspect-square items-center justify-center rounded-ctl border text-sm tabular-nums transition-colors';
   const current = isCurrent ? ' ring-2 ring-accent ring-offset-1 ring-offset-surface' : '';
   if (item.verdict === 'correct') {
     return `${base} border-good/50 bg-good/10 text-good font-medium${current}`;
@@ -22,7 +22,7 @@ function cellClass(item: AnswerSheetItem, isCurrent: boolean): string {
     return `${base} border-bad/50 bg-bad/10 text-bad font-medium${current}`;
   }
   if (item.verdict === 'partial') {
-    return `${base} border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium${current}`;
+    return `${base} border-warn/50 bg-warn/10 text-warn font-medium${current}`;
   }
   if (item.verdict === 'unanswered') {
     return `${base} border-line bg-surface-2 text-muted${current}`;
@@ -50,21 +50,21 @@ export function AnswerSheet({
   return (
     <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/40 p-0 md:items-center md:p-6">
       <div
-        className="w-full max-w-md rounded-t-2xl border border-line bg-surface p-4 shadow-xl md:rounded-2xl"
+        className="lm-sheet w-full max-w-md rounded-t-card border border-line bg-surface p-4 shadow-pop md:rounded-card"
         role="dialog"
         aria-label="答题卡"
       >
         <div className="mb-3 flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium">答题卡</p>
-            <p className="mt-0.5 text-xs text-muted">
+            <p className="text-sm font-medium text-ink">答题卡</p>
+            <p className="mt-0.5 text-xs text-muted tabular-nums">
               共 {items.length} 题 · 已答 {answered}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-line px-2.5 py-1 text-xs text-muted hover:bg-surface-2"
+            className="rounded-ctl border border-line px-2.5 py-1 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-ink"
           >
             关闭
           </button>

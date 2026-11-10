@@ -36,7 +36,7 @@ export default function QuestionDetail() {
       <section className="mx-auto max-w-3xl">
         <p className="text-sm text-muted">题目不存在或已删除。</p>
         <Link to="/bank" className="mt-4 inline-block text-sm text-accent hover:underline">
-          ← 返回题库
+          返回题库
         </Link>
       </section>
     );

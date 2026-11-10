@@ -4,13 +4,30 @@ import { Icon } from '@/components/Icon';
 import { MOBILE_PRIMARY_ITEMS, NAV_ITEMS } from '@/navigation';
 import { APP_VERSION } from '@shared/constants';
 
+/** 品牌标记：方块里一个字，比引入图标库或画一个假 logo 都便宜，也不会随主题失真。 */
+function BrandMark({ className = '' }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-accent text-[15px] leading-none font-semibold text-on-accent ${className}`}
+    >
+      法
+    </span>
+  );
+}
+
 function navClass(isActive: boolean): string {
   const base =
-    'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors duration-150';
+    'flex items-center gap-2.5 rounded-ctl px-2.5 py-2 text-sm transition-colors duration-150';
   return isActive
-    ? `${base} bg-accent-soft text-accent font-medium`
+    ? `${base} bg-accent-soft font-medium text-accent`
     : `${base} text-muted hover:bg-surface-2 hover:text-ink`;
 }
+
+const tabClass = (isActive: boolean) =>
+  `flex flex-col items-center gap-1 py-2.5 text-[11px] transition-colors ${
+    isActive ? 'font-medium text-accent' : 'text-muted'
+  }`;
 
 export default function AppLayout() {
   const location = useLocation();
@@ -26,14 +43,24 @@ export default function AppLayout() {
   }
 
   return (
-    <div className="min-h-full md:grid md:grid-cols-[232px_1fr]">
+    <div className="min-h-full md:grid md:grid-cols-[236px_1fr]">
+      <a
+        href="#main"
+        className="sr-only rounded-ctl bg-surface px-3 py-2 text-sm focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:shadow-pop"
+      >
+        跳到主要内容
+      </a>
+
       {/* 桌面侧栏 */}
-      <aside className="hidden border-r border-line bg-surface-2/50 md:flex md:flex-col">
-        <div className="px-5 pt-6 pb-4">
-          <p className="text-lg font-semibold tracking-tight">LawMate</p>
-          <p className="mt-0.5 text-xs text-muted">法学学习系统 · 本地优先</p>
+      <aside className="hidden border-r border-line bg-surface-2/40 md:flex md:flex-col">
+        <div className="flex items-center gap-2.5 px-5 pt-6 pb-5">
+          <BrandMark />
+          <div className="min-w-0">
+            <p className="text-[15px] leading-tight font-semibold tracking-tight">LawMate</p>
+            <p className="mt-0.5 text-[11px] leading-tight text-muted">法学学习 · 本地优先</p>
+          </div>
         </div>
-        <nav className="flex-1 space-y-1 px-3" aria-label="主导航">
+        <nav className="flex-1 space-y-0.5 px-3" aria-label="主导航">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -41,26 +68,33 @@ export default function AppLayout() {
               end={item.to === '/'}
               className={({ isActive }) => navClass(isActive)}
             >
-              <Icon name={item.icon} />
+              <Icon name={item.icon} className="h-[18px] w-[18px]" />
               <span>{item.label}</span>
             </NavLink>
           ))}
         </nav>
-        <div className="border-t border-line px-5 py-3 text-[11px] text-muted">
-          阶段 1 · v{APP_VERSION}
+        <div className="border-t border-line px-5 py-3 text-[11px] leading-relaxed text-muted">
+          v{APP_VERSION} · 数据只存在这台设备
         </div>
       </aside>
 
       <div className="flex min-h-full flex-col">
         {/* 手机顶栏 */}
-        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface/90 px-4 py-3 backdrop-blur md:hidden">
-          <span className="text-base font-semibold tracking-tight">LawMate</span>
-          <NavLink to="/settings" className="text-muted" aria-label="设置">
-            <Icon name="settings" />
+        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface/90 px-4 py-2.5 backdrop-blur md:hidden">
+          <span className="flex items-center gap-2">
+            <BrandMark className="h-6 w-6 rounded-lg text-[13px]" />
+            <span className="text-[15px] font-semibold tracking-tight">LawMate</span>
+          </span>
+          <NavLink
+            to="/settings"
+            className="rounded-ctl p-1.5 text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+            aria-label="设置"
+          >
+            <Icon name="settings" className="h-5 w-5" />
           </NavLink>
         </header>
 
-        <main className="flex-1 px-4 py-6 pb-24 md:px-10 md:py-10 md:pb-10">
+        <main id="main" className="flex-1 px-4 py-5 pb-24 md:px-10 md:py-9 md:pb-12">
           <Outlet />
         </main>
 
@@ -74,24 +108,13 @@ export default function AppLayout() {
               key={item.to}
               to={item.to}
               end={item.to === '/'}
-              className={({ isActive }) =>
-                `flex flex-col items-center gap-1 py-2.5 text-[11px] ${
-                  isActive ? 'text-accent' : 'text-muted'
-                }`
-              }
+              className={({ isActive }) => tabClass(isActive)}
             >
               <Icon name={item.icon} />
               <span>{item.label}</span>
             </NavLink>
           ))}
-          <NavLink
-            to="/settings"
-            className={({ isActive }) =>
-              `flex flex-col items-center gap-1 py-2.5 text-[11px] ${
-                isActive ? 'text-accent' : 'text-muted'
-              }`
-            }
-          >
+          <NavLink to="/settings" className={({ isActive }) => tabClass(isActive)}>
             <Icon name="more" />
             <span>更多</span>
           </NavLink>

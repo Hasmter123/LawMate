@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { btn } from '@/components/ui';
 import { getSettings, updateSettings } from '@/db/repos/settings';
 import { APP_VERSION, SCORING_POLICY_LABELS } from '@shared/constants';
 import type { AppSettings, ScoringPolicy } from '@/schemas';
@@ -101,11 +102,7 @@ function SettingsForm() {
       </div>
 
       <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => void save()}
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white"
-        >
+        <button type="button" onClick={() => void save()} className={btn.primary}>
           保存设置
         </button>
         {saved ? <span className="text-xs text-good">已保存</span> : null}
@@ -119,8 +116,10 @@ export default function Settings() {
   return (
     <section className="mx-auto max-w-3xl">
       <header className="mb-6">
-        <p className="text-xs tracking-widest text-accent uppercase">设置</p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">系统</h1>
+        <h1 className="text-2xl font-semibold tracking-[-0.015em] text-ink">系统</h1>
+        <p className="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-muted">
+          评分口径、复习上限与本地数据。改动只影响之后新开的会话。
+        </p>
       </header>
 
       <h2 className="mb-2 text-sm font-medium">练习与复习</h2>

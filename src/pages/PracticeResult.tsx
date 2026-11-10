@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import { Badge } from '@/components/Badge';
+import { PageHeader } from '@/components/PageHeader';
+import { btn } from '@/components/ui';
 import { percent } from '@/lib/format';
 import { summarize } from '@/domain/scoring';
 import { getSessionDetail } from '@/useCases/practice';
@@ -29,7 +31,7 @@ function Ring({ correct, partial, wrong }: { correct: number; partial: number; w
 
   const segs = [
     { n: correct, color: 'currentColor', cls: 'text-good' },
-    { n: partial, color: '#f59e0b', cls: '' },
+    { n: partial, color: 'currentColor', cls: 'text-warn' },
     { n: wrong, color: 'currentColor', cls: 'text-bad' },
   ];
   let offset = 0;
@@ -119,21 +121,22 @@ export default function PracticeResult() {
 
   return (
     <section className="mx-auto max-w-3xl">
-      <header className="mb-5">
-        <p className="text-xs tracking-widest text-accent uppercase">成绩单</p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">
-          {summary.total === 0
+      <PageHeader
+        title={
+          summary.total === 0
             ? '这组题没有作答记录'
-            : summary.correct === summary.total
+            : summary.correct === summary.total &&
+                summary.total === detail.session.questionIds.length
               ? '全对'
-              : `正确率 ${percent(summary.accuracy)}`}
-        </h1>
-      </header>
+              : `正确率 ${percent(summary.accuracy)}`
+        }
+        description="一组练习的结果。答错的题已经进错题目录，可以单独重练。"
+      />
 
-      <div className="flex items-center gap-5 rounded-2xl border border-line p-4">
+      <div className="flex flex-col items-start gap-4 rounded-card border border-line p-4 sm:flex-row sm:items-center sm:gap-5">
         <Ring correct={summary.correct} partial={summary.partial} wrong={summary.wrong} />
-        <div className="min-w-0 flex-1">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        <div className="w-full min-w-0 flex-1">
+          <div className="grid max-w-sm grid-cols-2 gap-x-6 gap-y-2 text-sm">
             <p className="flex items-baseline justify-between gap-2">
               <span className="text-muted">正确</span>
               <span className="font-medium tabular-nums text-good">{summary.correct}</span>
@@ -213,11 +216,11 @@ export default function PracticeResult() {
         ) : null}
       </ul>
 
-      <div className="mt-6 flex flex-wrap gap-3 text-sm">
-        <Link to="/practice" className="rounded-xl bg-accent px-4 py-2 font-medium text-white">
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        <Link to="/practice" className={btn.primary}>
           再练一组
         </Link>
-        <Link to="/bank" className="rounded-xl border border-line px-4 py-2">
+        <Link to="/bank" className={btn.outline}>
           回题库
         </Link>
       </div>
