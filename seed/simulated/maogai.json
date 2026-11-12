@@ -1,0 +1,1110 @@
+{
+  "spec": "lawmate.questionbank",
+  "specVersion": 1,
+  "meta": {
+    "title": "毛概 · AI 基础模拟题",
+    "subjectCode": "maogai",
+    "exportedAt": "2026-11-12T14:00:00+08:00",
+    "generator": "Hermes",
+    "note": "毛泽东思想和中国特色社会主义理论体系概论基础题；AI 生成，需核对。"
+  },
+  "sources": [
+    {
+      "id": "src_ai_mgs_1",
+      "kind": "ai_generated",
+      "title": "AI 生成·毛概基础题",
+      "reliability": 2,
+      "url": "",
+      "note": "按教材通行表述生成，未经逐题核原文"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_mgs_sim_001",
+      "subjectId": "maogai",
+      "chapterId": "mgs-01",
+      "type": "single",
+      "stem": "马克思主义中国化第一次历史性飞跃的理论成果是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "毛泽东思想",
+          "explain": "对。毛泽东思想是马克思主义中国化第一次历史性飞跃的理论成果。"
+        },
+        {
+          "key": "B",
+          "text": "邓小平理论",
+          "explain": "错。属于第二次历史性飞跃的理论成果范畴。"
+        },
+        {
+          "key": "C",
+          "text": "“三个代表”重要思想",
+          "explain": "错。是第二次飞跃的继续与推进。"
+        },
+        {
+          "key": "D",
+          "text": "科学发展观",
+          "explain": "错。同属中国特色社会主义理论体系，不是第一次飞跃。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "马克思主义中国化第一次历史性飞跃的理论成果是毛泽东思想。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "马克思主义中国化"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_002",
+      "subjectId": "maogai",
+      "chapterId": "mgs-01",
+      "type": "single",
+      "stem": "“马克思主义中国化”命题首次明确提出是在：",
+      "options": [
+        {
+          "key": "A",
+          "text": "1938 年中共六届六中全会",
+          "explain": "对。毛泽东在会上作《论新阶段》报告，首次提出“马克思主义中国化”。"
+        },
+        {
+          "key": "B",
+          "text": "1935 年遵义会议",
+          "explain": "错。遵义会议解决军事与组织问题，未提出该命题。"
+        },
+        {
+          "key": "C",
+          "text": "1945 年中共七大",
+          "explain": "错。七大确立毛泽东思想为指导思想。"
+        },
+        {
+          "key": "D",
+          "text": "1921 年中共一大",
+          "explain": "错。一大为建党会议。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "1938 年六届六中全会上毛泽东首次提出“马克思主义中国化”。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "马克思主义中国化",
+        "六届六中全会"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_003",
+      "subjectId": "maogai",
+      "chapterId": "mgs-01",
+      "type": "multi",
+      "stem": "马克思主义中国化的科学内涵包括：",
+      "options": [
+        {
+          "key": "A",
+          "text": "运用马克思主义解决中国革命、建设、改革的实际问题",
+          "explain": "对。有的放矢，立足中国实际。"
+        },
+        {
+          "key": "B",
+          "text": "把中国实践经验上升为理论，丰富和发展马克思主义",
+          "explain": "对。使实践经验马克思主义化。"
+        },
+        {
+          "key": "C",
+          "text": "把马克思主义植根于中华优秀文化，赋予民族形式",
+          "explain": "对。以中国语言和中国气派表达。"
+        },
+        {
+          "key": "D",
+          "text": "照搬共产国际指示，不加改动地执行",
+          "explain": "错。教条主义恰恰是马克思主义中国化的对立面。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "马克思主义中国化 = 解决中国实际问题 + 经验上升为理论 + 民族形式；反对教条照搬。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "马克思主义中国化"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_004",
+      "subjectId": "maogai",
+      "chapterId": "mgs-01",
+      "type": "tf",
+      "stem": "马克思主义中国化，就是把马克思主义基本原理同中国具体实际相结合。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确",
+          "explain": "对。这是马克思主义中国化的基本内涵。"
+        },
+        {
+          "key": "B",
+          "text": "错误",
+          "explain": "错。该表述符合教材通行定义。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "马克思主义中国化即马克思主义基本原理同中国具体实际相结合。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "马克思主义中国化"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_005",
+      "subjectId": "maogai",
+      "chapterId": "mgs-02",
+      "type": "single",
+      "stem": "毛泽东思想活的灵魂的三个基本方面是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "实事求是、群众路线、独立自主",
+          "explain": "对。这是毛泽东思想活的灵魂。"
+        },
+        {
+          "key": "B",
+          "text": "解放思想、实事求是、与时俱进",
+          "explain": "错。混入了邓小平理论等表述。"
+        },
+        {
+          "key": "C",
+          "text": "一个中心、两个基本点",
+          "explain": "错。这是初级阶段基本路线的核心。"
+        },
+        {
+          "key": "D",
+          "text": "科教兴国、人才强国、可持续发展",
+          "explain": "错。属发展战略。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "毛泽东思想活的灵魂：实事求是、群众路线、独立自主。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "毛泽东思想",
+        "活的灵魂"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_006",
+      "subjectId": "maogai",
+      "chapterId": "mgs-02",
+      "type": "single",
+      "stem": "毛泽东思想被确立为党的指导思想并写入党章是在：",
+      "options": [
+        {
+          "key": "A",
+          "text": "中共七大（1945 年）",
+          "explain": "对。七大确立毛泽东思想为党的指导思想。"
+        },
+        {
+          "key": "B",
+          "text": "中共六大",
+          "explain": "错。六大在 1928 年。"
+        },
+        {
+          "key": "C",
+          "text": "中共八大",
+          "explain": "错。八大在 1956 年。"
+        },
+        {
+          "key": "D",
+          "text": "中共十一届三中全会",
+          "explain": "错。十一届三中全会开启改革开放。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "1945 年中共七大确立毛泽东思想为党的指导思想。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "毛泽东思想",
+        "中共七大"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_007",
+      "subjectId": "maogai",
+      "chapterId": "mgs-02",
+      "type": "multi",
+      "stem": "毛泽东思想的主要内容有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "新民主主义革命理论",
+          "explain": "对。毛泽东思想的重要组成部分。"
+        },
+        {
+          "key": "B",
+          "text": "社会主义革命和社会主义建设理论",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "党的建设理论",
+          "explain": "对。包括思想建党、整风等。"
+        },
+        {
+          "key": "D",
+          "text": "社会主义市场经济理论",
+          "explain": "错。一般归入邓小平理论的贡献。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "毛泽东思想涵盖新民主主义革命、社会主义革命和建设、军队国防、政策策略、思想政治文化、党的建设等。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "毛泽东思想"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_008",
+      "subjectId": "maogai",
+      "chapterId": "mgs-02",
+      "type": "tf",
+      "stem": "实事求是是毛泽东思想的精髓。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确",
+          "explain": "对。实事求是是毛泽东思想的精髓。"
+        },
+        {
+          "key": "B",
+          "text": "错误",
+          "explain": "错。教材明确表述为精髓。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "实事求是是毛泽东思想的精髓。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "毛泽东思想",
+        "实事求是"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_009",
+      "subjectId": "maogai",
+      "chapterId": "mgs-03",
+      "type": "single",
+      "stem": "邓小平提出的社会主义本质是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "解放生产力，发展生产力，消灭剥削，消除两极分化，最终达到共同富裕",
+          "explain": "对。1992 年南方谈话对社会主义本质的概括。"
+        },
+        {
+          "key": "B",
+          "text": "以阶级斗争为纲",
+          "explain": "错。这是“左”的错误。"
+        },
+        {
+          "key": "C",
+          "text": "一大二公，平均主义",
+          "explain": "错。不是社会主义本质。"
+        },
+        {
+          "key": "D",
+          "text": "效率优先、兼顾公平",
+          "explain": "错。属分配政策表述。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "社会主义本质：解放和发展生产力，消灭剥削、消除两极分化，最终达到共同富裕。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "邓小平理论",
+        "社会主义本质"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_010",
+      "subjectId": "maogai",
+      "chapterId": "mgs-03",
+      "type": "single",
+      "stem": "党在社会主义初级阶段基本路线的核心内容是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "“一个中心、两个基本点”",
+          "explain": "对。以经济建设为中心，坚持四项基本原则，坚持改革开放。"
+        },
+        {
+          "key": "B",
+          "text": "“三步走”战略",
+          "explain": "错。是发展战略。"
+        },
+        {
+          "key": "C",
+          "text": "“两个务必”",
+          "explain": "错。是毛泽东在七届二中全会的告诫。"
+        },
+        {
+          "key": "D",
+          "text": "“一国两制”",
+          "explain": "错。是统一方针。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "初级阶段基本路线核心：一个中心、两个基本点。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "邓小平理论",
+        "基本路线"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_011",
+      "subjectId": "maogai",
+      "chapterId": "mgs-03",
+      "type": "multi",
+      "stem": "关于邓小平理论，下列说法正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "它初步回答了“什么是社会主义、怎样建设社会主义”的问题",
+          "explain": "对。这是邓小平理论的首要基本理论问题。"
+        },
+        {
+          "key": "B",
+          "text": "它开创了中国特色社会主义理论体系",
+          "explain": "对。邓小平理论是该体系的开创性成果。"
+        },
+        {
+          "key": "C",
+          "text": "它提出社会主义也可以搞市场经济",
+          "explain": "对。破除了把计划与市场等同于社会制度的观念。"
+        },
+        {
+          "key": "D",
+          "text": "它提出“以阶级斗争为纲”",
+          "explain": "错。恰恰否定了这一错误方针。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "邓小平理论回答“什么是社会主义、怎样建设社会主义”，开创中国特色社会主义理论体系，提出社会主义市场经济。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "邓小平理论"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_012",
+      "subjectId": "maogai",
+      "chapterId": "mgs-03",
+      "type": "tf",
+      "stem": "“一国两制”的伟大构想最初是为解决台湾问题而提出的。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确",
+          "explain": "对。该构想最初针对台湾问题提出，后运用于港澳。"
+        },
+        {
+          "key": "B",
+          "text": "错误",
+          "explain": "错。教材明确最初为解决台湾问题。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "“一国两制”最初为解决台湾问题提出，首先运用于香港、澳门。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "邓小平理论",
+        "一国两制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_013",
+      "subjectId": "maogai",
+      "chapterId": "mgs-04",
+      "type": "single",
+      "stem": "“三个代表”重要思想的本质是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "立党为公、执政为民",
+          "explain": "对。这是其本质。"
+        },
+        {
+          "key": "B",
+          "text": "与时俱进",
+          "explain": "错。是贯彻它的“关键”。"
+        },
+        {
+          "key": "C",
+          "text": "保持党的先进性",
+          "explain": "错。是贯彻它的“核心”。"
+        },
+        {
+          "key": "D",
+          "text": "以人为本",
+          "explain": "错。是科学发展观的核心。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "“三个代表”本质是立党为公、执政为民。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "三个代表"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_014",
+      "subjectId": "maogai",
+      "chapterId": "mgs-04",
+      "type": "single",
+      "stem": "“三个代表”重要思想的内容是中国共产党始终代表：",
+      "options": [
+        {
+          "key": "A",
+          "text": "中国先进生产力的发展要求、中国先进文化的前进方向、中国最广大人民的根本利益",
+          "explain": "对。这是“三个代表”的完整表述。"
+        },
+        {
+          "key": "B",
+          "text": "中国先进生产力、中国先进文化、中国工人阶级",
+          "explain": "错。表述不完整且第三项错误。"
+        },
+        {
+          "key": "C",
+          "text": "公有制经济、按劳分配、共同富裕",
+          "explain": "错。混入经济制度内容。"
+        },
+        {
+          "key": "D",
+          "text": "党的领导、人民当家作主、依法治国",
+          "explain": "错。是社会主义民主政治三者统一。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "“三个代表”：先进生产力发展要求、先进文化前进方向、最广大人民根本利益。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "三个代表"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_015",
+      "subjectId": "maogai",
+      "chapterId": "mgs-04",
+      "type": "multi",
+      "stem": "贯彻“三个代表”重要思想的要求包括：",
+      "options": [
+        {
+          "key": "A",
+          "text": "关键在坚持与时俱进",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "核心在坚持党的先进性",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "本质在坚持执政为民",
+          "explain": "对。"
+        },
+        {
+          "key": "D",
+          "text": "根本在坚持以阶级斗争为纲",
+          "explain": "错。与“三个代表”根本相悖。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "关键在坚持与时俱进，核心在坚持党的先进性，本质在坚持执政为民。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "三个代表"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_016",
+      "subjectId": "maogai",
+      "chapterId": "mgs-04",
+      "type": "tf",
+      "stem": "“三个代表”重要思想同马克思列宁主义、毛泽东思想、邓小平理论是一脉相承又与时俱进的科学体系。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确",
+          "explain": "对。教材通行表述。"
+        },
+        {
+          "key": "B",
+          "text": "错误",
+          "explain": "错。该表述符合教材。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "“三个代表”与马列主义、毛泽东思想、邓小平理论一脉相承又与时俱进。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "三个代表"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_017",
+      "subjectId": "maogai",
+      "chapterId": "mgs-05",
+      "type": "single",
+      "stem": "科学发展观的核心是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "以人为本",
+          "explain": "对。科学发展观的核心。"
+        },
+        {
+          "key": "B",
+          "text": "发展",
+          "explain": "错。是第一要义。"
+        },
+        {
+          "key": "C",
+          "text": "全面协调可持续",
+          "explain": "错。是基本要求。"
+        },
+        {
+          "key": "D",
+          "text": "统筹兼顾",
+          "explain": "错。是根本方法。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "科学发展观核心是以人为本。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "科学发展观"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_018",
+      "subjectId": "maogai",
+      "chapterId": "mgs-05",
+      "type": "single",
+      "stem": "科学发展观的第一要义是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "发展",
+          "explain": "对。第一要义是发展。"
+        },
+        {
+          "key": "B",
+          "text": "以人为本",
+          "explain": "错。是核心。"
+        },
+        {
+          "key": "C",
+          "text": "全面协调可持续",
+          "explain": "错。是基本要求。"
+        },
+        {
+          "key": "D",
+          "text": "统筹兼顾",
+          "explain": "错。是根本方法。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "科学发展观第一要义是发展，核心是以人为本，基本要求是全面协调可持续，根本方法是统筹兼顾。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "科学发展观"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_019",
+      "subjectId": "maogai",
+      "chapterId": "mgs-05",
+      "type": "indefinite",
+      "stem": "科学发展观的基本要求是全面协调可持续，其中“全面”指：",
+      "options": [
+        {
+          "key": "A",
+          "text": "经济建设、政治建设、文化建设、社会建设、生态文明建设全面推进",
+          "explain": "对。五位一体全面推进。"
+        },
+        {
+          "key": "B",
+          "text": "各个方面、各个环节相互协调",
+          "explain": "错。这是“协调”的含义。"
+        },
+        {
+          "key": "C",
+          "text": "既满足当代人需要，又不对后代人构成危害",
+          "explain": "错。这是“可持续”的含义。"
+        },
+        {
+          "key": "D",
+          "text": "只追求经济增长速度",
+          "explain": "错。与科学发展观相悖。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "“全面”指五位一体建设全面推进。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "科学发展观"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_020",
+      "subjectId": "maogai",
+      "chapterId": "mgs-05",
+      "type": "tf",
+      "stem": "科学发展观是马克思主义关于发展的世界观和方法论的集中体现。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确",
+          "explain": "对。教材通行表述。"
+        },
+        {
+          "key": "B",
+          "text": "错误",
+          "explain": "错。该表述符合教材。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "科学发展观是马克思主义关于发展的世界观和方法论的集中体现。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "科学发展观"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_021",
+      "subjectId": "maogai",
+      "chapterId": "mgs-06",
+      "type": "single",
+      "stem": "新时代我国社会主要矛盾是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾",
+          "explain": "对。党的十九大作出的重大判断。"
+        },
+        {
+          "key": "B",
+          "text": "人民日益增长的物质文化需要同落后的社会生产之间的矛盾",
+          "explain": "错。这是此前的表述。"
+        },
+        {
+          "key": "C",
+          "text": "无产阶级同资产阶级的矛盾",
+          "explain": "错。不符合实际。"
+        },
+        {
+          "key": "D",
+          "text": "经济发展与环境保护的矛盾",
+          "explain": "错。非主要矛盾的规范表述。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "新时代主要矛盾是人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "习近平新时代中国特色社会主义思想",
+        "主要矛盾"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_022",
+      "subjectId": "maogai",
+      "chapterId": "mgs-06",
+      "type": "single",
+      "stem": "中国特色社会主义最本质的特征是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "中国共产党领导",
+          "explain": "对。中国特色社会主义最本质的特征是中国共产党领导。"
+        },
+        {
+          "key": "B",
+          "text": "公有制为主体",
+          "explain": "错。是基本经济制度内容。"
+        },
+        {
+          "key": "C",
+          "text": "按劳分配",
+          "explain": "错。是分配制度。"
+        },
+        {
+          "key": "D",
+          "text": "人民代表大会制度",
+          "explain": "错。是根本政治制度。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "中国特色社会主义最本质的特征是中国共产党领导。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "习近平新时代中国特色社会主义思想"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_023",
+      "subjectId": "maogai",
+      "chapterId": "mgs-06",
+      "type": "multi",
+      "stem": "中国特色社会主义事业“五位一体”总体布局包括：",
+      "options": [
+        {
+          "key": "A",
+          "text": "经济建设",
+          "explain": "对。"
+        },
+        {
+          "key": "B",
+          "text": "政治建设",
+          "explain": "对。"
+        },
+        {
+          "key": "C",
+          "text": "文化建设",
+          "explain": "对。"
+        },
+        {
+          "key": "D",
+          "text": "国防建设",
+          "explain": "错。五位一体不含国防建设，另为社会建设、生态文明建设。"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "五位一体：经济、政治、文化、社会、生态文明建设。（AI 生成，需核对）",
+      "difficulty": 2,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "习近平新时代中国特色社会主义思想",
+        "五位一体"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    },
+    {
+      "id": "q_mgs_sim_024",
+      "subjectId": "maogai",
+      "chapterId": "mgs-06",
+      "type": "tf",
+      "stem": "习近平新时代中国特色社会主义思想是当代中国马克思主义、二十一世纪马克思主义。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确",
+          "explain": "对。教材通行表述。"
+        },
+        {
+          "key": "B",
+          "text": "错误",
+          "explain": "错。该表述符合教材。"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "习近平新时代中国特色社会主义思想是当代中国马克思主义、二十一世纪马克思主义。（AI 生成，需核对）",
+      "difficulty": 1,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_ai_mgs_1"
+      ],
+      "tags": [
+        "习近平新时代中国特色社会主义思想"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "examProfile": "other",
+      "note": "AI 生成，需核对"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ export const APP_NAME = 'LawMate';
 export const APP_VERSION = '0.1.0';
 export const DB_NAME = 'lawmate';
 
-/** 首期七门科目。code 一旦写入数据库不可更改（会被题目、知识点、卡片引用）。 */
+/** 科目清单。code 一旦写入数据库不可更改（会被题目、知识点、卡片引用）。 */
 export const SUBJECTS = [
   { code: 'criminal-law', name: '刑法', short: '刑' },
   { code: 'civil-law', name: '民法', short: '民' },
@@ -17,6 +17,7 @@ export const SUBJECTS = [
   { code: 'administrative-law', name: '行政法', short: '行' },
   { code: 'jurisprudence', name: '法理学', short: '理' },
   { code: 'chinese-legal-history', name: '中国法制史', short: '史' },
+  { code: 'maogai', name: '毛泽东思想和中国特色社会主义理论体系概论', short: '毛' },
 ] as const;
 
 /** 科目展示名（含未知代码的兜底）。 */
@@ -100,6 +101,14 @@ export const CHAPTERS: Record<string, { code: string; name: string }[]> = {
     { code: 'clh-04', name: '宋元明清法制' },
     { code: 'clh-05', name: '清末修律与民国法制' },
     { code: 'clh-06', name: '革命根据地法制' },
+  ],
+  maogai: [
+    { code: 'mgs-01', name: '马克思主义中国化的历史进程与理论成果' },
+    { code: 'mgs-02', name: '毛泽东思想' },
+    { code: 'mgs-03', name: '邓小平理论' },
+    { code: 'mgs-04', name: '“三个代表”重要思想' },
+    { code: 'mgs-05', name: '科学发展观' },
+    { code: 'mgs-06', name: '习近平新时代中国特色社会主义思想' },
   ],
 };
 

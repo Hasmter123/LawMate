@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "generatedAt": "2026-11-07",
+  "version": 7,
+  "generatedAt": "2026-11-12",
   "files": [
     {
       "file": "criminal-law.json",
@@ -81,6 +81,14 @@
       "count": 100,
       "kind": "模拟题",
       "note": "AI 生成，按章节覆盖，导入即可练"
+    },
+    {
+      "file": "simulated/maogai.json",
+      "title": "毛概 · AI 基础模拟题",
+      "subject": "maogai",
+      "count": 24,
+      "kind": "模拟题",
+      "note": "AI 生成，需核对"
     }
   ]
 }
