@@ -48,6 +48,16 @@ export async function countBySubject(): Promise<Record<string, number>> {
   return out;
 }
 
+/** 按章计数。没写 chapterId 的题不计入任何章，所以各章之和可能小于题目总数。 */
+export async function countByChapter(): Promise<Record<string, number>> {
+  const all = await db.questions.toArray();
+  const out: Record<string, number> = {};
+  for (const q of all) {
+    if (q.chapterId) out[q.chapterId] = (out[q.chapterId] ?? 0) + 1;
+  }
+  return out;
+}
+
 export async function getQuestion(id: string): Promise<Question | undefined> {
   return db.questions.get(id);
 }

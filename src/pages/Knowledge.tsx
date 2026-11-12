@@ -1,11 +1,154 @@
-import { Placeholder } from '@/components/Placeholder';
+/**
+ * 知识中心（T2.1 的可用部分）。
+ *
+ * 知识点表还是空的，所以先用「学科 → 章」两级树顶上：骨架来自 @shared/constants（章 code
+ * 是稳定坐标，题目直接引用），每章题数从 db.questions 现算——存一份冗余计数迟早和题目增删漂移。
+ */
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+
+import { Icon } from '@/components/Icon';
+import { PageHeader } from '@/components/PageHeader';
+import { btn } from '@/components/ui';
+import { countByChapter, countBySubject } from '@/db/repos/questions';
+import { CHAPTERS, SUBJECTS } from '@shared/constants';
+
+type Snapshot = {
+  chapters: Record<string, number>;
+  subjects: Record<string, number>;
+  total: number;
+};
+
+const EMPTY: Snapshot = { chapters: {}, subjects: {}, total: 0 };
+
+const ALL_CHAPTERS = Object.values(CHAPTERS).flat();
 
 export default function Knowledge() {
+  const [openSubjects, setOpenSubjects] = useState<string[]>([]);
+
+  const stats = useLiveQuery(
+    async () => {
+      const [chapters, subjects] = await Promise.all([countByChapter(), countBySubject()]);
+      return {
+        chapters,
+        subjects,
+        total: Object.values(subjects).reduce((n, c) => n + c, 0),
+      };
+    },
+    [],
+    EMPTY,
+  );
+
+  // 只统计常量里定义的章：题目上残留的未知章 code 不算「覆盖」，否则分子会超过章节总数。
+  const covered = ALL_CHAPTERS.filter((c) => (stats.chapters[c.code] ?? 0) > 0).length;
+
+  function toggle(code: string) {
+    setOpenSubjects((prev) =>
+      prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code],
+    );
+  }
+
   return (
-    <Placeholder
-      title="知识中心"
-      phase="阶段 2"
-      tasks={['T2.1 知识点树与八类模板', 'T2.2 知识点 ↔ 题目双向跳转', 'T3.1 Obsidian Markdown 单向导入']}
-    />
+    <section className="mx-auto max-w-4xl">
+      <PageHeader
+        title="知识中心"
+        description={
+          stats.total === 0
+            ? '按「学科 → 章」浏览题库。章的骨架来自本科教材与法考大纲，题数从本机题库现算。'
+            : `共 ${stats.total} 题，已覆盖 ${covered} / ${ALL_CHAPTERS.length} 章。展开学科，点章进入该章题目。`
+        }
+        actions={
+          <Link to="/bank" className={btn.outline}>
+            题库
+          </Link>
+        }
+      />
+
+      {stats.total === 0 ? (
+        <div className="rounded-card border border-line bg-surface-2/50 px-5 py-10 text-center">
+          <h2 className="text-base font-medium text-ink">题库里还没有题</h2>
+          <p className="mx-auto mt-1.5 max-w-[48ch] text-sm leading-relaxed text-muted">
+            这一页按章统计题目，题本身上存在题库里。先导入一份 JSON 题库，每章就会出现对应的题数。
+          </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            <Link to="/bank" className={btn.primary}>
+              去题库导入
+            </Link>
+            <Link to="/practice" className={btn.quiet}>
+              先看看怎么组卷
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <ul className="overflow-hidden rounded-card border border-line bg-surface">
+          {SUBJECTS.map((s) => {
+            const chapters = CHAPTERS[s.code] ?? [];
+            const subjectTotal = stats.subjects[s.code] ?? 0;
+            const open = openSubjects.includes(s.code);
+            const withQuestions = chapters.filter((c) => (stats.chapters[c.code] ?? 0) > 0);
+            return (
+              <li key={s.code} className="border-b border-line last:border-0">
+                <button
+                  type="button"
+                  onClick={() => toggle(s.code)}
+                  aria-expanded={open}
+                  className="flex w-full items-center gap-2.5 px-4 py-3 text-left transition-colors hover:bg-surface-2/60"
+                >
+                  <Icon
+                    name="arrowRight"
+                    className={`h-3.5 w-3.5 shrink-0 text-muted transition-transform ${open ? 'rotate-90' : ''}`}
+                  />
+                  <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
+                    {s.name}
+                  </span>
+                  <span className="text-[11px] text-muted tabular-nums">
+                    {subjectTotal > 0
+                      ? `${withQuestions.length} / ${chapters.length} 章有题`
+                      : '暂无题目'}
+                  </span>
+                  <span className="w-14 text-right text-sm text-ink-2 tabular-nums">
+                    {subjectTotal} 题
+                  </span>
+                </button>
+
+                {open ? (
+                  chapters.length > 0 ? (
+                    <ul className="border-t border-line bg-surface-2/40 py-1">
+                      {chapters.map((c) => {
+                        const n = stats.chapters[c.code] ?? 0;
+                        return (
+                          <li key={c.code}>
+                            <Link
+                              to={`/knowledge/${c.code}`}
+                              className="flex items-center gap-3 px-4 py-2 pl-11 transition-colors hover:bg-surface-2/70"
+                            >
+                              <span className="min-w-0 flex-1 truncate text-sm text-ink-2">
+                                {c.name}
+                              </span>
+                              <span
+                                className={`w-14 text-right text-xs tabular-nums ${
+                                  n > 0 ? 'text-muted' : 'text-muted/60'
+                                }`}
+                              >
+                                {n > 0 ? `${n} 题` : '无题'}
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : (
+                    <p className="border-t border-line bg-surface-2/40 px-4 py-2.5 pl-11 text-xs text-muted">
+                      该学科尚未定义章节骨架。
+                    </p>
+                  )
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }
