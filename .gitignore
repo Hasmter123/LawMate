@@ -28,3 +28,7 @@ tools/
 
 # Python 生成脚本的缓存
 scripts/__pycache__/
+
+# Capacitor 每次 cap sync 会重写这两个文件
+android/app/capacitor.build.gradle
+android/capacitor.settings.gradle
