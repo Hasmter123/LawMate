@@ -1,16 +1,16 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { btn } from '@/components/ui';
 import { db } from '@/db/db';
+import type { CaseEntry, Statute } from '@/schemas';
 import {
   buildIssueIndex,
+  fetchLibraryStats,
   listCases,
   listStatutes,
-  seedLawLibrary,
-  seedLibrarySize,
+  loadLawLibrary,
 } from '@/db/repos/law';
-import type { CaseEntry, Statute } from '@/schemas';
 
 /**
  * 知识中心「法条 / 案例」的阅读台。
@@ -79,11 +79,18 @@ function StatuteItem({
   s,
   index,
   versionLabel,
+  expanded,
+  onToggle,
 }: {
   s: Statute;
   index: number;
   versionLabel: string;
+  expanded: boolean;
+  onToggle: () => void;
 }) {
+  // 全量库 2900+ 条，默认只渲染首款两行：一屏能扫条号，点开才铺全文
+  const first = s.paragraphs[0] ?? '';
+  const rest = s.paragraphs.slice(1);
   return (
     <li className="border-b border-line py-5">
       <div className="flex items-baseline gap-4">
@@ -99,12 +106,26 @@ function StatuteItem({
           </h3>
 
           <div className="mt-2.5 space-y-1.5">
-            {s.paragraphs.map((para, i) => (
-              <p key={i} className="text-sm leading-[1.8] text-ink-2 lm-prose">
-                {para}
-              </p>
-            ))}
+            <p className={`text-sm leading-[1.8] text-ink-2 lm-prose ${expanded ? '' : 'line-clamp-2'}`}>
+              {first}
+            </p>
+            {expanded
+              ? rest.map((para, i) => (
+                  <p key={i} className="text-sm leading-[1.8] text-ink-2 lm-prose">
+                    {para}
+                  </p>
+                ))
+              : null}
           </div>
+          {rest.length > 0 ? (
+            <button
+              type="button"
+              onClick={onToggle}
+              className="lm-mono mt-1.5 text-[11px] text-muted underline decoration-line-strong underline-offset-2 hover:text-ink"
+            >
+              {expanded ? '收起' : `展开其余 ${rest.length} 款`}
+            </button>
+          ) : null}
 
           {s.issues.length > 0 ? (
             <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -190,6 +211,17 @@ function CaseItem({
 export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
   const [issue, setIssue] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [builtin, setBuiltin] = useState<{ laws: number; statutes: number } | null>(null);
+  const [progress, setProgress] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const [visible, setVisible] = useState(80);
+
+  // 内置规模来自 seed/law/manifest.json：条数写在数据里，界面不写死
+  useEffect(() => {
+    void fetchLibraryStats()
+      .then(setBuiltin)
+      .catch(() => setBuiltin({ laws: 0, statutes: 0 }));
+  }, []);
 
   const data = useLiveQuery(
     async () => {
@@ -214,8 +246,8 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
       <div className="border-t border-line py-10 text-center">
         <h2 className="text-base font-medium text-ink">法条库还是空的</h2>
         <p className="mx-auto mt-1.5 max-w-[46ch] text-sm leading-relaxed text-muted">
-          内置 {seedLibrarySize().statutes} 条条文（刑法总则、刑法分则、民法典总则）与{' '}
-          {seedLibrarySize().cases} 个案例。条文逐字抄自政府公开页并附出处，写进本机库后离线可查。
+          内置 {builtin ? `${builtin.laws} 部法律、${builtin.statutes} 条条文` : '法律条文库'}，
+          取自国家法律法规数据库的原件（逐字，未改写）。载入后可离线检索。
         </p>
         <button
           type="button"
@@ -223,20 +255,26 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
           onClick={() => {
             void (async () => {
               try {
-                const r = await seedLawLibrary();
+                setProgress('读取中…');
+                const r = await loadLawLibrary((done, total) =>
+                  setProgress(`载入 ${done} / ${total} 部…`),
+                );
+                setProgress(null);
                 setMsg(
                   r.added > 0
-                    ? `已写入 ${r.added} 条，库里现有 ${r.statutes} 条法条、${r.cases} 个案例`
-                    : `库里已是最新（${r.statutes} 条），未重复写入`,
+                    ? `已写入 ${r.added} 条，库里现有 ${r.statutes} 条`
+                    : `库里已是最新（${r.statutes} 条）`,
                 );
               } catch (e) {
+                setProgress(null);
                 setMsg(`载入失败：${e instanceof Error ? e.message : String(e)}`);
               }
             })();
           }}
         >
-          载入内置法条
+          载入法条库
         </button>
+        {progress ? <p className="lm-mono mt-2 text-[12px] text-muted">{progress}</p> : null}
         {msg ? <p className="mt-3 text-sm text-muted">{msg}</p> : null}
       </div>
     );
@@ -245,6 +283,7 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
   const articles = new Map(data.statutes.map((s) => [s.id, s.articleNo]));
   const statutes = data.statutes.filter((s) => !issue || s.issues.includes(issue));
   const cases = data.cases.filter((c) => !issue || c.issues.includes(issue));
+  const shownStatutes = statutes.slice(0, visible);
   const listEmpty = tab === 'statute' ? statutes.length === 0 : cases.length === 0;
 
   return (
@@ -288,12 +327,21 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
         ) : (
           <ul className="border-t border-line">
             {tab === 'statute'
-              ? statutes.map((s, i) => (
+              ? shownStatutes.map((s, i) => (
                   <StatuteItem
                     key={s.id}
                     s={s}
                     index={i}
                     versionLabel={data.labels.get(s.lawVersionId) ?? ''}
+                    expanded={expanded.has(s.id)}
+                    onToggle={() =>
+                      setExpanded((prev) => {
+                        const next = new Set(prev);
+                        if (next.has(s.id)) next.delete(s.id);
+                        else next.add(s.id);
+                        return next;
+                      })
+                    }
                   />
                 ))
               : cases.map((c, i) => (
@@ -302,16 +350,31 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
           </ul>
         )}
 
-        {data.statutes.length < seedLibrarySize().statutes ? (
+        {tab === 'statute' && statutes.length > shownStatutes.length ? (
+          <p className="mt-3 flex items-center justify-between text-[12.5px] text-muted">
+            <span className="lm-mono">
+              已显示 {shownStatutes.length} / {statutes.length} 条
+            </span>
+            <button
+              type="button"
+              onClick={() => setVisible((v) => v + 200)}
+              className="underline decoration-line-strong underline-offset-2 hover:text-ink"
+            >
+              再显示 200 条
+            </button>
+          </p>
+        ) : null}
+
+        {builtin && builtin.statutes > data.statutes.length ? (
           <p className="mt-4 flex flex-wrap items-center gap-3 text-[12.5px] text-muted">
             <span className="lm-mono">
-              本机 {data.statutes.length} / 内置 {seedLibrarySize().statutes} 条
+              本机 {data.statutes.length} / 内置 {builtin.statutes} 条
             </span>
             <button
               type="button"
               onClick={() => {
                 void (async () => {
-                  const r = await seedLawLibrary();
+                  const r = await loadLawLibrary();
                   setMsg(r.added > 0 ? `已补齐 ${r.added} 条` : '已是最新');
                 })();
               }}

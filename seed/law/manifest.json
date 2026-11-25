@@ -1,0 +1,62 @@
+[
+ {
+  "file": "civil-servant.json",
+  "lawId": "lv-civil-servant",
+  "lawName": "中华人民共和国公务员法",
+  "count": 113
+ },
+ {
+  "file": "civil-code.json",
+  "lawId": "lv-civil-code",
+  "lawName": "中华人民共和国民法典",
+  "count": 1260
+ },
+ {
+  "file": "civil-procedure.json",
+  "lawId": "lv-civil-procedure",
+  "lawName": "中华人民共和国民事诉讼法",
+  "count": 306
+ },
+ {
+  "file": "criminal-law.json",
+  "lawId": "lv-criminal-law",
+  "lawName": "中华人民共和国刑法",
+  "count": 505
+ },
+ {
+  "file": "criminal-procedure.json",
+  "lawId": "lv-criminal-procedure",
+  "lawName": "中华人民共和国刑事诉讼法",
+  "count": 308
+ },
+ {
+  "file": "admin-penalty.json",
+  "lawId": "lv-admin-penalty",
+  "lawName": "中华人民共和国行政处罚法",
+  "count": 86
+ },
+ {
+  "file": "admin-review.json",
+  "lawId": "lv-admin-review",
+  "lawName": "中华人民共和国行政复议法",
+  "count": 90
+ },
+ {
+  "file": "admin-compulsion.json",
+  "lawId": "lv-admin-compulsion",
+  "lawName": "中华人民共和国行政强制法",
+  "count": 71
+ },
+ {
+  "file": "admin-litigation.json",
+  "lawId": "lv-admin-litigation",
+  "lawName": "中华人民共和国行政诉讼法",
+  "count": 103
+ },
+ {
+  "file": "admin-permit.json",
+  "lawId": "lv-admin-permit",
+  "lawName": "中华人民共和国行政许可法",
+  "count": 83
+ }
+]

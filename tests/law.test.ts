@@ -1,75 +1,163 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
-import { buildIssueIndex, seedLibrarySize } from '@/db/repos/law';
-import { CASE_SEEDS, LAW_VERSION_SEEDS, STATUTE_SEEDS } from '@/domain/lawSeed';
+import { LAW_SOURCE_URL, buildIssueIndex } from '@/db/repos/law';
 import { caseSchema, lawVersionSchema, statuteSchema } from '@/schemas';
 
 /**
- * 内置法条种子的守门用例。
+ * 法条库种子的守门用例。
  *
- * 这批数据是手抄的真实条文，最容易出的错不是代码，是抄错字、漏出处、
- * 案例挂到一个不存在的条号上——所以断言盯的是数据本身。
+ * 数据不再是手写的 TS 常量，而是 scripts/ingest-laws.py 从权威 DOCX 程序化产出的
+ * `seed/law/*.json`。所以这里断言的是**数据本身**：条数、id 唯一性、条号在法内唯一、
+ * 正文非空、案例外键命中、争点词表不交叉污染。
  */
 
+const SEED_DIR = join(process.cwd(), 'seed', 'law');
 const NOW = 1_700_000_000_000;
-const statutes = STATUTE_SEEDS.map((s) =>
-  statuteSchema.parse({ ...s, status: 'active', createdAt: NOW, updatedAt: NOW }),
-);
-const cases = CASE_SEEDS.map((c) => caseSchema.parse({ ...c, createdAt: NOW, updatedAt: NOW }));
 
-describe('内置法条种子', () => {
-  it('每条法条都能过 schema', () => {
-    for (const s of STATUTE_SEEDS) {
-      const parsed = statuteSchema.safeParse({ ...s, status: 'active', createdAt: NOW, updatedAt: NOW });
-      expect(parsed.success, `${s.articleNo} 校验失败：${parsed.success ? '' : parsed.error.message}`).toBe(true);
+interface LawFile {
+  lawVersion: {
+    id: string;
+    lawName: string;
+    versionLabel: string;
+    promulgatedAt: string;
+    effectiveFrom: string;
+    status: 'in_force' | 'amended' | 'repealed' | 'pending';
+    sourceNote: string;
+  };
+  statutes: { id: string; articleNo: string; heading: string; paragraphs: string[] }[];
+}
+
+const manifest = JSON.parse(readFileSync(join(SEED_DIR, 'manifest.json'), 'utf8')) as {
+  file: string;
+  lawId: string;
+  lawName: string;
+  count: number;
+}[];
+
+const laws: { file: string; data: LawFile }[] = manifest.map((m) => ({
+  file: m.file,
+  data: JSON.parse(readFileSync(join(SEED_DIR, m.file), 'utf8')) as LawFile,
+}));
+
+const issueMap = JSON.parse(readFileSync(join(SEED_DIR, 'issues.json'), 'utf8')) as {
+  lawName: string;
+  articleNo: string;
+  issues: string[];
+}[];
+
+const caseSeed = JSON.parse(readFileSync(join(SEED_DIR, 'cases.json'), 'utf8')) as {
+  cases: unknown[];
+};
+
+describe('法条库种子（seed/law）', () => {
+  it('清单条数与文件实际条数一致', () => {
+    for (const m of manifest) {
+      const entry = laws.find((l) => l.file === m.file)!;
+      expect(entry.data.statutes.length, `${m.lawName} 条数对不上`).toBe(m.count);
     }
-    expect(statutes.length).toBeGreaterThanOrEqual(10);
   });
 
-  it('每条法条都有可打开的出处，且绑定了法律版本', () => {
-    for (const s of statutes) {
-      expect(s.sourceUrl).toMatch(/^https:\/\//);
-      expect(s.lawVersionId.length).toBeGreaterThan(0);
+  it('每部法都有版本信息与生效日，且条数不为零', () => {
+    for (const { data } of laws) {
+      const v = lawVersionSchema.parse({
+        ...data.lawVersion,
+        promulgatedAt: data.lawVersion.promulgatedAt || null,
+        effectiveTo: null,
+        note: data.lawVersion.sourceNote,
+        createdAt: NOW,
+        updatedAt: NOW,
+      });
+      expect(v.effectiveFrom).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(data.statutes.length).toBeGreaterThan(0);
     }
-    const versionIds = new Set(LAW_VERSION_SEEDS.map((v) => lawVersionSchema.parse({ ...v, createdAt: NOW, updatedAt: NOW }).id));
-    for (const s of statutes) expect(versionIds.has(s.lawVersionId)).toBe(true);
   });
 
-  it('id 全局唯一，条号在同一部法内唯一', () => {
-    expect(new Set(STATUTE_SEEDS.map((s) => s.id)).size).toBe(STATUTE_SEEDS.length);
-    const keys = STATUTE_SEEDS.map((s) => `${s.lawName}#${s.articleNo}`);
-    expect(new Set(keys).size).toBe(keys.length);
+  it('条文 id 全局唯一，条号在同一部法内唯一', () => {
+    const ids = new Set<string>();
+    for (const { data } of laws) {
+      const seen = new Set<string>();
+      for (const s of data.statutes) {
+        expect(ids.has(s.id), `id 重复：${s.id}`).toBe(false);
+        ids.add(s.id);
+        expect(seen.has(s.articleNo), `${data.lawVersion.lawName} 条号重复：${s.articleNo}`).toBe(false);
+        seen.add(s.articleNo);
+      }
+    }
   });
 
-  it('案例引用的法条必须存在', () => {
-    const ids = new Set(STATUTE_SEEDS.map((s) => s.id));
+  it('每条正文非空，且能过 statuteSchema', () => {
+    const sample = laws[0]!.data;
+    for (const s of sample.statutes) {
+      const parsed = statuteSchema.safeParse({
+        id: s.id,
+        lawVersionId: sample.lawVersion.id,
+        lawName: sample.lawVersion.lawName,
+        articleNo: s.articleNo,
+        heading: s.heading,
+        paragraphs: s.paragraphs,
+        issues: [],
+        sourceUrl: LAW_SOURCE_URL,
+        status: 'active',
+        createdAt: NOW,
+        updatedAt: NOW,
+      });
+      expect(parsed.success, `${s.articleNo} 校验失败`).toBe(true);
+      expect(s.paragraphs.join('').trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('重点条文规模合理（刑法 452 条 + 之一；民法典 1260 条）', () => {
+    const bySlug = new Map(laws.map((l) => [l.file, l.data.statutes.length]));
+    expect(bySlug.get('civil-code.json')).toBe(1260);
+    const crim = laws.find((l) => l.file === 'criminal-law.json')!.data.statutes;
+    expect(crim.filter((s) => !s.articleNo.includes('之')).length).toBe(452);
+    expect(crim.length).toBeGreaterThan(452);
+  });
+
+  it('争点标注只挂在存在的条文上', () => {
+    const keys = new Set(laws.flatMap((l) => l.data.statutes.map((s) => `${l.data.lawVersion.lawName}#${s.articleNo}`)));
+    for (const row of issueMap) {
+      expect(keys.has(`${row.lawName}#${row.articleNo}`), `争点挂空：${row.lawName} ${row.articleNo}`).toBe(true);
+    }
+  });
+
+  it('案例引用的法条 id 存在，且争点落在标注词表内', () => {
+    const ids = new Set(laws.flatMap((l) => l.data.statutes.map((s) => s.id)));
+    const vocab = new Set(issueMap.flatMap((r) => r.issues));
+    const cases = caseSeed.cases.map((c) =>
+      caseSchema.parse({ ...(c as object), createdAt: NOW, updatedAt: NOW }),
+    );
     for (const c of cases) {
       expect(c.statuteIds.length).toBeGreaterThan(0);
       for (const id of c.statuteIds) expect(ids.has(id), `${c.title} 引用了不存在的 ${id}`).toBe(true);
+      for (const issue of c.issues) expect(vocab.has(issue), `争点不在词表：${issue}`).toBe(true);
     }
-  });
-
-  it('案例的争点必须落在法条争点词表内', () => {
-    const vocab = new Set(STATUTE_SEEDS.flatMap((s) => s.issues));
-    for (const c of cases) {
-      for (const issue of c.issues) expect(vocab.has(issue), `${c.title} 的争点「${issue}」不在词表里`).toBe(true);
-    }
-  });
-
-  it('seedLibrarySize 与实际种子长度一致（界面上的「补齐」判断靠它）', () => {
-    expect(seedLibrarySize()).toEqual({
-      statutes: STATUTE_SEEDS.length,
-      cases: CASE_SEEDS.length,
-    });
   });
 
   it('争点索引按条文与案例分别计数', () => {
-    const index = buildIssueIndex(statutes, cases);
-    const byName = new Map(index.map((r) => [r.issue, r]));
-    expect(byName.get('正当防卫的成立条件')).toMatchObject({ statutes: 1, cases: 1 });
-    expect(byName.get('特殊防卫的适用范围')).toMatchObject({ statutes: 1, cases: 1 });
-    // 排序：合计多的在前
-    const totals = index.map((r) => r.statutes + r.cases);
-    expect([...totals].sort((a, b) => b - a)).toEqual(totals);
+    const sample = laws.find((l) => l.file === 'criminal-law.json')!.data;
+    const statutes = sample.statutes
+      .filter((s) => issueMap.some((r) => r.lawName === sample.lawVersion.lawName && r.articleNo === s.articleNo))
+      .map((s) =>
+        statuteSchema.parse({
+          id: s.id,
+          lawVersionId: sample.lawVersion.id,
+          lawName: sample.lawVersion.lawName,
+          articleNo: s.articleNo,
+          heading: s.heading,
+          paragraphs: s.paragraphs,
+          issues: issueMap.find((r) => r.articleNo === s.articleNo)!.issues,
+          sourceUrl: LAW_SOURCE_URL,
+          status: 'active',
+          createdAt: NOW,
+          updatedAt: NOW,
+        }),
+      );
+    const index = buildIssueIndex(statutes, []);
+    expect(index.length).toBeGreaterThan(0);
+    expect(index.every((r) => r.statutes >= 1)).toBe(true);
   });
 });

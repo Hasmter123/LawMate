@@ -1,30 +1,196 @@
 /**
- * 法条与案例的读写。
+ * 法条库与案例库的读写。
  *
- * 种子入库是幂等的：表里已有数据就直接返回 skipped，不会追加第二份。
- * 法条一律先过 zod 校验再写——原文抄错一个字比功能坏掉更难发现。
+ * 数据来源不是打包进 JS 的常量，而是 `seed/law/*.json`（构建时拷进 dist/seed）：
+ * 全量 10 部法 2900+ 条放进 bundle 会把首屏体积抬高一个数量级，按需 fetch 更合适。
+ *
+ * 每部法的 JSON 结构：{ lawVersion: {...}, statutes: [{id, articleNo, heading, paragraphs}] }
+ * 争点（issues）不在全量 JSON 里——它是人工标注，单独放在 issues.json，按「法名 + 条号」挂上去。
  */
 import { db } from '@/db/db';
-import { CASE_SEEDS, LAW_VERSION_SEEDS, STATUTE_SEEDS } from '@/domain/lawSeed';
 import { caseSchema, lawVersionSchema, statuteSchema } from '@/schemas';
 import type { CaseEntry, Statute } from '@/schemas';
 
-/** 条号排序键：id 末尾的序号（st-crim-020 → 20）。中文条号不能直接比大小（二十 < 三）。 */
-function articleOrder(s: Statute): number {
-  const m = s.id.match(/(\d+)$/);
-  return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;
+const BASE = '/seed/law';
+/** 国家法律法规数据库（原件为批量下载的 Word）。单条没有独立 URL，出处记在版本注记里。 */
+export const LAW_SOURCE_URL = 'https://flk.npc.gov.cn/';
+
+export interface LawManifestEntry {
+  file: string;
+  lawId: string;
+  lawName: string;
+  count: number;
 }
 
-/** 法律之间的先后：按 LAW_VERSION_SEEDS 的声明顺序（刑法 → 民法典），而不是拼音。 */
-const LAW_ORDER = new Map(LAW_VERSION_SEEDS.map((v, i) => [v.id, i]));
-function lawOrder(s: Statute): number {
-  return LAW_ORDER.get(s.lawVersionId) ?? Number.MAX_SAFE_INTEGER;
+interface LawFile {
+  lawVersion: {
+    id: string;
+    lawName: string;
+    versionLabel: string;
+    promulgatedAt: string;
+    effectiveFrom: string;
+    status: 'in_force' | 'amended' | 'repealed' | 'pending';
+    sourceNote: string;
+  };
+  statutes: { id: string; articleNo: string; heading: string; paragraphs: string[] }[];
+}
+
+interface IssueMap {
+  lawName: string;
+  articleNo: string;
+  issues: string[];
+}
+
+export async function fetchManifest(): Promise<LawManifestEntry[]> {
+  const res = await fetch(`${BASE}/manifest.json`);
+  if (!res.ok) throw new Error(`读取法条清单失败：HTTP ${res.status}`);
+  return (await res.json()) as LawManifestEntry[];
+}
+
+export interface LibraryStats {
+  laws: number;
+  statutes: number;
+}
+
+/** 清单里的总条数（界面在未载入时也要能显示「内置 N 条」）。 */
+export async function fetchLibraryStats(): Promise<LibraryStats> {
+  const manifest = await fetchManifest();
+  return { laws: manifest.length, statutes: manifest.reduce((n, m) => n + m.count, 0) };
+}
+
+export interface LoadResult {
+  statutes: number;
+  cases: number;
+  /** 本次新写入条数。 */
+  added: number;
+}
+
+let loadInFlight: Promise<LoadResult> | null = null;
+
+/**
+ * 把内置法条库与案例补齐进本机库。按 id 比对，只写缺的，重复调用不产生第二份。
+ * 并发调用共享同一个 Promise，避免连点把 2900 条写两遍。
+ */
+export async function loadLawLibrary(onProgress?: (done: number, total: number) => void): Promise<LoadResult> {
+  if (loadInFlight) return loadInFlight;
+  loadInFlight = (async () => {
+    const manifest = await fetchManifest();
+    const selected = manifest.filter((m) => m.file !== 'cases.json');
+    const total = selected.length;
+
+    const issueRes = await fetch(`${BASE}/issues.json`);
+    const issueList: IssueMap[] = issueRes.ok ? ((await issueRes.json()) as IssueMap[]) : [];
+    const issueKey = new Map<string, string[]>(
+      issueList.map((i) => [`${i.lawName}#${i.articleNo}`, i.issues]),
+    );
+
+    const now = Date.now();
+    const versions = [];
+    const statutes = [];
+    for (let i = 0; i < selected.length; i += 1) {
+      const entry = selected[i]!;
+      const res = await fetch(`${BASE}/${entry.file}`);
+      if (!res.ok) throw new Error(`读取 ${entry.file} 失败：HTTP ${res.status}`);
+      const data = (await res.json()) as LawFile;
+
+      versions.push(
+        lawVersionSchema.parse({
+          id: data.lawVersion.id,
+          lawName: data.lawVersion.lawName,
+          versionLabel: data.lawVersion.versionLabel,
+          promulgatedAt: data.lawVersion.promulgatedAt || null,
+          effectiveFrom: data.lawVersion.effectiveFrom,
+          effectiveTo: null,
+          status: data.lawVersion.status,
+          note: data.lawVersion.sourceNote,
+          createdAt: now,
+          updatedAt: now,
+        }),
+      );
+
+      for (const s of data.statutes) {
+        statutes.push(
+          statuteSchema.parse({
+            id: s.id,
+            lawVersionId: data.lawVersion.id,
+            lawName: data.lawVersion.lawName,
+            articleNo: s.articleNo,
+            heading: s.heading ?? '',
+            paragraphs: s.paragraphs,
+            issues: issueKey.get(`${data.lawVersion.lawName}#${s.articleNo}`) ?? [],
+            sourceUrl: LAW_SOURCE_URL,
+            status: 'active',
+            createdAt: now,
+            updatedAt: now,
+          }),
+        );
+      }
+      onProgress?.(i + 1, total);
+    }
+
+    const caseRes = await fetch(`${BASE}/cases.json`);
+    const cases: CaseEntry[] = caseRes.ok
+      ? ((await caseRes.json()) as { cases: unknown[] }).cases.map((c) =>
+          caseSchema.parse({ ...(c as object), createdAt: now, updatedAt: now }),
+        )
+      : [];
+
+    const [haveStatutes, haveCases, haveVersions] = await Promise.all([
+      db.statutes.toCollection().primaryKeys(),
+      db.cases.toCollection().primaryKeys(),
+      db.lawVersions.toCollection().primaryKeys(),
+    ]);
+    const statSet = new Set(haveStatutes as string[]);
+    const caseSet = new Set(haveCases as string[]);
+    const verSet = new Set(haveVersions as string[]);
+
+    const newStatutes = statutes.filter((s) => !statSet.has(s.id));
+    const newCases = cases.filter((c) => !caseSet.has(c.id));
+    const newVersions = versions.filter((v) => !verSet.has(v.id));
+
+    await db.transaction('rw', db.lawVersions, db.statutes, db.cases, async () => {
+      if (newVersions.length > 0) await db.lawVersions.bulkPut(newVersions);
+      if (newStatutes.length > 0) await db.statutes.bulkPut(newStatutes);
+      if (newCases.length > 0) await db.cases.bulkPut(newCases);
+    });
+
+    return { statutes: statutes.length, cases: cases.length, added: newStatutes.length };
+  })();
+
+  try {
+    return await loadInFlight;
+  } finally {
+    loadInFlight = null;
+  }
+}
+
+/**
+ * 条号排序键（st-criminal-law-020 → 20，st-criminal-law-017-1 → 17.01）。
+ * 不能取「末尾所有数字」：那样 `之一` 的 -017-1 会被当成第 1 条，排在正文最前面。
+ */
+function articleOrder(s: Statute): number {
+  const m = s.id.match(/-(\d{3})(?:-(\d+))?$/);
+  if (!m) return Number.MAX_SAFE_INTEGER;
+  const base = Number(m[1]);
+  const variant = m[2] ? Number(m[2]) / 100 : 0;
+  return base + variant;
+}
+
+function lawRank(s: Statute): number {
+  // 单行本顺序：刑法 → 民法典 → 刑诉 → 民诉 → 行政 → 公务员；未登记的排后面
+  const order = ['刑法', '民法典', '刑事诉讼法', '民事诉讼法', '行政', '公务员'];
+  const idx = order.findIndex((k) => s.lawName.includes(k));
+  return idx === -1 ? order.length : idx;
 }
 
 export async function listStatutes(): Promise<Statute[]> {
   const rows = await db.statutes.toArray();
-  // 两部法都有「第十三条」这类条号：先按法律声明顺序分组，再按条号序号排
-  return rows.sort((a, b) => lawOrder(a) - lawOrder(b) || articleOrder(a) - articleOrder(b));
+  return rows.sort(
+    (a, b) =>
+      lawRank(a) - lawRank(b) ||
+      a.lawName.localeCompare(b.lawName, 'zh-Hans-CN') ||
+      articleOrder(a) - articleOrder(b),
+  );
 }
 
 export async function listCases(): Promise<CaseEntry[]> {
@@ -37,59 +203,7 @@ export async function countLibrary(): Promise<{ statutes: number; cases: number 
   return { statutes, cases };
 }
 
-export interface SeedLibraryResult {
-  /** 本次新写入的条数。 */
-  added: number;
-  /** 写完后库里的总数。 */
-  statutes: number;
-  cases: number;
-}
-
-/** 内置种子规模，供界面判断是否需要「补齐」。 */
-export function seedLibrarySize(): { statutes: number; cases: number } {
-  return { statutes: STATUTE_SEEDS.length, cases: CASE_SEEDS.length };
-}
-
-/**
- * 把内置法条与案例**补齐**进本机库：按 id 比对，只写缺的那些，已有的不动。
- *
- * 早先的实现是"库里有内容就整体跳过"，结果种子扩容后老库永远停在旧条数；
- * 改成逐个 id 比对，扩容对老库也能生效，且重复点不会写第二份。
- */
-export async function seedLawLibrary(): Promise<SeedLibraryResult> {
-  const now = Date.now();
-  const versions = LAW_VERSION_SEEDS.map((v) =>
-    lawVersionSchema.parse({ ...v, createdAt: now, updatedAt: now }),
-  );
-  const statutes = STATUTE_SEEDS.map((s) =>
-    statuteSchema.parse({ ...s, status: 'active', createdAt: now, updatedAt: now }),
-  );
-  const cases = CASE_SEEDS.map((c) => caseSchema.parse({ ...c, createdAt: now, updatedAt: now }));
-
-  const [haveStatutes, haveCases, haveVersions] = await Promise.all([
-    db.statutes.toCollection().primaryKeys(),
-    db.cases.toCollection().primaryKeys(),
-    db.lawVersions.toCollection().primaryKeys(),
-  ]);
-  const statSet = new Set(haveStatutes as string[]);
-  const caseSet = new Set(haveCases as string[]);
-  const verSet = new Set(haveVersions as string[]);
-
-  const newStatutes = statutes.filter((s) => !statSet.has(s.id));
-  const newCases = cases.filter((c) => !caseSet.has(c.id));
-  const newVersions = versions.filter((v) => !verSet.has(v.id));
-
-  await db.transaction('rw', db.lawVersions, db.statutes, db.cases, async () => {
-    if (newVersions.length > 0) await db.lawVersions.bulkPut(newVersions);
-    if (newStatutes.length > 0) await db.statutes.bulkPut(newStatutes);
-    if (newCases.length > 0) await db.cases.bulkPut(newCases);
-  });
-
-  const [statutes_, cases_] = await Promise.all([db.statutes.count(), db.cases.count()]);
-  return { added: newStatutes.length, statutes: statutes_, cases: cases_ };
-}
-
-/** 右侧争点索引：把条文与案例按争点汇总，计数只用真实入库数据。 */
+/** 右侧争点索引：只统计有人工标注的条目，计数用真实入库数据。 */
 export interface IssueRow {
   issue: string;
   statutes: number;
