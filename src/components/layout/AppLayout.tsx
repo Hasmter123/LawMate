@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 
 import { Icon } from '@/components/Icon';
@@ -9,7 +10,7 @@ function BrandMark({ className = '' }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-accent text-[15px] leading-none font-semibold text-on-accent ${className}`}
+      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] bg-accent font-display text-[15px] leading-none font-semibold text-on-accent ${className}`}
     >
       法
     </span>
@@ -18,9 +19,9 @@ function BrandMark({ className = '' }: { className?: string }) {
 
 function navClass(isActive: boolean): string {
   const base =
-    'flex items-center gap-2.5 rounded-ctl px-2.5 py-2 text-sm transition-colors duration-150';
+    'flex items-center gap-2.5 border-l-2 border-transparent px-5 py-2 text-sm transition-colors duration-150';
   return isActive
-    ? `${base} bg-accent-soft font-medium text-accent`
+    ? `${base} border-l-accent bg-accent-soft font-medium text-accent`
     : `${base} text-muted hover:bg-surface-2 hover:text-ink`;
 }
 
@@ -29,8 +30,33 @@ const tabClass = (isActive: boolean) =>
     isActive ? 'font-medium text-accent' : 'text-muted'
   }`;
 
+const SECONDARY_ITEMS = NAV_ITEMS.filter((i) => !i.primary);
+
 export default function AppLayout() {
   const location = useLocation();
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreActive = SECONDARY_ITEMS.some(
+    (i) => location.pathname === i.to || location.pathname.startsWith(`${i.to}/`),
+  );
+
+  // 切页即关：抽屉里点走之后不该还挂着
+  useEffect(() => {
+    setMoreOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [moreOpen]);
   // 答题页要专注：不显示任何导航，避免误触离开而丢掉作答。
   const isFocusMode = location.pathname.startsWith('/practice/session/');
 
@@ -52,15 +78,19 @@ export default function AppLayout() {
       </a>
 
       {/* 桌面侧栏 */}
-      <aside className="hidden border-r border-line bg-surface-2/40 md:flex md:flex-col">
+      <aside className="hidden border-r border-line bg-surface-2 md:flex md:flex-col">
         <div className="flex items-center gap-2.5 px-5 pt-6 pb-5">
           <BrandMark />
           <div className="min-w-0">
-            <p className="text-[15px] leading-tight font-semibold tracking-tight">LawMate</p>
-            <p className="mt-0.5 text-[11px] leading-tight text-muted">法学学习 · 本地优先</p>
+            <p className="font-display text-[17px] leading-tight font-semibold tracking-[0.01em]">
+              LawMate
+            </p>
+            <p className="mt-1 text-[10px] leading-tight tracking-[0.06em] text-muted">
+              法学学习 · 本地优先
+            </p>
           </div>
         </div>
-        <nav className="flex-1 space-y-0.5 px-3" aria-label="主导航">
+        <nav className="flex-1 space-y-0 px-0" aria-label="主导航">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -73,7 +103,7 @@ export default function AppLayout() {
             </NavLink>
           ))}
         </nav>
-        <div className="border-t border-line px-5 py-3 text-[11px] leading-relaxed text-muted">
+        <div className="border-t border-line px-5 py-3 text-[10.5px] leading-relaxed text-muted lm-mono">
           v{APP_VERSION} · 数据只存在这台设备
         </div>
       </aside>
@@ -82,12 +112,12 @@ export default function AppLayout() {
         {/* 手机顶栏 */}
         <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface/90 px-4 py-2.5 backdrop-blur md:hidden">
           <span className="flex items-center gap-2">
-            <BrandMark className="h-6 w-6 rounded-lg text-[13px]" />
-            <span className="text-[15px] font-semibold tracking-tight">LawMate</span>
+            <BrandMark className="h-6 w-6 rounded-[2px] text-[13px]" />
+            <span className="font-display text-[16px] font-semibold tracking-[0.01em]">LawMate</span>
           </span>
           <NavLink
             to="/settings"
-            className="rounded-ctl p-1.5 text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+            className="flex h-11 w-11 items-center justify-center rounded-ctl text-muted transition-colors hover:bg-surface-2 hover:text-ink"
             aria-label="设置"
           >
             <Icon name="settings" className="h-5 w-5" />
@@ -114,11 +144,61 @@ export default function AppLayout() {
               <span>{item.label}</span>
             </NavLink>
           ))}
-          <NavLink to="/settings" className={({ isActive }) => tabClass(isActive)}>
+          <button
+            type="button"
+            onClick={() => setMoreOpen(true)}
+            aria-expanded={moreOpen}
+            aria-haspopup="dialog"
+            className={tabClass(moreActive)}
+          >
             <Icon name="more" />
             <span>更多</span>
-          </NavLink>
+          </button>
         </nav>
+
+        {moreOpen ? (
+          <div className="fixed inset-0 z-40 md:hidden" role="dialog" aria-modal="true" aria-label="更多入口">
+            <button
+              type="button"
+              aria-label="关闭"
+              onClick={() => setMoreOpen(false)}
+              className="absolute inset-0 bg-ink/35"
+            />
+            <div className="lm-sheet absolute inset-x-0 bottom-0 border-t border-line bg-surface pb-[calc(env(safe-area-inset-bottom)+10px)]">
+              <div className="flex items-center justify-between px-5 pt-3.5 pb-1">
+                <span className="lm-mono text-[10.5px] tracking-[0.1em] text-muted">更多</span>
+                <button
+                  type="button"
+                  onClick={() => setMoreOpen(false)}
+                  className="px-2 py-1 text-[13px] text-muted transition-colors hover:text-ink"
+                >
+                  关闭
+                </button>
+              </div>
+              <ul className="pb-2">
+                {SECONDARY_ITEMS.map((item) => (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      end={item.to === '/'}
+                      onClick={() => setMoreOpen(false)}
+                      className={({ isActive }) =>
+                        `flex min-h-12 items-center gap-3 px-5 text-sm transition-colors ${
+                          isActive
+                            ? 'bg-accent-soft font-medium text-accent'
+                            : 'text-ink-2 hover:bg-surface-2'
+                        }`
+                      }
+                    >
+                      <Icon name={item.icon} className="h-[18px] w-[18px]" />
+                      <span>{item.label}</span>
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   );

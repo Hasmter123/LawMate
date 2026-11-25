@@ -71,7 +71,7 @@ export default function Wrong() {
   const visible = subject ? snapshot.rows.filter((r) => r.subjectId === subject) : snapshot.rows;
 
   return (
-    <section className="mx-auto max-w-4xl">
+    <section className="mx-auto max-w-[46rem]">
       <PageHeader
         title="错题中心"
         description={

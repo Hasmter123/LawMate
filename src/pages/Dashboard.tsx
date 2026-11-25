@@ -55,7 +55,7 @@ export default function Dashboard() {
   const touched = stats.questions > 0 ? Math.round((stats.practiced / stats.questions) * 100) : 0;
 
   return (
-    <section className="mx-auto max-w-4xl">
+    <section className="mx-auto max-w-[46rem]">
       <PageHeader
         title="今日"
         description="题目和作答记录都存在这台设备的 IndexedDB 里，不经过任何服务器。"

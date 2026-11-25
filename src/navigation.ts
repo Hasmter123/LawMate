@@ -11,6 +11,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/', label: '今日', icon: 'home', primary: true },
+  { to: '/practice', label: '刷题', icon: 'practice', primary: false },
   { to: '/bank', label: '题库', icon: 'bank', primary: true },
   { to: '/wrong', label: '错题', icon: 'wrong', primary: true },
   { to: '/review', label: '记忆', icon: 'review', primary: true },

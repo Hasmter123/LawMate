@@ -130,7 +130,7 @@ export default function Stats() {
   const stats = useLiveQuery(loadStats, [], EMPTY);
 
   return (
-    <section className="mx-auto max-w-4xl">
+    <section className="mx-auto max-w-[46rem]">
       <PageHeader
         title="学习统计"
         description="所有指标都从本机的作答记录现算，练一次就更新一次，不维护会漂移的冗余计数。"

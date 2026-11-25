@@ -51,7 +51,7 @@ export default function KnowledgeDetail() {
   }
 
   return (
-    <section className="mx-auto max-w-4xl">
+    <section className="mx-auto max-w-[46rem]">
       <nav className="mb-4 text-xs text-muted">
         <Link to="/knowledge" className="hover:text-ink">
           知识中心
