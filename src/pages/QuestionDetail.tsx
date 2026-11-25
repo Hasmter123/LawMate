@@ -6,6 +6,7 @@ import { Badge } from '@/components/Badge';
 import { QuestionMeta } from '@/components/question/QuestionMeta';
 import { db } from '@/db/db';
 import { setDisputed } from '@/db/repos/questions';
+import { isAiSimulated } from '@/domain/questionOrigin';
 import { formatDateTime } from '@/lib/format';
 import { SOURCE_KIND_LABELS, SUBJECT_LABELS } from '@shared/constants';
 import type { Source } from '@/schemas';
@@ -65,7 +66,7 @@ export default function QuestionDetail() {
       </nav>
 
       <div className="mb-3">
-        <QuestionMeta question={question} />
+        <QuestionMeta question={question} simulated={isAiSimulated(sources)} />
       </div>
 
       <p className="mb-3 text-[11px] text-muted">最后修改 {formatDateTime(question.updatedAt)}</p>

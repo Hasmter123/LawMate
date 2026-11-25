@@ -6,8 +6,10 @@ import { Badge } from '@/components/Badge';
 import { Icon } from '@/components/Icon';
 import { btn } from '@/components/ui';
 import { AnswerSheet } from '@/components/question/AnswerSheet';
+import { db } from '@/db/db';
+import { isAiSimulated } from '@/domain/questionOrigin';
 import { grade } from '@/domain/scoring';
-import type { Attempt, Question, Session } from '@/schemas';
+import type { Attempt, Question, Session, Source } from '@/schemas';
 import { QUESTION_TYPE_LABELS } from '@shared/constants';
 import { finishSession, getSessionDetail, recordAnswer } from '@/useCases/practice';
 
@@ -42,6 +44,19 @@ function QuestionPanel({
   const [selected, setSelected] = useState<string[]>(attempt?.selectedKeys ?? []);
   const [busy, setBusy] = useState(false);
   const [startedAt] = useState(() => Date.now());
+
+  // 这道题是不是 AI 模拟题：从它的来源推导（PRD 阶段 3 要求练习页显式标注）。
+  const sourceIdsKey = question.sourceIds.join(',');
+  const sources = useLiveQuery(
+    async () => {
+      if (question.sourceIds.length === 0) return [] as Source[];
+      const rows = await db.sources.bulkGet(question.sourceIds);
+      return rows.filter((s): s is Source => s !== undefined);
+    },
+    [question.id, sourceIdsKey],
+    [] as Source[],
+  );
+  const simulated = isAiSimulated(sources);
 
   // 反馈完全由数据库里的记录推导：不额外存一份"刚才判了什么"，避免两处真相。
   const feedback =
@@ -97,6 +112,11 @@ function QuestionPanel({
           <Badge tone="warn">少选 / 多选 / 错选均不得分</Badge>
         ) : null}
         {question.disputed ? <Badge tone="bad">有争议</Badge> : null}
+        {simulated ? (
+          <Badge tone="warn" title="AI 生成的模拟题，非真题；答案需人工核对">
+            模拟题
+          </Badge>
+        ) : null}
         {question.stats.attempts > 0 ? <Badge>历史作答 {question.stats.attempts} 次</Badge> : null}
       </div>
 
