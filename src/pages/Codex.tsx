@@ -1,0 +1,348 @@
+/**
+ * 法典：法条速查 + 指导案例。
+ *
+ * 两件事共用一个页面，因为它们回答的是同一种问题——"这条规则长什么样"。
+ * 分段控件切换，搜索与科目筛选对两者都生效。
+ *
+ * 法条卡默认只渲染前 40 条：库里 2900 多条一次性铺开，滚动会卡；
+ * 搜索/筛选变了就回到 40 条，否则筛完还停在"加载更多"的位置很怪。
+ */
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+
+import { Icon } from '@/components/Icon';
+import {
+  Button,
+  Card,
+  Chips,
+  EmptyState,
+  PageHead,
+  SearchField,
+  Segmented,
+  Sheet,
+  SubjectPill,
+} from '@/components/kit';
+import { db } from '@/db/db';
+import { fetchLibraryStats, listStatutes, loadLawLibrary, type LibraryStats } from '@/db/repos/law';
+import type { CaseEntry, Statute } from '@/schemas';
+
+const PAGE = 40;
+
+type Tab = 'statutes' | 'cases';
+
+/** 只保留常用法域做筛选，避免 chips 行变成法律清单（2900 条里 10 部法，扫起来太长）。 */
+const LAW_FILTERS = ['全部', '民法典', '刑法', '刑事诉讼法', '民事诉讼法', '行政'] as const;
+
+function matchesLaw(lawName: string, filter: string): boolean {
+  return filter === '全部' || lawName.includes(filter);
+}
+
+export default function Codex() {
+  const [params, setParams] = useSearchParams();
+  const tab = (params.get('tab') === 'cases' ? 'cases' : 'statutes') as Tab;
+  const [query, setQuery] = useState('');
+  const [law, setLaw] = useState<string>('全部');
+  const [visible, setVisible] = useState(PAGE);
+  const [openCase, setOpenCase] = useState<CaseEntry | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+
+  // 用 repos 里的顺序（单行本序 + 条号按数字），不要自己 localeCompare：
+  // 中文数字按字典序排会把「第八十八条」排在「第八十二条」前面
+  const statutes = useLiveQuery(() => listStatutes(), [], [] as Statute[]);
+  const cases = useLiveQuery(() => db.cases.toArray(), [], [] as CaseEntry[]);
+  const [builtin, setBuiltin] = useState<LibraryStats | null>(null);
+
+  useEffect(() => {
+    fetchLibraryStats().then(setBuiltin).catch(() => setBuiltin(null));
+  }, []);
+
+  // 顶栏的放大镜带 ?focus=search 过来：直接聚焦输入框，少一次点击
+  useEffect(() => {
+    if (params.get('focus') !== 'search') return;
+    const input = document.querySelector<HTMLInputElement>('.lm-input');
+    input?.focus();
+  }, [params]);
+
+  const q = query.trim().toLowerCase();
+  const filteredStatutes = useMemo(() => {
+    return statutes
+      .filter((s) => matchesLaw(s.lawName, law))
+      .filter((s) => {
+        if (!q) return true;
+        return (
+          s.articleNo.includes(query.trim()) ||
+          s.heading.toLowerCase().includes(q) ||
+          s.paragraphs.join('').toLowerCase().includes(q)
+        );
+      });
+  }, [statutes, law, q, query]);
+
+  const filteredCases = useMemo(() => {
+    return cases
+      .filter((c) => (law === '全部' ? true : c.issues.some((i) => i.includes(law)) || c.title.includes(law)))
+      .filter((c) => {
+        if (!q) return true;
+        return (
+          c.title.toLowerCase().includes(q) ||
+          c.holding.toLowerCase().includes(q) ||
+          c.caseNo.includes(query.trim())
+        );
+      })
+      .sort((a, b) => b.year - a.year);
+  }, [cases, law, q, query]);
+
+  // 换了筛选条件就回到第一屏，否则用户会停在上一轮"加载更多"的长列表末尾
+  useEffect(() => {
+    setVisible(PAGE);
+  }, [law, q]);
+
+  async function loadLibrary() {
+    setLoading(true);
+    try {
+      await loadLawLibrary((done, total) => setProgress({ done, total }));
+      setProgress(null);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const libraryEmpty = statutes.length === 0 && cases.length === 0;
+
+  return (
+    <div className="space-y-3.5 lm-fade-in">
+      <PageHead
+        title="法典与案例"
+        actions={
+          <Segmented<Tab>
+            label="法条或案例"
+            value={tab}
+            onChange={(next) => setParams(next === 'cases' ? { tab: 'cases' } : {}, { replace: true })}
+            options={[
+              { value: 'statutes', label: '法条查询' },
+              { value: 'cases', label: '案例学习' },
+            ]}
+          />
+        }
+      />
+
+      {libraryEmpty ? (
+        <EmptyState
+          icon="scale"
+          title="法条库还没载入"
+          body={
+            builtin
+              ? `内置 ${builtin.laws} 部法律、${builtin.statutes} 条条文、${builtin.cases} 个案例，全部随应用打包，不联网也能查。`
+              : '内置法条库随应用打包，载入后不联网也能查。'
+          }
+          action={
+            <Button onClick={loadLibrary} disabled={loading}>
+              {loading
+                ? progress
+                  ? `载入中 ${progress.done}/${progress.total}`
+                  : '载入中…'
+                : '载入法条库'}
+            </Button>
+          }
+        />
+      ) : (
+        <>
+          <SearchField
+            value={query}
+            onChange={setQuery}
+            placeholder={
+              tab === 'statutes' ? '搜条号或关键词（如：第二十条、正当防卫）' : '搜案例名称、案号或争点'
+            }
+          />
+          <Chips
+            label="按法域筛选"
+            value={law}
+            onChange={setLaw}
+            options={LAW_FILTERS.map((f) => ({ value: f, label: f }))}
+          />
+
+          <p className="text-[11.5px] text-faint">
+            {tab === 'statutes'
+              ? `共 ${filteredStatutes.length} 条`
+              : `共 ${filteredCases.length} 个案例`}
+            {q ? ` · 关键词「${query.trim()}」` : ''}
+          </p>
+
+          {tab === 'statutes' ? (
+            <div className="space-y-3">
+              {filteredStatutes.slice(0, visible).map((s) => (
+                <StatuteCard key={s.id} statute={s} />
+              ))}
+              {filteredStatutes.length === 0 ? (
+                <Card className="px-4 py-8 text-center text-[12.5px] text-muted">
+                  没找到匹配的条文，试试「正当防卫」「311」这种更短的词
+                </Card>
+              ) : null}
+              {filteredStatutes.length > visible ? (
+                <Button
+                  variant="ghost"
+                  className="w-full"
+                  onClick={() => setVisible((v) => v + PAGE)}
+                >
+                  还有 {filteredStatutes.length - visible} 条，继续加载
+                </Button>
+              ) : null}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {filteredCases.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setOpenCase(c)}
+                  className="lm-card block w-full p-4 text-left transition-colors hover:border-accent/40"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <SubjectPill name={c.issues[0]?.split('/')[0] ?? '案例'} />
+                      <span className="text-[11.5px] font-medium text-muted lm-mono">
+                        {c.caseNo || `${c.year} 年`}
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-faint">{c.issues.slice(0, 2).join(' · ')}</span>
+                  </div>
+                  <h3 className="mt-1.5 font-display text-[15px] leading-snug font-bold text-ink">
+                    {c.title}
+                  </h3>
+                  <p className="lm-prose mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-muted">
+                    {c.holding}
+                  </p>
+                  <div className="mt-2 flex items-center justify-between border-t border-surface-2 pt-2 text-[11px]">
+                    <span className="truncate text-faint">{c.court}</span>
+                    <span className="shrink-0 font-medium text-accent">查看裁判要旨 →</span>
+                  </div>
+                </button>
+              ))}
+              {filteredCases.length === 0 ? (
+                <Card className="px-4 py-8 text-center text-[12.5px] text-muted">
+                  没找到匹配的案例
+                </Card>
+              ) : null}
+            </div>
+          )}
+        </>
+      )}
+
+      <Sheet
+        open={openCase !== null}
+        onClose={() => setOpenCase(null)}
+        title="案例"
+        footer={
+          <div className="flex gap-2">
+            {openCase?.sourceUrl ? (
+              <a
+                href={openCase.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex-1 rounded-ctl border border-line-strong bg-card px-3 py-2 text-center text-[13px] font-medium text-ink"
+              >
+                打开原文出处
+              </a>
+            ) : null}
+            <Button className="flex-1" onClick={() => setOpenCase(null)}>
+              关闭
+            </Button>
+          </div>
+        }
+      >
+        {openCase ? (
+          <div className="space-y-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <SubjectPill name={openCase.issues[0]?.split('/')[0] ?? '案例'} />
+                <span className="text-[11.5px] text-muted lm-mono">
+                  {openCase.caseNo || `${openCase.year} 年`}
+                </span>
+              </div>
+              <h2 className="mt-2 font-display text-[17px] leading-snug font-bold text-ink">
+                {openCase.title}
+              </h2>
+              <p className="mt-1 text-[12px] text-muted">审理法院：{openCase.court || '未标注'}</p>
+            </div>
+
+            {openCase.issues.length > 0 ? (
+              <div className="rounded-xl border border-line bg-card p-3.5">
+                <div className="text-[12px] font-bold text-accent">关键词</div>
+                <p className="mt-1 text-[13px] leading-relaxed text-ink">
+                  {openCase.issues.join(' · ')}
+                </p>
+              </div>
+            ) : null}
+
+            <div className="rounded-xl border border-accent/25 bg-accent-soft/60 p-3.5">
+              <div className="text-[12px] font-bold text-accent">裁判要旨</div>
+              <p className="lm-prose mt-1 text-[13px] leading-relaxed text-ink">{openCase.holding}</p>
+            </div>
+
+            {openCase.statuteIds.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {openCase.statuteIds.slice(0, 8).map((id) => (
+                  <span
+                    key={id}
+                    className="rounded-lg border border-line-strong bg-card px-2.5 py-1 text-[11.5px] text-ink-2 lm-mono"
+                  >
+                    {id.replace('st-', '').replace(/-/g, ' ')}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </Sheet>
+    </div>
+  );
+}
+
+function StatuteCard({ statute }: { statute: Statute }) {
+  return (
+    <Card className="space-y-2.5 p-4">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <SubjectPill name={statute.lawName.replace('中华人民共和国', '')} />
+          <span className="text-[12px] font-semibold text-ink lm-mono">{statute.articleNo}</span>
+        </div>
+        <span className="text-[11px] text-faint">{statute.lawName.replace('中华人民共和国', '')}</span>
+      </div>
+      {statute.heading ? (
+        <h3 className="font-display text-[15px] leading-snug font-bold text-ink">{statute.heading}</h3>
+      ) : null}
+      <div className="space-y-1">
+        {statute.paragraphs.map((p, i) => (
+          <p key={i} className="lm-prose text-[12.5px] leading-relaxed whitespace-pre-line text-ink-2">
+            {p}
+          </p>
+        ))}
+      </div>
+      {statute.issues.length > 0 ? (
+        <div className="flex flex-wrap gap-1.5 pt-0.5">
+          {statute.issues.slice(0, 4).map((i) => (
+            <span
+              key={i}
+              className="rounded-md border border-line bg-paper px-2 py-0.5 text-[11px] text-muted"
+            >
+              {i}
+            </span>
+          ))}
+        </div>
+      ) : null}
+      <div className="flex items-center justify-between border-t border-surface-2 pt-2">
+        <a
+          href={statute.sourceUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 text-[11.5px] text-muted hover:text-accent"
+        >
+          <Icon name="arrowRight" className="h-3 w-3" />
+          原文出处
+        </a>
+        <span className="text-[11px] text-faint">逐字入库，未节略</span>
+      </div>
+    </Card>
+  );
+}

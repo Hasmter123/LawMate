@@ -1,0 +1,272 @@
+/**
+ * 刷题：题库清单 + 组卷入口。
+ *
+ * 一屏里两件事：看清库里有什么（搜索/科目/数量），以及马上开一组。
+ * 组卷参数收进弹层——每天真正要改的只有"几道题"，把它钉在页面上反而占地方。
+ */
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+
+import { Icon } from '@/components/Icon';
+import {
+  Button,
+  Card,
+  Chips,
+  EmptyState,
+  PageHead,
+  SearchField,
+  Segmented,
+  Sheet,
+  SubjectPill,
+} from '@/components/kit';
+import { useOpenImport } from '@/components/import/importContext';
+import { db } from '@/db/db';
+import { getSettings } from '@/db/repos/settings';
+import type { Question } from '@/schemas';
+import { startSession } from '@/useCases/practice';
+import { CHAPTERS, QUESTION_TYPE_LABELS, SUBJECTS, SUBJECT_LABELS } from '@shared/constants';
+
+const SUBJECT_FILTERS = [
+  { value: 'all', label: '全部' },
+  ...SUBJECTS.filter((s) => s.code !== 'maogai').map((s) => ({ value: s.code, label: s.name })),
+];
+
+export default function PracticeHub() {
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const openImport = useOpenImport();
+  const [query, setQuery] = useState('');
+  const [subject, setSubject] = useState('all');
+  const [sheetOpen, setSheetOpen] = useState(false);
+
+  // 组卷参数
+  const [pickSubject, setPickSubject] = useState('');
+  const [chapterId, setChapterId] = useState('');
+  const [count, setCount] = useState(10);
+  const [mode, setMode] = useState<'practice' | 'exam'>('practice');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const questions = useLiveQuery(
+    () => db.questions.filter((q) => q.status !== 'retired').toArray(),
+    [],
+    [] as Question[],
+  );
+  const settings = useLiveQuery(() => getSettings(), []);
+
+  // 顶栏「开始刷题」带 ?start=1 过来：直接弹组卷，不用再点一次
+  useEffect(() => {
+    if (params.get('start') === '1') {
+      setSheetOpen(true);
+      setParams({}, { replace: true });
+    }
+  }, [params, setParams]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return questions
+      .filter((item) => subject === 'all' || item.subjectId === subject)
+      .filter((item) => {
+        if (!q) return true;
+        return item.stem.toLowerCase().includes(q);
+      });
+  }, [questions, subject, query]);
+
+  const chapters = pickSubject ? (CHAPTERS[pickSubject] ?? []) : [];
+
+  async function handleStart() {
+    if (!settings) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const { session } = await startSession({
+        mode,
+        ...(pickSubject ? { subjectId: pickSubject as (typeof SUBJECTS)[number]['code'] } : {}),
+        ...(chapterId ? { chapterId } : {}),
+        count,
+        policy: settings.scoringPolicy,
+        instantFeedback: mode === 'practice',
+      });
+      setSheetOpen(false);
+      navigate(`/practice/session/${session.id}`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="space-y-3.5 lm-fade-in">
+      <PageHead
+        title="题库与刷题"
+        actions={
+          <>
+            <Button variant="ghost" onClick={() => setSheetOpen(true)}>
+              组卷
+            </Button>
+            <Button onClick={handleStart} disabled={busy || questions.length === 0}>
+              <Icon name="play" className="h-3.5 w-3.5" />
+              开始刷题
+            </Button>
+          </>
+        }
+      />
+
+      {questions.length === 0 ? (
+        <EmptyState
+          icon="layers"
+          title="题库还是空的"
+          body="载入一份 JSON 题库文件。导入前会自动生成预检报告（题量、缺失来源、重复题干检查），确认后写入本地。"
+          action={
+            <div className="flex gap-2">
+              <Button onClick={openImport}>导入 JSON 题库</Button>
+              <Button variant="ghost" onClick={() => navigate('/knowledge')}>
+                先看法条与案例
+              </Button>
+            </div>
+          }
+        />
+      ) : (
+        <>
+          <SearchField value={query} onChange={setQuery} placeholder="搜索题干、解析或来源标签" />
+          <Chips label="按科目筛选" value={subject} onChange={setSubject} options={SUBJECT_FILTERS} />
+          <p className="text-[11.5px] text-faint tabular-nums">
+            共 {filtered.length} 题{query.trim() ? ` · 关键词「${query.trim()}」` : ''}
+          </p>
+
+          <div className="space-y-2.5">
+            {filtered.slice(0, 60).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => navigate(`/bank/q/${item.id}`)}
+                className="lm-card block w-full p-3.5 text-left transition-colors hover:border-accent/40"
+              >
+                <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <SubjectPill name={SUBJECT_LABELS[item.subjectId] ?? item.subjectId} />
+                    <span className="shrink-0 text-[11px] text-muted">
+                      {QUESTION_TYPE_LABELS[item.type]}
+                    </span>
+                    {item.disputed ? (
+                      <span className="shrink-0 rounded bg-bad-soft px-1.5 py-0.5 text-[10.5px] font-medium text-bad">
+                        存疑
+                      </span>
+                    ) : null}
+                  </div>
+                  <span className="shrink-0 text-[11px] text-faint">
+                    {item.stats.attempts > 0 ? `做过 ${item.stats.attempts} 次` : ''}
+                  </span>
+                </div>
+                <p className="lm-prose line-clamp-2 text-[13px] leading-relaxed font-medium text-ink">
+                  {item.stem}
+                </p>
+              </button>
+            ))}
+            {filtered.length === 0 ? (
+              <Card className="px-4 py-8 text-center text-[12.5px] text-muted">
+                没有匹配的题目，换个关键词试试
+              </Card>
+            ) : null}
+            {filtered.length > 60 ? (
+              <p className="pt-1 text-center text-[11.5px] text-faint">
+                只显示前 60 题，用搜索或科目缩小范围
+              </p>
+            ) : null}
+          </div>
+        </>
+      )}
+
+      <Sheet
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        title="组一组题"
+        footer={
+          <div className="flex gap-2">
+            <Button variant="ghost" className="flex-1" onClick={() => setSheetOpen(false)}>
+              取消
+            </Button>
+            <Button className="flex-1" onClick={handleStart} disabled={busy || !settings}>
+              {busy ? '正在组卷…' : `开始 ${count} 题`}
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-4">
+          <div>
+            <p className="mb-2 text-[12.5px] font-medium text-ink-2">科目</p>
+            <Chips
+              label="组卷科目"
+              value={pickSubject || 'all'}
+              onChange={(v) => {
+                setPickSubject(v === 'all' ? '' : v);
+                setChapterId('');
+              }}
+              options={SUBJECT_FILTERS}
+            />
+          </div>
+
+          {chapters.length > 0 ? (
+            <div>
+              <p className="mb-2 text-[12.5px] font-medium text-ink-2">章（可不选）</p>
+              <select
+                value={chapterId}
+                onChange={(e) => setChapterId(e.target.value)}
+                className="w-full rounded-ctl border border-line-strong bg-card px-3 py-2 text-[13px]"
+                aria-label="选择章节"
+              >
+                <option value="">全部章节</option>
+                {chapters.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : null}
+
+          <div>
+            <p className="mb-2 text-[12.5px] font-medium text-ink-2">题量</p>
+            <div className="flex gap-2">
+              {[5, 10, 20, 30].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setCount(n)}
+                  className={`flex-1 rounded-ctl border py-2 text-[13px] font-medium transition-colors ${
+                    count === n
+                      ? 'border-accent bg-accent-soft text-accent'
+                      : 'border-line bg-card text-ink-2'
+                  }`}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-2 text-[12.5px] font-medium text-ink-2">模式</p>
+            <Segmented
+              label="练习模式"
+              value={mode}
+              onChange={setMode}
+              options={[
+                { value: 'practice', label: '练习（即时反馈）' },
+                { value: 'exam', label: '考试（交卷看结果）' },
+              ]}
+            />
+          </div>
+
+          {error ? (
+            <p className="rounded-ctl border border-bad/30 bg-bad-soft px-3 py-2 text-[12px] text-bad">
+              {error}
+            </p>
+          ) : null}
+        </div>
+      </Sheet>
+    </div>
+  );
+}

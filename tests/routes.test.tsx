@@ -10,20 +10,21 @@ function renderAt(path: string) {
 }
 
 describe('路由与布局', () => {
-  it('根路径渲染今日页，并显示导航', async () => {
+  it('根路径渲染今日页，并显示五格底栏', async () => {
     renderAt('/');
-    expect(await screen.findByRole('heading', { name: '今日' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: '今日研习' })).toBeInTheDocument();
     expect(screen.getAllByRole('navigation').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('题库').length).toBeGreaterThan(0);
+    for (const label of ['今日', '法典', '刷题', '复习', '我的']) {
+      expect(screen.getAllByText(label).length).toBeGreaterThan(0);
+    }
   });
 
   it('每条主路由都能直达（不依赖点击跳转）', async () => {
     const cases: [string, string][] = [
-      ['/bank', '题库'],
-      ['/practice', '开始一组题'],
-      ['/knowledge', '知识中心'],
-      ['/wrong', '错题中心'],
-      ['/review', '记忆中心'],
+      ['/knowledge', '法典与案例'],
+      ['/practice', '题库与刷题'],
+      ['/review', '复习中心'],
+      ['/profile', '学习统计与设置'],
       ['/stats', '学习统计'],
     ];
 
@@ -32,6 +33,16 @@ describe('路由与布局', () => {
       expect(await screen.findByRole('heading', { name: heading, level: 1 })).toBeInTheDocument();
       view.unmount();
     }
+  });
+
+  it('旧路径重定向到新入口，不留 404', async () => {
+    const bankView = renderAt('/bank');
+    expect(await screen.findByRole('heading', { name: '题库与刷题', level: 1 })).toBeInTheDocument();
+    bankView.unmount();
+
+    const wrongView = renderAt('/wrong');
+    expect(await screen.findByRole('heading', { name: '复习中心', level: 1 })).toBeInTheDocument();
+    wrongView.unmount();
   });
 
   it('设置页与子页可达', async () => {

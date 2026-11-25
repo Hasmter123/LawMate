@@ -11,13 +11,13 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/', label: '今日', icon: 'home', primary: true },
-  { to: '/practice', label: '刷题', icon: 'practice', primary: false },
-  { to: '/bank', label: '题库', icon: 'bank', primary: true },
-  { to: '/wrong', label: '错题', icon: 'wrong', primary: true },
-  { to: '/review', label: '记忆', icon: 'review', primary: true },
-  { to: '/knowledge', label: '知识', icon: 'knowledge', primary: false },
+  { to: '/knowledge', label: '法典', icon: 'scale', primary: true },
+  { to: '/practice', label: '刷题', icon: 'practice', primary: true },
+  { to: '/review', label: '复习', icon: 'layers', primary: true },
+  { to: '/profile', label: '我的', icon: 'user', primary: true },
   { to: '/stats', label: '统计', icon: 'stats', primary: false },
   { to: '/settings', label: '设置', icon: 'settings', primary: false },
 ];
 
 export const MOBILE_PRIMARY_ITEMS = NAV_ITEMS.filter((i) => i.primary);
+export const SECONDARY_ITEMS = NAV_ITEMS.filter((i) => !i.primary);

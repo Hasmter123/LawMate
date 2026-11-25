@@ -11,29 +11,43 @@
  */
 :root {
   color-scheme: light;
+  /* 页面是纸色、卡片是白：两者必须差一档，否则卡片边界只能靠阴影撑，显得脏 */
+  --lm-paper: #faf8f4;
   --lm-surface: #ffffff;
-  --lm-surface-2: #f7f6f3;
-  --lm-surface-3: #efece4;
-  --lm-border: #e2dfd5;
-  --lm-border-strong: #cfc9bb;
-  --lm-fg: #1b1c1e;
-  --lm-fg-2: #46443f;
-  --lm-muted: #6a6862;
-  --lm-accent: #7a2e2e;
-  --lm-accent-hover: #662020;
-  --lm-accent-soft: #f4eae7;
+  --lm-surface-2: #f3efe8;
+  --lm-surface-3: #eae4da;
+  --lm-border: #eae4da;
+  --lm-border-strong: #ded6c8;
+  --lm-fg: #1f1c1a;
+  --lm-fg-2: #5a534b;
+  --lm-muted: #6e675f;
+  --lm-faint: #9e968c;
+  --lm-accent: #7b2427;
+  --lm-accent-hover: #641c1f;
+  --lm-accent-soft: #f7ecec;
   --lm-on-accent: #ffffff;
-  --lm-good: #2c6a4c;
-  /* 错误色刻意比主色更亮更艳：主色是绛红，若两者同深，红点与品牌色会被读混 */
-  --lm-bad: #b8402f;
-  --lm-warn: #9a610d;
-  --lm-ring: #7a2e2e;
-  --lm-shadow-ink: rgb(27 28 30 / 0.1);
+  --lm-good: #2e5c34;
+  --lm-good-soft: #eff5ee;
+  /* 错误色刻意比主色更亮更艳：主色是绛红，若两者同深，错误态与品牌色会被读混 */
+  --lm-bad: #b91c1c;
+  --lm-bad-soft: #fef2f2;
+  --lm-warn: #b45309;
+  --lm-warn-soft: #fdf6ec;
+  --lm-ring: #7b2427;
+  /* 科目色：只用于标签底/描边，不用来涂大面积 */
+  --lm-subj-civil: #7b2427;
+  --lm-subj-civil-soft: #f7ecec;
+  --lm-subj-criminal: #2c4a6e;
+  --lm-subj-criminal-soft: #eef2f6;
+  --lm-subj-admin: #2e5c34;
+  --lm-subj-admin-soft: #eff5ee;
+  --lm-shadow-ink: rgb(31 28 26 / 0.1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
+    --lm-paper: #0f1013;
     --lm-surface: #131418;
     --lm-surface-2: #1a1c22;
     --lm-surface-3: #22252d;
@@ -42,6 +56,16 @@
     --lm-fg: #ece9e3;
     --lm-fg-2: #c9c5bb;
     --lm-muted: #a09c92;
+    --lm-faint: #7d7a72;
+    --lm-good-soft: #16241c;
+    --lm-bad-soft: #2a1614;
+    --lm-warn-soft: #2a2013;
+    --lm-subj-civil: #d18d87;
+    --lm-subj-civil-soft: #2a1a19;
+    --lm-subj-criminal: #8fb0d4;
+    --lm-subj-criminal-soft: #17202b;
+    --lm-subj-admin: #86bd93;
+    --lm-subj-admin-soft: #16211a;
     --lm-accent: #d18d87;
     --lm-accent-hover: #e0a49e;
     --lm-accent-soft: #2a1a19;
@@ -59,6 +83,18 @@
   --font-display: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', SimSun, Georgia, serif;
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SFMono-Regular', monospace;
 
+  --color-paper: var(--lm-paper);
+  --color-card: var(--lm-surface);
+  --color-faint: var(--lm-faint);
+  --color-good-soft: var(--lm-good-soft);
+  --color-bad-soft: var(--lm-bad-soft);
+  --color-warn-soft: var(--lm-warn-soft);
+  --color-subj-civil: var(--lm-subj-civil);
+  --color-subj-civil-soft: var(--lm-subj-civil-soft);
+  --color-subj-criminal: var(--lm-subj-criminal);
+  --color-subj-criminal-soft: var(--lm-subj-criminal-soft);
+  --color-subj-admin: var(--lm-subj-admin);
+  --color-subj-admin-soft: var(--lm-subj-admin-soft);
   --color-surface: var(--lm-surface);
   --color-surface-2: var(--lm-surface-2);
   --color-surface-3: var(--lm-surface-3);
@@ -91,9 +127,9 @@
   --text-3xl: 2rem;
   --text-3xl--line-height: 1.2;
 
-  /* 圆角两档：卡片 / 控件。压到 6 / 4，去掉"AI 卡片"那种圆鼓鼓的观感 */
-  --radius-card: 0.375rem;
-  --radius-ctl: 0.25rem;
+  /* 圆角两档：卡片 16 / 控件 12（对齐 UI 原型；原型是卡片式布局，圆角小了会显得割） */
+  --radius-card: 1rem;
+  --radius-ctl: 0.75rem;
 
   /* 阴影带偏移与柔和模糊，不用零偏移光晕 */
   --shadow-card: 0 1px 2px var(--lm-shadow-ink), 0 10px 30px -18px var(--lm-shadow-ink);
@@ -224,5 +260,164 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+ * 组件级工具类（对应 UI 原型的卡片语言）
+ * 只在多处复用时才抽到这里；一次性样式仍写在组件里。
+ * ========================================================================== */
+
+/* 纸色页底 + 白卡：卡片必须有 1px 描边，只靠阴影在白底上会糊成一片 */
+body {
+  background-color: var(--lm-paper);
+}
+
+.lm-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--lm-border);
+  background-color: var(--lm-surface);
+  box-shadow: 0 1px 2px rgb(31 28 26 / 0.04);
+}
+
+/* 分段控件：外槽比页面底再深一档，选中项才浮得起来 */
+.lm-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-ctl);
+  border: 1px solid var(--lm-border);
+  background-color: var(--lm-surface-3);
+}
+
+.lm-seg > button {
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--lm-muted);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.lm-seg > button[aria-selected='true'] {
+  background-color: var(--lm-surface);
+  color: var(--lm-accent);
+  font-weight: 600;
+  box-shadow: 0 1px 2px var(--lm-shadow-ink);
+}
+
+/* 横向 chip 行：不换行、隐藏滚动条，靠右侧渐隐提示还有内容 */
+.lm-chiprow {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.lm-chiprow::-webkit-scrollbar {
+  display: none;
+}
+
+.lm-input {
+  width: 100%;
+  border-radius: var(--radius-ctl);
+  border: 1px solid var(--lm-border-strong);
+  background-color: var(--lm-surface);
+  padding: 9px 12px 9px 34px;
+  font-size: 13px;
+  color: var(--lm-fg);
+}
+
+.lm-input::placeholder {
+  color: var(--lm-faint);
+}
+
+.lm-input:focus {
+  outline: none;
+  border-color: var(--lm-accent);
+}
+
+/* 3D 翻卡：复习卡片用；不写 backface 的兼容前缀会闪 */
+.lm-flip {
+  perspective: 1000px;
+}
+
+.lm-flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lm-flip-inner[data-flipped='true'] {
+  transform: rotateY(180deg);
+}
+
+.lm-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.lm-flip-face[data-face='back'] {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* 底部弹出层：原生壳里没有浏览器地址栏，靠 env() 让出手势条 */
+.lm-sheet {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 8px);
+  animation: lm-sheet-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lm-sheet-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.lm-fade-in {
+  animation: lm-fade-in 0.22s ease-out;
+}
+
+@keyframes lm-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 正在播报的提示条：底部导航之上，不遮挡操作 */
+.lm-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 76px);
+  transform: translateX(-50%);
+  z-index: 60;
+  border-radius: 999px;
+  background-color: var(--lm-fg);
+  color: var(--lm-paper);
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--shadow-pop);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-flip-inner,
+  .lm-sheet,
+  .lm-fade-in {
+    animation: none;
+    transition: none;
   }
 }

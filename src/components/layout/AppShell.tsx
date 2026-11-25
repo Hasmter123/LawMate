@@ -1,0 +1,157 @@
+/**
+ * 应用外壳（替代旧 AppLayout）：手机顶栏 + 内容 + 五格底栏；桌面换成左侧栏。
+ *
+ * 顶栏只放三件事：品牌、全局搜索、导入。其余入口都在底栏，
+ * 顶栏再塞图标就会变成"工具栏"，手机上一行放不下还得挤小字号。
+ *
+ * 安全区：Android 原生壳里 WebView 铺到状态栏底下，`body` 已让出
+ * env(safe-area-inset-top)；底栏这里补 env(safe-area-inset-bottom) 让出手势条。
+ */
+
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+
+import { Icon } from '@/components/Icon';
+import { ImportLauncher } from '@/components/import/ImportLauncher';
+import { useOpenImport } from '@/components/import/importContext';
+import { MOBILE_PRIMARY_ITEMS, SECONDARY_ITEMS } from '@/navigation';
+import { APP_VERSION } from '@shared/constants';
+
+/** 品牌标记：方块里一个字，比引入图标库或画一个假 logo 都便宜，也不会随主题失真。 */
+function BrandMark({ className = '' }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-accent font-display text-[15px] leading-none font-semibold text-on-accent ${className}`}
+    >
+      法
+    </span>
+  );
+}
+
+const sideNavClass = (isActive: boolean): string =>
+  `flex items-center gap-2.5 rounded-ctl px-3 py-2 text-[13.5px] transition-colors ${
+    isActive ? 'bg-accent-soft font-semibold text-accent' : 'text-ink-2 hover:bg-surface-2'
+  }`;
+
+const tabClass = (isActive: boolean): string =>
+  `flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] transition-colors ${
+    isActive ? 'bg-accent-soft/60 font-semibold text-accent' : 'font-medium text-faint'
+  }`;
+
+export default function AppShell() {
+  return (
+    <ImportLauncher>
+      <ShellBody />
+    </ImportLauncher>
+  );
+}
+
+function ShellBody() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const openImport = useOpenImport();
+
+  // 答题页要专注：不显示任何导航，避免误触离开而丢掉作答。
+  const isFocusMode = location.pathname.startsWith('/practice/session/');
+
+  if (isFocusMode) {
+    return (
+      <div className="min-h-full">
+        <Outlet />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-full md:grid md:grid-cols-[228px_1fr]">
+      <a
+        href="#main"
+        className="sr-only rounded-ctl bg-card px-3 py-2 text-sm focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:shadow-pop"
+      >
+        跳到主要内容
+      </a>
+
+      {/* 桌面侧栏 */}
+      <aside className="hidden border-r border-line bg-paper md:flex md:flex-col">
+        <div className="flex items-center gap-2.5 px-4 pt-6 pb-5">
+          <BrandMark />
+          <div className="min-w-0">
+            <p className="font-display text-[17px] leading-tight font-bold tracking-[0.01em]">
+              LawMate
+            </p>
+            <p className="mt-0.5 text-[10.5px] leading-tight text-faint">法学学习 · 本地优先</p>
+          </div>
+        </div>
+        <nav className="flex-1 space-y-1 px-2" aria-label="主导航">
+          {[...MOBILE_PRIMARY_ITEMS, ...SECONDARY_ITEMS].map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) => sideNavClass(isActive)}
+            >
+              <Icon name={item.icon} className="h-[17px] w-[17px]" />
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+        <div className="border-t border-line px-4 py-3 text-[10.5px] leading-relaxed text-faint lm-mono">
+          v{APP_VERSION} · 数据只存在这台设备
+        </div>
+      </aside>
+
+      <div className="flex min-h-full flex-col">
+        {/* 手机顶栏：品牌 + 搜索 + 导入。高度 44px，对齐系统导航条 */}
+        <header className="sticky top-0 z-20 flex h-11 items-center justify-between border-b border-line bg-paper/95 px-4 backdrop-blur-md md:hidden">
+          <span className="flex items-center gap-2.5">
+            <BrandMark />
+            <span className="font-display text-[17px] font-bold tracking-tight">LawMate</span>
+          </span>
+          <span className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => navigate('/knowledge?focus=search')}
+              aria-label="全局检索法条与案例"
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2"
+            >
+              <Icon name="search" className="h-[18px] w-[18px]" />
+            </button>
+            <button
+              type="button"
+              onClick={openImport}
+              aria-label="导入题库"
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2"
+            >
+              <Icon name="upload" className="h-[18px] w-[18px]" />
+            </button>
+          </span>
+        </header>
+
+        <main id="main" className="flex-1 px-4 pt-4 pb-24 md:px-8 md:py-8 md:pb-12">
+          <div className="mx-auto w-full max-w-[42rem] md:max-w-[46rem]">
+            <Outlet />
+          </div>
+        </main>
+
+        {/* 手机底栏：五项 */}
+        <nav
+          className="fixed inset-x-0 bottom-0 z-20 flex items-stretch gap-0.5 border-t border-line bg-card/95 px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)] backdrop-blur-md md:hidden"
+          aria-label="底部导航"
+        >
+          {MOBILE_PRIMARY_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) => tabClass(isActive)}
+            >
+              <Icon name={item.icon} className="h-5 w-5" />
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+      </div>
+
+    </div>
+  );
+}
