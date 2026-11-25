@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { Icon } from '@/components/Icon';
+import { ReferenceView } from '@/components/knowledge/ReferencePanels';
 import { PageHeader } from '@/components/PageHeader';
 import { btn } from '@/components/ui';
 import { countByChapter, countBySubject } from '@/db/repos/questions';
@@ -24,8 +25,18 @@ const EMPTY: Snapshot = { chapters: {}, subjects: {}, total: 0 };
 
 const ALL_CHAPTERS = Object.values(CHAPTERS).flat();
 
+/** 知识中心的三种读法：知识点是骨架，法条与案例是它的两种引用面。 */
+const TABS = [
+  { id: 'tree', label: '知识点' },
+  { id: 'statute', label: '法条' },
+  { id: 'case', label: '案例' },
+] as const;
+
+type TabId = (typeof TABS)[number]['id'];
+
 export default function Knowledge() {
   const [openSubjects, setOpenSubjects] = useState<string[]>([]);
+  const [tab, setTab] = useState<TabId>('tree');
 
   const stats = useLiveQuery(
     async () => {
@@ -50,13 +61,17 @@ export default function Knowledge() {
   }
 
   return (
-    <section className="mx-auto max-w-4xl">
+    <section className="mx-auto max-w-[46rem]">
       <PageHeader
         title="知识中心"
         description={
-          stats.total === 0
-            ? '按「学科 → 章」浏览题库。章的骨架来自本科教材与法考大纲，题数从本机题库现算。'
-            : `共 ${stats.total} 题，已覆盖 ${covered} / ${ALL_CHAPTERS.length} 章。展开学科，点章进入该章题目。`
+          tab === 'tree'
+            ? stats.total === 0
+              ? '按「学科 → 章」浏览题库。章的骨架来自本科教材与法考大纲，题数从本机题库现算。'
+              : `共 ${stats.total} 题，已覆盖 ${covered} / ${ALL_CHAPTERS.length} 章。展开学科，点章进入该章题目。`
+            : tab === 'statute'
+              ? '按条文逐款阅读，每条标注它能回答的争点。数据链路未接，当前为示例。'
+              : '按案号与要旨阅读判例，每条挂到对应条文。数据链路未接，当前为示例。'
         }
         actions={
           <Link to="/bank" className={btn.outline}>
@@ -65,7 +80,30 @@ export default function Knowledge() {
         }
       />
 
-      {stats.total === 0 ? (
+      <div className="mb-5 flex items-center gap-6 border-b border-line" role="tablist" aria-label="知识中心视图">
+        {TABS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === item.id}
+            onClick={() => setTab(item.id)}
+            className={`-mb-px border-b-2 pb-2.5 font-display text-[15px] transition-colors ${
+              tab === item.id
+                ? 'border-accent text-ink'
+                : 'border-transparent text-muted hover:text-ink'
+            }`}
+          >
+            {item.label}
+            {item.id === 'tree' ? null : (
+              <span className="lm-mono ml-1.5 align-middle text-[10px] text-warn">示例</span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'tree' ? (
+        stats.total === 0 ? (
         <div className="rounded-card border border-line bg-surface-2/50 px-5 py-10 text-center">
           <h2 className="text-base font-medium text-ink">题库里还没有题</h2>
           <p className="mx-auto mt-1.5 max-w-[48ch] text-sm leading-relaxed text-muted">
@@ -148,6 +186,11 @@ export default function Knowledge() {
             );
           })}
         </ul>
+      )
+      ) : tab === 'statute' ? (
+        <ReferenceView tab="statute" />
+      ) : (
+        <ReferenceView tab="case" />
       )}
     </section>
   );
