@@ -1,17 +1,36 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { ImportPanel } from '@/components/import/ImportPanel';
 import { Icon } from '@/components/Icon';
 import { btn, field } from '@/components/ui';
-import { QuestionMeta } from '@/components/question/QuestionMeta';
+import { QuestionRow } from '@/components/question/QuestionRow';
+import { groupByChapter } from '@/domain/bankView';
 import { listQuestions } from '@/db/repos/questions';
 import { downloadJson, exportBank } from '@/useCases/exportBank';
 import { QUESTION_TYPE_LABELS, SUBJECTS, CHAPTERS, CHAPTER_LABELS } from '@shared/constants';
-import type { QuestionType } from '@/schemas';
+import type { Question, QuestionType } from '@/schemas';
 
 const PAGE_SIZE = 20;
+
+type ViewMode = 'paged' | 'grouped';
+type Density = 'comfort' | 'compact';
+
+/** 视图偏好存 localStorage：题库是高频页，每次进来重选一遍很烦。隐私模式下读不到就退回默认值。 */
+function readPref<T extends string>(key: string, fallback: T, allowed: readonly T[]): T {
+  try {
+    const v = localStorage.getItem(key);
+    return allowed.includes(v as T) ? (v as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+const VIEW_MODES = ['paged', 'grouped'] as const;
+const DENSITIES = ['comfort', 'compact'] as const;
+const VIEW_LABELS: Record<ViewMode, string> = { paged: '分页', grouped: '按章分组' };
+const DENSITY_LABELS: Record<Density, string> = { comfort: '宽松', compact: '紧凑' };
 
 export default function Bank() {
   const [subject, setSubject] = useState('');
@@ -21,6 +40,27 @@ export default function Bank() {
   const [page, setPage] = useState(0);
   const [showImport, setShowImport] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [view, setView] = useState<ViewMode>(() => readPref('lawmate.bank.view', 'paged', VIEW_MODES));
+  const [density, setDensity] = useState<Density>(() =>
+    readPref('lawmate.bank.density', 'comfort', DENSITIES),
+  );
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('lawmate.bank.view', view);
+    } catch {
+      /* 写不了就算了，不影响本次视图 */
+    }
+  }, [view]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('lawmate.bank.density', density);
+    } catch {
+      /* 同上 */
+    }
+  }, [density]);
 
   const data = useLiveQuery(
     () =>
@@ -38,6 +78,26 @@ export default function Bank() {
     { rows: [], total: 0 },
   );
 
+  // 分组视图必须跨页：一次取当前筛选的全部题（个人规模数百题可接受，见 repos/questions 注释）
+  const grouped = useLiveQuery(
+    async () => {
+      if (view !== 'grouped') return null;
+      const { rows, total } = await listQuestions(
+        {
+          ...(subject ? { subjectId: subject } : {}),
+          ...(chapter ? { chapterId: chapter } : {}),
+          ...(type ? { type } : {}),
+          ...(search.trim() ? { search } : {}),
+        },
+        0,
+        5000,
+      );
+      return { total, groups: groupByChapter(rows) };
+    },
+    [view, subject, chapter, type, search],
+    null as { total: number; groups: { chapterId: string; items: Question[] }[] } | null,
+  );
+
   const totalPages = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
 
   async function handleExport() {
@@ -52,12 +112,12 @@ export default function Bank() {
   }
 
   return (
-    <section className="mx-auto max-w-4xl">
+    <section className="mx-auto max-w-[46rem]">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold tracking-[-0.015em] text-ink">题库</h1>
           <p className="mt-1.5 max-w-[62ch] text-sm leading-relaxed text-muted">
-            导入即可练习，没有审核环节。答案或表述有问题，就在题目详情里标争议——它会在练习里带红提示。
+            导入即可练习，没有审核环节。答案或表述有问题，就在题目详情里标争议，它会在练习里带红提示。
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -87,9 +147,31 @@ export default function Bank() {
         <p className="mb-3 rounded-ctl border border-bad/40 px-3 py-2 text-sm text-bad">{error}</p>
       ) : null}
 
+      {notice ? (
+        <div
+          role="status"
+          className="mb-3 flex items-start justify-between gap-3 border-l-2 border-accent bg-accent-soft px-3 py-2"
+        >
+          <p className="lm-mono text-[12.5px] leading-relaxed text-ink-2">{notice}</p>
+          <button
+            type="button"
+            onClick={() => setNotice(null)}
+            className="flex min-h-11 shrink-0 items-center px-2 text-[12.5px] text-muted transition-colors hover:text-ink md:min-h-0 md:py-0"
+          >
+            关闭
+          </button>
+        </div>
+      ) : null}
+
       {showImport ? (
         <div className="mb-4">
-          <ImportPanel onImported={() => setPage(0)} />
+          <ImportPanel
+            onImported={(summary) => {
+              setShowImport(false);
+              setPage(0);
+              setNotice(summary);
+            }}
+          />
         </div>
       ) : null}
 
@@ -118,7 +200,7 @@ export default function Bank() {
             setChapter('');
             setPage(0);
           }}
-          className={`${field} pr-2`}
+          className={`${field} w-[9.5rem] pr-2`}
           aria-label="按科目筛选"
         >
           <option value="">全部科目</option>
@@ -136,7 +218,7 @@ export default function Bank() {
               setChapter(e.target.value);
               setPage(0);
             }}
-            className={`${field} pr-2`}
+            className={`${field} w-[9.5rem] pr-2`}
             aria-label="按章节筛选"
           >
             <option value="">全部章节</option>
@@ -154,7 +236,7 @@ export default function Bank() {
             setType(e.target.value as '' | QuestionType);
             setPage(0);
           }}
-          className={`${field} pr-2`}
+          className={`${field} w-[9.5rem] pr-2`}
           aria-label="按题型筛选"
         >
           <option value="">全部题型</option>
@@ -165,7 +247,51 @@ export default function Bank() {
           ))}
         </select>
 
-        <span className="ml-auto text-xs text-muted tabular-nums">共 {data.total} 题</span>
+      </div>
+
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex overflow-hidden rounded-ctl border border-line" role="group" aria-label="列表视图">
+            {VIEW_MODES.map((value) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => {
+                  setView(value);
+                  setPage(0);
+                }}
+                aria-pressed={view === value}
+                className={`min-h-11 px-3 text-[11.5px] transition-colors md:min-h-8 md:px-2.5 ${
+                  view === value
+                    ? 'bg-accent-soft font-medium text-accent'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
+                }`}
+              >
+                {VIEW_LABELS[value]}
+              </button>
+            ))}
+          </div>
+          <div className="flex overflow-hidden rounded-ctl border border-line" role="group" aria-label="列表密度">
+            {DENSITIES.map((value) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setDensity(value)}
+                aria-pressed={density === value}
+                className={`min-h-11 px-3 text-[11.5px] transition-colors md:min-h-8 md:px-2.5 ${
+                  density === value
+                    ? 'bg-accent-soft font-medium text-accent'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
+                }`}
+              >
+                {DENSITY_LABELS[value]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <span className="lm-mono text-[11.5px] text-muted">
+          {view === 'grouped' ? `共 ${grouped?.total ?? data.total} 题 · 按章` : `共 ${data.total} 题`}
+        </span>
       </div>
 
       {data.rows.length === 0 ? (
@@ -197,30 +323,47 @@ export default function Bank() {
             </button>
           </div>
         )
+      ) : view === 'grouped' ? (
+        <div className="border-t border-line">
+          {grouped === null ? (
+            <p className="py-6 text-center text-sm text-muted">正在按章归并…</p>
+          ) : (
+            grouped.groups.map((group) => (
+              <section key={group.chapterId || 'none'}>
+                <h2 className="lm-mono sticky top-[52px] z-[1] flex items-baseline justify-between gap-3 border-b border-line bg-surface py-2 text-[11px] tracking-[0.04em] text-muted md:top-0">
+                  <span>
+                    {group.chapterId ? (CHAPTER_LABELS[group.chapterId] ?? group.chapterId) : '未归章'}
+                  </span>
+                  <span>{group.items.length} 题</span>
+                </h2>
+                <ul>
+                  {group.items.map((q, i) => (
+                    <QuestionRow
+                      key={q.id}
+                      question={q}
+                      index={i}
+                      compact={density === 'compact'}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ))
+          )}
+        </div>
       ) : (
-        <ul className="overflow-hidden rounded-card border border-line bg-surface">
-          {data.rows.map((q) => (
-            <li key={q.id} className="border-b border-line last:border-0">
-              <Link
-                to={`/bank/q/${q.id}`}
-                className="block px-4 py-3.5 transition-colors hover:bg-surface-2/60"
-              >
-                <QuestionMeta question={q} />
-                <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink">{q.stem}</p>
-                <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-muted">
-                  {q.chapterId ? (
-                    <span>{CHAPTER_LABELS[q.chapterId] ?? q.chapterId}</span>
-                  ) : null}
-                  <span className="tabular-nums">作答 {q.stats.attempts} 次</span>
-                  <span className="tabular-nums">正确 {q.stats.correct} 次</span>
-                </p>
-              </Link>
-            </li>
+        <ul className="border-t border-line">
+          {data.rows.map((q, i) => (
+            <QuestionRow
+              key={q.id}
+              question={q}
+              index={page * PAGE_SIZE + i}
+              compact={density === 'compact'}
+            />
           ))}
         </ul>
       )}
 
-      {totalPages > 1 ? (
+      {view === 'paged' && totalPages > 1 ? (
         <div className="mt-4 flex items-center justify-between gap-3 text-sm">
           <button
             type="button"
@@ -230,7 +373,7 @@ export default function Bank() {
           >
             上一页
           </button>
-          <span className="text-xs text-muted tabular-nums">
+          <span className="lm-mono text-[11.5px] text-muted">
             {page + 1} / {totalPages}
           </span>
           <button

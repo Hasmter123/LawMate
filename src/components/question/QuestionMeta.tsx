@@ -1,14 +1,15 @@
 import { Badge } from '@/components/Badge';
+import { DifficultyDots } from '@/components/question/DifficultyDots';
 import { QUESTION_TYPE_LABELS, SUBJECT_LABELS } from '@shared/constants';
 import type { Question } from '@/schemas';
 
-/** 题目标签行：题型、科目、难度、审核/争议状态。列表与详情共用。 */
+/** 题目标签行：题型、科目、难度（点阵）、审核/争议状态。列表与详情共用。 */
 export function QuestionMeta({ question }: { question: Question }) {
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       <Badge tone="accent">{QUESTION_TYPE_LABELS[question.type]}</Badge>
       <Badge>{SUBJECT_LABELS[question.subjectId] ?? question.subjectId}</Badge>
-      <Badge title="难度 1–5">难度 {question.difficulty}</Badge>
+      <DifficultyDots value={question.difficulty} />
       {question.disputed ? (
         <Badge tone="bad" title={question.disputedNote || '该题存在学理或答案争议'}>
           有争议

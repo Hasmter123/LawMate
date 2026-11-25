@@ -31,7 +31,7 @@ interface Manifest {
   files: BuiltInFile[];
 }
 
-export function ImportPanel({ onImported }: { onImported?: () => void }) {
+export function ImportPanel({ onImported }: { onImported?: (summary: string) => void }) {
   const [stage, setStage] = useState<Stage>('idle');
   const [fileName, setFileName] = useState('');
   const [raw, setRaw] = useState<unknown>(null);
@@ -107,12 +107,12 @@ export function ImportPanel({ onImported }: { onImported?: () => void }) {
       const { report: r, batchId } = await importBank(raw, { policy, fileName });
       setReport(r);
       setStage('done');
-      setMessage(
-        batchId
-          ? `已导入：新增 ${r.tally.create} 题，更新 ${r.tally.update} 题。批次 ${batchId}`
-          : '没有写入任何题目（全部重复或被跳过）。',
-      );
-      onImported?.();
+      const summary = batchId
+        ? `已导入：新增 ${r.tally.create} 题，更新 ${r.tally.update} 题。批次 ${batchId}`
+        : '没有写入任何题目（全部重复或被跳过）。';
+      setMessage(summary);
+      // 导入完成后由调用方收起面板并显示摘要——面板本身留着，重开时还能看到上次结果
+      onImported?.(summary);
     } catch (e) {
       setStage('preview');
       setMessage(`导入失败，数据库未改动：${e instanceof Error ? e.message : String(e)}`);
