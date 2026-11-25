@@ -108,6 +108,12 @@ body,
 
 body {
   margin: 0;
+  /*
+   * Android 原生壳（Capacitor）里 WebView 是 edge-to-edge 的：内容会铺到状态栏底下，
+   * 页头被时钟和信号压住。@capacitor/status-bar 的 overlay:false 在 targetSdk 35+ 已失效，
+   * 只能由页面自己让出安全区。env() 在浏览器里为 0，桌面端不受影响。
+   */
+  padding-top: env(safe-area-inset-top);
   background-color: var(--lm-surface);
   color: var(--lm-fg);
   font-family:

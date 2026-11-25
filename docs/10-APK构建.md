@@ -44,11 +44,36 @@ bash scripts/build-apk.sh
 - AGP 与依赖（dl.google.com / repo1.maven.org）
 - 构建过程会顺手装 `build-tools;35.0.0`（Capacitor 的 AGP 需要）
 
-## 状态栏
+## 状态栏与安全区（真机上量出来的，别照抄教程）
 
-Android 默认 edge-to-edge，WebView 会铺到状态栏底下，页头被压住（真机上第一版就是这样）。
-`@capacitor/status-bar` 的 `setOverlaysWebView({ overlay: false })` 在 `src/main.tsx` 的
-`setupNativeShell()` 里调用，且只在原生壳里执行（`Capacitor.isNativePlatform()`）。
+Android 15+ / targetSdk 35+ 起系统**强制 edge-to-edge**，`@capacitor/status-bar` 的
+`setOverlaysWebView({ overlay: false })` **已经不起作用**——装上后页头照样被时钟压住。
+
+可行的做法是让页面自己让出安全区：
+
+```css
+body { padding-top: env(safe-area-inset-top); }
+```
+
+真机实测（REDMI，1440×3200，DPR 3.75）：`env(safe-area-inset-top)` = **42px**、
+`env(safe-area-inset-bottom)` = **20px**，`window.innerHeight` = 屏幕高度（完全叠满）。
+
+配套的三条：
+
+- 手机顶栏高度取 **44px**（对齐系统导航条），底色用**不透明**的 `bg-surface`；
+  原来用 `bg-surface/90 + backdrop-blur`，滚动时状态栏下方会透出一条色差带。
+- 状态栏图标明暗用 `StatusBar.setStyle()`：`Style.Light` = 浅底深图标，`Style.Dark` = 深底浅图标，
+  跟随 `prefers-color-scheme` 并在变化时重设，否则深色主题下图标糊在底色里。
+- 底部导航已经有 `pb-[env(safe-area-inset-bottom)]`，不用另加。
+
+## 千万别在原生壳里注册 Service Worker
+
+PWA 的 SW 会把**上一版资源**留在缓存里。改了顶栏高度、装了新包，打开还是旧界面——
+这次实打实踩了：新包 `header` 应该是 44px，真机上量出来仍是 64.8px，连改三版都"没生效"。
+
+`src/components/UpdatePrompt.tsx` 里的 `UpdatePrompt` 现在是分叉的：
+浏览器里走 `PwaUpdatePrompt`（注册 + 更新提示条），原生壳里走 `NativeShellCleanup`
+（不注册，并注销历史遗留的 SW、清掉 Cache Storage）。
 
 ## 安装
 

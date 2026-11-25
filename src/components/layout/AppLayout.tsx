@@ -110,10 +110,12 @@ export default function AppLayout() {
 
       <div className="flex min-h-full flex-col">
         {/* 手机顶栏 */}
-        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface/90 px-4 py-2.5 backdrop-blur md:hidden">
+        {/* 手机顶栏：高度对齐系统栏（44px ≈ 参考类 app 的导航条），
+            用不透明底色，避免滚动时状态栏下方出现一条半透明色差 */}
+        <header className="sticky top-0 z-10 flex h-11 items-center justify-between border-b border-line bg-surface px-4 md:hidden">
           <span className="flex items-center gap-2">
-            <BrandMark className="h-6 w-6 rounded-[2px] text-[13px]" />
-            <span className="font-display text-[16px] font-semibold tracking-[0.01em]">LawMate</span>
+            <BrandMark className="h-[22px] w-[22px] rounded-[2px] text-[12px]" />
+            <span className="font-display text-[15px] font-semibold tracking-[0.01em]">LawMate</span>
           </span>
           <NavLink
             to="/settings"

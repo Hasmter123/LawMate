@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core';
-import { StatusBar } from '@capacitor/status-bar';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -14,17 +14,26 @@ import '@/styles/index.css';
 // 注意：这个文件里不要再单独调用 registerSW，否则会注册两次。
 
 /**
- * 原生壳里状态栏默认是叠加在 WebView 上的（Android edge-to-edge），
- * 结果页头会被状态栏压住。这里显式关掉叠加，让 WebView 让出状态栏高度。
- * 浏览器里没有这个插件，所以先判断平台。
+ * 原生壳里的状态栏处理。
+ *
+ * 安全区（让出状态栏那 42px）由 CSS 的 env(safe-area-inset-top) 负责：
+ * targetSdk 35+ 起 Android 强制 edge-to-edge，StatusBar.setOverlaysWebView(false) 已不起作用，
+ * 这一点在真机上量过（env 顶 = 42px，header 顶 = 0）。
+ *
+ * 这里只管状态栏图标明暗：白底配深图标，深色主题配浅图标，否则图标会糊在底色里。
  */
 async function setupNativeShell(): Promise<void> {
   if (!Capacitor.isNativePlatform()) return;
-  try {
-    await StatusBar.setOverlaysWebView({ overlay: false });
-  } catch {
-    /* 插件不可用时不影响应用启动，顶多回到"内容被状态栏压一点"的旧样子 */
-  }
+  const dark = window.matchMedia('(prefers-color-scheme: dark)');
+  const applyStyle = async (): Promise<void> => {
+    try {
+      await StatusBar.setStyle({ style: dark.matches ? Style.Dark : Style.Light });
+    } catch {
+      /* 插件不可用时不影响启动，最坏情况是图标对比度差一点 */
+    }
+  };
+  await applyStyle();
+  dark.addEventListener('change', applyStyle);
 }
 
 /**

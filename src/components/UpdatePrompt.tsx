@@ -5,9 +5,33 @@
  * 用户往往要"关掉再开一次"才看到新界面——前一轮改 UI 时就是这样，用户以为没改。
  * 这里主动告诉用户"已就绪"，点一下就切换，不用猜开几次。
  */
+import { Capacitor } from '@capacitor/core';
+import { useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 
-export function UpdatePrompt() {
+/**
+ * 原生壳里必须做的两件清理：
+ *
+ * 1. **不注册 Service Worker。** 资源就在 APK 里，不需要 SW 做离线缓存；
+ *    更麻烦的是 SW 会把上一版资源留在缓存里——装了新包、打开还是旧界面。
+ *    真机上实测过：新包把顶栏从 64.8px 改成 44px，装上后量出来仍是 64.8。
+ * 2. **注销历史遗留的 SW 与缓存。** 之前装过的包注册过 SW，升级后不清掉就一直吃旧缓存。
+ */
+function NativeShellCleanup() {
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      void navigator.serviceWorker.getRegistrations().then((regs) => {
+        for (const reg of regs) void reg.unregister();
+      });
+    }
+    if ('caches' in window) {
+      void caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key))));
+    }
+  }, []);
+  return null;
+}
+
+function PwaUpdatePrompt() {
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
@@ -59,6 +83,13 @@ export function UpdatePrompt() {
       </button>
     </div>
   );
+}
+
+export function UpdatePrompt() {
+  // 平台在一次会话里不会变；拆成两个组件是为了不违反 hooks 规则
+  const [isNative] = useState(() => Capacitor.isNativePlatform());
+  if (isNative) return <NativeShellCleanup />;
+  return <PwaUpdatePrompt />;
 }
 
 
