@@ -10,13 +10,13 @@ import type { AppSettings, ScoringPolicy } from '@/schemas';
 const DECISIONS = [
   ['运行时', 'Hermes 内置 Node 22，依赖只装项目本地'],
   ['代码组织', '单包 + @shared 别名，不上 workspace'],
-  ['AI 代理', 'Cloudflare Worker（Key 只存 Worker Secret）'],
   ['多选评分', '法考口径：少选、多选、错选均不得分'],
   ['复习算法', 'SM-2 起步，接口按 FSRS 形状预留'],
   ['设备同步', '仅手动快照导出/导入'],
   ['Obsidian', '单向导入，只读源目录'],
-  ['Android', '先 PWA，APK 阶段 4 再评估'],
+  ['Android', 'Capacitor 打包 APK；PWA 保留为桌面与临时入口'],
   ['题库来源', '公开法考真题 + 逐题来源链接，人工核对后启用'],
+  ['AI 功能', '不做 AI 助教（2026-11-25 决定），题库中的 AI 模拟题按来源打徽章'],
 ] as const;
 
 function SettingsForm() {
@@ -130,10 +130,6 @@ export default function Settings() {
         <Link to="/settings/data" className="block px-5 py-4 hover:bg-surface-2/60">
           <p className="text-sm font-medium">数据与备份</p>
           <p className="mt-0.5 text-xs text-muted">存储占用、持久化状态、导出与恢复</p>
-        </Link>
-        <Link to="/settings/ai" className="block px-5 py-4 hover:bg-surface-2/60">
-          <p className="text-sm font-medium">AI 服务</p>
-          <p className="mt-0.5 text-xs text-muted">代理地址、连通性检测（阶段 3 实现）</p>
         </Link>
       </div>
 

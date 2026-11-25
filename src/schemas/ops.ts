@@ -44,7 +44,9 @@ export const importBatchSchema = z.object({
 });
 export type ImportBatch = z.infer<typeof importBatchSchema>;
 
-/** AI 调用审计：只记元信息与用量，不存 Key、不存完整 prompt 文本。 */
+/** AI 调用审计（2026-11-25 起不对外提供 AI 功能，此表保留以免迁移，暂不使用）
+ *
+ * 原设计：只记元信息与用量，不存 Key、不存完整 prompt 文本。 */
 export const aiJobSchema = z.object({
   id: idSchema,
   kind: z.enum(['explain_options', 'expand_knowledge', 'variate', 'generate_question']),

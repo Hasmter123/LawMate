@@ -1,6 +1,6 @@
 # ADR 0003 · AI 代理托管方式
 
-- 状态：已采纳
+- 状态：**已废除（2026-11-25，由 ADR-0011 取代：不提供 AI 助教）**，保留供追溯
 - 决策：Cloudflare Worker 作为唯一 AI 出口；DeepSeek Key 存 Worker Secret。
 
 ## 背景

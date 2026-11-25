@@ -13,7 +13,6 @@ import QuestionDetail from '@/pages/QuestionDetail';
 import Review from '@/pages/Review';
 import ReviewCard from '@/pages/ReviewCard';
 import Settings from '@/pages/Settings';
-import SettingsAi from '@/pages/settings/Ai';
 import SettingsData from '@/pages/settings/Data';
 import Stats from '@/pages/Stats';
 import Wrong from '@/pages/Wrong';
@@ -41,7 +40,6 @@ export const routeObjects: RouteObject[] = [
       { path: 'stats', element: <Stats /> },
       { path: 'settings', element: <Settings /> },
       { path: 'settings/data', element: <SettingsData /> },
-      { path: 'settings/ai', element: <SettingsAi /> },
       { path: '*', element: <NotFound /> },
     ],
   },
