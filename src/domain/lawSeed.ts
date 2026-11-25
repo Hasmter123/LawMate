@@ -1,5 +1,5 @@
 /**
- * 内置法条种子（刑法·总则 12 条 + 2 个案例）。
+ * 内置法条种子（刑法总则 12 条 + 刑法分则 12 条 + 民法典总则 10 条 + 2 个案例）。
  *
  * 出处：山丹县人民政府《中华人民共和国刑法（第一章-第四章）》公开页
  * https://www.shandan.gov.cn/zfxxgk/xzzfxgk/dlz_7366/xzswgk4/ggflfw_7377/fzxcjy_7379/202311/t20231114_1140288_ghb.html
@@ -50,6 +50,14 @@ const SOURCE =
 
 const LAW = '中华人民共和国刑法';
 const LV = 'lv-criminal-law-current';
+const CIVIL = '中华人民共和国民法典';
+const LV_CIVIL = 'lv-civil-code-2020';
+
+/** 刑法分则（第二编 第四—六章）：山丹县政府公开页。 */
+const XF_SRC =
+  'https://www.shandan.gov.cn/zfxxgk/xzzfxgk/dlz_7366/xzswgk4/ggflfw_7377/fzxcjy_7379/202401/t20240115_1171810_wap.html';
+/** 民法典第一编 总则：最高人民检察院公开页。 */
+const MF_SRC = 'https://www.spp.gov.cn/spp/ssmfdyflvdtpgz/202005/t20200512_478406.shtml';
 
 export const LAW_VERSION_SEEDS: readonly LawVersionSeed[] = [
   {
@@ -61,6 +69,16 @@ export const LAW_VERSION_SEEDS: readonly LawVersionSeed[] = [
     effectiveTo: null,
     status: 'in_force',
     note: '现行刑法自 1997-10-01 施行，此后经修正案多次修正；本文件收录的是现行文本。',
+  },
+  {
+    id: LV_CIVIL,
+    lawName: CIVIL,
+    versionLabel: '2020 年通过，2021 年施行',
+    promulgatedAt: '2020-05-28',
+    effectiveFrom: '2021-01-01',
+    effectiveTo: null,
+    status: 'in_force',
+    note: '民法典自 2021-01-01 施行，尚未修订。',
   },
 ];
 
@@ -217,6 +235,297 @@ export const STATUTE_SEEDS: readonly StatuteSeed[] = [
     ],
     issues: ['犯罪未遂与中止的区分'],
     sourceUrl: SOURCE,
+  },
+  {
+    id: 'st-crim-232',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百三十二条',
+    heading: "故意杀人罪",
+    paragraphs: [
+      "故意杀人的，处死刑、无期徒刑或者十年以上有期徒刑；情节较轻的，处三年以上十年以下有期徒刑。",
+    ],
+    issues: ["故意杀人罪的构成"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-crim-233',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百三十三条',
+    heading: "过失致人死亡罪",
+    paragraphs: [
+      "过失致人死亡的，处三年以上七年以下有期徒刑；情节较轻的，处三年以下有期徒刑。本法另有规定的，依照规定。",
+    ],
+    issues: ["过失致人死亡与故意杀人的界限"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-crim-234',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百三十四条',
+    heading: "故意伤害罪；组织出卖人体器官罪",
+    paragraphs: [
+      "故意伤害他人身体的，处三年以下有期徒刑、拘役或者管制。",
+      "犯前款罪，致人重伤的，处三年以上十年以下有期徒刑；致人死亡或者以特别残忍手段致人重伤造成严重残疾的，处十年以上有期徒刑、无期徒刑或者死刑。本法另有规定的，依照规定。",
+    ],
+    issues: ["故意伤害罪的构成"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-crim-238',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百三十八条',
+    heading: "非法拘禁罪",
+    paragraphs: [
+      "非法拘禁他人或者以其他方法非法剥夺他人人身自由的，处三年以下有期徒刑、拘役、管制或者剥夺政治权利。具有殴打、侮辱情节的，从重处罚。",
+      "犯前款罪，致人重伤的，处三年以上十年以下有期徒刑；致人死亡的，处十年以上有期徒刑。使用暴力致人伤残、死亡的，依照本法第二百三十四条、第二百三十二条的规定定罪处罚。",
+      "为索取债务非法扣押、拘禁他人的，依照前两款的规定处罚。",
+      "国家机关工作人员利用职权犯前三款罪的，依照前三款的规定从重处罚。",
+    ],
+    issues: ["非法拘禁罪的构成"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-crim-239',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百三十九条',
+    heading: "绑架罪",
+    paragraphs: [
+      "以勒索财物为目的绑架他人的，或者绑架他人作为人质的，处十年以上有期徒刑或者无期徒刑，并处罚金或者没收财产；情节较轻的，处五年以上十年以下有期徒刑，并处罚金。",
+      "犯前款罪，杀害被绑架人的，或者故意伤害被绑架人，致人重伤、死亡的，处无期徒刑或者死刑，并处没收财产。",
+      "以勒索财物为目的偷盗婴幼儿的，依照前两款的规定处罚。",
+    ],
+    issues: ["绑架罪的构成"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-crim-246',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百四十六条',
+    heading: "侮辱罪、诽谤罪",
+    paragraphs: [
+      "以暴力或者其他方法公然侮辱他人或者捏造事实诽谤他人，情节严重的，处三年以下有期徒刑、拘役、管制或者剥夺政治权利。",
+      "前款罪，告诉的才处理，但是严重危害社会秩序和国家利益的除外。",
+      "通过信息网络实施第一款规定的行为，被害人向人民法院告诉，但提供证据确有困难的，人民法院可以要求公安机关提供协助。",
+    ],
+    issues: ["侮辱罪与诽谤罪的界限"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-crim-263',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百六十三条',
+    heading: "抢劫罪",
+    paragraphs: [
+      "以暴力、胁迫或者其他方法抢劫公私财物的，处三年以上十年以下有期徒刑，并处罚金；有下列情形之一的，处十年以上有期徒刑、无期徒刑或者死刑，并处罚金或者没收财产：",
+      "（一）入户抢劫的；",
+      "（二）在公共交通工具上抢劫的；",
+      "（三）抢劫银行或者其他金融机构的；",
+      "（四）多次抢劫或者抢劫数额巨大的；",
+      "（五）抢劫致人重伤、死亡的；",
+      "（六）冒充军警人员抢劫的；",
+      "（七）持枪抢劫的；",
+      "（八）抢劫军用物资或者抢险、救灾、救济物资的。",
+    ],
+    issues: ["抢劫罪的构成"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-crim-264',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百六十四条',
+    heading: "盗窃罪",
+    paragraphs: [
+      "盗窃公私财物，数额较大的，或者多次盗窃、入户盗窃、携带凶器盗窃、扒窃的，处三年以下有期徒刑、拘役或者管制，并处或者单处罚金；数额巨大或者有其他严重情节的，处三年以上十年以下有期徒刑，并处罚金；数额特别巨大或者有其他特别严重情节的，处十年以上有期徒刑或者无期徒刑，并处罚金或者没收财产。",
+    ],
+    issues: ["盗窃罪的构成"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-crim-266',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百六十六条',
+    heading: "诈骗罪",
+    paragraphs: [
+      "诈骗公私财物，数额较大的，处三年以下有期徒刑、拘役或者管制，并处或者单处罚金；数额巨大或者有其他严重情节的，处三年以上十年以下有期徒刑，并处罚金；数额特别巨大或者有其他特别严重情节的，处十年以上有期徒刑或者无期徒刑，并处罚金或者没收财产。本法另有规定的，依照规定。",
+    ],
+    issues: ["诈骗罪的构成"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-crim-270',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百七十条',
+    heading: "侵占罪",
+    paragraphs: [
+      "将代为保管的他人财物非法占为己有，数额较大，拒不退还的，处二年以下有期徒刑、拘役或者罚金；数额巨大或者有其他严重情节的，处二年以上五年以下有期徒刑，并处罚金。",
+      "将他人的遗忘物或者埋藏物非法占为己有，数额较大，拒不交出的，依照前款的规定处罚。",
+      "本条罪，告诉的才处理。",
+    ],
+    issues: ["侵占罪与盗窃罪的界限"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-crim-271',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百七十一条',
+    heading: "职务侵占罪；贪污罪",
+    paragraphs: [
+      "公司、企业或者其他单位的工作人员，利用职务上的便利，将本单位财物非法占为己有，数额较大的，处三年以下有期徒刑或者拘役，并处罚金；数额巨大的，处三年以上十年以下有期徒刑，并处罚金；数额特别巨大的，处十年以上有期徒刑或者无期徒刑，并处罚金。",
+      "国有公司、企业或者其他国有单位中从事公务的人员和国有公司、企业或者其他国有单位委派到非国有公司、企业以及其他单位从事公务的人员有前款行为的，依照本法第三百八十二条、第三百八十三条的规定定罪处罚。",
+    ],
+    issues: ["职务侵占罪的构成"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-crim-274',
+    lawVersionId: LV,
+    lawName: LAW,
+    articleNo: '第二百七十四条',
+    heading: "敲诈勒索罪",
+    paragraphs: [
+      "敲诈勒索公私财物，数额较大或者多次敲诈勒索的，处三年以下有期徒刑、拘役或者管制，并处或者单处罚金；数额巨大或者有其他严重情节的，处三年以上十年以下有期徒刑，并处罚金；数额特别巨大或者有其他特别严重情节的，处十年以上有期徒刑，并处罚金。",
+    ],
+    issues: ["敲诈勒索罪的构成"],
+    sourceUrl: XF_SRC,
+  },
+  {
+    id: 'st-civ-013',
+    lawVersionId: LV_CIVIL,
+    lawName: CIVIL,
+    articleNo: '第十三条',
+    heading: "",
+    paragraphs: [
+      "自然人从出生时起到死亡时止，具有民事权利能力，依法享有民事权利，承担民事义务。",
+    ],
+    issues: ["民事权利能力的起止"],
+    sourceUrl: MF_SRC,
+  },
+  {
+    id: 'st-civ-016',
+    lawVersionId: LV_CIVIL,
+    lawName: CIVIL,
+    articleNo: '第十六条',
+    heading: "",
+    paragraphs: [
+      "涉及遗产继承、接受赠与等胎儿利益保护的，胎儿视为具有民事权利能力。但是，胎儿娩出时为死体的，其民事权利能力自始不存在。",
+    ],
+    issues: ["胎儿利益的保护"],
+    sourceUrl: MF_SRC,
+  },
+  {
+    id: 'st-civ-019',
+    lawVersionId: LV_CIVIL,
+    lawName: CIVIL,
+    articleNo: '第十九条',
+    heading: "",
+    paragraphs: [
+      "八周岁以上的未成年人为限制民事行为能力人，实施民事法律行为由其法定代理人代理或者经其法定代理人同意、追认；但是，可以独立实施纯获利益的民事法律行为或者与其年龄、智力相适应的民事法律行为。",
+    ],
+    issues: ["民事行为能力的划分"],
+    sourceUrl: MF_SRC,
+  },
+  {
+    id: 'st-civ-020',
+    lawVersionId: LV_CIVIL,
+    lawName: CIVIL,
+    articleNo: '第二十条',
+    heading: "",
+    paragraphs: [
+      "不满八周岁的未成年人为无民事行为能力人，由其法定代理人代理实施民事法律行为。",
+    ],
+    issues: ["民事行为能力的划分"],
+    sourceUrl: MF_SRC,
+  },
+  {
+    id: 'st-civ-143',
+    lawVersionId: LV_CIVIL,
+    lawName: CIVIL,
+    articleNo: '第一百四十三条',
+    heading: "",
+    paragraphs: [
+      "具备下列条件的民事法律行为有效：",
+      "（一）行为人具有相应的民事行为能力；",
+      "（二）意思表示真实；",
+      "（三）不违反法律、行政法规的强制性规定，不违背公序良俗。",
+    ],
+    issues: ["民事法律行为的效力"],
+    sourceUrl: MF_SRC,
+  },
+  {
+    id: 'st-civ-147',
+    lawVersionId: LV_CIVIL,
+    lawName: CIVIL,
+    articleNo: '第一百四十七条',
+    heading: "",
+    paragraphs: [
+      "基于重大误解实施的民事法律行为，行为人有权请求人民法院或者仲裁机构予以撤销。",
+    ],
+    issues: ["可撤销的民事法律行为"],
+    sourceUrl: MF_SRC,
+  },
+  {
+    id: 'st-civ-148',
+    lawVersionId: LV_CIVIL,
+    lawName: CIVIL,
+    articleNo: '第一百四十八条',
+    heading: "",
+    paragraphs: [
+      "一方以欺诈手段，使对方在违背真实意思的情况下实施的民事法律行为，受欺诈方有权请求人民法院或者仲裁机构予以撤销。",
+    ],
+    issues: ["可撤销的民事法律行为"],
+    sourceUrl: MF_SRC,
+  },
+  {
+    id: 'st-civ-152',
+    lawVersionId: LV_CIVIL,
+    lawName: CIVIL,
+    articleNo: '第一百五十二条',
+    heading: "",
+    paragraphs: [
+      "有下列情形之一的，撤销权消灭：",
+      "（一）当事人自知道或者应当知道撤销事由之日起一年内、重大误解的当事人自知道或者应当知道撤销事由之日起九十日内没有行使撤销权；",
+      "（二）当事人受胁迫，自胁迫行为终止之日起一年内没有行使撤销权；",
+      "（三）当事人知道撤销事由后明确表示或者以自己的行为表明放弃撤销权。",
+      "当事人自民事法律行为发生之日起五年内没有行使撤销权的，撤销权消灭。",
+    ],
+    issues: ["可撤销的民事法律行为"],
+    sourceUrl: MF_SRC,
+  },
+  {
+    id: 'st-civ-184',
+    lawVersionId: LV_CIVIL,
+    lawName: CIVIL,
+    articleNo: '第一百八十四条',
+    heading: "",
+    paragraphs: [
+      "因自愿实施紧急救助行为造成受助人损害的，救助人不承担民事责任。",
+    ],
+    issues: ["紧急救助的责任豁免"],
+    sourceUrl: MF_SRC,
+  },
+  {
+    id: 'st-civ-188',
+    lawVersionId: LV_CIVIL,
+    lawName: CIVIL,
+    articleNo: '第一百八十八条',
+    heading: "",
+    paragraphs: [
+      "向人民法院请求保护民事权利的诉讼时效期间为三年。法律另有规定的，依照其规定。",
+      "诉讼时效期间自权利人知道或者应当知道权利受到损害以及义务人之日起计算。法律另有规定的，依照其规定。但是，自权利受到损害之日起超过二十年的，人民法院不予保护，有特殊情况的，人民法院可以根据权利人的申请决定延长。",
+    ],
+    issues: ["诉讼时效期间"],
+    sourceUrl: MF_SRC,
   },
 ];
 

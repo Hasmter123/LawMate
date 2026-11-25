@@ -3,7 +3,13 @@ import { useState } from 'react';
 
 import { btn } from '@/components/ui';
 import { db } from '@/db/db';
-import { buildIssueIndex, listCases, listStatutes, seedLawLibrary } from '@/db/repos/law';
+import {
+  buildIssueIndex,
+  listCases,
+  listStatutes,
+  seedLawLibrary,
+  seedLibrarySize,
+} from '@/db/repos/law';
 import type { CaseEntry, Statute } from '@/schemas';
 
 /**
@@ -208,7 +214,8 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
       <div className="border-t border-line py-10 text-center">
         <h2 className="text-base font-medium text-ink">法条库还是空的</h2>
         <p className="mx-auto mt-1.5 max-w-[46ch] text-sm leading-relaxed text-muted">
-          内置 12 条刑法总则条文与 2 个案例，条文逐字抄自政府公开页并带出处，写进本机库后即可离线查。
+          内置 {seedLibrarySize().statutes} 条条文（刑法总则、刑法分则、民法典总则）与{' '}
+          {seedLibrarySize().cases} 个案例。条文逐字抄自政府公开页并附出处，写进本机库后离线可查。
         </p>
         <button
           type="button"
@@ -218,9 +225,9 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
               try {
                 const r = await seedLawLibrary();
                 setMsg(
-                  r.skipped
-                    ? `库里已有 ${r.statutes} 条法条，未重复写入`
-                    : `已载入 ${r.statutes} 条法条、${r.cases} 个案例`,
+                  r.added > 0
+                    ? `已写入 ${r.added} 条，库里现有 ${r.statutes} 条法条、${r.cases} 个案例`
+                    : `库里已是最新（${r.statutes} 条），未重复写入`,
                 );
               } catch (e) {
                 setMsg(`载入失败：${e instanceof Error ? e.message : String(e)}`);
@@ -294,6 +301,27 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
                 ))}
           </ul>
         )}
+
+        {data.statutes.length < seedLibrarySize().statutes ? (
+          <p className="mt-4 flex flex-wrap items-center gap-3 text-[12.5px] text-muted">
+            <span className="lm-mono">
+              本机 {data.statutes.length} / 内置 {seedLibrarySize().statutes} 条
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                void (async () => {
+                  const r = await seedLawLibrary();
+                  setMsg(r.added > 0 ? `已补齐 ${r.added} 条` : '已是最新');
+                })();
+              }}
+              className="underline decoration-line-strong underline-offset-2 hover:text-ink"
+            >
+              补齐内置法条
+            </button>
+            {msg ? <span>{msg}</span> : null}
+          </p>
+        ) : null}
       </div>
 
       <aside className="hidden xl:block">

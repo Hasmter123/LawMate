@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildIssueIndex } from '@/db/repos/law';
+import { buildIssueIndex, seedLibrarySize } from '@/db/repos/law';
 import { CASE_SEEDS, LAW_VERSION_SEEDS, STATUTE_SEEDS } from '@/domain/lawSeed';
 import { caseSchema, lawVersionSchema, statuteSchema } from '@/schemas';
 
@@ -35,9 +35,10 @@ describe('内置法条种子', () => {
     for (const s of statutes) expect(versionIds.has(s.lawVersionId)).toBe(true);
   });
 
-  it('条号与 id 都不重复', () => {
+  it('id 全局唯一，条号在同一部法内唯一', () => {
     expect(new Set(STATUTE_SEEDS.map((s) => s.id)).size).toBe(STATUTE_SEEDS.length);
-    expect(new Set(STATUTE_SEEDS.map((s) => s.articleNo)).size).toBe(STATUTE_SEEDS.length);
+    const keys = STATUTE_SEEDS.map((s) => `${s.lawName}#${s.articleNo}`);
+    expect(new Set(keys).size).toBe(keys.length);
   });
 
   it('案例引用的法条必须存在', () => {
@@ -53,6 +54,13 @@ describe('内置法条种子', () => {
     for (const c of cases) {
       for (const issue of c.issues) expect(vocab.has(issue), `${c.title} 的争点「${issue}」不在词表里`).toBe(true);
     }
+  });
+
+  it('seedLibrarySize 与实际种子长度一致（界面上的「补齐」判断靠它）', () => {
+    expect(seedLibrarySize()).toEqual({
+      statutes: STATUTE_SEEDS.length,
+      cases: CASE_SEEDS.length,
+    });
   });
 
   it('争点索引按条文与案例分别计数', () => {
