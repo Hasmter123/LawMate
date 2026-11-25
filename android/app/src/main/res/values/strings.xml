@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LawMate</string>
+    <string name="title_activity_main">LawMate</string>
+    <string name="package_name">com.hamster.lawmate</string>
+    <string name="custom_url_scheme">com.hamster.lawmate</string>
+</resources>
