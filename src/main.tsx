@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+import { StatusBar } from '@capacitor/status-bar';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -12,6 +14,20 @@ import '@/styles/index.css';
 // 注意：这个文件里不要再单独调用 registerSW，否则会注册两次。
 
 /**
+ * 原生壳里状态栏默认是叠加在 WebView 上的（Android edge-to-edge），
+ * 结果页头会被状态栏压住。这里显式关掉叠加，让 WebView 让出状态栏高度。
+ * 浏览器里没有这个插件，所以先判断平台。
+ */
+async function setupNativeShell(): Promise<void> {
+  if (!Capacitor.isNativePlatform()) return;
+  try {
+    await StatusBar.setOverlaysWebView({ overlay: false });
+  } catch {
+    /* 插件不可用时不影响应用启动，顶多回到"内容被状态栏压一点"的旧样子 */
+  }
+}
+
+/**
  * 启动流程：先开库、写入默认设置，再渲染。
  * 失败时**不渲染半个应用**——直接展示错误，避免用户在"看似正常但存不进数据"的界面里白做一遍题。
  */
@@ -22,6 +38,7 @@ async function bootstrap(): Promise<void> {
   try {
     await openDb();
     await ensureDefaultSettings();
+    await setupNativeShell();
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     container.innerHTML = `

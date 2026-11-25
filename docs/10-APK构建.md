@@ -44,6 +44,12 @@ bash scripts/build-apk.sh
 - AGP 与依赖（dl.google.com / repo1.maven.org）
 - 构建过程会顺手装 `build-tools;35.0.0`（Capacitor 的 AGP 需要）
 
+## 状态栏
+
+Android 默认 edge-to-edge，WebView 会铺到状态栏底下，页头被压住（真机上第一版就是这样）。
+`@capacitor/status-bar` 的 `setOverlaysWebView({ overlay: false })` 在 `src/main.tsx` 的
+`setupNativeShell()` 里调用，且只在原生壳里执行（`Capacitor.isNativePlatform()`）。
+
 ## 安装
 
 手机开「开发者选项 → USB 调试」，数据线连上后：
