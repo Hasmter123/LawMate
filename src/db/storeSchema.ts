@@ -32,3 +32,15 @@ export const STORE_SCHEMA_V1 = {
 } as const;
 
 export type StoreSchema = Record<string, string | null>;
+
+/**
+ * v2 新增：法条与案例（知识中心的「法条 / 案例」两个 tab）。
+ *
+ * 法条按 `lawVersionId` 索引——条文修订后旧行不动，新增 lawVersion 再新增行；
+ * `*issues` 是争点数组的多值索引，右侧争点索引靠它查。
+ */
+export const STORE_SCHEMA_V2: StoreSchema = {
+  ...STORE_SCHEMA_V1,
+  statutes: 'id, lawVersionId, lawName, articleNo, *issues, status',
+  cases: 'id, year, *issues, *statuteIds',
+};

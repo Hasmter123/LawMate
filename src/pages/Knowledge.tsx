@@ -70,8 +70,8 @@ export default function Knowledge() {
               ? '按「学科 → 章」浏览题库。章的骨架来自本科教材与法考大纲，题数从本机题库现算。'
               : `共 ${stats.total} 题，已覆盖 ${covered} / ${ALL_CHAPTERS.length} 章。展开学科，点章进入该章题目。`
             : tab === 'statute'
-              ? '按条文逐款阅读，每条标注它能回答的争点。数据链路未接，当前为示例。'
-              : '按案号与要旨阅读判例，每条挂到对应条文。数据链路未接，当前为示例。'
+              ? '按条文逐款阅读，每条标注它能回答的争点与原文出处。'
+              : '按案号与要旨阅读判例，每条挂到对应条文。'
         }
         actions={
           <Link to="/bank" className={btn.outline}>
@@ -95,9 +95,6 @@ export default function Knowledge() {
             }`}
           >
             {item.label}
-            {item.id === 'tree' ? null : (
-              <span className="lm-mono ml-1.5 align-middle text-[10px] text-warn">示例</span>
-            )}
           </button>
         ))}
       </div>

@@ -1,11 +1,10 @@
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 
-import {
-  SAMPLE_CASES,
-  SAMPLE_STATUTES,
-  type CaseEntry,
-  type StatuteEntry,
-} from '@/domain/sampleLibrary';
+import { btn } from '@/components/ui';
+import { db } from '@/db/db';
+import { buildIssueIndex, listCases, listStatutes, seedLawLibrary } from '@/db/repos/law';
+import type { CaseEntry, Statute } from '@/schemas';
 
 /**
  * 知识中心「法条 / 案例」的阅读台。
@@ -14,30 +13,15 @@ import {
  * 争点索引不是装饰——它用同一套词表把两份内容串起来，点一个争点，两个 tab 的命中项都跟着变。
  * 手机上右侧栏放不下，同一份索引改成正文上方的一排 chip，功能不减。
  *
- * 数据是占位的（domain/sampleLibrary.ts），所以每个面板顶部都标「示例」，
- * 不做成看起来已经接好的权威库。
+ * 数据全部来自本机库（statutes / cases 两张表）；空库时给一个「载入内置法条」的入口，
+ * 内置内容来自政府公开页、逐字复制，不是生成的。
  */
 
 type IssueRow = { issue: string; statutes: number; cases: number };
 
-function buildIssueIndex(): IssueRow[] {
-  const map = new Map<string, IssueRow>();
-  const bump = (key: 'statutes' | 'cases', issue: string) => {
-    const row = map.get(issue) ?? { issue, statutes: 0, cases: 0 };
-    row[key] += 1;
-    map.set(issue, row);
-  };
-  for (const s of SAMPLE_STATUTES) for (const i of s.issues) bump('statutes', i);
-  for (const c of SAMPLE_CASES) for (const i of c.issues) bump('cases', i);
-  return [...map.values()].sort(
-    (a, b) => b.statutes + b.cases - (a.statutes + a.cases) || a.issue.localeCompare(b.issue),
-  );
-}
-
-function SampleNotice({ children }: { children: React.ReactNode }) {
+function SourceNotice({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-4 border-l-2 border-warn bg-surface-2 px-3 py-2 text-[12.5px] leading-relaxed text-ink-2">
-      <span className="lm-mono mr-1.5 text-warn">示例</span>
+    <p className="mb-4 border-l-2 border-line-strong bg-surface-2 px-3 py-2 text-[12.5px] leading-relaxed text-ink-2">
       {children}
     </p>
   );
@@ -85,7 +69,15 @@ function IssueButton({
   );
 }
 
-function StatuteItem({ s, index }: { s: StatuteEntry; index: number }) {
+function StatuteItem({
+  s,
+  index,
+  versionLabel,
+}: {
+  s: Statute;
+  index: number;
+  versionLabel: string;
+}) {
   return (
     <li className="border-b border-line py-5">
       <div className="flex items-baseline gap-4">
@@ -94,8 +86,10 @@ function StatuteItem({ s, index }: { s: StatuteEntry; index: number }) {
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="font-display text-[17px] leading-snug font-semibold text-ink">
-            {s.law} {s.article}
-            <span className="ml-2 text-[13px] font-normal text-muted">{s.heading}</span>
+            {s.articleNo}
+            {s.heading ? (
+              <span className="ml-2 text-[13px] font-normal text-muted">{s.heading}</span>
+            ) : null}
           </h3>
 
           <div className="mt-2.5 space-y-1.5">
@@ -106,22 +100,25 @@ function StatuteItem({ s, index }: { s: StatuteEntry; index: number }) {
             ))}
           </div>
 
-          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-            {s.issues.map((issue) => (
-              <span
-                key={issue}
-                className="border-b border-dashed border-line-strong pb-px text-[12px] text-ink-2"
-              >
-                {issue}
-              </span>
-            ))}
-          </p>
+          {s.issues.length > 0 ? (
+            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+              {s.issues.map((issue) => (
+                <span
+                  key={issue}
+                  className="border-b border-dashed border-line-strong pb-px text-[12px] text-ink-2"
+                >
+                  {issue}
+                </span>
+              ))}
+            </p>
+          ) : null}
 
           <p className="lm-mono mt-2.5 text-[11px] text-muted">
-            {s.versionNote}
+            {s.lawName}
+            {versionLabel ? ` · ${versionLabel}` : ''}
             {' · '}
             <a
-              href={s.source}
+              href={s.sourceUrl}
               target="_blank"
               rel="noreferrer"
               className="underline decoration-line-strong underline-offset-2 hover:text-accent"
@@ -135,7 +132,15 @@ function StatuteItem({ s, index }: { s: StatuteEntry; index: number }) {
   );
 }
 
-function CaseItem({ c, index }: { c: CaseEntry; index: number }) {
+function CaseItem({
+  c,
+  index,
+  articles,
+}: {
+  c: CaseEntry;
+  index: number;
+  articles: Map<string, string>;
+}) {
   return (
     <li className="border-b border-line py-5">
       <div className="flex items-baseline gap-4">
@@ -151,14 +156,24 @@ function CaseItem({ c, index }: { c: CaseEntry; index: number }) {
           </p>
           <p className="mt-2.5 text-sm leading-[1.8] text-ink-2 lm-prose">{c.holding}</p>
           <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-            {c.statutes.map((st) => (
+            {c.statuteIds.map((id) => (
               <span
-                key={st}
+                key={id}
                 className="border-b border-dashed border-line-strong pb-px text-[12px] text-ink-2"
               >
-                {st}
+                {articles.get(id) ?? id}
               </span>
             ))}
+            {c.sourceUrl ? (
+              <a
+                href={c.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="lm-mono text-[11px] text-muted underline decoration-line-strong underline-offset-2 hover:text-accent"
+              >
+                出处
+              </a>
+            ) : null}
           </p>
         </div>
       </div>
@@ -168,31 +183,80 @@ function CaseItem({ c, index }: { c: CaseEntry; index: number }) {
 
 export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
   const [issue, setIssue] = useState<string | null>(null);
-  const index = buildIssueIndex();
-  const toggle = (next: string) => setIssue((cur) => (cur === next ? null : next));
+  const [msg, setMsg] = useState<string | null>(null);
 
-  const statutes = SAMPLE_STATUTES.filter((s) => !issue || s.issues.includes(issue));
-  const cases = SAMPLE_CASES.filter((c) => !issue || c.issues.includes(issue));
-  const empty = tab === 'statute' ? statutes.length === 0 : cases.length === 0;
+  const data = useLiveQuery(
+    async () => {
+      const [statutes, cases, versions] = await Promise.all([
+        listStatutes(),
+        listCases(),
+        db.lawVersions.toArray(),
+      ]);
+      const labels = new Map(versions.map((v) => [v.id, v.versionLabel]));
+      return { statutes, cases, labels, index: buildIssueIndex(statutes, cases) };
+    },
+    [],
+    null,
+  );
+
+  if (data === null) return <p className="py-8 text-center text-sm text-muted">读取法条库…</p>;
+
+  const empty = data.statutes.length === 0 && data.cases.length === 0;
+
+  if (empty) {
+    return (
+      <div className="border-t border-line py-10 text-center">
+        <h2 className="text-base font-medium text-ink">法条库还是空的</h2>
+        <p className="mx-auto mt-1.5 max-w-[46ch] text-sm leading-relaxed text-muted">
+          内置 12 条刑法总则条文与 2 个案例，条文逐字抄自政府公开页并带出处，写进本机库后即可离线查。
+        </p>
+        <button
+          type="button"
+          className={`${btn.primary} mt-4`}
+          onClick={() => {
+            void (async () => {
+              try {
+                const r = await seedLawLibrary();
+                setMsg(
+                  r.skipped
+                    ? `库里已有 ${r.statutes} 条法条，未重复写入`
+                    : `已载入 ${r.statutes} 条法条、${r.cases} 个案例`,
+                );
+              } catch (e) {
+                setMsg(`载入失败：${e instanceof Error ? e.message : String(e)}`);
+              }
+            })();
+          }}
+        >
+          载入内置法条
+        </button>
+        {msg ? <p className="mt-3 text-sm text-muted">{msg}</p> : null}
+      </div>
+    );
+  }
+
+  const articles = new Map(data.statutes.map((s) => [s.id, s.articleNo]));
+  const statutes = data.statutes.filter((s) => !issue || s.issues.includes(issue));
+  const cases = data.cases.filter((c) => !issue || c.issues.includes(issue));
+  const listEmpty = tab === 'statute' ? statutes.length === 0 : cases.length === 0;
 
   return (
     <div className="grid gap-x-8 xl:grid-cols-[minmax(0,1fr)_196px]">
       <div className="min-w-0">
-        <SampleNotice>
+        <SourceNotice>
           {tab === 'statute'
-            ? '条文取自政府公开页、逐字复制；正式接入前不参与判分与复习调度（缺 lawVersionId 与生效日）。'
-            : '案号与要旨待逐案核验；案例题涉及主观评分，暂不进入练习与复习。'}
-        </SampleNotice>
+            ? '条文逐字复制自政府公开页，每条底部可跳原文。修订时新增版本，不改旧行。'
+            : '案例只收录公开报道过的确定案件；案号未核验的条目不写案号，避免看起来像已核实的判决。'}
+        </SourceNotice>
 
-        {/* 窄屏没有右侧栏的位置：同一份争点索引改成正文上方的一排 chip */}
         <div className="mb-4 flex flex-wrap items-center gap-1.5 xl:hidden">
-          {index.map((row) => (
+          {data.index.map((row) => (
             <IssueButton
               key={row.issue}
               row={row}
               variant="chip"
               active={issue === row.issue}
-              onClick={() => toggle(row.issue)}
+              onClick={() => setIssue((cur) => (cur === row.issue ? null : row.issue))}
             />
           ))}
         </div>
@@ -210,15 +274,24 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
           </p>
         ) : null}
 
-        {empty ? (
+        {listEmpty ? (
           <p className="border-t border-line py-8 text-center text-sm text-muted">
             这个争点下暂无{tab === 'statute' ? '条文' : '案例'}。
           </p>
         ) : (
           <ul className="border-t border-line">
             {tab === 'statute'
-              ? statutes.map((s, i) => <StatuteItem key={s.id} s={s} index={i} />)
-              : cases.map((c, i) => <CaseItem key={c.id} c={c} index={i} />)}
+              ? statutes.map((s, i) => (
+                  <StatuteItem
+                    key={s.id}
+                    s={s}
+                    index={i}
+                    versionLabel={data.labels.get(s.lawVersionId) ?? ''}
+                  />
+                ))
+              : cases.map((c, i) => (
+                  <CaseItem key={c.id} c={c} index={i} articles={articles} />
+                ))}
           </ul>
         )}
       </div>
@@ -228,12 +301,12 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
           争点
         </h2>
         <ul>
-          {index.map((row) => (
+          {data.index.map((row) => (
             <li key={row.issue}>
               <IssueButton
                 row={row}
                 active={issue === row.issue}
-                onClick={() => toggle(row.issue)}
+                onClick={() => setIssue((cur) => (cur === row.issue ? null : row.issue))}
               />
             </li>
           ))}

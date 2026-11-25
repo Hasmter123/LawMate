@@ -8,7 +8,7 @@
  */
 import type { Transaction } from 'dexie';
 
-import { STORE_SCHEMA_V1, type StoreSchema } from './storeSchema';
+import { STORE_SCHEMA_V1, STORE_SCHEMA_V2, type StoreSchema } from './storeSchema';
 
 export interface Migration {
   version: number;
@@ -24,6 +24,11 @@ export const migrations: readonly Migration[] = [
     version: 1,
     stores: { ...STORE_SCHEMA_V1 },
     note: '阶段 0 初始结构：题目、知识点、来源、作答、错题、卡片、导入批次、AI 审计、设置',
+  },
+  {
+    version: 2,
+    stores: { ...STORE_SCHEMA_V2 },
+    note: '知识中心法条/案例：新增 statutes、cases 两张表（只加表，不动既有数据）',
   },
 ];
 

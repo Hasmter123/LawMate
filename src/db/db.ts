@@ -22,7 +22,9 @@ import type {
   Question,
   ReviewLog,
   Session,
+  CaseEntry,
   SettingRow,
+  Statute,
   Source,
   Subject,
   WrongItem,
@@ -49,6 +51,8 @@ export class LawMateDB extends Dexie {
   reviewLogs!: EntityTable<ReviewLog, 'id'>;
   importBatches!: EntityTable<ImportBatch, 'id'>;
   aiJobs!: EntityTable<AiJob, 'id'>;
+  statutes!: EntityTable<Statute, 'id'>;
+  cases!: EntityTable<CaseEntry, 'id'>;
   settings!: EntityTable<SettingRow, 'key'>;
 
   constructor(name: string = DB_NAME) {

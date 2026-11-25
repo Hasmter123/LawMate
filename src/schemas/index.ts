@@ -3,6 +3,7 @@ export * from './common';
 export * from './taxonomy';
 export * from './source';
 export * from './knowledge';
+export * from './law';
 export * from './question';
 export * from './learning';
 export * from './review';
