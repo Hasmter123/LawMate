@@ -50,12 +50,21 @@ export async function fetchManifest(): Promise<LawManifestEntry[]> {
 export interface LibraryStats {
   laws: number;
   statutes: number;
+  cases: number;
 }
 
-/** 清单里的总条数（界面在未载入时也要能显示「内置 N 条」）。 */
+/** 清单里的总条数（界面在未载入时也要能显示「内置 N 条 / M 个案例」）。 */
 export async function fetchLibraryStats(): Promise<LibraryStats> {
   const manifest = await fetchManifest();
-  return { laws: manifest.length, statutes: manifest.reduce((n, m) => n + m.count, 0) };
+  const statutes = manifest.reduce((n, m) => n + m.count, 0);
+  let cases = 0;
+  try {
+    const res = await fetch(`${BASE}/cases.json`);
+    if (res.ok) cases = ((await res.json()) as { cases: unknown[] }).cases.length;
+  } catch {
+    cases = 0;
+  }
+  return { laws: manifest.length, statutes, cases };
 }
 
 export interface LoadResult {

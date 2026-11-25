@@ -211,7 +211,7 @@ function CaseItem({
 export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
   const [issue, setIssue] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
-  const [builtin, setBuiltin] = useState<{ laws: number; statutes: number } | null>(null);
+  const [builtin, setBuiltin] = useState<{ laws: number; statutes: number; cases: number } | null>(null);
   const [progress, setProgress] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [visible, setVisible] = useState(80);
@@ -220,7 +220,7 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
   useEffect(() => {
     void fetchLibraryStats()
       .then(setBuiltin)
-      .catch(() => setBuiltin({ laws: 0, statutes: 0 }));
+      .catch(() => setBuiltin({ laws: 0, statutes: 0, cases: 0 }));
   }, []);
 
   const data = useLiveQuery(
@@ -280,6 +280,8 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
     );
   }
 
+  // 指导案例的关键词有上百个一次性标签，索引只留命中 >=2 的，否则右栏变成一堆 1
+  const indexRows = data.index.filter((row) => row.statutes + row.cases >= 2);
   const articles = new Map(data.statutes.map((s) => [s.id, s.articleNo]));
   const statutes = data.statutes.filter((s) => !issue || s.issues.includes(issue));
   const cases = data.cases.filter((c) => !issue || c.issues.includes(issue));
@@ -296,7 +298,7 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
         </SourceNotice>
 
         <div className="mb-4 flex flex-wrap items-center gap-1.5 xl:hidden">
-          {data.index.map((row) => (
+          {indexRows.map((row) => (
             <IssueButton
               key={row.issue}
               row={row}
@@ -365,10 +367,11 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
           </p>
         ) : null}
 
-        {builtin && builtin.statutes > data.statutes.length ? (
+        {builtin && (builtin.statutes > data.statutes.length || builtin.cases > data.cases.length) ? (
           <p className="mt-4 flex flex-wrap items-center gap-3 text-[12.5px] text-muted">
             <span className="lm-mono">
-              本机 {data.statutes.length} / 内置 {builtin.statutes} 条
+              本机 {data.statutes.length} / 内置 {builtin.statutes} 条 · 案例 {data.cases.length} /{' '}
+              {builtin.cases}
             </span>
             <button
               type="button"
@@ -392,7 +395,7 @@ export function ReferenceView({ tab }: { tab: 'statute' | 'case' }) {
           争点
         </h2>
         <ul>
-          {data.index.map((row) => (
+          {indexRows.map((row) => (
             <li key={row.issue}>
               <IssueButton
                 row={row}

@@ -124,16 +124,29 @@ describe('法条库种子（seed/law）', () => {
     }
   });
 
-  it('案例引用的法条 id 存在，且争点落在标注词表内', () => {
+  it('案例引用的法条 id 必须存在，且每条至少挂一条法条', () => {
     const ids = new Set(laws.flatMap((l) => l.data.statutes.map((s) => s.id)));
-    const vocab = new Set(issueMap.flatMap((r) => r.issues));
     const cases = caseSeed.cases.map((c) =>
       caseSchema.parse({ ...(c as object), createdAt: NOW, updatedAt: NOW }),
     );
+    expect(cases.length).toBeGreaterThan(2);
     for (const c of cases) {
-      expect(c.statuteIds.length).toBeGreaterThan(0);
+      expect(c.statuteIds.length, `${c.title} 没挂法条`).toBeGreaterThan(0);
       for (const id of c.statuteIds) expect(ids.has(id), `${c.title} 引用了不存在的 ${id}`).toBe(true);
-      for (const issue of c.issues) expect(vocab.has(issue), `争点不在词表：${issue}`).toBe(true);
+      // 指导性案例的关键词自带一套标签（民事/劳动争议/…），不强求与法条争点同词表
+      expect(c.issues.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('指导性案例都带最高法官网出处与案例编号', () => {
+    const cases = caseSeed.cases.map((c) =>
+      caseSchema.parse({ ...(c as object), createdAt: NOW, updatedAt: NOW }),
+    );
+    const sp = cases.filter((c) => c.id.startsWith('sp-'));
+    expect(sp.length).toBeGreaterThan(0);
+    for (const c of sp) {
+      expect(c.sourceUrl).toMatch(/^https:\/\/www\.court\.gov\.cn\//);
+      expect(c.holding.length).toBeGreaterThan(20);
     }
   });
 
