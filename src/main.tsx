@@ -6,7 +6,8 @@ import { createRoot } from 'react-dom/client';
 import App from '@/App';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { openDb } from '@/db/db';
-import { ensureDefaultSettings } from '@/db/repos/settings';
+import { ensureDefaultSettings, getSettings } from '@/db/repos/settings';
+import { applyTheme, watchSystemTheme } from '@/lib/theme';
 
 import '@/styles/index.css';
 
@@ -48,11 +49,17 @@ async function bootstrap(): Promise<void> {
     await openDb();
     await ensureDefaultSettings();
     await setupNativeShell();
+    // 主题在渲染前落地，避免"先白后黑"闪一下
+    const settings = await getSettings();
+    applyTheme(settings.theme);
+    watchSystemTheme(() => {
+      void getSettings().then((s) => applyTheme(s.theme));
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     container.innerHTML = `
       <div style="max-width:560px;margin:15vh auto;padding:0 20px;font-family:system-ui,sans-serif;line-height:1.7">
-        <h1 style="font-size:18px;margin:0 0 8px">LawMate 无法启动</h1>
+        <h1 style="font-size:18px;margin:0 0 8px">法研 无法启动</h1>
         <p style="color:#a33a34;margin:0 0 12px">本地数据库打开失败：${message.replace(/[<>&]/g, '')}</p>
         <p style="color:#6d6b66;font-size:13px;margin:0">
           常见原因：浏览器处于隐私模式、存储被禁用，或站点数据被清理。

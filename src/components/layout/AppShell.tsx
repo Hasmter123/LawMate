@@ -77,7 +77,7 @@ function ShellBody() {
           <BrandMark />
           <div className="min-w-0">
             <p className="font-display text-[17px] leading-tight font-bold tracking-[0.01em]">
-              LawMate
+              法研
             </p>
             <p className="mt-0.5 text-[10.5px] leading-tight text-faint">法学学习 · 本地优先</p>
           </div>
@@ -105,7 +105,7 @@ function ShellBody() {
         <header className="sticky top-0 z-20 flex h-11 items-center justify-between border-b border-line bg-paper/95 px-4 backdrop-blur-md md:hidden">
           <span className="flex items-center gap-2.5">
             <BrandMark />
-            <span className="font-display text-[17px] font-bold tracking-tight">LawMate</span>
+            <span className="font-display text-[17px] font-bold tracking-tight">法研</span>
           </span>
           <span className="flex items-center gap-1">
             <button

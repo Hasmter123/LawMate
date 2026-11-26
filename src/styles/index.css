@@ -44,36 +44,73 @@
   --lm-shadow-ink: rgb(31 28 26 / 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+/*
+ * 深色两套入口：手动开关（html[data-theme='dark']）与系统偏好。
+ * 手动选 light 时系统深色不得覆盖，所以媒体查询里排除 data-theme='light'。
+ * 变量清单只写一份，用 @media + 属性选择器各挂一次（CSS 没有"变量继承"的更短写法）。
+ */
+:root[data-theme='dark'] {
     color-scheme: dark;
-    --lm-paper: #0f1013;
-    --lm-surface: #131418;
-    --lm-surface-2: #1a1c22;
-    --lm-surface-3: #22252d;
-    --lm-border: #2b2e37;
-    --lm-border-strong: #3a3e4a;
-    --lm-fg: #ece9e3;
-    --lm-fg-2: #c9c5bb;
-    --lm-muted: #a09c92;
-    --lm-faint: #7d7a72;
-    --lm-good-soft: #16241c;
-    --lm-bad-soft: #2a1614;
-    --lm-warn-soft: #2a2013;
-    --lm-subj-civil: #d18d87;
-    --lm-subj-civil-soft: #2a1a19;
-    --lm-subj-criminal: #8fb0d4;
-    --lm-subj-criminal-soft: #17202b;
-    --lm-subj-admin: #86bd93;
-    --lm-subj-admin-soft: #16211a;
+    --lm-paper: #1b1917;
+    --lm-surface: #24211e;
+    --lm-surface-2: #2b2724;
+    --lm-surface-3: #332e2a;
+    --lm-border: #332e2a;
+    --lm-border-strong: #423c36;
+    --lm-fg: #ede8df;
+    --lm-fg-2: #cfc8bd;
+    --lm-muted: #b4aca2;
+    --lm-faint: #8b8378;
     --lm-accent: #d18d87;
     --lm-accent-hover: #e0a49e;
-    --lm-accent-soft: #2a1a19;
+    --lm-accent-soft: #35211f;
     --lm-on-accent: #1a0f0e;
-    --lm-good: #77c6a0;
+    --lm-good: #86bd93;
+    --lm-good-soft: #1c2a20;
     --lm-bad: #f2867a;
+    --lm-bad-soft: #2c1a17;
     --lm-warn: #e0b166;
+    --lm-warn-soft: #2c2418;
     --lm-ring: #d18d87;
+    --lm-subj-civil: #d18d87;
+    --lm-subj-civil-soft: #35211f;
+    --lm-subj-criminal: #8fb0d4;
+    --lm-subj-criminal-soft: #1d2634;
+    --lm-subj-admin: #86bd93;
+    --lm-subj-admin-soft: #1c2a20;
+    --lm-shadow-ink: rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --lm-paper: #1b1917;
+    --lm-surface: #24211e;
+    --lm-surface-2: #2b2724;
+    --lm-surface-3: #332e2a;
+    --lm-border: #332e2a;
+    --lm-border-strong: #423c36;
+    --lm-fg: #ede8df;
+    --lm-fg-2: #cfc8bd;
+    --lm-muted: #b4aca2;
+    --lm-faint: #8b8378;
+    --lm-accent: #d18d87;
+    --lm-accent-hover: #e0a49e;
+    --lm-accent-soft: #35211f;
+    --lm-on-accent: #1a0f0e;
+    --lm-good: #86bd93;
+    --lm-good-soft: #1c2a20;
+    --lm-bad: #f2867a;
+    --lm-bad-soft: #2c1a17;
+    --lm-warn: #e0b166;
+    --lm-warn-soft: #2c2418;
+    --lm-ring: #d18d87;
+    --lm-subj-civil: #d18d87;
+    --lm-subj-civil-soft: #35211f;
+    --lm-subj-criminal: #8fb0d4;
+    --lm-subj-criminal-soft: #1d2634;
+    --lm-subj-admin: #86bd93;
+    --lm-subj-admin-soft: #1c2a20;
     --lm-shadow-ink: rgb(0 0 0 / 0.55);
   }
 }

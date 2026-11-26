@@ -185,7 +185,7 @@ export default function Profile() {
       </Card>
 
       <div className="flex items-center justify-between px-1 pt-1 text-[11px] text-faint">
-        <span>LawMate · 全部数据只存在这台设备</span>
+        <span>法研 · 全部数据只存在这台设备</span>
         <Button variant="ghost" className="!px-2 !py-1 !text-[11px]" onClick={() => window.location.reload()}>
           重新载入
         </Button>

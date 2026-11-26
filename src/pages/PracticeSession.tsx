@@ -195,7 +195,7 @@ function QuestionPanel({
             aria-pressed={flagged}
             onClick={toggleFlag}
             title="只在本机标记，不写入题库"
-            className={`rounded-ctl border px-2 py-0.5 text-[11px] font-medium transition-colors ${
+            className={`inline-flex h-10 items-center rounded-ctl border px-2.5 text-[11px] font-medium transition-colors ${
               flagged
                 ? 'border-warn/40 bg-warn/10 text-warn'
                 : 'border-line text-muted hover:bg-surface-2 hover:text-ink'
@@ -208,7 +208,7 @@ function QuestionPanel({
             disabled={flagBusy}
             aria-pressed={question.disputed}
             onClick={() => void toggleDisputed()}
-            className={`rounded-ctl border px-2 py-0.5 text-[11px] font-medium transition-colors disabled:opacity-45 ${
+            className={`inline-flex h-10 items-center rounded-ctl border px-2.5 text-[11px] font-medium transition-colors disabled:opacity-45 ${
               question.disputed
                 ? 'border-bad/40 bg-bad/10 text-bad'
                 : 'border-line text-muted hover:bg-surface-2 hover:text-ink'

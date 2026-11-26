@@ -86,7 +86,7 @@ export default function SettingsData() {
           exportedAt: new Date().toISOString(),
           tables,
         },
-        `lawmate-snapshot-${fileStamp()}.json`,
+        `fayan_backup_${fileStamp()}.json`,
       );
       setMessage(`已导出全量快照：${db.tables.length} 张表、共 ${total} 条记录。`);
     } catch (e) {

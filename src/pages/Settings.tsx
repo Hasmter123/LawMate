@@ -2,8 +2,10 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { Segmented } from '@/components/kit';
 import { btn } from '@/components/ui';
 import { getSettings, updateSettings } from '@/db/repos/settings';
+import { applyTheme, type ThemeMode } from '@/lib/theme';
 import { APP_VERSION, SCORING_POLICY_LABELS } from '@shared/constants';
 import type { AppSettings, ScoringPolicy } from '@/schemas';
 
@@ -112,6 +114,43 @@ function SettingsForm() {
   );
 }
 
+/** 外观：三态主题。选完立刻生效（不必等"保存设置"），同时写回设置。 */
+function ThemePicker() {
+  const settings = useLiveQuery(() => getSettings(), []);
+  const [busy, setBusy] = useState(false);
+  const mode: ThemeMode = settings?.theme ?? 'system';
+
+  async function pick(next: ThemeMode) {
+    if (busy || next === mode) return;
+    setBusy(true);
+    try {
+      applyTheme(next);
+      await updateSettings({ theme: next });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-line px-5 py-4">
+      <div>
+        <p className="text-sm font-medium">主题</p>
+        <p className="mt-0.5 text-xs text-muted">夜间模式为暖灰护眼底，不纯黑</p>
+      </div>
+      <Segmented<ThemeMode>
+        label="主题"
+        value={mode}
+        onChange={(next) => void pick(next)}
+        options={[
+          { value: 'system', label: '跟随系统' },
+          { value: 'light', label: '日间' },
+          { value: 'dark', label: '夜间' },
+        ]}
+      />
+    </div>
+  );
+}
+
 export default function Settings() {
   return (
     <section className="mx-auto max-w-3xl">
@@ -124,6 +163,9 @@ export default function Settings() {
 
       <h2 className="mb-2 text-sm font-medium">练习与复习</h2>
       <SettingsForm />
+
+      <h2 className="mt-8 mb-2 text-sm font-medium">外观</h2>
+      <ThemePicker />
 
       <h2 className="mt-8 mb-2 text-sm font-medium">数据与服务</h2>
       <div className="divide-y divide-line rounded-xl border border-line">
@@ -148,7 +190,7 @@ export default function Settings() {
         </p>
       </div>
 
-      <p className="mt-8 text-xs text-muted">LawMate v{APP_VERSION} · 本地优先 · 数据不出本机</p>
+      <p className="mt-8 text-xs text-muted">法研 v{APP_VERSION} · 本地优先 · 数据不出本机</p>
     </section>
   );
 }

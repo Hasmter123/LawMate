@@ -4,7 +4,7 @@
  * 以便将来被 Cloudflare Worker 的 AI 代理直接复用。
  */
 
-export const APP_NAME = 'LawMate';
+export const APP_NAME = '法研';
 export const APP_VERSION = '0.1.0';
 export const DB_NAME = 'lawmate';
 
