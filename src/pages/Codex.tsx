@@ -166,40 +166,41 @@ export default function Codex() {
               tab === 'statutes' ? '搜条号或关键词（如：第二十条、正当防卫）' : '搜案例名称、案号或争点'
             }
           />
-          <Chips
-            label="按法域筛选"
-            value={law}
-            onChange={setLaw}
-            options={LAW_FILTERS.map((f) => ({ value: f, label: f }))}
-          />
-
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-[11.5px] text-faint">
-              {tab === 'statutes'
-                ? `共 ${filteredStatutes.length} 条`
-                : `共 ${filteredCases.length} 个案例`}
-              {q ? ` · 关键词「${query.trim()}」` : ''}
-            </p>
-            {tab === 'statutes' ? (
+          {tab === 'statutes' ? (
+            <div className="flex items-center justify-between gap-2">
+              <Chips
+                label="按法域筛选"
+                value={law}
+                onChange={setLaw}
+                options={LAW_FILTERS.map((f) => ({ value: f, label: f }))}
+              />
               <button
                 type="button"
                 role="switch"
                 aria-checked={cloze}
                 onClick={toggleCloze}
-                title="开启后限定词变遮罩，点击逐个揭晓"
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium transition-colors ${
+                className={`shrink-0 rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
                   cloze
-                    ? 'border-accent/40 bg-accent-soft text-accent'
-                    : 'border-line text-muted hover:text-ink'
+                    ? 'border-accent bg-accent text-on-accent'
+                    : 'border-line bg-card text-muted'
                 }`}
               >
-                <span
-                  className={`inline-block h-2 w-2 rounded-full ${cloze ? 'bg-accent' : 'bg-surface-3'}`}
-                />
-                挖空
+                挖空背诵
               </button>
-            ) : null}
-          </div>
+            </div>
+          ) : (
+            <Chips
+              label="按法域筛选"
+              value={law}
+              onChange={setLaw}
+              options={LAW_FILTERS.map((f) => ({ value: f, label: f }))}
+            />
+          )}
+
+          <p className="text-[11.5px] text-faint">
+            {tab === 'statutes' ? `${filteredStatutes.length} 条` : `${filteredCases.length} 个案例`}
+            {q ? ` · 「${query.trim()}」` : ''}
+          </p>
 
           {tab === 'statutes' ? (
             <div className="space-y-3">
@@ -332,6 +333,18 @@ export default function Codex() {
 }
 
 function StatuteCard({ statute, cloze }: { statute: Statute; cloze: boolean }) {
+  const [copied, setCopied] = useState(false);
+
+  async function onCopy() {
+    try {
+      await navigator.clipboard.writeText(`${statute.articleNo} ${statute.heading}\n${statute.paragraphs.join('\n')}`);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* 剪贴板不可用（非安全上下文）时静默失败，不弹提示打断阅读 */
+    }
+  }
+
   return (
     <Card className="space-y-2.5 p-4">
       <div className="flex items-center justify-between">
@@ -339,7 +352,6 @@ function StatuteCard({ statute, cloze }: { statute: Statute; cloze: boolean }) {
           <SubjectPill name={statute.lawName.replace('中华人民共和国', '')} />
           <span className="text-[12px] font-semibold text-ink lm-mono">{statute.articleNo}</span>
         </div>
-        <span className="text-[11px] text-faint">{statute.lawName.replace('中华人民共和国', '')}</span>
       </div>
       {statute.heading ? (
         <h3 className="font-display text-[15px] leading-snug font-bold text-ink">{statute.heading}</h3>
@@ -364,13 +376,16 @@ function StatuteCard({ statute, cloze }: { statute: Statute; cloze: boolean }) {
           rel="noreferrer"
           className="inline-flex items-center gap-1 text-[11.5px] text-muted hover:text-accent"
         >
+          原文
           <Icon name="arrowRight" className="h-3 w-3" />
-          原文出处
         </a>
-        <span className="text-[11px] text-faint">
-          <span className="mr-1 rounded-[3px] bg-accent-soft px-1 font-medium text-accent">例</span>
-          红字＝法律限定词
-        </span>
+        <button
+          type="button"
+          onClick={onCopy}
+          className="text-[11.5px] text-muted hover:text-accent"
+        >
+          {copied ? '已复制' : '复制条文'}
+        </button>
       </div>
     </Card>
   );

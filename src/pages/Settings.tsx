@@ -135,7 +135,7 @@ function ThemePicker() {
     <div className="flex items-center justify-between gap-3 rounded-xl border border-line px-5 py-4">
       <div>
         <p className="text-sm font-medium">主题</p>
-        <p className="mt-0.5 text-xs text-muted">夜间模式为暖灰护眼底，不纯黑</p>
+        
       </div>
       <Segmented<ThemeMode>
         label="主题"
@@ -156,9 +156,7 @@ export default function Settings() {
     <section className="mx-auto max-w-3xl">
       <header className="mb-6">
         <h1 className="text-2xl font-semibold tracking-[-0.015em] text-ink">系统</h1>
-        <p className="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-muted">
-          评分口径、复习上限与本地数据。改动只影响之后新开的会话。
-        </p>
+
       </header>
 
       <h2 className="mb-2 text-sm font-medium">练习与复习</h2>
@@ -175,9 +173,11 @@ export default function Settings() {
         </Link>
       </div>
 
-      <div className="mt-8">
-        <h2 className="text-sm font-medium">已锁定的技术决策</h2>
-        <dl className="mt-3 divide-y divide-line rounded-xl border border-line text-sm">
+      <details className="mt-8 rounded-xl border border-line px-5 py-4">
+        <summary className="cursor-pointer list-none text-sm font-medium text-ink-2">
+          技术决策（{DECISIONS.length} 条）
+        </summary>
+        <dl className="mt-3 divide-y divide-line text-sm">
           {DECISIONS.map(([k, v]) => (
             <div key={k} className="flex gap-4 px-5 py-2.5">
               <dt className="w-24 shrink-0 text-muted">{k}</dt>
@@ -186,9 +186,9 @@ export default function Settings() {
           ))}
         </dl>
         <p className="mt-3 text-xs text-muted">
-          决策记录见 <code className="font-mono">docs/adr/</code>，每条含选项、利弊与结论。
+          详见 <code className="font-mono">docs/adr/</code>
         </p>
-      </div>
+      </details>
 
       <p className="mt-8 text-xs text-muted">法研 v{APP_VERSION} · 本地优先 · 数据不出本机</p>
     </section>
