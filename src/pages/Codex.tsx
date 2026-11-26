@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { Icon } from '@/components/Icon';
+import { StatuteText } from '@/components/codex/StatuteText';
 import {
   Button,
   Card,
@@ -28,6 +29,9 @@ import { fetchLibraryStats, listStatutes, loadLawLibrary, type LibraryStats } fr
 import type { CaseEntry, Statute } from '@/schemas';
 
 const PAGE = 40;
+
+/** 挖空开关只记本机：是阅读习惯，不进题库与设置快照。 */
+const CLOZE_KEY = 'lawmate.cloze';
 
 type Tab = 'statutes' | 'cases';
 
@@ -47,6 +51,7 @@ export default function Codex() {
   const [openCase, setOpenCase] = useState<CaseEntry | null>(null);
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const [cloze, setCloze] = useState(() => localStorage.getItem(CLOZE_KEY) === '1');
 
   // 用 repos 里的顺序（单行本序 + 条号按数字），不要自己 localeCompare：
   // 中文数字按字典序排会把「第八十八条」排在「第八十二条」前面
@@ -97,6 +102,12 @@ export default function Codex() {
   useEffect(() => {
     setVisible(PAGE);
   }, [law, q]);
+
+  function toggleCloze() {
+    const next = !cloze;
+    localStorage.setItem(CLOZE_KEY, next ? '1' : '0');
+    setCloze(next);
+  }
 
   async function loadLibrary() {
     setLoading(true);
@@ -162,17 +173,38 @@ export default function Codex() {
             options={LAW_FILTERS.map((f) => ({ value: f, label: f }))}
           />
 
-          <p className="text-[11.5px] text-faint">
-            {tab === 'statutes'
-              ? `共 ${filteredStatutes.length} 条`
-              : `共 ${filteredCases.length} 个案例`}
-            {q ? ` · 关键词「${query.trim()}」` : ''}
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[11.5px] text-faint">
+              {tab === 'statutes'
+                ? `共 ${filteredStatutes.length} 条`
+                : `共 ${filteredCases.length} 个案例`}
+              {q ? ` · 关键词「${query.trim()}」` : ''}
+            </p>
+            {tab === 'statutes' ? (
+              <button
+                type="button"
+                role="switch"
+                aria-checked={cloze}
+                onClick={toggleCloze}
+                title="开启后限定词变遮罩，点击逐个揭晓"
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium transition-colors ${
+                  cloze
+                    ? 'border-accent/40 bg-accent-soft text-accent'
+                    : 'border-line text-muted hover:text-ink'
+                }`}
+              >
+                <span
+                  className={`inline-block h-2 w-2 rounded-full ${cloze ? 'bg-accent' : 'bg-surface-3'}`}
+                />
+                挖空
+              </button>
+            ) : null}
+          </div>
 
           {tab === 'statutes' ? (
             <div className="space-y-3">
               {filteredStatutes.slice(0, visible).map((s) => (
-                <StatuteCard key={s.id} statute={s} />
+                <StatuteCard key={s.id} statute={s} cloze={cloze} />
               ))}
               {filteredStatutes.length === 0 ? (
                 <Card className="px-4 py-8 text-center text-[12.5px] text-muted">
@@ -299,7 +331,7 @@ export default function Codex() {
   );
 }
 
-function StatuteCard({ statute }: { statute: Statute }) {
+function StatuteCard({ statute, cloze }: { statute: Statute; cloze: boolean }) {
   return (
     <Card className="space-y-2.5 p-4">
       <div className="flex items-center justify-between">
@@ -312,13 +344,7 @@ function StatuteCard({ statute }: { statute: Statute }) {
       {statute.heading ? (
         <h3 className="font-display text-[15px] leading-snug font-bold text-ink">{statute.heading}</h3>
       ) : null}
-      <div className="space-y-1">
-        {statute.paragraphs.map((p, i) => (
-          <p key={i} className="lm-prose text-[12.5px] leading-relaxed whitespace-pre-line text-ink-2">
-            {p}
-          </p>
-        ))}
-      </div>
+      <StatuteText paragraphs={statute.paragraphs} cloze={cloze} />
       {statute.issues.length > 0 ? (
         <div className="flex flex-wrap gap-1.5 pt-0.5">
           {statute.issues.slice(0, 4).map((i) => (
