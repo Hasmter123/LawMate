@@ -173,7 +173,16 @@ describe('appSettingsSchema', () => {
       masteryConsecutiveCorrect: 2,
       autoCreateCardOnWrong: true,
       theme: 'system',
+      // 2026-11-26 新增：备考目标（考试日期与每日刷题上限）
+      examDate: null,
+      dailyQuestionLimit: 0,
     });
+  });
+
+  it('考试日期只接受 YYYY-MM-DD', () => {
+    expect(appSettingsSchema.safeParse({ examDate: '2027-06-15' }).success).toBe(true);
+    expect(appSettingsSchema.safeParse({ examDate: '2027/06/15' }).success).toBe(false);
+    expect(appSettingsSchema.safeParse({ examDate: '2027-6-5' }).success).toBe(false);
   });
 
   it('拒绝越界的新卡上限', () => {

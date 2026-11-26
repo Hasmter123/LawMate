@@ -5,12 +5,103 @@
  * 能从这个库里的数据直接算出来，说清楚口径比给一个好看的百分比重要。
  */
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { Icon } from '@/components/Icon';
 import { Button, Card, PageHead } from '@/components/kit';
 import { db } from '@/db/db';
+import { getSettings, updateSettings } from '@/db/repos/settings';
 import { SUBJECTS } from '@shared/constants';
+
+/** 最近一次导出备份的时间戳键名沿用 lawmate.*：显示名改了，本地键不改，老用户才不会丢提醒。 */
+const LAST_BACKUP_KEY = 'lawmate.lastBackupAt';
+const BACKUP_REMIND_DAYS = 7;
+
+function BackupReminder() {
+  const [last, setLast] = useState<number | null>(() => {
+    const raw = localStorage.getItem(LAST_BACKUP_KEY);
+    return raw ? Number(raw) : null;
+  });
+
+  useEffect(() => {
+    const onFocus = () => {
+      const raw = localStorage.getItem(LAST_BACKUP_KEY);
+      setLast(raw ? Number(raw) : null);
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, []);
+
+  const days = last === null ? null : Math.floor((Date.now() - last) / 86_400_000);
+  const stale = days === null || days >= BACKUP_REMIND_DAYS;
+  if (!stale) return null;
+
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-card border border-warn/30 bg-warn-soft px-4 py-3">
+      <div className="min-w-0">
+        <p className="text-[12.5px] font-semibold text-warn">
+          {days === null ? '还没导出过备份' : `已经 ${days} 天没备份了`}
+        </p>
+        <p className="mt-0.5 text-[11.5px] text-ink-2">
+          数据只在这台设备上，换机或清缓存会一起没。导出一份 JSON 只要几秒。
+        </p>
+      </div>
+      <Link
+        to="/settings/data"
+        className="shrink-0 rounded-ctl bg-warn px-3 py-1.5 text-[12px] font-semibold text-white"
+      >
+        立即备份
+      </Link>
+    </div>
+  );
+}
+
+function ExamPlanCard() {
+  const settings = useLiveQuery(() => getSettings(), []);
+  const [saving, setSaving] = useState(false);
+
+  async function patch(next: { examDate?: string | null; dailyQuestionLimit?: number }) {
+    setSaving(true);
+    try {
+      await updateSettings(next);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Card className="space-y-3 p-4">
+      <div className="flex items-center justify-between">
+        <span className="text-[13.5px] font-semibold text-ink">备考目标</span>
+        <span className="text-[11.5px] text-faint">{saving ? '保存中…' : '改完自动保存'}</span>
+      </div>
+      <label className="block">
+        <span className="text-[12px] text-muted">考试日期</span>
+        <input
+          type="date"
+          value={settings?.examDate ?? ''}
+          onChange={(e) => void patch({ examDate: e.target.value || null })}
+          className="mt-1 w-full rounded-ctl border border-line-strong bg-card px-3 py-2 text-[13px] tabular-nums"
+        />
+      </label>
+      <label className="block">
+        <span className="text-[12px] text-muted">每日刷题上限（0 = 不限）</span>
+        <input
+          type="number"
+          min={0}
+          max={500}
+          value={settings?.dailyQuestionLimit ?? 0}
+          onChange={(e) => void patch({ dailyQuestionLimit: Number(e.target.value) || 0 })}
+          className="mt-1 w-full rounded-ctl border border-line-strong bg-card px-3 py-2 text-[13px] tabular-nums"
+        />
+      </label>
+      <p className="text-[11px] leading-relaxed text-faint">
+        倒计时显示在今日页顶部；上限只影响今日页的进度提示，不做强制拦截。
+      </p>
+    </Card>
+  );
+}
 
 interface SubjectRow {
   code: string;
@@ -68,6 +159,8 @@ export default function Profile() {
     <div className="space-y-4 lm-fade-in">
       <PageHead title="学习统计与设置" />
 
+      <BackupReminder />
+
       <Card className="space-y-3 p-4">
         <div className="flex items-center justify-between">
           <span className="text-[13.5px] font-semibold text-ink">各科题库与练习</span>
@@ -103,6 +196,8 @@ export default function Profile() {
           </div>
         )}
       </Card>
+
+      <ExamPlanCard />
 
       <Card className="divide-y divide-surface-2 overflow-hidden p-0">
         <Link

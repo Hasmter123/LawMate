@@ -88,6 +88,8 @@ export default function SettingsData() {
         },
         `fayan_backup_${fileStamp()}.json`,
       );
+      // 「我的」页的备份提醒读这个键；只在导出成功后写，失败的导出不该消除提醒
+      localStorage.setItem('lawmate.lastBackupAt', String(Date.now()));
       setMessage(`已导出全量快照：${db.tables.length} 张表、共 ${total} 条记录。`);
     } catch (e) {
       setSnapshotError(`导出失败：${reason(e)}`);

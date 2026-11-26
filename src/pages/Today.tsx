@@ -6,6 +6,7 @@
  * 编一个出来只会让人不信任其余数字。
  */
 import { useLiveQuery } from 'dexie-react-hooks';
+import { getSettings } from '@/db/repos/settings';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { Icon } from '@/components/Icon';
@@ -14,6 +15,14 @@ import { Button, Card, EmptyState, PageHead, SubjectPill } from '@/components/ki
 import { db } from '@/db/db';
 
 const EMPTY = { questions: 0, wrong: 0, due: 0, cards: 0, attempts: 0, correct: 0 };
+
+/** 距考试还有几天：按"日期"相减，不是按 24 小时窗口，否则今天下午设置会少一天。 */
+function daysUntil(examDate: string, now = new Date()): number | null {
+  const target = new Date(`${examDate}T00:00:00`);
+  if (Number.isNaN(target.getTime())) return null;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((target.getTime() - today.getTime()) / 86_400_000);
+}
 
 function formatDate(now: Date): string {
   const week = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][now.getDay()];
@@ -43,6 +52,15 @@ export default function Today() {
     };
   }, [], EMPTY);
 
+  // 备考目标与今日进度：倒计时按日期算，今日进度只数今天的作答
+  const plan = useLiveQuery(async () => {
+    const settings = await getSettings();
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const todayCount = await db.attempts.where('createdAt').aboveOrEqual(start.getTime()).count();
+    return { examDate: settings.examDate, limit: settings.dailyQuestionLimit, todayCount };
+  }, [], { examDate: null as string | null, limit: 0, todayCount: 0 });
+
   const cases = useLiveQuery(() => db.cases.toArray(), [], []);
   // 每日一案按"当年第几天"轮换：同一天打开看到的是同一个案子，第二天换一个
   const dayIndex = Math.floor(Date.now() / 86_400_000);
@@ -63,12 +81,25 @@ export default function Today() {
         }
       />
 
+      {plan.examDate ? (
+        <div className="flex items-center justify-between rounded-card border border-accent/25 bg-accent-soft/50 px-4 py-2.5">
+          <span className="text-[12.5px] font-medium text-accent">
+            距考试还有 <span className="text-[15px] font-bold tabular-nums">{Math.max(0, daysUntil(plan.examDate) ?? 0)}</span> 天
+          </span>
+          <span className="text-[11.5px] text-muted lm-mono">{plan.examDate}</span>
+        </div>
+      ) : null}
+
       {/* 今日三个数字：都是"今天真正会去点"的东西，不是装饰 */}
       <Card className="p-4">
         <div className="mb-3 flex items-center justify-between">
           <span className="text-[13px] font-semibold text-ink">今日学习计划</span>
           <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent">
-            {stats.attempts > 0 ? `已作答 ${stats.attempts} 次 · 正确率 ${accuracy}%` : '还没开始'}
+            {plan.limit > 0
+              ? `今日 ${plan.todayCount} / ${plan.limit}`
+              : stats.attempts > 0
+                ? `已作答 ${stats.attempts} 次 · 正确率 ${accuracy}%`
+                : '还没开始'}
           </span>
         </div>
         <div className="grid grid-cols-3 divide-x divide-surface-3 text-center">

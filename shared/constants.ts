@@ -170,6 +170,10 @@ export const DEFAULT_SETTINGS = {
   masteryConsecutiveCorrect: 2,
   autoCreateCardOnWrong: true,
   theme: 'system',
+  /** 考试日期（YYYY-MM-DD）。null = 没设置，今日页不显示倒计时。 */
+  examDate: null,
+  /** 每日刷题上限。0 = 不限。 */
+  dailyQuestionLimit: 0,
 } as const;
 
 export const SETTINGS_KEY = {
