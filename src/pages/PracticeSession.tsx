@@ -1,17 +1,24 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Badge } from '@/components/Badge';
 import { Icon } from '@/components/Icon';
 import { btn } from '@/components/ui';
 import { AnswerSheet } from '@/components/question/AnswerSheet';
+import { QuestionTimer } from '@/components/question/QuestionTimer';
+import { Sheet } from '@/components/kit';
 import { db } from '@/db/db';
+import { setDisputed } from '@/db/repos/questions';
 import { isAiSimulated } from '@/domain/questionOrigin';
 import { grade } from '@/domain/scoring';
 import type { Attempt, Question, Session, Source } from '@/schemas';
 import { QUESTION_TYPE_LABELS } from '@shared/constants';
 import { finishSession, getSessionDetail, recordAnswer } from '@/useCases/practice';
+
+/** 快刷开关与"标疑"都只存本机：前者是习惯，后者是临时的阅读批注，都不该进题库。 */
+const QUICK_SUBMIT_KEY = 'lawmate.quickSubmit';
+const FLAGGED_KEY_PREFIX = 'lawmate.flagged.';
 
 /**
  * 单题面板。
@@ -25,6 +32,9 @@ function QuestionPanel({
   index,
   total,
   hasPrev,
+  quickSubmit,
+  onToggleQuickSubmit,
+  onSelectionDirtyChange,
   onPrev,
   onNext,
   onSubmitted,
@@ -36,6 +46,10 @@ function QuestionPanel({
   index: number;
   total: number;
   hasPrev: boolean;
+  quickSubmit: boolean;
+  onToggleQuickSubmit: () => void;
+  /** 把"这一题有选了但没提交的答案"上报给外层，退出确认靠它判断 */
+  onSelectionDirtyChange: (dirty: boolean) => void;
   onPrev: () => void;
   onNext: () => void;
   onSubmitted: () => void;
@@ -43,6 +57,10 @@ function QuestionPanel({
 }) {
   const [selected, setSelected] = useState<string[]>(attempt?.selectedKeys ?? []);
   const [busy, setBusy] = useState(false);
+  const [flagBusy, setFlagBusy] = useState(false);
+  const [flagged, setFlagged] = useState(
+    () => localStorage.getItem(`${FLAGGED_KEY_PREFIX}${question.id}`) === '1',
+  );
   const [startedAt] = useState(() => Date.now());
 
   // 这道题是不是 AI 模拟题：从它的来源推导（PRD 阶段 3 要求练习页显式标注）。
@@ -76,12 +94,40 @@ function QuestionPanel({
           ? '题目数据异常'
           : '回答错误';
 
-  function toggle(key: string) {
-    if (attempt || feedback) return;
+  const selectedDirty = !attempt && selected.length > 0;
+
+  // 退出确认只看"当前题有没有选了没提交的答案"，由外层持有这个状态
+  useEffect(() => {
+    onSelectionDirtyChange(selectedDirty);
+  }, [selectedDirty, onSelectionDirtyChange]);
+
+  function choose(key: string) {
+    if (busy || attempt || feedback) return;
     if (question.type === 'multi' || question.type === 'indefinite') {
       setSelected((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
-    } else {
-      setSelected([key]);
+      return;
+    }
+    setSelected([key]);
+    // 快刷只对单选题生效：多选/不定项永远手动提交，否则手指一滑就交了一个漏选的答案
+    if (question.type === 'single' && quickSubmit) void submit([key]);
+  }
+
+  function toggleFlag() {
+    const next = !flagged;
+    const key = `${FLAGGED_KEY_PREFIX}${question.id}`;
+    if (next) localStorage.setItem(key, '1');
+    else localStorage.removeItem(key);
+    setFlagged(next);
+  }
+
+  async function toggleDisputed() {
+    setFlagBusy(true);
+    try {
+      await setDisputed(question.id, !question.disputed, question.disputedNote);
+    } catch (e) {
+      onError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setFlagBusy(false);
     }
   }
 
@@ -118,11 +164,60 @@ function QuestionPanel({
           </Badge>
         ) : null}
         {question.stats.attempts > 0 ? <Badge>历史作答 {question.stats.attempts} 次</Badge> : null}
+        {question.type === 'single' ? (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={quickSubmit}
+            onClick={onToggleQuickSubmit}
+            title="开启后点选选项即提交本题"
+            className={`ml-auto inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors ${
+              quickSubmit
+                ? 'border-accent/40 bg-accent-soft text-accent'
+                : 'border-line text-muted hover:text-ink'
+            }`}
+          >
+            <span
+              className={`inline-block h-2 w-2 rounded-full ${quickSubmit ? 'bg-accent' : 'bg-surface-3'}`}
+            />
+            快刷
+          </button>
+        ) : null}
       </div>
 
-      <h1 className="text-lg leading-relaxed font-medium whitespace-pre-wrap text-ink">
-        {question.stem}
-      </h1>
+      <div className="flex items-start justify-between gap-3">
+        <h1 className="min-w-0 flex-1 text-lg leading-relaxed font-medium whitespace-pre-wrap text-ink">
+          {question.stem}
+        </h1>
+        <div className="flex shrink-0 items-center gap-1 pt-0.5">
+          <button
+            type="button"
+            aria-pressed={flagged}
+            onClick={toggleFlag}
+            title="只在本机标记，不写入题库"
+            className={`rounded-ctl border px-2 py-0.5 text-[11px] font-medium transition-colors ${
+              flagged
+                ? 'border-warn/40 bg-warn/10 text-warn'
+                : 'border-line text-muted hover:bg-surface-2 hover:text-ink'
+            }`}
+          >
+            标疑
+          </button>
+          <button
+            type="button"
+            disabled={flagBusy}
+            aria-pressed={question.disputed}
+            onClick={() => void toggleDisputed()}
+            className={`rounded-ctl border px-2 py-0.5 text-[11px] font-medium transition-colors disabled:opacity-45 ${
+              question.disputed
+                ? 'border-bad/40 bg-bad/10 text-bad'
+                : 'border-line text-muted hover:bg-surface-2 hover:text-ink'
+            }`}
+          >
+            {question.disputed ? '取消争议' : '标争议'}
+          </button>
+        </div>
+      </div>
 
       <ul className="mt-4 space-y-2">
         {question.options.map((o) => {
@@ -133,8 +228,8 @@ function QuestionPanel({
             <li key={o.key}>
               <button
                 type="button"
-                disabled={Boolean(attempt) || feedback !== null}
-                onClick={() => toggle(o.key)}
+                disabled={busy || Boolean(attempt) || feedback !== null}
+                onClick={() => choose(o.key)}
                 className={`flex w-full items-start gap-3 rounded-ctl border px-3.5 py-3 text-left text-sm transition-colors ${
                   isCorrect
                     ? 'border-good/50 bg-good/10'
@@ -234,7 +329,9 @@ function QuestionPanel({
         </div>
       ) : null}
 
-      <div className="sticky bottom-0 -mx-4 mt-5 flex flex-wrap items-center gap-2 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur">
+      {/* 贴底固定：选项少时也不会浮在屏幕中间；安全区留白由 env() 让给手势条 */}
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 backdrop-blur">
+        <div className="mx-auto flex max-w-2xl flex-wrap items-center gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
         {feedback ? (
           <button
             type="button"
@@ -266,14 +363,15 @@ function QuestionPanel({
         )}
 
         <button
-          type="button"
-          disabled={!hasPrev}
-          onClick={onPrev}
-          className={`${btn.quiet} ml-auto`}
-        >
-          <Icon name="arrowLeft" className="h-4 w-4" />
-          上一题
-        </button>
+            type="button"
+            disabled={!hasPrev}
+            onClick={onPrev}
+            className={`${btn.quiet} ml-auto`}
+          >
+            <Icon name="arrowLeft" className="h-4 w-4" />
+            上一题
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -286,6 +384,9 @@ export default function PracticeSession() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [exitOpen, setExitOpen] = useState(false);
+  const [pendingSelection, setPendingSelection] = useState(false);
+  const [quickSubmit, setQuickSubmit] = useState(() => localStorage.getItem(QUICK_SUBMIT_KEY) === '1');
 
   const detail = useLiveQuery(
     () => (sessionId ? getSessionDetail(sessionId) : Promise.resolve(null)),
@@ -335,6 +436,25 @@ export default function PracticeSession() {
     setIndex((i) => i + 1);
   }
 
+  function handleExit() {
+    if (pendingSelection) {
+      setExitOpen(true);
+      return;
+    }
+    navigate('/practice');
+  }
+
+  function discardAndExit() {
+    setExitOpen(false);
+    navigate('/practice');
+  }
+
+  function toggleQuickSubmit() {
+    const next = !quickSubmit;
+    localStorage.setItem(QUICK_SUBMIT_KEY, next ? '1' : '0');
+    setQuickSubmit(next);
+  }
+
   if (!question) {
     return (
       <div className="mx-auto max-w-2xl p-6">
@@ -347,18 +467,24 @@ export default function PracticeSession() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-4 pb-2">
+    <div className="mx-auto max-w-2xl px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+7rem)]">
       <header className="mb-4">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-sm text-ink-2 tabular-nums">
-            第 {index + 1} / {questions.length} 题
-            <span className="ml-2 text-xs text-muted">已答 {answered}</span>
-          </span>
-          <div className="flex items-center gap-2">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+          <button
+            type="button"
+            disabled={busy}
+            onClick={handleExit}
+            className={`${btn.quiet} h-10 justify-self-start whitespace-nowrap`}
+          >
+            <Icon name="chevronLeft" className="h-4 w-4" />
+            退出
+          </button>
+          <QuestionTimer key={question.id} />
+          <div className="flex items-center gap-2 justify-self-end">
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
-              className={`${btn.outline} h-10`}
+              className={`${btn.outline} h-10 whitespace-nowrap`}
             >
               答题卡
             </button>
@@ -366,13 +492,19 @@ export default function PracticeSession() {
               type="button"
               disabled={busy}
               onClick={() => void handleFinish()}
-              className={`${btn.quiet} h-10`}
+              className={`${btn.quiet} h-10 whitespace-nowrap`}
             >
               交卷
             </button>
           </div>
         </div>
-        <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-surface-3">
+        <div className="mt-2.5 flex items-center justify-between gap-2">
+          <span className="text-sm text-ink-2 tabular-nums">
+            第 {index + 1} / {questions.length} 题
+          </span>
+          <span className="text-xs text-muted tabular-nums">已答 {answered}</span>
+        </div>
+        <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-surface-3">
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-300"
             style={{ width: `${Math.round((answered / questions.length) * 100)}%` }}
@@ -388,6 +520,9 @@ export default function PracticeSession() {
         index={index}
         total={questions.length}
         hasPrev={index > 0}
+        quickSubmit={quickSubmit}
+        onToggleQuickSubmit={toggleQuickSubmit}
+        onSelectionDirtyChange={setPendingSelection}
         onPrev={() => setIndex((i) => Math.max(0, i - 1))}
         onNext={goNext}
         onSubmitted={() => setError(null)}
@@ -410,6 +545,33 @@ export default function PracticeSession() {
         onJump={setIndex}
         onClose={() => setSheetOpen(false)}
       />
+
+      <Sheet
+        open={exitOpen}
+        onClose={() => setExitOpen(false)}
+        title="本题还没提交"
+        footer={
+          <div className="flex gap-2">
+            <button type="button" onClick={discardAndExit} className={`${btn.outline} flex-1`}>
+              放弃并退出
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setExitOpen(false);
+                void handleFinish();
+              }}
+              className={`${btn.primary} flex-1`}
+            >
+              直接交卷
+            </button>
+          </div>
+        }
+      >
+        <p className="text-sm leading-relaxed text-ink-2">
+          已选的答案还没提交，退出后不会保存。也可以直接交卷，把这组题结算掉。
+        </p>
+      </Sheet>
     </div>
   );
 }
