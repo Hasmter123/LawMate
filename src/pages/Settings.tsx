@@ -142,7 +142,7 @@ function ThemePicker() {
         value={mode}
         onChange={(next) => void pick(next)}
         options={[
-          { value: 'system', label: '跟随系统' },
+          { value: 'system', label: '系统' },
           { value: 'light', label: '日间' },
           { value: 'dark', label: '夜间' },
         ]}

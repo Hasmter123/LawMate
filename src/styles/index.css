@@ -328,7 +328,9 @@ body {
 }
 
 .lm-seg > button {
-  padding: 4px 12px;
+  /* 三态中文标签在窄屏会折成两行（"跟随系/统"），这里禁折行 + 收一点内边距 */
+  white-space: nowrap;
+  padding: 4px 10px;
   border-radius: 10px;
   font-size: 12px;
   font-weight: 500;

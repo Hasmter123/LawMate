@@ -10,21 +10,26 @@
 
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
+import markUrl from '@/assets/fayan-mark.png';
 import { Icon } from '@/components/Icon';
 import { ImportLauncher } from '@/components/import/ImportLauncher';
 import { useOpenImport } from '@/components/import/importContext';
 import { MOBILE_PRIMARY_ITEMS, SECONDARY_ITEMS } from '@/navigation';
 import { APP_VERSION } from '@shared/constants';
 
-/** 品牌标记：方块里一个字，比引入图标库或画一个假 logo 都便宜，也不会随主题失真。 */
+/**
+ * 品牌标记：与桌面/启动器同一枚印章图标（src/assets/fayan-mark.png 由 public/icons 同一张母图生成）。
+ * 以前是"绛红方块 + 法字"的 CSS 版本，换真图标后不再依赖字体渲染，任何设备上都长一样。
+ */
 function BrandMark({ className = '' }: { className?: string }) {
   return (
-    <span
+    <img
+      src={markUrl}
+      alt=""
       aria-hidden="true"
-      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-accent font-display text-[15px] leading-none font-semibold text-on-accent ${className}`}
-    >
-      法
-    </span>
+      draggable={false}
+      className={`h-7 w-7 shrink-0 rounded-md object-cover ${className}`}
+    />
   );
 }
 
