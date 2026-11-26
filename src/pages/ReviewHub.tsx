@@ -42,6 +42,8 @@ export default function ReviewHub() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [reviewedThisRound, setReviewedThisRound] = useState(0);
+  /** 评分后先让卡片左滑淡出再换卡：160ms 动画 + 数据写入，避免"点完瞬移" */
+  const [leaving, setLeaving] = useState(false);
 
   const snapshot = useLiveQuery(async () => {
     const now = Date.now();
@@ -85,6 +87,9 @@ export default function ReviewHub() {
   async function rate(rating: ReviewRating) {
     if (!current || busy) return;
     setBusy(true);
+    setLeaving(true);
+    // 规范：当前卡 translateX(-24px) + opacity 0，160ms；下一张随后微缩放淡入
+    await new Promise((resolve) => window.setTimeout(resolve, 150));
     const now = Date.now();
     const next = scheduler.next(current, rating, now);
     try {
@@ -114,6 +119,7 @@ export default function ReviewHub() {
       });
       setReviewedThisRound((n) => n + 1);
       setFlipped(false);
+      setLeaving(false);
     } finally {
       setBusy(false);
     }
@@ -207,7 +213,10 @@ export default function ReviewHub() {
       {tab === 'cards' ? (
         current ? (
           <div className="space-y-3">
-            <div className="lm-flip">
+            <div
+              key={current.id}
+              className={`lm-flip lm-card-in ${leaving ? 'pointer-events-none lm-card-out' : ''}`}
+            >
               <div className="lm-flip-inner min-h-[248px]" data-flipped={flipped}>
                 <button
                   type="button"

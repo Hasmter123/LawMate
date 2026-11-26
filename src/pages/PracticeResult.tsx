@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Badge } from '@/components/Badge';
@@ -30,7 +30,32 @@ function Ring({ correct, partial, wrong }: { correct: number; partial: number; w
   const total = Math.max(1, sum);
   const R = 42;
   const C = 2 * Math.PI * R;
-  const len = (n: number) => (n / total) * C;
+
+  /**
+   * 进场描边：0 → 1 的进度驱动每段弧长，450ms 缓出（规范里结算页圆环的时长）。
+   * 用 rAF 而不是 CSS transition：各段是累加的 dasharray 偏移，transition 会把
+   * 段与段之间的接缝抖出来。
+   */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [progress, setProgress] = useState(reduceMotion ? 1 : 0);
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (started.current || reduceMotion) return;
+    started.current = true;
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - t0) / 450);
+      // cubic-bezier(0.22, 1, 0.36, 1) 的近似：先快后极缓
+      setProgress(1 - Math.pow(1 - t, 3));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [reduceMotion]);
+
+  const len = (n: number) => ((n / total) * C * progress);
   const pct = sum === 0 ? 0 : Math.round((correct / total) * 100);
 
   const segs = [

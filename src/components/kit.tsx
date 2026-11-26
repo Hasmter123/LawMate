@@ -203,7 +203,7 @@ export function Sheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 backdrop-blur-[2px] sm:items-center"
+      className="lm-sheet-mask fixed inset-0 z-50 flex items-end justify-center bg-ink/45 backdrop-blur-[2px] sm:items-center"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

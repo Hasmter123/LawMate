@@ -45,7 +45,7 @@ export function StatuteText({ paragraphs, cloze }: { paragraphs: readonly string
                 </span>
               </button>
             ) : (
-              <mark key={key} className="rounded-sm bg-accent-soft text-accent">
+              <mark key={key} className="lm-cloze-reveal rounded-sm bg-accent-soft text-accent">
                 {part}
               </mark>
             ),

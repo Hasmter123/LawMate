@@ -230,11 +230,11 @@ function QuestionPanel({
                 type="button"
                 disabled={busy || Boolean(attempt) || feedback !== null}
                 onClick={() => choose(o.key)}
-                className={`flex w-full items-start gap-3 rounded-ctl border px-3.5 py-3 text-left text-sm transition-colors ${
+                className={`lm-press flex w-full items-start gap-3 rounded-ctl border px-3.5 py-3 text-left text-sm transition-colors ${
                   isCorrect
                     ? 'border-good/50 bg-good/10'
                     : isWrongPick
-                      ? 'border-bad/50 bg-bad/10'
+                      ? 'lm-shake border-bad/50 bg-bad/10'
                       : isSelected
                         ? 'border-accent bg-accent-soft'
                         : 'border-line hover:border-line-strong hover:bg-surface-2/60'
@@ -271,7 +271,7 @@ function QuestionPanel({
 
       {feedback ? (
         <div
-          className={`mt-4 rounded-card border px-4 py-3.5 text-sm ${
+          className={`lm-rise mt-4 rounded-card border px-4 py-3.5 text-sm ${
             feedback.verdict === 'correct'
               ? 'border-good/40 bg-good/5'
               : feedback.verdict === 'partial'
@@ -511,7 +511,7 @@ export default function PracticeSession() {
         </div>
         <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-surface-3">
           <div
-            className="h-full rounded-full bg-accent transition-[width] duration-300"
+            className="h-full rounded-full bg-accent transition-[width] duration-[220ms] ease-out"
             style={{ width: `${Math.round((answered / questions.length) * 100)}%` }}
           />
         </div>
