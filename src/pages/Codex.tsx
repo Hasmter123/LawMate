@@ -367,7 +367,10 @@ function StatuteCard({ statute, cloze }: { statute: Statute; cloze: boolean }) {
           <Icon name="arrowRight" className="h-3 w-3" />
           原文出处
         </a>
-        <span className="text-[11px] text-faint">逐字入库，未节略</span>
+        <span className="text-[11px] text-faint">
+          <span className="mr-1 rounded-[3px] bg-accent-soft px-1 font-medium text-accent">例</span>
+          红字＝法律限定词
+        </span>
       </div>
     </Card>
   );
