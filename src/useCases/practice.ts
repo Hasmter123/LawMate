@@ -28,6 +28,11 @@ export interface StartSessionInput {
   policy: ScoringPolicy;
   instantFeedback: boolean;
   includeDisputed?: boolean;
+  /**
+   * 显式指定题目（如「重练本组错题」）。给了就不再按筛选条件抽题，
+   * 顺序按传入顺序保留：错题的先后往往就是学生想复习的顺序。
+   */
+  questionIds?: string[];
 }
 
 export interface StartSessionResult {
@@ -48,7 +53,15 @@ export async function startSession(input: StartSessionInput): Promise<StartSessi
     ...(input.includeDisputed === undefined ? {} : { includeDisputed: input.includeDisputed }),
   };
 
-  const { picked, shortfall, available } = pickQuestions(pool, filter, input.count);
+  const { picked, shortfall, available } = input.questionIds
+    ? (() => {
+        const byId = new Map(pool.map((q) => [q.id, q]));
+        const pickedList = input.questionIds
+          .map((id) => byId.get(id))
+          .filter((q): q is (typeof pool)[number] => Boolean(q) && q!.status !== 'retired');
+        return { picked: pickedList, shortfall: 0, available: pool.length };
+      })()
+    : pickQuestions(pool, filter, input.count);
   if (picked.length === 0) {
     throw new Error('没有符合条件的题目。请先导入题库并完成审核（题库 → 待审核 → 标记为已核对）。');
   }

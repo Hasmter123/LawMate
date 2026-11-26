@@ -389,7 +389,12 @@ export default function PracticeSession() {
   const [quickSubmit, setQuickSubmit] = useState(() => localStorage.getItem(QUICK_SUBMIT_KEY) === '1');
 
   const detail = useLiveQuery(
-    () => (sessionId ? getSessionDetail(sessionId) : Promise.resolve(null)),
+    () =>
+      sessionId
+        ? // 会话不存在时 getSessionDetail 会抛错；这里收成 null，
+          // 让下面的"会话不存在"分支渲染人话，而不是把整页交给路由错误边界
+          getSessionDetail(sessionId).catch(() => null)
+        : Promise.resolve(null),
     [sessionId],
   );
 

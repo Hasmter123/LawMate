@@ -5,7 +5,7 @@
  * 组卷参数收进弹层——每天真正要改的只有"几道题"，把它钉在页面上反而占地方。
  */
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { Icon } from '@/components/Icon';
@@ -55,6 +55,10 @@ export default function PracticeHub() {
   );
   const settings = useLiveQuery(() => getSettings(), []);
 
+  // 结算页的「重练错题」带 ?wrongOnly=<sessionId>：只组这一组里答错的题，并直接开考
+  const wrongOnly = params.get('wrongOnly');
+  const wrongOnlyStarted = useRef(false);
+
   // 顶栏「开始刷题」带 ?start=1 过来：直接弹组卷，不用再点一次
   useEffect(() => {
     if (params.get('start') === '1') {
@@ -75,16 +79,30 @@ export default function PracticeHub() {
 
   const chapters = pickSubject ? (CHAPTERS[pickSubject] ?? []) : [];
 
+  useEffect(() => {
+    if (!wrongOnly || wrongOnlyStarted.current || !settings) return;
+    wrongOnlyStarted.current = true;
+    void handleStart();
+    // handleStart 只依赖设置与 wrongOnly；刻意不写进依赖，避免组卷参数变化时重复开考
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wrongOnly, settings]);
+
   async function handleStart() {
     if (!settings) return;
     setBusy(true);
     setError(null);
     try {
+      let wrongIds: string[] = [];
+      if (wrongOnly) {
+        const rows = await db.attempts.where('sessionId').equals(wrongOnly).toArray();
+        wrongIds = rows.filter((a) => a.verdict !== 'correct').map((a) => a.questionId);
+        if (wrongIds.length === 0) throw new Error('这一组没有错题。');
+      }
       const { session } = await startSession({
         mode,
         ...(pickSubject ? { subjectId: pickSubject as (typeof SUBJECTS)[number]['code'] } : {}),
         ...(chapterId ? { chapterId } : {}),
-        count,
+        ...(wrongOnly && wrongIds.length > 0 ? { questionIds: wrongIds, count: wrongIds.length } : { count }),
         policy: settings.scoringPolicy,
         instantFeedback: mode === 'practice',
       });
