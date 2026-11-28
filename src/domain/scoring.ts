@@ -8,6 +8,7 @@
  * 4. 部分给分口径会产生 `partial`，它既不是对也不是错，统计时单独计数。
  */
 import type { AttemptVerdict, QuestionType, ScoringPolicy } from '@/schemas';
+import { isRubricScored } from '@/domain/questionKind';
 
 export interface GradableQuestion {
   type: QuestionType;
@@ -66,8 +67,8 @@ export function grade(
 ): GradeResult {
   // 主观题不归这台机器判：它的分数来自 rubric 采分点自评（domain/rubric.ts）。
   // 这里显式拒绝，避免"没有选项/没有答案"被当成数据错误静默吞掉。
-  if (question.type === 'subjective') {
-    return fail(question, '主观题请使用 scoreRubric（domain/rubric.ts），不走客观判分器');
+  if (isRubricScored(question.type)) {
+    return fail(question, '主观题/法条背诵请使用 scoreRubric（domain/rubric.ts），不走客观判分器');
   }
   const optionKeys = question.options.map((o) => o.key);
   const keySet = new Set(optionKeys);

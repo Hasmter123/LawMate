@@ -15,6 +15,7 @@ import {
   idSchema,
   optionKeySchema,
   questionTypeSchema,
+  RUBRIC_SCORED_TYPES,
   reviewStatusSchema,
   subjectCodeSchema,
   tagSchema,
@@ -73,27 +74,28 @@ function checkQuestionConsistency(v: QuestionShape, ctx: z.RefinementCtx): void 
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['options'], message: '选项编号重复' });
   }
 
-  // 主观题走另一套约束：没有选项、没有 answerKeys，必须有采分点。
-  if (v.type === 'subjective') {
+  // 主观案例题与法条背诵走另一套约束：没有选项、没有 answerKeys，必须有采分点。
+  if ((RUBRIC_SCORED_TYPES as readonly string[]).includes(v.type)) {
+    const label = v.type === 'recite' ? '背诵题' : '主观题';
     if (v.options.length > 0) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['options'],
-        message: '主观题不应带选项',
+        message: `${label}不应带选项`,
       });
     }
     if (v.answerKeys.length > 0) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['answerKeys'],
-        message: '主观题不应带 answerKeys（分数按 rubric 采分点计算）',
+        message: `${label}不应带 answerKeys（分数按 rubric 采分点计算）`,
       });
     }
     if (!v.rubric) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['rubric'],
-        message: '主观题必须提供采分点 rubric',
+        message: `${label}必须提供采分点 rubric`,
       });
     }
     return;

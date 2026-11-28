@@ -21,6 +21,7 @@ import { db, writeAtomically } from '@/db/db';
 import { pickQuestions, type SelectionFilter } from '@/domain/selection';
 import { grade, summarize, type GradeResult, type GradeSummary } from '@/domain/scoring';
 import { scoreRubric, type RubricScoreResult } from '@/domain/rubric';
+import { isRubricScored } from '@/domain/questionKind';
 import { contentHash } from '@/domain/questionHash';
 import { getSettings } from '@/db/repos/settings';
 
@@ -132,7 +133,7 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
   let rubricResult: RubricScoreResult | undefined;
   let rubricVerdictsToStore: RubricVerdict[] = [];
 
-  if (question.type === 'subjective') {
+  if (isRubricScored(question.type)) {
     // 判分语义硬约束（务必写成代码注释，并有测试守着）：
     // 1. 用户点「跳过 / 未作答」=> 传空数组 []，scoreRubric 返回 unanswered，不进错题集；
     // 2. 用户提交作答后进入自评、若一个点都没命中 => 使用 emptyVerdicts(rubric)，返回 wrong 并写入错题集；

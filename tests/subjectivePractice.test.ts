@@ -100,6 +100,88 @@ afterEach(async () => {
   ]);
 });
 
+describe('法条背诵题（recite）', () => {
+  it('recite 走自评链路判分，不会被当成「缺少正确答案」的 invalid', async () => {
+    await db.questions.clear();
+    await db.questions.put(
+      questionSchema.parse({
+        id: 'q_recite_1',
+        subjectId: 'commercial-law',
+        type: 'recite',
+        stem: '《公司法》第三十五条的内容是什么？',
+        options: [],
+        answerKeys: [],
+        rubric: {
+          maxScore: 3,
+          points: [
+            {
+              id: 'p0',
+              dimension: 'conclusion',
+              label: '完整背出《公司法》第三十五条',
+              maxScore: 2,
+              lossReason: '有整段遗漏',
+              keywords: [],
+              disputed: null,
+            },
+            {
+              id: 'p1',
+              dimension: 'basis',
+              label: '公司成立后，股东不得抽逃出资。',
+              maxScore: 1,
+              lossReason: '该句漏背',
+              keywords: [],
+              disputed: null,
+            },
+          ],
+        },
+        sourceIds: ['src_test_recite'],
+        status: 'active',
+        reviewStatus: 'reviewed',
+        createdAt: 1,
+        updatedAt: 1,
+      }),
+    );
+
+    const { session } = await startSession({
+      mode: 'practice',
+      type: 'recite',
+      count: 1,
+      policy: 'all-or-nothing',
+      instantFeedback: true,
+    });
+    expect(session.questionIds).toEqual(['q_recite_1']);
+
+    const res = await recordAnswer({
+      sessionId: session.id,
+      questionId: 'q_recite_1',
+      rubricVerdicts: [
+        { pointId: 'p0', hit: 'hit', score: 2, disputedOverride: false },
+        { pointId: 'p1', hit: 'hit', score: 1, disputedOverride: false },
+      ],
+    });
+
+    expect(res.attempt.verdict).toBe('correct');
+    expect(res.attempt.scoreAwarded).toBe(1);
+    // 客观判分器不许接这一单（否则会报「缺少正确答案」）
+    expect(res.grade.verdict).not.toBe('invalid');
+  });
+
+  it('组卷按 recite 过滤时抽不到主观案例题', async () => {
+    await db.questions.clear();
+    await db.questions.put(mockSubjectiveQuestion('q_sub_1'));
+    // 库里只有 subjective 时，recite 组卷应当明确报「没有符合条件的题目」，而不是硬塞
+    await expect(
+      startSession({
+        mode: 'practice',
+        type: 'recite',
+        count: 5,
+        policy: 'all-or-nothing',
+        instantFeedback: true,
+      }),
+    ).rejects.toThrow(/没有符合条件的题目/);
+  });
+});
+
 describe('主观题判分与作答落库', () => {
   it('跳过传 [] => unanswered 且不写 wrongItems', async () => {
     const { session } = await startSession({

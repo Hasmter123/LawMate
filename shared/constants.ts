@@ -37,8 +37,8 @@ export const QUESTION_TYPE_LABELS = {
   multi: '多选题',
   indefinite: '不定项选择题',
   tf: '判断题',
-  // 主观题不只案例：法条背诵题也走这条自动评分链（逐段自评），标签用泛称
   subjective: '主观题',
+  recite: '法条背诵',
 } as const;
 
 /**

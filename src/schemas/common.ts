@@ -37,8 +37,23 @@ export const optionKeySchema = z.string().regex(/^[A-Z]$/, { message: '选项编
 export const tagSchema = z.string().trim().min(1).max(24);
 export const idListSchema = z.array(idSchema).default([]);
 
-export const questionTypeSchema = z.enum(['single', 'multi', 'indefinite', 'tf', 'subjective']);
+export const questionTypeSchema = z.enum([
+  'single',
+  'multi',
+  'indefinite',
+  'tf',
+  'subjective',
+  /*
+   * 法条背诵：题干是「《X法》第N条的内容是什么？」，无选项、无答案字母，
+   * 分数来自条文分段的自评采分点。与 subjective 结构相同但语义不同 ——
+   * 混成一个类型的话，组卷就分不开「默写条文」和「案例分析」。
+   */
+  'recite',
+]);
 export type QuestionType = z.infer<typeof questionTypeSchema>;
+
+/** 按采分点自评计分的题型：结构相同（无选项、无答案字母），语义不同。 */
+export const RUBRIC_SCORED_TYPES = ['subjective', 'recite'] as const;
 
 /** 内容生命周期：draft（录入/待审，不进练习）→ active（正式）→ retired（退役，保留历史）。 */
 export const contentStatusSchema = z.enum(['draft', 'active', 'retired']);

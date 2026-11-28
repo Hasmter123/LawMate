@@ -12,6 +12,7 @@ import { percent } from '@/lib/format';
 import { RubricBreakdown } from '@/components/question/RubricBreakdown';
 import { formatScore } from '@/lib/score';
 import { scoreRubric } from '@/domain/rubric';
+import { isRubricScored } from '@/domain/questionKind';
 import { summarize } from '@/domain/scoring';
 import type { Card as CardRow, Question } from '@/schemas';
 import { RUBRIC_DIMENSION_ORDER, rubricDimensionLabel } from '@/schemas';
@@ -149,7 +150,7 @@ function formatDuration(ms: number): string {
 /** 错题制卡：字段与 ReviewHub 的 buildCardsFromWrong 完全一致，卡 id 按题目去重。 */
 function cardRowFromQuestion(question: Question, now: number): CardRow {
   const back =
-    question.type === 'subjective' && question.rubric
+    isRubricScored(question.type) && question.rubric
       ? [
           `【三段论参考采分点】满分 ${question.rubric.maxScore} 分`,
           ...RUBRIC_DIMENSION_ORDER.map((dim) => {
@@ -390,7 +391,7 @@ export default function PracticeResult() {
                 <span className="min-w-0 flex-1">
                   <span className="line-clamp-2 block text-sm">{q.stem}</span>
                   <span className="mt-1 block text-[11px] text-muted">
-                    {q.type === 'subjective' && q.rubric ? (
+                    {isRubricScored(q.type) && q.rubric ? (
                       <>
                         {verdict === 'unanswered' ? (
                           '未作答 · 三段论自评'
@@ -422,7 +423,7 @@ export default function PracticeResult() {
                 />
               </button>
               {expanded ? (
-                q.type === 'subjective' && q.rubric ? (
+                isRubricScored(q.type) && q.rubric ? (
                   <div
                     id={`q-answer-${q.id}`}
                     className="mt-3 space-y-3 border-t border-line pt-3 text-xs"

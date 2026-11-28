@@ -418,6 +418,11 @@ def convert_option_question(q: dict) -> dict | None:
 
 
 def convert_statute_question(q: dict) -> dict | None:
+    """法条背诵 → type 'recite'。
+
+    不能用 'subjective'：结构一样但语义不同，混在一起组卷就分不开「默写条文」
+    与「案例分析」（用户的真实反馈）。recite 在 schema 里与 subjective 同属
+    RUBRIC_SCORED_TYPES，判分链路共用。"""
     m = ARTICLE_STEM.match(q['stem'].strip())
     if not m:
         return None
@@ -463,7 +468,7 @@ def convert_statute_question(q: dict) -> dict | None:
         'id': q['id'],
         'subjectId': statute_subject(law),
         'chapterId': None,
-        'type': 'subjective',
+        'type': 'recite',
         'stem': f'《{law}》{article}的内容是什么？',
         'options': [],
         'answerKeys': [],

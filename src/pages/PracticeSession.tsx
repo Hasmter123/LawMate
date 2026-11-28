@@ -13,6 +13,7 @@ import { Sheet } from '@/components/kit';
 import { db } from '@/db/db';
 import { setDisputed } from '@/db/repos/questions';
 import { isAiSimulated } from '@/domain/questionOrigin';
+import { isRubricScored } from '@/domain/questionKind';
 import { emptyVerdicts, scoreRubric } from '@/domain/rubric';
 import { grade } from '@/domain/scoring';
 import type { Attempt, Question, RubricVerdict, Session, Source } from '@/schemas';
@@ -58,7 +59,8 @@ function QuestionPanel({
   onSubmitted: () => void;
   onError: (message: string) => void;
 }) {
-  const isSubjective = question.type === 'subjective';
+  // 主观案例题与法条背诵共用同一条自评链路（草稿 → 逐点自评 → 提交）
+  const isSubjective = isRubricScored(question.type);
   const [selected, setSelected] = useState<string[]>(attempt?.selectedKeys ?? []);
   const [draftAnswer, setDraftAnswer] = useState('');
   const [evaluating, setEvaluating] = useState(false);
@@ -397,7 +399,9 @@ function QuestionPanel({
                   htmlFor="subjective-draft"
                   className="block text-xs font-medium text-ink-2"
                 >
-                  主观题作答草稿（写下你的作答，完成后进入逐点自评）：
+                  {question.type === 'recite'
+                    ? '默写条文（背完进入逐点自评）：'
+                    : '主观题作答草稿（写下你的作答，完成后进入逐点自评）：'}
                 </label>
                 <textarea
                   id="subjective-draft"
