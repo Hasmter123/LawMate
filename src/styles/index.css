@@ -179,6 +179,16 @@ body,
   height: 100%;
 }
 
+/*
+ * iOS：100vh 在 Safari / WKWebView 里是「最大视口」，软键盘收起前后会算错，
+ * 页面会多出一截或底部操作栏浮空。用 dvh 跟随可见视口。
+ */
+body {
+  min-height: 100dvh;
+  /* 外层不再做橡皮筋回弹：这一层回弹会把固定底栏一起拖动，看起来像错位 */
+  overscroll-behavior-y: none;
+}
+
 body {
   margin: 0;
   /*
@@ -219,6 +229,25 @@ h3 {
 /* 中文长段落：避免末行孤字、避免标点悬挂 */
 .lm-prose {
   text-wrap: pretty;
+}
+
+/* iOS 点击任何元素都别给灰块；需要按压反馈的地方用 .lm-press */
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * iOS 上输入框字号 < 16px 时，聚焦会触发页面自动放大（且放大后不会自己缩回）。
+ * 只在 WebKit 里抬到 16px，桌面与 Android 的 13px 视觉不变。
+ */
+@supports (-webkit-touch-callout: none) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 /* 焦点环：键盘操作才出现，两套主题都清楚可见 */
@@ -385,6 +414,7 @@ body {
 .lm-flip-inner {
   position: relative;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   /* 规范：翻面 300ms（原 550ms 偏拖沓，刷题时显得慢半拍） */
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -396,12 +426,14 @@ body {
 .lm-flip-face {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  /* iOS WKWebView 没有独立的合成层时会「文字穿透」，加一层 translateZ 强制分层 */
+  transform: translateZ(0);
 }
 
 .lm-flip-face[data-face='back'] {
   position: absolute;
   inset: 0;
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(0);
 }
 
 /* 底部弹出层：原生壳里没有浏览器地址栏，靠 env() 让出手势条 */

@@ -126,7 +126,7 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
           选择题库 JSON
           <input
             type="file"
-            accept="application/json,.json"
+            accept="application/json,.json,public.json"
             className="hidden"
             onChange={(e) => {
               const f = e.target.files?.[0];

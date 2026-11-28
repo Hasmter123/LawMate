@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { btn, sectionTitle } from '@/components/ui';
 import { CURRENT_SCHEMA_VERSION, db, writeAtomically, type TableName } from '@/db/db';
 import { formatBytes, requestPersistentStorage, type StorageStatus } from '@/lib/storage';
-import { downloadJson } from '@/useCases/exportBank';
+import { saveJson } from '@/useCases/exportBank';
 
 interface Snapshot {
   schemaVersion: number | null;
@@ -79,7 +79,7 @@ export default function SettingsData() {
         tables[table.name] = await table.toArray();
       }
       const total = Object.values(tables).reduce((sum, rows) => sum + rows.length, 0);
-      downloadJson(
+      const outcome = await saveJson(
         {
           app: 'lawmate',
           schemaVersion: CURRENT_SCHEMA_VERSION,
@@ -88,9 +88,17 @@ export default function SettingsData() {
         },
         `fayan_backup_${fileStamp()}.json`,
       );
-      // 「我的」页的备份提醒读这个键；只在导出成功后写，失败的导出不该消除提醒
-      localStorage.setItem('lawmate.lastBackupAt', String(Date.now()));
-      setMessage(`已导出全量快照：${db.tables.length} 张表、共 ${total} 条记录。`);
+      if (outcome === 'cancelled') {
+        setMessage(null);
+      } else {
+        // 「我的」页的备份提醒读这个键；只在真的存下来之后写，取消分享不算备份
+        localStorage.setItem('lawmate.lastBackupAt', String(Date.now()));
+        setMessage(
+          outcome === 'shared'
+            ? `已导出 ${db.tables.length} 张表、${total} 条记录，从系统面板选择保存位置。`
+            : `已导出全量快照：${db.tables.length} 张表、共 ${total} 条记录。`,
+        );
+      }
     } catch (e) {
       setSnapshotError(`导出失败：${reason(e)}`);
     } finally {
@@ -188,7 +196,7 @@ export default function SettingsData() {
             {busy === 'restore' ? '正在恢复…' : '从快照恢复'}
             <input
               type="file"
-              accept="application/json,.json"
+              accept="application/json,.json,public.json"
               className="hidden"
               disabled={busy !== null}
               onChange={(e) => {

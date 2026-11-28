@@ -179,7 +179,7 @@ export default function Codex() {
                 role="switch"
                 aria-checked={cloze}
                 onClick={toggleCloze}
-                className={`shrink-0 rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
+                className={`inline-flex h-10 shrink-0 items-center rounded-full border px-3.5 text-[12px] font-medium transition-colors ${
                   cloze
                     ? 'border-accent bg-accent text-on-accent'
                     : 'border-line bg-card text-muted'
