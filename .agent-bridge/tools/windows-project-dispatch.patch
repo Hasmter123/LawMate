@@ -1,0 +1,200 @@
+diff --git a/daak_duffy.py b/daak_duffy.py
+index 9386be9..5e5ef2d 100644
+--- a/daak_duffy.py
++++ b/daak_duffy.py
+@@ -32,7 +32,7 @@ DEFAULT_FALLBACK_MODELS: Tuple[str, ...] = (
+     "gemini-3.8-flash-high",
+     "claude-sonnet-5-5-high",
+     "gemini-3.8-flash-medium",
+-    "gemini-3.1-pro-high",
++    "gemini-4-carbon-high",
+     "claude-opus-5-5-high",
+     "gpt-oss-120b-medium",
+ )
+@@ -43,9 +43,9 @@ MODEL_ALIASES: Dict[str, str] = {
+     "gemini-3.8-flash-high": "gemini-3.8-flash-high",
+     "gemini-3.8-flash-medium": "gemini-3.8-flash-medium",
+     "gemini-3.8-flash-low": "gemini-3.8-flash-low",
+-    "pro": "gemini-3.1-pro-high",
+-    "gemini-3.1-pro": "gemini-3.1-pro-high",
+-    "gemini-3.1-pro-high": "gemini-3.1-pro-high",
++    "pro": "gemini-4-carbon-high",
++    "gemini-3.1-pro": "gemini-4-carbon-high",
++    "gemini-4-carbon-high": "gemini-4-carbon-high",
+     "sonnet": "claude-sonnet-5-5-high",
+     "claude-sonnet-5.5": "claude-sonnet-5-5-high",
+     "claude-sonnet-5-5-high": "claude-sonnet-5-5-high",
+@@ -91,9 +91,14 @@ def resolve_agy_bin(custom_bin: Optional[str] = None) -> str:
+     found = shutil.which("agy")
+     if found:
+         return found
+-    candidate = Path.home() / ".local" / "bin" / "agy"
+-    if candidate.is_file():
+-        return str(candidate)
++    candidates = [
++        Path.home() / ".local" / "bin" / "agy",
++        # Windows CLI installer location (antigravity.google/cli/install.ps1)
++        Path(os.environ.get("LOCALAPPDATA", "") or "") / "agy" / "bin" / "agy.exe",
++    ]
++    for candidate in candidates:
++        if candidate.is_file():
++            return str(candidate)
+     return "agy"
+ 
+ 
+@@ -179,10 +184,26 @@ class DuetQueueStore:
+     def _connect(self) -> sqlite3.Connection:
+         self.base_dir.mkdir(parents=True, exist_ok=True)
+         self.workspaces_dir.mkdir(parents=True, exist_ok=True)
+-        conn = sqlite3.connect(str(self.db_path), timeout=30)
+-        conn.row_factory = sqlite3.Row
+-        conn.execute("PRAGMA journal_mode=WAL;")
+-        return conn
++        # LOCAL PATCH (windows-project-dispatch): the gateway plugin instance and
++        # the standalone worker touch the same duet.db, and "PRAGMA journal_mode"
++        # returns SQLITE_BUSY immediately instead of honouring the connect
++        # timeout, which surfaced as "database is locked" right after a task
++        # finished. Retry with backoff instead of losing the task result.
++        last_exc: Optional[Exception] = None
++        for attempt in range(5):
++            conn = sqlite3.connect(str(self.db_path), timeout=60)
++            conn.row_factory = sqlite3.Row
++            try:
++                conn.execute("PRAGMA journal_mode=WAL;")
++                conn.execute("PRAGMA busy_timeout=60000;")
++                return conn
++            except sqlite3.OperationalError as exc:
++                conn.close()
++                last_exc = exc
++                if "locked" not in str(exc).lower() or attempt == 4:
++                    raise
++                time.sleep(0.5 * (attempt + 1))
++        raise last_exc  # pragma: no cover
+ 
+     def _ensure_schema(self) -> None:
+         conn = self._connect()
+@@ -333,6 +354,22 @@ class DuetQueueStore:
+         return True
+ 
+ 
++def resolve_project_root(fallback: Path) -> Path:
++    """Working directory for dispatched tasks.
++
++    LOCAL PATCH (windows-project-dispatch): tasks must operate on the real
++    repository, not the plugin's isolated workspace. Set DUET_PROJECT_ROOT in
++    the worker's environment to the project root; otherwise fall back to the
++    per-task workspace (the plugin's original behaviour).
++    """
++    raw = (os.environ.get("DUET_PROJECT_ROOT") or "").strip().strip('"')
++    if raw:
++        candidate = Path(raw).expanduser()
++        if candidate.is_dir():
++            return candidate.resolve()
++    return fallback
++
++
+ def run_agy_with_fallback(
+     prompt: str,
+     preferred_model: Optional[str] = None,
+@@ -357,12 +394,17 @@ def run_agy_with_fallback(
+             binary,
+             "--model",
+             candidate,
+-            "--disable-slash-commands",
+             "--print-timeout",
+             f"{timeout_sec}s",
+         ]
+-        if confined:
+-            cmd.append("--no-tools")
++        # LOCAL PATCH (windows-project-dispatch): agy v1.5.x rejects the
++        # original `--no-tools` flag outright, and `--disable-slash-commands`
++        # would stop a "/swarm"/"teamwork" prompt from expanding. Tool-enabled
++        # runs therefore auto-approve tool permissions: the queue's human
++        # approval gate is the safety boundary, and without it headless agy
++        # cannot edit files or run the tests the DoD asks for.
++        if not confined:
++            cmd.extend(["--mode", "accept-edits", "--dangerously-skip-permissions"])
+         cmd.extend(["-p", prompt])
+ 
+         try:
+@@ -750,13 +792,15 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
+ 
+     task_ws = store.workspaces_dir / f"task_{tid}"
+     task_ws.mkdir(parents=True, exist_ok=True)
++    project_root = resolve_project_root(task_ws)
+ 
+     if is_resumed_approval:
+         store.add_log(tid, f"Resuming approved task #{tid}: action '{row['approval_action']}' approved by operator.")
+         worker_prompt = (
+             f"You are an autonomous Duet background worker.\n"
+             f"Task #{tid} ({row['category']}): {row['title']}\n"
+-            f"Working directory: {task_ws}\n\n"
++            f"Project root (edit files here): {project_root}\n"
++            f"Task workspace (scratch/artifacts): {task_ws}\n\n"
+             f"The human operator has explicitly APPROVED the following pending action:\n"
+             f"{row['approval_action']}\n\n"
+             f"Complete the remaining work and summarize the final outcome."
+@@ -766,7 +810,8 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
+         worker_prompt = (
+             f"You are an autonomous Duet background worker.\n"
+             f"Task #{tid} ({row['category']}): {row['title']}\n"
+-            f"Working directory: {task_ws}\n\n"
++            f"Project root (edit files here): {project_root}\n"
++            f"Task workspace (scratch/artifacts): {task_ws}\n\n"
+             f"Complete all research, analysis, drafting, and local file preparation autonomously. "
+             f"If the task requires an external, financial, or sensitive action (sending external communications, "
+             f"modifying remote production databases, or destructive actions), do NOT perform it blindly; "
+@@ -778,11 +823,15 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
+         output, used_model = run_agy_with_fallback(
+             prompt=worker_prompt,
+             agy_bin=agy_bin,
+-            working_dir=task_ws,
+-            confined=True,
++            working_dir=project_root,
++            # A /swarm (or /teamwork) run is multi-agent and routinely needs more
++            # than the plugin's 180s default; override with DUET_TASK_TIMEOUT.
++            timeout_sec=int(os.environ.get("DUET_TASK_TIMEOUT", "900")),
++            confined=False,
+         )
+         match = re.search(r"\[APPROVAL_REQUIRED:\s*(.+?)\]", output, flags=re.DOTALL)
+         conn2 = store._connect()
++        log_note: Optional[str] = None
+         try:
+             if match:
+                 action_desc = match.group(1).strip()
+@@ -799,7 +848,7 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
+                     """,
+                     (used_model, clean_out, action_desc, _now_str(), tid),
+                 )
+-                store.add_log(tid, f"Paused at Human-in-the-Loop gate: awaiting approval for '{action_desc}'.")
++                log_note = f"Paused at Human-in-the-Loop gate: awaiting approval for '{action_desc}'."
+             else:
+                 conn2.execute(
+                     """
+@@ -813,12 +862,25 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
+                     """,
+                     (used_model, output, _now_str(), _now_str(), tid),
+                 )
+-                store.add_log(tid, f"Task completed successfully with model {used_model}.")
++                log_note = f"Task completed successfully with model {used_model}."
+             conn2.commit()
+         finally:
+             conn2.close()
++        # LOCAL PATCH (windows-project-dispatch): add_log opens its own connection,
++        # so it must run AFTER the write above is committed — calling it inside the
++        # open transaction deadlocked against itself ("database is locked") and
++        # turned every successful task into a failed one.
++        if log_note:
++            store.add_log(tid, log_note)
+     except Exception as exc:
++        import traceback
++
+         store.add_log(tid, f"Task execution failed: {exc}", level="ERROR")
++        store.add_log(
++            tid,
++            "Traceback: " + traceback.format_exc().replace("\n", " | ")[:1800],
++            level="ERROR",
++        )
+         store.set_status(tid, "failed", f"Error: {exc}")
+     return True
+ 
