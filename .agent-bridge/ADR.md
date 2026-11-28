@@ -59,3 +59,14 @@
 
 **决策**：用 `schtasks /SC ONLOGON /RL LIMITED` 注册 `DAAK Duffy Worker`，由 `daak-duffy-worker-service.cmd` 包一层把输出追加到 `plugin-data/daak-duffy/worker.log`（便于事后核对挂载的项目根与看板 token）。
 **理由**：不引入 NSSM 之类额外服务管理器；计划任务随登录自动起，日志可查，失败可见。
+
+## ADR-008 多角色任务：超时必须中止，不得进入模型 fallback（2026-11-28）
+
+**事故**：首单 `/swarm` 引擎任务（queue #5）在 `agy` 侧跑到 900s 打印超时后**没有退出**；daak-duffy 把"超时"当成"额度耗尽"，自动切到下一个模型**把整个任务从头重跑**——抓到时已经跑到第 4 个候选（`gemini-4-carbon-high`）。后果是同一份仓库可能被两个 agent 反复改写，且单任务实际耗时可达 `候选数 × 超时`。
+
+**决策**：
+1. 插件补丁：`subprocess.TimeoutExpired` 直接抛错中止，**不再触发 fallback**（fallback 只留给 `RESOURCE_EXHAUSTED` / 配额类失败）。
+2. **多角色任务（`/swarm`）一律把 `DUET_TASK_TIMEOUT` 设为 1800s**（单角色小任务可留 900s）；该变量在启动器环境里设置，worker 继承。
+3. 超时中止后由 Hermes 接管验收：产物在盘上就自己跑 `npm run check`、逐行审 diff，再把队列行如实收尾（不假装 agy 正常返回）。
+
+**代价**：长任务会更长时间占用 worker（串行）；需要时手动重启 worker 或提高超时，而不是靠 fallback 兜。

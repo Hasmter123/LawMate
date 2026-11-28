@@ -1,6 +1,5 @@
 @echo off
-REM Service wrapper: runs the worker and appends everything to a log file so the
-REM scheduled task (no console) still leaves evidence of what got mounted.
+REM Service wrapper: append everything to a log so the scheduled task leaves evidence.
 setlocal
 set "LOG=%LOCALAPPDATA%\hermes\plugin-data\daak-duffy\worker.log"
 if not exist "%LOCALAPPDATA%\hermes\plugin-data\daak-duffy" mkdir "%LOCALAPPDATA%\hermes\plugin-data\daak-duffy"

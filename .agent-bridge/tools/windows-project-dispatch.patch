@@ -1,5 +1,5 @@
 diff --git a/daak_duffy.py b/daak_duffy.py
-index 9386be9..5e5ef2d 100644
+index 9386be9..546c88c 100644
 --- a/daak_duffy.py
 +++ b/daak_duffy.py
 @@ -32,7 +32,7 @@ DEFAULT_FALLBACK_MODELS: Tuple[str, ...] = (
@@ -117,7 +117,24 @@ index 9386be9..5e5ef2d 100644
          cmd.extend(["-p", prompt])
  
          try:
-@@ -750,13 +792,15 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
+@@ -383,6 +425,16 @@ def run_agy_with_fallback(
+             ):
+                 return out, candidate
+             last_err = err or out or f"agy exited with status {res.returncode}"
++        except subprocess.TimeoutExpired:
++            # LOCAL PATCH (windows-project-dispatch): a timeout is NOT quota exhaustion.
++            # Falling back to the next model re-ran the whole task from scratch (a
++            # /swarm run edited the repo twice) and could duplicate or fight over file
++            # edits. Surface it instead; raise DUET_TASK_TIMEOUT when a task is
++            # legitimately long.
++            raise RuntimeError(
++                f"agy timed out after {timeout_sec}s on model {candidate}; "
++                f"raise DUET_TASK_TIMEOUT (seconds) for long /swarm tasks"
++            )
+         except Exception as exc:
+             last_err = str(exc)
+ 
+@@ -750,13 +802,15 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
  
      task_ws = store.workspaces_dir / f"task_{tid}"
      task_ws.mkdir(parents=True, exist_ok=True)
@@ -134,7 +151,7 @@ index 9386be9..5e5ef2d 100644
              f"The human operator has explicitly APPROVED the following pending action:\n"
              f"{row['approval_action']}\n\n"
              f"Complete the remaining work and summarize the final outcome."
-@@ -766,7 +810,8 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
+@@ -766,7 +820,8 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
          worker_prompt = (
              f"You are an autonomous Duet background worker.\n"
              f"Task #{tid} ({row['category']}): {row['title']}\n"
@@ -144,7 +161,7 @@ index 9386be9..5e5ef2d 100644
              f"Complete all research, analysis, drafting, and local file preparation autonomously. "
              f"If the task requires an external, financial, or sensitive action (sending external communications, "
              f"modifying remote production databases, or destructive actions), do NOT perform it blindly; "
-@@ -778,11 +823,15 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
+@@ -778,11 +833,15 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
          output, used_model = run_agy_with_fallback(
              prompt=worker_prompt,
              agy_bin=agy_bin,
@@ -162,7 +179,7 @@ index 9386be9..5e5ef2d 100644
          try:
              if match:
                  action_desc = match.group(1).strip()
-@@ -799,7 +848,7 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
+@@ -799,7 +858,7 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
                      """,
                      (used_model, clean_out, action_desc, _now_str(), tid),
                  )
@@ -171,7 +188,7 @@ index 9386be9..5e5ef2d 100644
              else:
                  conn2.execute(
                      """
-@@ -813,12 +862,25 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
+@@ -813,12 +872,25 @@ def process_next_task(store: DuetQueueStore, agy_bin: Optional[str] = None) -> b
                      """,
                      (used_model, output, _now_str(), _now_str(), tid),
                  )
