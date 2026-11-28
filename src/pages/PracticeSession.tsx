@@ -7,12 +7,15 @@ import { Icon } from '@/components/Icon';
 import { btn } from '@/components/ui';
 import { AnswerSheet } from '@/components/question/AnswerSheet';
 import { QuestionTimer } from '@/components/question/QuestionTimer';
+import { RubricBreakdown } from '@/components/question/RubricBreakdown';
+import { RubricPanel } from '@/components/question/RubricPanel';
 import { Sheet } from '@/components/kit';
 import { db } from '@/db/db';
 import { setDisputed } from '@/db/repos/questions';
 import { isAiSimulated } from '@/domain/questionOrigin';
+import { emptyVerdicts, scoreRubric } from '@/domain/rubric';
 import { grade } from '@/domain/scoring';
-import type { Attempt, Question, Session, Source } from '@/schemas';
+import type { Attempt, Question, RubricVerdict, Session, Source } from '@/schemas';
 import { QUESTION_TYPE_LABELS } from '@shared/constants';
 import { finishSession, getSessionDetail, recordAnswer } from '@/useCases/practice';
 
@@ -55,7 +58,16 @@ function QuestionPanel({
   onSubmitted: () => void;
   onError: (message: string) => void;
 }) {
+  const isSubjective = question.type === 'subjective';
   const [selected, setSelected] = useState<string[]>(attempt?.selectedKeys ?? []);
+  const [draftAnswer, setDraftAnswer] = useState('');
+  const [evaluating, setEvaluating] = useState(false);
+  const [subjectiveVerdicts, setSubjectiveVerdicts] = useState<RubricVerdict[]>(() => {
+    if (attempt?.rubricVerdicts && attempt.rubricVerdicts.length > 0) {
+      return attempt.rubricVerdicts;
+    }
+    return question.rubric ? emptyVerdicts(question.rubric) : [];
+  });
   const [busy, setBusy] = useState(false);
   const [flagBusy, setFlagBusy] = useState(false);
   const [flagged, setFlagged] = useState(
@@ -77,24 +89,45 @@ function QuestionPanel({
   const simulated = isAiSimulated(sources);
 
   // 反馈完全由数据库里的记录推导：不额外存一份"刚才判了什么"，避免两处真相。
+  // 主观题绝不调用 grade()（其显式拒绝 subjective 且无选项）；改由 scoreRubric 计算。
   const feedback =
-    session.config.instantFeedback && attempt
+    !isSubjective && session.config.instantFeedback && attempt
       ? grade(question, attempt.selectedKeys, session.scoringPolicy)
+      : null;
+
+  const rubricFeedback =
+    isSubjective && session.config.instantFeedback && attempt && question.rubric
+      ? scoreRubric(question.rubric, attempt.rubricVerdicts)
       : null;
 
   const isLast = index === total - 1;
 
   // 判分理由常常和结论同词（"回答正确"），重复一遍只会让面板变吵。
-  const verdictText =
-    feedback?.verdict === 'correct'
+  const verdictText = feedback
+    ? feedback.verdict === 'correct'
       ? '回答正确'
-      : feedback?.verdict === 'partial'
+      : feedback.verdict === 'partial'
         ? '部分正确'
-        : feedback?.verdict === 'invalid'
+        : feedback.verdict === 'invalid'
           ? '题目数据异常'
-          : '回答错误';
+          : '回答错误'
+    : rubricFeedback
+      ? rubricFeedback.verdict === 'correct'
+        ? '回答正确'
+        : rubricFeedback.verdict === 'partial'
+          ? '部分正确'
+          : rubricFeedback.verdict === 'invalid'
+            ? '题目数据异常'
+            : rubricFeedback.verdict === 'unanswered'
+              ? '未作答'
+              : '回答错误'
+      : '';
 
-  const selectedDirty = !attempt && selected.length > 0;
+  const selectedDirty = !attempt && (
+    isSubjective
+      ? draftAnswer.trim().length > 0 || evaluating
+      : selected.length > 0
+  );
 
   // 退出确认只看"当前题有没有选了没提交的答案"，由外层持有这个状态
   useEffect(() => {
@@ -102,7 +135,7 @@ function QuestionPanel({
   }, [selectedDirty, onSelectionDirtyChange]);
 
   function choose(key: string) {
-    if (busy || attempt || feedback) return;
+    if (busy || attempt || feedback || isSubjective) return;
     if (question.type === 'multi' || question.type === 'indefinite') {
       setSelected((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
       return;
@@ -142,6 +175,28 @@ function QuestionPanel({
       });
       onSubmitted();
       // 练习模式留在本题看解析；考试模式直接进入下一题
+      if (!session.config.instantFeedback) onNext();
+    } catch (e) {
+      onError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submitSubjective(verdicts: RubricVerdict[]) {
+    setBusy(true);
+    try {
+      // 判分语义硬约束：
+      // 1. 用户点「跳过 / 未作答」=> 传空数组 []，scoreRubric 返回 unanswered，不进错题集；
+      // 2. 用户提交作答后进入自评、若一个点都没命中 => 使用 emptyVerdicts(rubric)，返回 wrong 并写入错题集；
+      // 3. 两者不得混用，也不得用 emptyVerdicts 代表 "跳过"。
+      await recordAnswer({
+        sessionId: session.id,
+        questionId: question.id,
+        rubricVerdicts: verdicts,
+        elapsedMs: Date.now() - startedAt,
+      });
+      onSubmitted();
       if (!session.config.instantFeedback) onNext();
     } catch (e) {
       onError(e instanceof Error ? e.message : String(e));
@@ -219,120 +274,233 @@ function QuestionPanel({
         </div>
       </div>
 
-      <ul className="mt-4 space-y-2">
-        {question.options.map((o) => {
-          const isSelected = selected.includes(o.key);
-          const isCorrect = feedback?.correctKeys.includes(o.key) ?? false;
-          const isWrongPick = feedback !== null && isSelected && !isCorrect;
-          return (
-            <li key={o.key}>
-              <button
-                type="button"
-                disabled={busy || Boolean(attempt) || feedback !== null}
-                onClick={() => choose(o.key)}
-                className={`lm-press flex w-full items-start gap-3 rounded-ctl border px-3.5 py-3 text-left text-sm transition-colors ${
-                  isCorrect
-                    ? 'border-good/50 bg-good/10'
-                    : isWrongPick
-                      ? 'lm-shake border-bad/50 bg-bad/10'
-                      : isSelected
-                        ? 'border-accent bg-accent-soft'
-                        : 'border-line hover:border-line-strong hover:bg-surface-2/60'
-                } disabled:cursor-default`}
-              >
-                <span
-                  className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-medium ${
-                    isCorrect
-                      ? 'border-good/50 bg-good/15 text-good'
-                      : isWrongPick
-                        ? 'border-bad/50 bg-bad/15 text-bad'
-                        : isSelected
-                          ? 'border-accent bg-accent text-on-accent'
-                          : 'border-line text-muted'
-                  }`}
-                >
-                  {o.key}
-                </span>
-                <span className="flex-1 leading-relaxed whitespace-pre-wrap">{o.text}</span>
-                {isCorrect ? (
-                  <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-good" />
-                ) : null}
-                {isWrongPick ? (
-                  <Icon name="cross" className="mt-1 h-4 w-4 shrink-0 text-bad" />
-                ) : null}
-              </button>
-              {feedback && o.explain ? (
-                <p className="mt-1.5 ml-10 text-xs leading-relaxed text-muted">{o.explain}</p>
-              ) : null}
-            </li>
-          );
-        })}
-      </ul>
+      {/* 客观题分支：渲染选项列表与解析反馈 */}
+      {!isSubjective ? (
+        <>
+          <ul className="mt-4 space-y-2">
+            {question.options.map((o) => {
+              const isSelected = selected.includes(o.key);
+              const isCorrect = feedback?.correctKeys.includes(o.key) ?? false;
+              const isWrongPick = feedback !== null && isSelected && !isCorrect;
+              return (
+                <li key={o.key}>
+                  <button
+                    type="button"
+                    disabled={busy || Boolean(attempt) || feedback !== null}
+                    onClick={() => choose(o.key)}
+                    className={`lm-press flex w-full items-start gap-3 rounded-ctl border px-3.5 py-3 text-left text-sm transition-colors ${
+                      isCorrect
+                        ? 'border-good/50 bg-good/10'
+                        : isWrongPick
+                          ? 'lm-shake border-bad/50 bg-bad/10'
+                          : isSelected
+                            ? 'border-accent bg-accent-soft'
+                            : 'border-line hover:border-line-strong hover:bg-surface-2/60'
+                    } disabled:cursor-default`}
+                  >
+                    <span
+                      className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-medium ${
+                        isCorrect
+                          ? 'border-good/50 bg-good/15 text-good'
+                          : isWrongPick
+                            ? 'border-bad/50 bg-bad/15 text-bad'
+                            : isSelected
+                              ? 'border-accent bg-accent text-on-accent'
+                              : 'border-line text-muted'
+                      }`}
+                    >
+                      {o.key}
+                    </span>
+                    <span className="flex-1 leading-relaxed whitespace-pre-wrap">{o.text}</span>
+                    {isCorrect ? (
+                      <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-good" />
+                    ) : null}
+                    {isWrongPick ? (
+                      <Icon name="cross" className="mt-1 h-4 w-4 shrink-0 text-bad" />
+                    ) : null}
+                  </button>
+                  {feedback && o.explain ? (
+                    <p className="mt-1.5 ml-10 text-xs leading-relaxed text-muted">{o.explain}</p>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
 
-      {feedback ? (
-        <div
-          className={`lm-rise mt-4 rounded-card border px-4 py-3.5 text-sm ${
-            feedback.verdict === 'correct'
-              ? 'border-good/40 bg-good/5'
-              : feedback.verdict === 'partial'
-                ? 'border-warn/40 bg-warn/5'
-                : 'border-bad/40 bg-bad/5'
-          }`}
-        >
-          <p className="flex items-center gap-2 font-medium">
-            <Icon
-              name={
+          {feedback ? (
+            <div
+              className={`lm-rise mt-4 rounded-card border px-4 py-3.5 text-sm ${
                 feedback.verdict === 'correct'
-                  ? 'check'
+                  ? 'border-good/40 bg-good/5'
                   : feedback.verdict === 'partial'
-                    ? 'more'
-                    : 'cross'
-              }
-              className={`h-4 w-4 shrink-0 ${
-                feedback.verdict === 'correct'
-                  ? 'text-good'
-                  : feedback.verdict === 'partial'
-                    ? 'text-warn'
-                    : 'text-bad'
+                    ? 'border-warn/40 bg-warn/5'
+                    : 'border-bad/40 bg-bad/5'
               }`}
-            />
-            <span
-              className={
-                feedback.verdict === 'correct'
-                  ? 'text-good'
-                  : feedback.verdict === 'partial'
-                    ? 'text-warn'
-                    : 'text-bad'
-              }
             >
-              {verdictText}
-            </span>
-            {feedback.reason && feedback.reason !== verdictText ? (
-              <span className="text-xs font-normal text-muted">{feedback.reason}</span>
-            ) : null}
-          </p>
-          <p className="mt-1.5 text-xs">
-            <span className="text-muted">正确答案：</span>
-            <span className="font-medium text-good">{feedback.correctKeys.join('、') || '—'}</span>
-            {attempt && attempt.selectedKeys.length > 0 ? (
-              <>
-                <span className="ml-3 text-muted">你的答案：</span>
-                <span className="font-medium text-ink">{attempt.selectedKeys.join('、')}</span>
-              </>
-            ) : null}
-          </p>
-          {question.analysis ? (
-            <p className="mt-2 leading-relaxed whitespace-pre-wrap text-ink-2">
-              {question.analysis}
-            </p>
+              <p className="flex items-center gap-2 font-medium">
+                <Icon
+                  name={
+                    feedback.verdict === 'correct'
+                      ? 'check'
+                      : feedback.verdict === 'partial'
+                        ? 'more'
+                        : 'cross'
+                  }
+                  className={`h-4 w-4 shrink-0 ${
+                    feedback.verdict === 'correct'
+                      ? 'text-good'
+                      : feedback.verdict === 'partial'
+                        ? 'text-warn'
+                        : 'text-bad'
+                  }`}
+                />
+                <span
+                  className={
+                    feedback.verdict === 'correct'
+                      ? 'text-good'
+                      : feedback.verdict === 'partial'
+                        ? 'text-warn'
+                        : 'text-bad'
+                  }
+                >
+                  {verdictText}
+                </span>
+                {feedback.reason && feedback.reason !== verdictText ? (
+                  <span className="text-xs font-normal text-muted">{feedback.reason}</span>
+                ) : null}
+              </p>
+              <p className="mt-1.5 text-xs">
+                <span className="text-muted">正确答案：</span>
+                <span className="font-medium text-good">{feedback.correctKeys.join('、') || '—'}</span>
+                {attempt && attempt.selectedKeys.length > 0 ? (
+                  <>
+                    <span className="ml-3 text-muted">你的答案：</span>
+                    <span className="font-medium text-ink">{attempt.selectedKeys.join('、')}</span>
+                  </>
+                ) : null}
+              </p>
+              {question.analysis ? (
+                <p className="mt-2 leading-relaxed whitespace-pre-wrap text-ink-2">
+                  {question.analysis}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+        </>
+      ) : (
+        /* 主观题分支：未提交时（草稿作答区/自评面板）与已提交时的三段论得分反馈 */
+        <div className="mt-4 space-y-4">
+          {!attempt ? (
+            !evaluating ? (
+              <div className="space-y-2">
+                <label
+                  htmlFor="subjective-draft"
+                  className="block text-xs font-medium text-ink-2"
+                >
+                  主观题作答草稿（书写三段论分析，完成后进入逐点自评）：
+                </label>
+                <textarea
+                  id="subjective-draft"
+                  rows={8}
+                  value={draftAnswer}
+                  onChange={(e) => setDraftAnswer(e.target.value)}
+                  placeholder="在此书写你的结论、依据与说理分析（作答文本仅供本人比对自评，不作系统存档）..."
+                  className="w-full rounded-ctl border border-line bg-surface p-3 text-sm leading-relaxed text-ink placeholder:text-muted focus:border-accent focus:outline-none"
+                />
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {draftAnswer.trim() ? (
+                  <details className="rounded-ctl border border-line bg-surface-2 p-3 text-xs">
+                    <summary className="cursor-pointer font-medium text-ink-2 select-none">
+                      查看我的作答草稿（{draftAnswer.length} 字）
+                    </summary>
+                    <p className="mt-2 whitespace-pre-wrap leading-relaxed text-ink">
+                      {draftAnswer}
+                    </p>
+                  </details>
+                ) : null}
+
+                {question.rubric ? (
+                  <RubricPanel
+                    rubric={question.rubric}
+                    verdicts={subjectiveVerdicts}
+                    onChange={setSubjectiveVerdicts}
+                  />
+                ) : (
+                  <p className="text-xs text-bad">此题缺少采分点配置</p>
+                )}
+              </div>
+            )
+          ) : null}
+
+          {rubricFeedback ? (
+            <div className="space-y-4">
+              <div
+                className={`lm-rise rounded-card border px-4 py-3.5 text-sm ${
+                  rubricFeedback.verdict === 'correct'
+                    ? 'border-good/40 bg-good/5'
+                    : rubricFeedback.verdict === 'partial'
+                      ? 'border-warn/40 bg-warn/5'
+                      : rubricFeedback.verdict === 'unanswered'
+                        ? 'border-line bg-surface-2'
+                        : 'border-bad/40 bg-bad/5'
+                }`}
+              >
+                <p className="flex items-center gap-2 font-medium">
+                  <Icon
+                    name={
+                      rubricFeedback.verdict === 'correct'
+                        ? 'check'
+                        : rubricFeedback.verdict === 'partial'
+                          ? 'more'
+                          : 'cross'
+                    }
+                    className={`h-4 w-4 shrink-0 ${
+                      rubricFeedback.verdict === 'correct'
+                        ? 'text-good'
+                        : rubricFeedback.verdict === 'partial'
+                          ? 'text-warn'
+                          : 'text-bad'
+                    }`}
+                  />
+                  <span
+                    className={
+                      rubricFeedback.verdict === 'correct'
+                        ? 'text-good'
+                        : rubricFeedback.verdict === 'partial'
+                          ? 'text-warn'
+                          : 'text-bad'
+                    }
+                  >
+                    {verdictText}
+                  </span>
+                  {question.rubric ? (
+                    <span className="text-xs font-normal tabular-nums text-muted ml-auto">
+                      实得分：{rubricFeedback.rawScore} / {question.rubric.maxScore} 分（得分率 {Math.round(rubricFeedback.scoreAwarded * 100)}%）
+                    </span>
+                  ) : null}
+                </p>
+                {question.analysis ? (
+                  <div className="mt-2.5 border-t border-line/60 pt-2 text-xs leading-relaxed whitespace-pre-wrap text-ink-2">
+                    <span className="font-medium text-ink block mb-0.5">参考解析：</span>
+                    {question.analysis}
+                  </div>
+                ) : null}
+              </div>
+
+              {question.rubric ? (
+                <RubricBreakdown rubric={question.rubric} verdicts={attempt?.rubricVerdicts ?? []} />
+              ) : null}
+            </div>
           ) : null}
         </div>
-      ) : null}
+      )}
 
       {/* 贴底固定：选项少时也不会浮在屏幕中间；安全区留白由 env() 让给手势条 */}
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 backdrop-blur">
         <div className="mx-auto flex max-w-2xl flex-wrap items-center gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
-        {feedback ? (
+        {feedback || rubricFeedback ? (
           <button
             type="button"
             onClick={onNext}
@@ -341,6 +509,54 @@ function QuestionPanel({
             {isLast ? '完成并交卷' : '下一题'}
             {isLast ? null : <Icon name="arrowRight" className="h-4 w-4" />}
           </button>
+        ) : isSubjective ? (
+          !evaluating ? (
+            <>
+              <button
+                type="button"
+                disabled={busy || Boolean(attempt)}
+                onClick={() => setEvaluating(true)}
+                className={`${btn.primary} flex-1 py-2.5 sm:flex-none`}
+              >
+                进入三段论自评
+              </button>
+              <button
+                type="button"
+                disabled={busy || Boolean(attempt)}
+                onClick={() => void submitSubjective([])}
+                className={`${btn.outline} whitespace-nowrap py-2.5`}
+              >
+                跳过
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                disabled={busy || Boolean(attempt)}
+                onClick={() => void submitSubjective(subjectiveVerdicts)}
+                className={`${btn.primary} flex-1 py-2.5 sm:flex-none`}
+              >
+                {busy ? '提交中…' : '提交自评结果'}
+              </button>
+              <button
+                type="button"
+                disabled={busy || Boolean(attempt)}
+                onClick={() => setEvaluating(false)}
+                className={`${btn.outline} py-2.5`}
+              >
+                返回修改作答
+              </button>
+              <button
+                type="button"
+                disabled={busy || Boolean(attempt)}
+                onClick={() => void submitSubjective([])}
+                className={`${btn.quiet} py-2.5`}
+              >
+                跳过
+              </button>
+            </>
+          )
         ) : (
           <>
             <button

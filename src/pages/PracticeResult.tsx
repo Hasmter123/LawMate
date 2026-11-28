@@ -9,8 +9,12 @@ import { Segmented } from '@/components/kit';
 import { btn } from '@/components/ui';
 import { db, writeAtomically } from '@/db/db';
 import { percent } from '@/lib/format';
+import { RubricBreakdown } from '@/components/question/RubricBreakdown';
+import { formatScore } from '@/lib/score';
+import { scoreRubric } from '@/domain/rubric';
 import { summarize } from '@/domain/scoring';
 import type { Card as CardRow, Question } from '@/schemas';
+import { RUBRIC_DIMENSION_ORDER, rubricDimensionLabel } from '@/schemas';
 import { getSessionDetail } from '@/useCases/practice';
 
 const VERDICT_LABEL: Record<
@@ -144,19 +148,32 @@ function formatDuration(ms: number): string {
 
 /** 错题制卡：字段与 ReviewHub 的 buildCardsFromWrong 完全一致，卡 id 按题目去重。 */
 function cardRowFromQuestion(question: Question, now: number): CardRow {
+  const back =
+    question.type === 'subjective' && question.rubric
+      ? [
+          `【三段论参考采分点】满分 ${question.rubric.maxScore} 分`,
+          ...RUBRIC_DIMENSION_ORDER.map((dim) => {
+            const pts = question.rubric!.points.filter((p) => p.dimension === dim);
+            if (pts.length === 0) return null;
+            return `【${rubricDimensionLabel[dim]}】\n` + pts.map((p) => `· ${p.label}（${p.maxScore}分）`).join('\n');
+          }).filter(Boolean),
+          ...(question.analysis ? [`【整体解析】\n${question.analysis}`] : []),
+        ].join('\n\n')
+      : [
+          `正确答案：${question.answerKeys.join('、')}`,
+          ...question.options.map(
+            (option) => `${option.key}. ${option.text}${option.explain ? `\n解析：${option.explain}` : ''}`,
+          ),
+          ...(question.analysis ? [`整体解析：${question.analysis}`] : []),
+        ].join('\n\n');
+
   return {
     id: `cd_${question.id}`,
     refType: 'question',
     refId: question.id,
     subjectId: question.subjectId,
     front: question.stem.trim().slice(0, 500),
-    back: [
-      `正确答案：${question.answerKeys.join('、')}`,
-      ...question.options.map(
-        (option) => `${option.key}. ${option.text}${option.explain ? `\n解析：${option.explain}` : ''}`,
-      ),
-      ...(question.analysis ? [`整体解析：${question.analysis}`] : []),
-    ].join('\n\n'),
+    back,
     state: 'new',
     dueAt: now,
     intervalDays: 0,
@@ -373,8 +390,27 @@ export default function PracticeResult() {
                 <span className="min-w-0 flex-1">
                   <span className="line-clamp-2 block text-sm">{q.stem}</span>
                   <span className="mt-1 block text-[11px] text-muted">
-                    你的答案 {a && a.selectedKeys.length > 0 ? a.selectedKeys.join('') : '—'} · 正确答案{' '}
-                    {q.answerKeys.join('')}
+                    {q.type === 'subjective' && q.rubric ? (
+                      <>
+                        {verdict === 'unanswered' ? (
+                          '未作答 · 三段论自评'
+                        ) : (
+                          <>
+                            得分{' '}
+                            <span className="tabular-nums font-medium text-ink-2">
+                              {formatScore(scoreRubric(q.rubric, a?.rubricVerdicts ?? []).rawScore)} /{' '}
+                              {q.rubric.maxScore} 分
+                            </span>
+                            {' · 三段论自评'}
+                          </>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        你的答案 {a && a.selectedKeys.length > 0 ? a.selectedKeys.join('') : '—'} · 正确答案{' '}
+                        {q.answerKeys.join('')}
+                      </>
+                    )}
                   </span>
                 </span>
                 <Badge tone={v.tone}>{v.label}</Badge>
@@ -386,38 +422,60 @@ export default function PracticeResult() {
                 />
               </button>
               {expanded ? (
-                <div
-                  id={`q-answer-${q.id}`}
-                  className="mt-2.5 space-y-2 rounded-lg border border-line bg-surface-2 px-3 py-2.5 text-xs"
-                >
-                  <p>
-                    <span className="text-muted">正确答案</span>{' '}
-                    <span className="font-medium text-good">{q.answerKeys.join('、')}</span>
-                  </p>
-                  {q.analysis ? (
-                    <p className="lm-prose whitespace-pre-line text-ink-2">{q.analysis}</p>
-                  ) : null}
-                  {q.options.some((o) => o.explain) ? (
-                    <ul className="space-y-1">
-                      {q.options
-                        .filter((o) => o.explain)
-                        .map((o) => (
-                          <li key={o.key} className="lm-prose text-ink-2">
-                            <span className="text-muted">{o.key}.</span> {o.explain}
-                          </li>
-                        ))}
-                    </ul>
-                  ) : null}
-                  {!q.analysis && !q.options.some((o) => o.explain) ? (
-                    <p className="text-muted">这道题暂无解析。</p>
-                  ) : null}
-                  <Link
-                    to={`/bank/q/${q.id}`}
-                    className="inline-block font-medium text-accent hover:underline"
+                q.type === 'subjective' && q.rubric ? (
+                  <div
+                    id={`q-answer-${q.id}`}
+                    className="mt-3 space-y-3 border-t border-line pt-3 text-xs"
                   >
-                    查看题目详情 →
-                  </Link>
-                </div>
+                    {/* 三段得分条一行一段 + 逐采分点得分与失分原因；扁平结构，不套卡片 */}
+                    <RubricBreakdown rubric={q.rubric} verdicts={a?.rubricVerdicts ?? []} />
+                    {q.analysis ? (
+                      <div className="border-t border-line pt-3">
+                        <span className="mb-1 block font-medium text-ink">参考解析</span>
+                        <p className="lm-prose whitespace-pre-line text-ink-2">{q.analysis}</p>
+                      </div>
+                    ) : null}
+                    <Link
+                      to={`/bank/q/${q.id}`}
+                      className="inline-block font-medium text-accent hover:underline"
+                    >
+                      查看题目详情 →
+                    </Link>
+                  </div>
+                ) : (
+                  <div
+                    id={`q-answer-${q.id}`}
+                    className="mt-2.5 space-y-2 rounded-lg border border-line bg-surface-2 px-3 py-2.5 text-xs"
+                  >
+                    <p>
+                      <span className="text-muted">正确答案</span>{' '}
+                      <span className="font-medium text-good">{q.answerKeys.join('、')}</span>
+                    </p>
+                    {q.analysis ? (
+                      <p className="lm-prose whitespace-pre-line text-ink-2">{q.analysis}</p>
+                    ) : null}
+                    {q.options.some((o) => o.explain) ? (
+                      <ul className="space-y-1">
+                        {q.options
+                          .filter((o) => o.explain)
+                          .map((o) => (
+                            <li key={o.key} className="lm-prose text-ink-2">
+                              <span className="text-muted">{o.key}.</span> {o.explain}
+                            </li>
+                          ))}
+                      </ul>
+                    ) : null}
+                    {!q.analysis && !q.options.some((o) => o.explain) ? (
+                      <p className="text-muted">这道题暂无解析。</p>
+                    ) : null}
+                    <Link
+                      to={`/bank/q/${q.id}`}
+                      className="inline-block font-medium text-accent hover:underline"
+                    >
+                      查看题目详情 →
+                    </Link>
+                  </div>
+                )
               ) : null}
             </li>
           );

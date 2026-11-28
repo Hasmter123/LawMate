@@ -9,14 +9,17 @@ import type {
   Attempt,
   Question,
   ReviewRating,
+  RubricVerdict,
   ScoringPolicy,
   Session,
   SessionMode,
   SubjectCode,
+  SubjectiveRubric,
 } from '@/schemas';
 import { db, writeAtomically } from '@/db/db';
 import { pickQuestions, type SelectionFilter } from '@/domain/selection';
 import { grade, summarize, type GradeResult, type GradeSummary } from '@/domain/scoring';
+import { scoreRubric, type RubricScoreResult } from '@/domain/rubric';
 import { contentHash } from '@/domain/questionHash';
 import { getSettings } from '@/db/repos/settings';
 
@@ -96,13 +99,16 @@ export async function startSession(input: StartSessionInput): Promise<StartSessi
 export interface AnswerInput {
   sessionId: string;
   questionId: string;
-  selectedKeys: string[];
+  selectedKeys?: string[];
+  /** 主观题三段论采分点自评记录。客观题忽略。 */
+  rubricVerdicts?: RubricVerdict[];
   elapsedMs?: number;
 }
 
 export interface AnswerResult {
   grade: GradeResult;
   attempt: Attempt;
+  rubricResult?: RubricScoreResult;
 }
 
 /**
@@ -118,7 +124,46 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
   const question = await db.questions.get(input.questionId);
   if (!question) throw new Error(`题目不存在：${input.questionId}`);
 
-  const result = grade(question, input.selectedKeys, session.scoringPolicy);
+  let result: GradeResult;
+  let rubricResult: RubricScoreResult | undefined;
+  let rubricVerdictsToStore: RubricVerdict[] = [];
+
+  if (question.type === 'subjective') {
+    // 判分语义硬约束（务必写成代码注释，并有测试守着）：
+    // 1. 用户点「跳过 / 未作答」=> 传空数组 []，scoreRubric 返回 unanswered，不进错题集；
+    // 2. 用户提交作答后进入自评、若一个点都没命中 => 使用 emptyVerdicts(rubric)，返回 wrong 并写入错题集；
+    // 3. 两者不得混用，也不得用 emptyVerdicts 代表 "跳过"。
+    // 4. 不落库作答原文（本轮明确不做存档，不改 schema）。
+    const verdicts = input.rubricVerdicts ?? [];
+    if (!question.rubric) {
+      rubricResult = scoreRubric({ maxScore: 0, points: [] } as unknown as SubjectiveRubric, []);
+    } else {
+      rubricResult = scoreRubric(question.rubric, verdicts);
+    }
+
+    rubricVerdictsToStore = [...verdicts];
+
+    result = {
+      verdict: rubricResult.verdict,
+      scoreAwarded: rubricResult.scoreAwarded,
+      isCorrect: rubricResult.verdict === 'correct',
+      reason:
+        rubricResult.dataError ??
+        (rubricResult.verdict === 'correct'
+          ? '回答正确'
+          : rubricResult.verdict === 'partial'
+            ? '部分正确'
+            : rubricResult.verdict === 'wrong'
+              ? '回答错误'
+              : '未作答'),
+      correctKeys: [],
+      selectedKeys: [],
+      dataError: rubricResult.dataError,
+    };
+  } else {
+    result = grade(question, input.selectedKeys ?? [], session.scoringPolicy);
+  }
+
   const attemptId = `a_${input.sessionId}_${input.questionId}`;
   const now = Date.now();
   const settings = await getSettings();
@@ -143,8 +188,8 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
         answerChanges: prev ? prev.answerChanges + 1 : 0,
         errorTags: [],
         confidence: null,
-        // 客观题没有采分点自评；主观题由 rubric 判分路径填入。
-        rubricVerdicts: [],
+        // 客观题为空数组；主观题由 rubricVerdicts 填入
+        rubricVerdicts: rubricVerdictsToStore,
         createdAt: prev?.createdAt ?? now,
       };
       await db.attempts.put(attempt);
@@ -165,7 +210,7 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
     },
   );
 
-  return { grade: result, attempt };
+  return { grade: result, attempt, rubricResult };
 }
 
 /**
