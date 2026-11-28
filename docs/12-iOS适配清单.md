@@ -44,11 +44,14 @@ npx cap sync ios
 npx cap open ios        # 打开 Xcode
 ```
 
-**必须评估的两个原生插件**（Web 层已留好降级路径，但不是等价替代）：
+**两个原生插件已经装好并接进代码**（`@capacitor/share@8.0.3`、`@capacitor/filesystem@8.1.6`）：
 
-1. `@capacitor/share` —— 分享面板在 WKWebView 内更稳；Web Share API 在容器里可能被拦。
-2. `@capacitor/filesystem` —— 把备份写进 App 沙盒（`Directory.Documents`），作为 IndexedDB 被系统清理后的兜底。
-   这一步做完，「我的」页的备份提醒才真正闭环。
+- `saveJson()` 在原生壳里先 `Filesystem.writeFile` 到 `Directory.Documents/fayan-backups/`（真兜底），
+  再 `Share.share({ url })` 弹系统面板；用户取消分享时沙盒那份仍在，返回 `saved`。
+- 顺带修掉一个**安卓上的真 bug**：之前用 `<a download>` 导出，在 Android WebView 里点了什么都不发生
+  ——现在实测能弹出系统分享面板并看到 `fayan_backup_*.json`（2.44MB）。
+- 安卓的沙盒副本在 `/storage/emulated/0/Android/data/com.hamster.lawmate/files/Documents/fayan-backups/`，
+  Android 11+ 对普通文件管理器不可见，所以**导出请走分享面板**。
 
 **AppIcon**：需要 1024×1024 单图 + Xcode 的 `AppIcon` 资产目录。本仓库已有母图：
 `public/icons/icon-512.png`（1024 母图可由 `scripts/make-icons.py` 重新生成）。iOS 不做 mask，圆角由系统裁。

@@ -95,8 +95,10 @@ export default function SettingsData() {
         localStorage.setItem('lawmate.lastBackupAt', String(Date.now()));
         setMessage(
           outcome === 'shared'
-            ? `已导出 ${db.tables.length} 张表、${total} 条记录，从系统面板选择保存位置。`
-            : `已导出全量快照：${db.tables.length} 张表、共 ${total} 条记录。`,
+            ? `已保存到「文件」：${db.tables.length} 张表、${total} 条记录。`
+            : outcome === 'saved'
+              ? `备份已生成，未分享出去（分享面板被取消）。`
+              : `已导出全量快照：${db.tables.length} 张表、共 ${total} 条记录。`,
         );
       }
     } catch (e) {

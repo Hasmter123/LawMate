@@ -1,3 +1,7 @@
+import { Capacitor } from '@capacitor/core';
+import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
+
 /** 导出：把库中的题目与来源还原成可再导入的题库 JSON。 */
 import { QUESTION_BANK_SPEC, QUESTION_BANK_SPEC_VERSION, type QuestionBank } from '@/schemas';
 import { db } from '@/db/db';
@@ -68,8 +72,39 @@ export async function exportBank(options: ExportOptions = {}): Promise<QuestionB
 export async function saveJson(
   data: unknown,
   fileName: string,
-): Promise<'shared' | 'downloaded' | 'cancelled'> {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+): Promise<'shared' | 'downloaded' | 'cancelled' | 'saved'> {
+  const json = JSON.stringify(data, null, 2);
+
+  /*
+   * 原生壳（iOS / Android）里 `<a download>` 对 blob URL 基本无效：
+   * WKWebView 不弹任何东西，Android WebView 也只静静地什么都不做。
+   * 所以原生壳先写进 App 文档目录（真兜底），再调系统分享面板让用户存到「文件」。
+   * 用户即使在分享面板上按取消，沙盒里那份也已经落盘了。
+   */
+  if (Capacitor.isNativePlatform()) {
+    try {
+      const path = `fayan-backups/${fileName}`;
+      await Filesystem.writeFile({
+        path,
+        data: json,
+        directory: Directory.Documents,
+        encoding: Encoding.UTF8,
+        recursive: true,
+      });
+      const { uri } = await Filesystem.getUri({ path, directory: Directory.Documents });
+      try {
+        await Share.share({ title: fileName, url: uri, dialogTitle: '保存备份到「文件」' });
+        return 'shared';
+      } catch {
+        // 用户取消分享：沙盒里已有一份，按「已保存」处理
+        return 'saved';
+      }
+    } catch (error) {
+      console.warn('[backup] 沙盒写入失败，退回浏览器下载', error);
+    }
+  }
+
+  const blob = new Blob([json], { type: 'application/json' });
 
   // 只在「能分享文件」时走分享路径，否则 navigator.share 只能分享文字，等于把 JSON 丢掉
   const file = new File([blob], fileName, { type: 'application/json' });
