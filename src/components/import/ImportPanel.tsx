@@ -40,6 +40,9 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
   const [message, setMessage] = useState<string | null>(null);
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [fetching, setFetching] = useState(false);
+  /** 粘贴导入：手机上从聊天软件/笔记里复制一段 JSON 直接贴进来，比导文件快 */
+  const [pasteOpen, setPasteOpen] = useState(false);
+  const [pasteText, setPasteText] = useState('');
 
   // 内置题库清单：由 vite 插件把 seed/ 目录挂到 /seed 下（手机没法选电脑上的文件）
   useEffect(() => {
@@ -79,6 +82,19 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
       setMessage(`读取内置题库失败：${e instanceof Error ? e.message : String(e)}`);
     } finally {
       setFetching(false);
+    }
+  }
+
+  async function handlePaste() {
+    const text = pasteText.trim();
+    if (!text) return;
+    try {
+      await previewJson(JSON.parse(text), '粘贴的 JSON');
+      setPasteOpen(false);
+      setPasteText('');
+    } catch (e) {
+      setStage('idle');
+      setMessage(`不是合法 JSON：${e instanceof Error ? e.message : String(e)}`);
     }
   }
 
@@ -135,14 +151,53 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
             }}
           />
         </label>
-        <span className="text-xs text-muted">
-          {fileName ? `已选：${fileName}` : '格式见 docs/03-数据字典.md 与 seed/README.md'}
-        </span>
+        <button
+          type="button"
+          onClick={() => setPasteOpen((v) => !v)}
+          aria-expanded={pasteOpen}
+          className="rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-surface-2"
+        >
+          粘贴 JSON
+        </button>
+        {fileName ? <span className="text-xs text-muted">已选：{fileName}</span> : null}
       </div>
+
+      {pasteOpen ? (
+        <div className="mt-3 space-y-2">
+          <textarea
+            value={pasteText}
+            onChange={(e) => setPasteText(e.target.value)}
+            rows={6}
+            spellCheck={false}
+            placeholder='把题库 JSON 整段贴进来，例如 {"app":"lawmate","questions":[…]}'
+            className="w-full rounded-lg border border-line-strong bg-card px-3 py-2 font-mono text-[12px] leading-relaxed"
+          />
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setPasteOpen(false);
+                setPasteText('');
+              }}
+              className="rounded-lg px-3 py-1.5 text-[12.5px] text-muted"
+            >
+              取消
+            </button>
+            <button
+              type="button"
+              disabled={!pasteText.trim()}
+              onClick={() => void handlePaste()}
+              className="rounded-lg bg-accent px-3 py-1.5 text-[12.5px] font-medium text-on-accent disabled:opacity-50"
+            >
+              解析并预检
+            </button>
+          </div>
+        </div>
+      ) : null}
 
       {manifest && manifest.files.length > 0 ? (
         <div className="mt-3 rounded-lg border border-line bg-surface-2/40 p-3">
-          <p className="text-xs font-medium">内置题库（手机推荐用这个，不需要传文件）</p>
+          <p className="text-xs font-medium">内置题库</p>
           <ul className="mt-2 space-y-1.5">
             {manifest.files.map((f) => (
               <li key={f.file} className="flex flex-wrap items-center gap-2 text-xs">
@@ -161,7 +216,7 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
             ))}
           </ul>
           <p className="mt-2 text-[11px] text-muted">
-            点击「导入」后先出预检报告，确认后才写库。模拟题为 AI 生成，导入即可练，发现错题请标「有争议」。
+            先出预检报告，确认后才写库。
           </p>
         </div>
       ) : null}
