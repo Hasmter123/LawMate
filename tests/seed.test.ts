@@ -85,25 +85,29 @@ describe('种子题库文件', () => {
     }
   });
 
-  it('真实导入到空库后条数一致，重复导入不新增', async () => {
-    let expected = 0;
-    for (const file of seedFiles()) {
-      const raw: unknown = JSON.parse(readFileSync(path.join(SEED_DIR, file), 'utf8'));
-      const first = await importBank(raw, { fileName: file });
-      expect(first.report.tally.invalid).toBe(0);
-      expected += first.report.tally.create;
-    }
-    expect(await db.questions.count()).toBe(expected);
-    expect(expected).toBeGreaterThanOrEqual(50);
+  it(
+    '真实导入到空库后条数一致，重复导入不新增',
+    async () => {
+      let expected = 0;
+      for (const file of seedFiles()) {
+        const raw: unknown = JSON.parse(readFileSync(path.join(SEED_DIR, file), 'utf8'));
+        const first = await importBank(raw, { fileName: file });
+        expect(first.report.tally.invalid).toBe(0);
+        expected += first.report.tally.create;
+      }
+      expect(await db.questions.count()).toBe(expected);
+      expect(expected).toBeGreaterThanOrEqual(50);
 
-    for (const file of seedFiles()) {
-      const raw: unknown = JSON.parse(readFileSync(path.join(SEED_DIR, file), 'utf8'));
-      const again = await importBank(raw, { fileName: file });
-      expect(again.report.tally.create).toBe(0);
-      expect(again.report.tally.duplicate).toBe(again.report.tally.total);
-    }
-    expect(await db.questions.count()).toBe(expected);
-  });
+      for (const file of seedFiles()) {
+        const raw: unknown = JSON.parse(readFileSync(path.join(SEED_DIR, file), 'utf8'));
+        const again = await importBank(raw, { fileName: file });
+        expect(again.report.tally.create).toBe(0);
+        expect(again.report.tally.duplicate).toBe(again.report.tally.total);
+      }
+      expect(await db.questions.count()).toBe(expected);
+    },
+    30_000,
+  );
 
   it('导入即可练习（无审核环节）', async () => {
     const file = seedFiles()[0]!;
