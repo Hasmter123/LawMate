@@ -38,6 +38,15 @@ type Tab = 'statutes' | 'cases';
 /** 只保留常用法域做筛选，避免 chips 行变成法律清单（2900 条里 10 部法，扫起来太长）。 */
 const LAW_FILTERS = ['全部', '民法典', '刑法', '刑事诉讼法', '民事诉讼法', '行政'] as const;
 
+/**
+ * 从裁判要旨里取「一句话规则」：取第一个句号前的部分（没有句号就整段），
+ * 再压到 60 字内。要旨原文不改，详情弹层里仍然是全文。
+ */
+function ruleOf(holding: string): string {
+  const first = holding.split('。')[0]?.trim() || holding.trim();
+  return first.length > 60 ? `${first.slice(0, 60)}…` : first;
+}
+
 function matchesLaw(lawName: string, filter: string): boolean {
   return filter === '全部' || lawName.includes(filter);
 }
@@ -144,8 +153,8 @@ export default function Codex() {
           title="法条库还没载入"
           body={
             builtin
-              ? `内置 ${builtin.laws} 部法律、${builtin.statutes} 条条文、${builtin.cases} 个案例，全部随应用打包，不联网也能查。`
-              : '内置法条库随应用打包，载入后不联网也能查。'
+              ? `${builtin.statutes} 条条文 · ${builtin.cases} 个案例（离线可用）`
+              : '随应用打包，离线可用'
           }
           action={
             <Button onClick={loadLibrary} disabled={loading}>
@@ -243,8 +252,8 @@ export default function Codex() {
                   <h3 className="mt-1.5 font-display text-[15px] leading-snug font-bold text-ink">
                     {c.title}
                   </h3>
-                  <p className="lm-prose mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-muted">
-                    {c.holding}
+                  <p className="lm-prose mt-1.5 border-l-2 border-accent/40 pl-2 text-[12.5px] leading-relaxed text-ink-2">
+                    裁判规则：{ruleOf(c.holding)}
                   </p>
                   <div className="mt-2 flex items-center justify-between border-t border-surface-2 pt-2 text-[11px]">
                     <span className="truncate text-faint">{c.court}</span>

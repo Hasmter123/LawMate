@@ -52,6 +52,43 @@ function BackupReminder() {
   );
 }
 
+/**
+ * iOS 用户没有原生包：最省事的安装方式是 Safari「分享 → 添加到主屏幕」。
+ * 只在 iOS Safari、且还没装成主屏幕版时出现；关掉一次就不再烦。
+ */
+const PWA_TIP_KEY = 'lawmate.iosTipDismissed';
+
+function IosInstallTip() {
+  const [hidden, setHidden] = useState(() => localStorage.getItem(PWA_TIP_KEY) === '1');
+
+  const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  // jsdom 里没有 matchMedia（测试会直接抛），所以先判存在再用
+  const standalone =
+    (typeof window.matchMedia === 'function' &&
+      window.matchMedia('(display-mode: standalone)').matches) ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  if (hidden || !isIos || standalone) return null;
+
+  return (
+    <div className="flex items-start justify-between gap-3 rounded-card border border-line bg-card px-4 py-3">
+      <p className="min-w-0 text-[12.5px] leading-relaxed text-ink-2">
+        在 Safari 点<span className="font-medium text-accent">分享 → 添加到主屏幕</span>，即可离线使用。
+      </p>
+      <button
+        type="button"
+        aria-label="不再提示"
+        onClick={() => {
+          localStorage.setItem(PWA_TIP_KEY, '1');
+          setHidden(true);
+        }}
+        className="shrink-0 text-[11.5px] text-faint"
+      >
+        知道了
+      </button>
+    </div>
+  );
+}
+
 function ExamPlanCard() {
   const settings = useLiveQuery(() => getSettings(), []);
   const [saving, setSaving] = useState(false);
@@ -217,6 +254,7 @@ export default function Profile() {
     <div className="space-y-4 lm-fade-in">
       <PageHead title="学习统计与设置" />
 
+      <IosInstallTip />
       <BackupReminder />
 
       <Card className="space-y-3 p-4">

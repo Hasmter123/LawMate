@@ -36,7 +36,9 @@ function Ring({ correct, partial, wrong }: { correct: number; partial: number; w
    * 用 rAF 而不是 CSS transition：各段是累加的 dasharray 偏移，transition 会把
    * 段与段之间的接缝抖出来。
    */
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [progress, setProgress] = useState(reduceMotion ? 1 : 0);
   const started = useRef(false);
 

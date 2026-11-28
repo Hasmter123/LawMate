@@ -34,7 +34,25 @@
 
 实测（桌面 390×844）：`min-height` 由 dvh 计算、`overscroll-behavior-y: none`、`tap-highlight` 透明、WebKit 输入框规则存在、`storage.persist()` 调用无异常。
 
-## 三、待 Mac 上做（清单）
+## 二·五、没有 Mac 的现实路径：走 PWA，不签原生包
+
+没有 macOS 时的三条路，按成本排序：
+
+| 方案 | 成本 | 结论 |
+|---|---|---|
+| **Safari「添加到主屏幕」跑 PWA** | 0 元、0 审核 | **推荐**。Web 层已按 iOS 适配（安全区、16px 输入、dvh、持久化提醒、分享导出），装上即用 |
+| 云 Mac（MacinCloud / GitHub Actions macOS runner） | 每月数十元 + 排队 | 只有确实要上 App Store 才值得 |
+| 借 Mac 打一次包 | 需要 Apple Developer 账号（$99/年）才能装真机 | 长期维护成本高，本项目无必要 |
+
+PWA 路线的**已知代价**（都能接受，但要写清楚）：
+
+- 没有推送、没有后台任务（本项目不需要）
+- iOS 会在存储紧张时清理 Web 数据 → 靠「7 天未备份提醒」+ 系统分享面板导出兜底
+- 不能上架 App Store；装机靠 Safari 手动添加（`我的` 页已有「添加到主屏幕」提示，可关闭）
+
+`我的` 页顶部那条提示就是为这条路加的：只在 iOS Safari 且非独立窗口时出现，点「知道了」永久关闭。
+
+## 三、待 Mac 上做（清单，没有 Mac 可跳过）
 
 ```bash
 # 1. 生成 iOS 工程（必须在 macOS + Xcode 15+）
