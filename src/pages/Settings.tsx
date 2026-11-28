@@ -16,7 +16,7 @@ const DECISIONS = [
   ['复习算法', 'SM-2 起步，接口按 FSRS 形状预留'],
   ['设备同步', '仅手动快照导出/导入'],
   ['Obsidian', '单向导入，只读源目录'],
-  ['Android', 'Capacitor 打包 APK；PWA 保留为桌面与临时入口'],
+  ['移动端', 'Capacitor 打包 Android APK / iOS IPA；PWA 保留为桌面与临时入口'],
   ['题库来源', '公开法考真题 + 逐题来源链接，人工核对后启用'],
   ['AI 功能', '不做 AI 助教（2026-11-25 决定），题库中的 AI 模拟题按来源打徽章'],
 ] as const;

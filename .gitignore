@@ -32,6 +32,7 @@ scripts/__pycache__/
 # Capacitor 每次 cap sync 会重写这两个文件
 android/app/capacitor.build.gradle
 android/capacitor.settings.gradle
+ios/build/
 
 # Agent 协作骨架：单次任务过程与中间产物
 .agent-bridge/handoff/

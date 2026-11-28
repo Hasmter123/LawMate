@@ -4,6 +4,7 @@
  * "掌握度"用的是"这科练过的题里，答对过的占比"——不是估算模型，
  * 能从这个库里的数据直接算出来，说清楚口径比给一个好看的百分比重要。
  */
+import { Capacitor } from '@capacitor/core';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -53,15 +54,18 @@ function BackupReminder() {
 }
 
 /**
- * iOS 用户没有原生包：最省事的安装方式是 Safari「分享 → 添加到主屏幕」。
- * 只在 iOS Safari、且还没装成主屏幕版时出现；关掉一次就不再烦。
+ * iOS 浏览器（Safari）用户未装原生包时，提示「分享 → 添加到主屏幕」获得离线体验。
+ * 已运行在 Capacitor 原生壳或主屏幕 PWA 里时不显示；关掉一次就不再烦。
  */
 const PWA_TIP_KEY = 'lawmate.iosTipDismissed';
 
 function IosInstallTip() {
   const [hidden, setHidden] = useState(() => localStorage.getItem(PWA_TIP_KEY) === '1');
 
-  const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  if (Capacitor.isNativePlatform()) return null;
+  const isIos =
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   // jsdom 里没有 matchMedia（测试会直接抛），所以先判存在再用
   const standalone =
     (typeof window.matchMedia === 'function' &&

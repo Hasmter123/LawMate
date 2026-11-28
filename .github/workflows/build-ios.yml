@@ -1,0 +1,61 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web assets & sync Capacitor iOS
+        run: |
+          npm run build
+          npx cap sync ios
+
+      - name: Build unsigned iOS .app & package .ipa
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          DATE=$(date +%Y-%m-%d)
+          OUT_DIR="$PWD/ios/build"
+          IPA_NAME="fayan_${VERSION}_unsigned_${DATE}.ipa"
+
+          mkdir -p "$OUT_DIR/Payload"
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath "$OUT_DIR/DerivedData" \
+            MARKETING_VERSION="$VERSION" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+          cp -R "$OUT_DIR/DerivedData/Build/Products/Release-iphoneos/App.app" "$OUT_DIR/Payload/"
+          (cd "$OUT_DIR" && zip -qr "$IPA_NAME" Payload)
+          echo "IPA_PATH=$OUT_DIR/$IPA_NAME" >> "$GITHUB_ENV"
+          echo "IPA_NAME=$IPA_NAME" >> "$GITHUB_ENV"
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fayan-ios-ipa
+          path: ${{ env.IPA_PATH }}
+          retention-days: 30
