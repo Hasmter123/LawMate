@@ -81,7 +81,7 @@ export function RubricPanel({ rubric, verdicts, onChange, readOnly = false }: Ru
       <div>
         <div className="mb-2 flex items-baseline justify-between gap-2 text-xs">
           <span className="whitespace-nowrap font-medium text-ink">
-            {readOnly ? '三段论得分' : '三段论自评小计'}
+            {readOnly ? '采分点得分' : '采分点自评小计'}
           </span>
           <span className="whitespace-nowrap tabular-nums font-medium text-accent">
             {formatScore(result.rawScore)} / {formatScore(result.maxScore)} 分

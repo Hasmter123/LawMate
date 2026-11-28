@@ -67,7 +67,7 @@ describe('主观题作答页', () => {
   it('主观题显示 textarea 与专属按钮文案，不渲染选项列表', async () => {
     await openSession();
     expect(screen.getByRole('textbox')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '进入三段论自评' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '进入逐点自评' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '提交本题' })).not.toBeInTheDocument();
   });
 
@@ -88,7 +88,7 @@ describe('主观题作答页', () => {
   it('作答后进入自评、一个点都没命中 => emptyVerdicts => wrong 并进错题集；作答原文不落库', async () => {
     await openSession();
     fireEvent.change(screen.getByRole('textbox'), { target: { value: DRAFT_TEXT } });
-    fireEvent.click(screen.getByRole('button', { name: '进入三段论自评' }));
+    fireEvent.click(screen.getByRole('button', { name: '进入逐点自评' }));
     fireEvent.click(await screen.findByRole('button', { name: '提交自评结果' }));
 
     await waitFor(async () => expect(await db.attempts.count()).toBe(1));
@@ -115,7 +115,7 @@ describe('主观题作答页', () => {
 
   it('争议点未中时给出改判入口；按争议口径改判后留痕 disputedOverride 且分数上升', async () => {
     await openSession();
-    fireEvent.click(screen.getByRole('button', { name: '进入三段论自评' }));
+    fireEvent.click(screen.getByRole('button', { name: '进入逐点自评' }));
     await screen.findByTestId('rubric-panel');
 
     // 初始全未中 => 小计 0 分

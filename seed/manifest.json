@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "generatedAt": "2026-11-12",
   "files": [
     {
@@ -89,6 +89,30 @@
       "count": 100,
       "kind": "模拟题",
       "note": "AI 生成，需核对"
+    },
+    {
+      "file": "subjective-cases.json",
+      "title": "法考主观题经典案例研习（民法与刑法）",
+      "subject": "",
+      "count": 2,
+      "kind": "模拟题",
+      "note": "AI 起草的原创案例设问（非真题）：民法占有改定与善意取得、刑法打击错误，含三段论采分点与学说争议，需人工核对"
+    },
+    {
+      "file": "lawbench-mcq.json",
+      "title": "LawBench 法考客观题（1000 题，去重后 999）",
+      "subject": "",
+      "count": 999,
+      "kind": "模拟题",
+      "note": "开源法考评测数据集（JEC-QA 题源），答案以数据集为准；题干为旧版法考口径"
+    },
+    {
+      "file": "lawbench-statutes.json",
+      "title": "LawBench 法条背诵（500 题，去重后 498）",
+      "subject": "",
+      "count": 498,
+      "kind": "模拟题",
+      "note": "法考法条背诵题，原文取自国家法律法规数据库，不自动判分"
     }
   ]
 }

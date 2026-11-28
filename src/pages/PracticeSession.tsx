@@ -397,14 +397,14 @@ function QuestionPanel({
                   htmlFor="subjective-draft"
                   className="block text-xs font-medium text-ink-2"
                 >
-                  主观题作答草稿（书写三段论分析，完成后进入逐点自评）：
+                  主观题作答草稿（写下你的作答，完成后进入逐点自评）：
                 </label>
                 <textarea
                   id="subjective-draft"
                   rows={8}
                   value={draftAnswer}
                   onChange={(e) => setDraftAnswer(e.target.value)}
-                  placeholder="在此书写你的结论、依据与说理分析（作答文本仅供本人比对自评，不作系统存档）..."
+                  placeholder="在此写下你的作答：案例题写结论、依据与说理；法条背诵题默写条文（作答文本仅供本人比对自评，不作系统存档）..."
                   className="w-full rounded-ctl border border-line bg-surface p-3 text-sm leading-relaxed text-ink placeholder:text-muted focus:border-accent focus:outline-none"
                 />
               </div>
@@ -518,7 +518,7 @@ function QuestionPanel({
                 onClick={() => setEvaluating(true)}
                 className={`${btn.primary} flex-1 py-2.5 sm:flex-none`}
               >
-                进入三段论自评
+                进入逐点自评
               </button>
               <button
                 type="button"

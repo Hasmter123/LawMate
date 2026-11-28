@@ -18,6 +18,13 @@ export const SUBJECTS = [
   { code: 'jurisprudence', name: '法理学', short: '理' },
   { code: 'chinese-legal-history', name: '中国法制史', short: '史' },
   { code: 'maogai', name: '毛泽东思想和中国特色社会主义理论体系概论', short: '毛' },
+  // 以下四科为导入 LawBench 法考题库时新增（2026-11-28）。
+  // 原八科是本科一年级课程骨架，容不下商经、民诉、国际法、知产 —— 硬塞会让题库筛选失真。
+  // 规则不变：code 一旦写进题库就不能改，只能新增。
+  { code: 'civil-procedure', name: '民事诉讼法', short: '民诉' },
+  { code: 'commercial-law', name: '商法经济法', short: '商' },
+  { code: 'intellectual-property', name: '知识产权法', short: '知' },
+  { code: 'international-law', name: '国际法', short: '际' },
 ] as const;
 
 /** 科目展示名（含未知代码的兜底）。 */
@@ -30,7 +37,8 @@ export const QUESTION_TYPE_LABELS = {
   multi: '多选题',
   indefinite: '不定项选择题',
   tf: '判断题',
-  subjective: '主观案例题',
+  // 主观题不只案例：法条背诵题也走这条自动评分链（逐段自评），标签用泛称
+  subjective: '主观题',
 } as const;
 
 /**

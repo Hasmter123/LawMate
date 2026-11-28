@@ -78,6 +78,10 @@ const SUBJECT_PREFIX: Record<string, string> = {
   'administrative-law': 'xzf',
   jurisprudence: 'fl',
   'chinese-legal-history': 'fzs',
+  'civil-procedure': 'msf',
+  'commercial-law': 'sj',
+  'intellectual-property': 'zscq',
+  'international-law': 'gjf',
 };
 
 export function subjectPrefix(subjectId: string): string {
