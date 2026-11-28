@@ -71,6 +71,7 @@ describe('数据库基础能力', () => {
         answerChanges: 0,
         errorTags: [],
         confidence: null,
+        rubricVerdicts: [],
         createdAt: now,
       },
       {
@@ -86,6 +87,7 @@ describe('数据库基础能力', () => {
         answerChanges: 0,
         errorTags: [],
         confidence: null,
+        rubricVerdicts: [],
         createdAt: now + 1000,
       },
     ]);

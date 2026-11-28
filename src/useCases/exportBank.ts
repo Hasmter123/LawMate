@@ -44,6 +44,8 @@ export async function exportBank(options: ExportOptions = {}): Promise<QuestionB
       stem: q.stem,
       options: q.options,
       answerKeys: q.answerKeys,
+      // 采分点必须随备份一起走，否则恢复后主观题变成"有题干没评分标准"。
+      rubric: q.rubric,
       analysis: q.analysis,
       difficulty: q.difficulty,
       knowledgeIds: q.knowledgeIds,

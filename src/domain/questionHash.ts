@@ -14,10 +14,26 @@ export interface HashableQuestion {
   stem: string;
   options: readonly { key: string; text: string }[];
   answerKeys: readonly string[];
+  /** 主观题的采分点；客观题没有。参与哈希，否则改采分点不会被视为新版本。 */
+  rubric?: unknown;
 }
 
 function collapse(text: string): string {
   return text.replace(/\s+/g, ' ').trim();
+}
+
+/** 采分点的稳定指纹：只取判分会用到的字段，忽略 lossReason/keywords 之类展示内容。 */
+function rubricFingerprint(rubric: unknown): string {
+  const shape = rubric as {
+    maxScore?: number;
+    points?: { id?: string; dimension?: string; maxScore?: number; label?: string }[];
+  } | null;
+  if (!shape || !Array.isArray(shape.points)) return 'rubric';
+  const points = shape.points
+    .map((p) => `${p.id}\u0001${p.dimension}\u0001${p.maxScore}\u0001${collapse(String(p.label ?? ''))}`)
+    .sort()
+    .join('\u0002');
+  return `${shape.maxScore}\u0001${points}`;
 }
 
 export function normalizedContent(q: HashableQuestion): string {
@@ -26,7 +42,10 @@ export function normalizedContent(q: HashableQuestion): string {
     .sort()
     .join('\u0002');
   const answers = [...new Set(q.answerKeys.map((k) => k.trim()))].sort().join('');
-  return [q.type, collapse(q.stem), options, answers].join('\u0003');
+  const parts = [q.type, collapse(q.stem), options, answers];
+  // 只在有 rubric 时追加一段：老题目的哈希必须一字不变，否则历史 contentHash 全部失效。
+  if (q.rubric) parts.push(rubricFingerprint(q.rubric));
+  return parts.join('\u0003');
 }
 
 /** FNV-1a 32 位，两个不同种子拼成 16 位十六进制，足够个人题库去重。 */

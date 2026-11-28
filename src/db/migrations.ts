@@ -8,7 +8,7 @@
  */
 import type { Transaction } from 'dexie';
 
-import { STORE_SCHEMA_V1, STORE_SCHEMA_V2, type StoreSchema } from './storeSchema';
+import { STORE_SCHEMA_V1, STORE_SCHEMA_V2, STORE_SCHEMA_V3, type StoreSchema } from './storeSchema';
 
 export interface Migration {
   version: number;
@@ -29,6 +29,11 @@ export const migrations: readonly Migration[] = [
     version: 2,
     stores: { ...STORE_SCHEMA_V2 },
     note: '知识中心法条/案例：新增 statutes、cases 两张表（只加表，不动既有数据）',
+  },
+  {
+    version: 3,
+    stores: { ...STORE_SCHEMA_V3 },
+    note: '主观题：questions 新增可选 rubric（三段论采分点）字段；无索引变更，upgrade 为空',
   },
 ];
 

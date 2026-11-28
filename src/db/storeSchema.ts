@@ -44,3 +44,14 @@ export const STORE_SCHEMA_V2: StoreSchema = {
   statutes: 'id, lawVersionId, lawName, articleNo, *issues, status',
   cases: 'id, year, *issues, *statuteIds',
 };
+
+/**
+ * v3：主观题采分点。
+ *
+ * `questions.rubric` 是普通字段（不是索引），IndexedDB 无需改动任何 store 结构，
+ * 但按「每个新版本写完整结构」的约定仍单独占一个版本号——这样备份里的
+ * `schemaVersion` 能区分「含主观题 rubric 的库」与旧库，恢复时不至于误判。
+ */
+export const STORE_SCHEMA_V3: StoreSchema = {
+  ...STORE_SCHEMA_V2,
+};

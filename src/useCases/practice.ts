@@ -143,6 +143,8 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
         answerChanges: prev ? prev.answerChanges + 1 : 0,
         errorTags: [],
         confidence: null,
+        // 客观题没有采分点自评；主观题由 rubric 判分路径填入。
+        rubricVerdicts: [],
         createdAt: prev?.createdAt ?? now,
       };
       await db.attempts.put(attempt);

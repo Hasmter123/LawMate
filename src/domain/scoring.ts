@@ -64,6 +64,11 @@ export function grade(
   selected: readonly string[],
   policy: ScoringPolicy,
 ): GradeResult {
+  // 主观题不归这台机器判：它的分数来自 rubric 采分点自评（domain/rubric.ts）。
+  // 这里显式拒绝，避免"没有选项/没有答案"被当成数据错误静默吞掉。
+  if (question.type === 'subjective') {
+    return fail(question, '主观题请使用 scoreRubric（domain/rubric.ts），不走客观判分器');
+  }
   const optionKeys = question.options.map((o) => o.key);
   const keySet = new Set(optionKeys);
   if (keySet.size !== optionKeys.length) return fail(question, '选项编号重复');

@@ -30,6 +30,7 @@ export const QUESTION_TYPE_LABELS = {
   multi: '多选题',
   indefinite: '不定项选择题',
   tf: '判断题',
+  subjective: '主观案例题',
 } as const;
 
 /**

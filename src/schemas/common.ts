@@ -37,7 +37,7 @@ export const optionKeySchema = z.string().regex(/^[A-Z]$/, { message: '选项编
 export const tagSchema = z.string().trim().min(1).max(24);
 export const idListSchema = z.array(idSchema).default([]);
 
-export const questionTypeSchema = z.enum(['single', 'multi', 'indefinite', 'tf']);
+export const questionTypeSchema = z.enum(['single', 'multi', 'indefinite', 'tf', 'subjective']);
 export type QuestionType = z.infer<typeof questionTypeSchema>;
 
 /** 内容生命周期：draft（录入/待审，不进练习）→ active（正式）→ retired（退役，保留历史）。 */

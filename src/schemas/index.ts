@@ -5,6 +5,7 @@ export * from './source';
 export * from './knowledge';
 export * from './law';
 export * from './question';
+export * from './rubric';
 export * from './learning';
 export * from './review';
 export * from './ops';

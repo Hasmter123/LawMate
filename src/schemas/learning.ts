@@ -10,6 +10,7 @@ import {
   sessionModeSchema,
   subjectCodeSchema,
 } from './common';
+import { rubricVerdictSchema } from './rubric';
 
 const sessionStatsSchema = z.object({
   answered: z.number().int().nonnegative().default(0),
@@ -63,6 +64,11 @@ export const attemptSchema = z.object({
   errorTags: z.array(idSchema).default([]),
   /** 自评把握度：1 猜、2 犹豫、3 确定。用于区分"会但错"与"蒙对"。 */
   confidence: z.union([z.literal(1), z.literal(2), z.literal(3)]).nullable().default(null),
+  /**
+   * 主观题的三段论采分点自评明细。客观题恒为空数组。
+   * 落库的是**当时的实得分**，rubric 事后改动不会篡改历史成绩。
+   */
+  rubricVerdicts: z.array(rubricVerdictSchema).default([]),
   createdAt: epochMsSchema,
 });
 export type Attempt = z.infer<typeof attemptSchema>;

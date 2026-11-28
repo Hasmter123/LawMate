@@ -19,6 +19,7 @@ import {
   subjectCodeSchema,
   tagSchema,
 } from './common';
+import { subjectiveRubricSchema } from './rubric';
 
 export const optionSchema = z.object({
   key: optionKeySchema,
@@ -33,8 +34,12 @@ const questionFields = {
   chapterId: idSchema.nullable().default(null),
   type: questionTypeSchema,
   stem: z.string().trim().min(1).max(2000),
-  options: z.array(optionSchema).min(2).max(10),
-  answerKeys: z.array(optionKeySchema).min(1).max(10),
+  /** 客观题的选项；主观题为空数组（由 refined 校验强约束）。 */
+  options: z.array(optionSchema).max(10),
+  /** 客观题的答案；主观题为空数组。 */
+  answerKeys: z.array(optionKeySchema).max(10),
+  /** 仅主观题有：三段论采分点。客观题必须为 null。 */
+  rubric: subjectiveRubricSchema.nullable().default(null),
   analysis: z.string().trim().max(4000).default(''),
   difficulty: z.number().int().min(1).max(5).default(3),
   knowledgeIds: z.array(idSchema).default([]),
@@ -57,6 +62,7 @@ type QuestionShape = {
   type: z.infer<typeof questionTypeSchema>;
   options: { key: string }[];
   answerKeys: string[];
+  rubric?: unknown;
 };
 
 /** 结构自洽校验：题型与答案数量、选项编号唯一、答案必须是选项的子集。 */
@@ -65,6 +71,51 @@ function checkQuestionConsistency(v: QuestionShape, ctx: z.RefinementCtx): void 
   const keySet = new Set(keys);
   if (keySet.size !== keys.length) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['options'], message: '选项编号重复' });
+  }
+
+  // 主观题走另一套约束：没有选项、没有 answerKeys，必须有采分点。
+  if (v.type === 'subjective') {
+    if (v.options.length > 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['options'],
+        message: '主观题不应带选项',
+      });
+    }
+    if (v.answerKeys.length > 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['answerKeys'],
+        message: '主观题不应带 answerKeys（分数按 rubric 采分点计算）',
+      });
+    }
+    if (!v.rubric) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['rubric'],
+        message: '主观题必须提供采分点 rubric',
+      });
+    }
+    return;
+  }
+
+  // 客观题不允许带 rubric：混进来会让人以为按采分点给分。
+  if (v.rubric) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['rubric'],
+      message: '只有主观题可以带 rubric',
+    });
+  }
+  if (v.options.length < 2) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['options'], message: '至少 2 个选项' });
+  }
+  if (v.answerKeys.length < 1) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['answerKeys'],
+      message: '至少 1 个正确答案',
+    });
   }
 
   const answerSet = new Set(v.answerKeys);
