@@ -152,7 +152,7 @@ function cardRowFromQuestion(question: Question, now: number): CardRow {
   const back =
     isRubricScored(question.type) && question.rubric
       ? [
-          `【三段论参考采分点】满分 ${question.rubric.maxScore} 分`,
+          `【采分点参考】满分 ${question.rubric.maxScore} 分`,
           ...RUBRIC_DIMENSION_ORDER.map((dim) => {
             const pts = question.rubric!.points.filter((p) => p.dimension === dim);
             if (pts.length === 0) return null;
@@ -394,7 +394,7 @@ export default function PracticeResult() {
                     {isRubricScored(q.type) && q.rubric ? (
                       <>
                         {verdict === 'unanswered' ? (
-                          '未作答 · 三段论自评'
+                          '未作答 · 逐点自评'
                         ) : (
                           <>
                             得分{' '}
@@ -402,7 +402,7 @@ export default function PracticeResult() {
                               {formatScore(scoreRubric(q.rubric, a?.rubricVerdicts ?? []).rawScore)} /{' '}
                               {q.rubric.maxScore} 分
                             </span>
-                            {' · 三段论自评'}
+                            {' · 逐点自评'}
                           </>
                         )}
                       </>

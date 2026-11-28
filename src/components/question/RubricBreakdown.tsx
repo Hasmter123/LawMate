@@ -41,7 +41,7 @@ export function RubricBreakdown({
     <div className="space-y-4 text-xs" data-testid="rubric-breakdown">
       <div>
         <div className="mb-2 flex items-baseline justify-between gap-2">
-          <span className="whitespace-nowrap font-medium text-ink">三段论得分</span>
+          <span className="whitespace-nowrap font-medium text-ink">采分点得分</span>
           <span className="whitespace-nowrap tabular-nums font-medium text-accent">
             {formatScore(result.rawScore)} / {formatScore(result.maxScore)} 分
           </span>
