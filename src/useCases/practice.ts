@@ -12,6 +12,7 @@ import type {
   RubricVerdict,
   ScoringPolicy,
   Session,
+  QuestionType,
   SessionMode,
   SubjectCode,
   SubjectiveRubric,
@@ -27,6 +28,8 @@ export interface StartSessionInput {
   mode: SessionMode;
   subjectId?: SubjectCode;
   chapterId?: string;
+  /** 题型筛选。不设 = 不限（旧行为）；组卷面板选「法条背诵」时就传 subjective。 */
+  type?: QuestionType;
   count: number;
   policy: ScoringPolicy;
   instantFeedback: boolean;
@@ -53,6 +56,7 @@ export async function startSession(input: StartSessionInput): Promise<StartSessi
   const filter: SelectionFilter = {
     ...(input.subjectId ? { subjectId: input.subjectId } : {}),
     ...(input.chapterId ? { chapterId: input.chapterId } : {}),
+    ...(input.type ? { type: input.type } : {}),
     ...(input.includeDisputed === undefined ? {} : { includeDisputed: input.includeDisputed }),
   };
 

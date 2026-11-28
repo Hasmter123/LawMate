@@ -23,7 +23,7 @@ import {
 import { useOpenImport } from '@/components/import/importContext';
 import { db } from '@/db/db';
 import { getSettings } from '@/db/repos/settings';
-import type { Question } from '@/schemas';
+import type { Question, QuestionType } from '@/schemas';
 import { startSession } from '@/useCases/practice';
 import { CHAPTERS, QUESTION_TYPE_LABELS, SUBJECTS, SUBJECT_LABELS } from '@shared/constants';
 
@@ -43,6 +43,8 @@ export default function PracticeHub() {
   // 组卷参数
   const [pickSubject, setPickSubject] = useState('');
   const [chapterId, setChapterId] = useState('');
+  /** 题型筛选：'' = 不限。法条背诵题是 subjective，混在客观题里会打断节奏 */
+  const [pickType, setPickType] = useState<QuestionType | ''>('');
   const [count, setCount] = useState(10);
   const [mode, setMode] = useState<'practice' | 'exam'>('practice');
   const [busy, setBusy] = useState(false);
@@ -79,6 +81,30 @@ export default function PracticeHub() {
 
   const chapters = pickSubject ? (CHAPTERS[pickSubject] ?? []) : [];
 
+  // 只列出库里真实存在的题型：空题型按钮比没有按钮更误导
+  const typeFilters = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const q of questions) counts.set(q.type, (counts.get(q.type) ?? 0) + 1);
+    return [
+      { value: 'all', label: '不限' },
+      ...(Object.keys(QUESTION_TYPE_LABELS) as QuestionType[])
+        .filter((t) => (counts.get(t) ?? 0) > 0)
+        .map((t) => ({ value: t, label: QUESTION_TYPE_LABELS[t] })),
+    ];
+  }, [questions]);
+
+  /** 当前组卷条件下还剩多少题——组出 0 题再报错，体验太差。 */
+  const available = useMemo(
+    () =>
+      questions.filter(
+        (q) =>
+          (!pickSubject || q.subjectId === pickSubject) &&
+          (!chapterId || q.chapterId === chapterId) &&
+          (!pickType || q.type === pickType),
+      ).length,
+    [questions, pickSubject, chapterId, pickType],
+  );
+
   useEffect(() => {
     if (!wrongOnly || wrongOnlyStarted.current || !settings) return;
     wrongOnlyStarted.current = true;
@@ -102,7 +128,10 @@ export default function PracticeHub() {
         mode,
         ...(pickSubject ? { subjectId: pickSubject as (typeof SUBJECTS)[number]['code'] } : {}),
         ...(chapterId ? { chapterId } : {}),
-        ...(wrongOnly && wrongIds.length > 0 ? { questionIds: wrongIds, count: wrongIds.length } : { count }),
+        ...(pickType ? { type: pickType } : {}),
+        ...(wrongOnly && wrongIds.length > 0
+          ? { questionIds: wrongIds, count: wrongIds.length }
+          : { count: Math.min(count, available) }),
         policy: settings.scoringPolicy,
         instantFeedback: mode === 'practice',
       });
@@ -206,8 +235,12 @@ export default function PracticeHub() {
             <Button variant="ghost" className="flex-1" onClick={() => setSheetOpen(false)}>
               取消
             </Button>
-            <Button className="flex-1" onClick={handleStart} disabled={busy || !settings}>
-              {busy ? '正在组卷…' : `开始 ${count} 题`}
+            <Button
+              className="flex-1"
+              onClick={handleStart}
+              disabled={busy || !settings || available === 0}
+            >
+              {busy ? '正在组卷…' : `开始 ${Math.min(count, available)} 题`}
             </Button>
           </div>
         }
@@ -223,6 +256,16 @@ export default function PracticeHub() {
                 setChapterId('');
               }}
               options={SUBJECT_FILTERS}
+            />
+          </div>
+
+          <div>
+            <p className="mb-2 text-[12.5px] font-medium text-ink-2">题型</p>
+            <Chips
+              label="题型筛选"
+              value={pickType || 'all'}
+              onChange={(v) => setPickType(v === 'all' ? '' : (v as QuestionType))}
+              options={typeFilters}
             />
           </div>
 
@@ -277,6 +320,12 @@ export default function PracticeHub() {
               ]}
             />
           </div>
+
+          {available === 0 ? (
+            <p className="rounded-ctl border border-line bg-paper px-3 py-2 text-[12px] text-muted">
+              当前科目与题型下没有题，换一个筛选再试。
+            </p>
+          ) : null}
 
           {error ? (
             <p className="rounded-ctl border border-bad/30 bg-bad-soft px-3 py-2 text-[12px] text-bad">

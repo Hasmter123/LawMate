@@ -81,5 +81,6 @@ npx vitest run tests/seed.test.ts tests/manifest.test.ts
 2. **答案是数据集的**：不是逐题人工复核的结论。答案有疑问同样走标争议。
 3. **没有逐项解析**：源数据不含解析，`analysis` 与 `option.explain` 留空，
    所以练习页只给对错、不给讲解。
-4. **组卷不区分题型**：组卷只能按科目/章节抽题，抽到背诵题会进主观题作答页。
-   建议分开练——想背法条就导入 `lawbench-statutes.json`，想刷客观题就导入 `lawbench-mcq.json`。
+4. **题型已在组卷里可选**（2026-11-28 补）：组卷面板新增「题型」一栏，只列库里真实存在的题型，
+   选定后组出的题全是该题型；可用题量为 0 时按钮禁用并提示。默认仍是「不限」，保持旧行为。
+   两个文件仍建议分开导入——想背法条就只要 `lawbench-statutes.json`，想刷客观题就只要 `lawbench-mcq.json`。

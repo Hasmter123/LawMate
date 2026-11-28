@@ -51,6 +51,49 @@ afterEach(async () => {
 });
 
 describe('开会话', () => {
+  it('按题型组卷只抽该题型（不传 type 时维持旧行为）', async () => {
+    await db.questions.clear();
+    await db.questions.bulkPut([
+      row('s1'),
+      row('s2'),
+      row('m1', {
+        type: 'multi',
+        options: [
+          { key: 'A', text: '甲' },
+          { key: 'B', text: '乙' },
+          { key: 'C', text: '丙' },
+        ],
+        answerKeys: ['A', 'B'],
+      }),
+    ]);
+
+    const onlySingle = await startSession({
+      mode: 'practice',
+      type: 'single',
+      count: 10,
+      policy: 'all-or-nothing',
+      instantFeedback: true,
+    });
+    expect(onlySingle.session.questionIds.sort()).toEqual(['s1', 's2']);
+
+    const onlyMulti = await startSession({
+      mode: 'practice',
+      type: 'multi',
+      count: 10,
+      policy: 'all-or-nothing',
+      instantFeedback: true,
+    });
+    expect(onlyMulti.session.questionIds).toEqual(['m1']);
+
+    const noFilter = await startSession({
+      mode: 'practice',
+      count: 10,
+      policy: 'all-or-nothing',
+      instantFeedback: true,
+    });
+    expect(noFilter.session.questionIds).toHaveLength(3);
+  });
+
   it('没有任何可练题目时给出明确错误，而不是开一个空会话', async () => {
     await db.questions.clear();
     await expect(
