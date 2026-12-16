@@ -116,6 +116,8 @@ export interface AnswerInput {
   selectedKeys?: string[];
   /** 主观题三段论采分点自评记录。客观题忽略。 */
   rubricVerdicts?: RubricVerdict[];
+  /** 用户主动勾选「不确定（蒙题）」：即使答对也会入错题重刷池并生成 SM-2 记忆卡。 */
+  uncertain?: boolean;
   elapsedMs?: number;
 }
 
@@ -182,6 +184,7 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
   const now = Date.now();
   const settings = await getSettings();
   const threshold = settings.masteryConsecutiveCorrect;
+  const uncertain = Boolean(input.uncertain);
 
   let attempt!: Attempt;
 
@@ -201,7 +204,7 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
         elapsedMs: input.elapsedMs ?? 0,
         answerChanges: prev ? prev.answerChanges + 1 : 0,
         errorTags: [],
-        confidence: null,
+        confidence: uncertain ? 1 : null,
         // 客观题为空数组；主观题由 rubricVerdicts 填入
         rubricVerdicts: rubricVerdictsToStore,
         createdAt: prev?.createdAt ?? now,
@@ -220,14 +223,16 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
         });
       }
 
-      await updateWrongItem(question, result, now, threshold);
+      await updateWrongItem(question, result, now, threshold, uncertain);
 
-      // 若开启「错题自动提炼制卡」，答错客观题时自动写入一张原子化 SM-2 记忆卡（同题幂等）
-      if (
-        settings.autoCreateCardOnWrong &&
+      // 错题自动提炼制卡；若用户主动标记「不确定（蒙题）」，即使答对也触发生成 SM-2 记忆卡（同题幂等）
+      const shouldCreateCard =
         !isRubricScored(question.type) &&
-        (result.verdict === 'wrong' || result.verdict === 'partial')
-      ) {
+        ((settings.autoCreateCardOnWrong &&
+          (result.verdict === 'wrong' || result.verdict === 'partial')) ||
+          (uncertain && result.verdict !== 'unanswered' && result.verdict !== 'invalid'));
+
+      if (shouldCreateCard) {
         const cardId = `cd_q_${question.id}`;
         const existingCard = await db.cards.get(cardId);
         if (!existingCard) {
@@ -241,7 +246,9 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
             back: draft.backRule,
             frontTitle: draft.frontTitle,
             backRule: draft.backRule,
-            pitfallNote: draft.pitfallNote,
+            pitfallNote: uncertain && result.verdict === 'correct'
+              ? `【蒙对标记】${draft.pitfallNote}`.slice(0, 500)
+              : draft.pitfallNote,
             sourceQuestionId: question.id,
             tags: draft.tags,
             state: 'new',
@@ -272,6 +279,7 @@ async function updateWrongItem(
   result: GradeResult,
   now: number,
   masteryThreshold: number,
+  uncertain = false,
 ): Promise<void> {
   const id = `wi_${question.id}`;
   const existing = await db.wrongItems.get(id);
@@ -280,7 +288,8 @@ async function updateWrongItem(
     return;
   }
 
-  if (result.verdict === 'correct') {
+  // 用户标记「不确定（蒙题）」时，即使答对也纳入错题重刷池（不递增连续答对）
+  if (result.verdict === 'correct' && !uncertain) {
     if (!existing) return;
     const consecutive = existing.consecutiveCorrect + 1;
     await db.wrongItems.put({
@@ -291,15 +300,19 @@ async function updateWrongItem(
     return;
   }
 
-  // wrong / partial
+  // wrong / partial / uncertain(蒙对)
   if (existing) {
     await db.wrongItems.put({
       ...existing,
-      wrongCount: existing.wrongCount + 1,
+      wrongCount: result.verdict === 'correct' ? existing.wrongCount : existing.wrongCount + 1,
       consecutiveCorrect: 0,
       lastWrongAt: now,
       status: 'open',
       knowledgeIds: question.knowledgeIds,
+      note:
+        uncertain && !existing.note
+          ? '标记为不确定（蒙题），需二次巩固'
+          : existing.note,
     });
   } else {
     await db.wrongItems.put({
@@ -312,9 +325,87 @@ async function updateWrongItem(
       firstWrongAt: now,
       lastWrongAt: now,
       status: 'open',
-      note: '',
+      note: uncertain ? '标记为不确定（蒙题），需二次巩固' : '',
     });
   }
+}
+
+/** 作答后追记「不确定（蒙题）」：把已答对的蒙题补录进错题重刷池并生成 SM-2 记忆卡。 */
+export async function markAttemptUncertain(
+  sessionId: string,
+  questionId: string,
+  now = Date.now(),
+): Promise<{ cardCreated: boolean }> {
+  const attemptId = `a_${sessionId}_${questionId}`;
+  const question = await db.questions.get(questionId);
+  if (!question) throw new Error(`题目不存在：${questionId}`);
+
+  let cardCreated = false;
+  await writeAtomically(['attempts', 'wrongItems', 'cards'], async () => {
+    const existingAttempt = await db.attempts.get(attemptId);
+    if (existingAttempt) {
+      await db.attempts.update(attemptId, { confidence: 1 });
+    }
+
+    const wiId = `wi_${question.id}`;
+    const existingWi = await db.wrongItems.get(wiId);
+    if (existingWi) {
+      await db.wrongItems.put({
+        ...existingWi,
+        consecutiveCorrect: 0,
+        lastWrongAt: now,
+        status: 'open',
+        note: existingWi.note || '标记为不确定（蒙题），需二次巩固',
+      });
+    } else {
+      await db.wrongItems.put({
+        id: wiId,
+        questionId: question.id,
+        subjectId: question.subjectId,
+        knowledgeIds: question.knowledgeIds,
+        wrongCount: 1,
+        consecutiveCorrect: 0,
+        firstWrongAt: now,
+        lastWrongAt: now,
+        status: 'open',
+        note: '标记为不确定（蒙题），需二次巩固',
+      });
+    }
+
+    if (!isRubricScored(question.type)) {
+      const cardId = `cd_q_${question.id}`;
+      const existingCard = await db.cards.get(cardId);
+      if (!existingCard) {
+        const draft = distillAtomicCardOffline(question, existingAttempt?.selectedKeys ?? []);
+        await db.cards.add({
+          id: cardId,
+          refType: 'question',
+          refId: question.id,
+          subjectId: question.subjectId,
+          front: draft.frontTitle,
+          back: draft.backRule,
+          frontTitle: draft.frontTitle,
+          backRule: draft.backRule,
+          pitfallNote: `【蒙对标记】${draft.pitfallNote}`.slice(0, 500),
+          sourceQuestionId: question.id,
+          tags: draft.tags,
+          state: 'new',
+          dueAt: now,
+          intervalDays: 0,
+          ease: 2.5,
+          reps: 0,
+          lapses: 0,
+          lastReviewedAt: null,
+          suspendedReason: '',
+          createdAt: now,
+          updatedAt: now,
+        });
+        cardCreated = true;
+      }
+    }
+  });
+
+  return { cardCreated };
 }
 
 export interface SessionDetail {

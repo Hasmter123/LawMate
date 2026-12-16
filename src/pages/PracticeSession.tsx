@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Badge } from '@/components/Badge';
 import { Icon } from '@/components/Icon';
 import { btn } from '@/components/ui';
+import { AnalysisTabs } from '@/components/question/AnalysisTabs';
 import { AnswerSheet } from '@/components/question/AnswerSheet';
 import { DisputeButton } from '@/components/question/DisputeButton';
 import { LinkedLegalText } from '@/components/question/LinkedLegalText';
@@ -21,12 +22,28 @@ import { resolveDisputeMeta } from '@/domain/dispute';
 import { buildDisplayOptions, mapOriginalKeysToDisplay } from '@/domain/optionShuffle';
 import { isAiSimulated } from '@/domain/questionOrigin';
 import { isRubricScored } from '@/domain/questionKind';
+import {
+  loadHighlightActors,
+  loadReadingDensity,
+  READING_DENSITY_LIST,
+  READING_SCALES,
+  saveHighlightActors,
+  saveReadingDensity,
+  type ReadingDensity,
+  type ReadingScale,
+} from '@/domain/readingPrefs';
 import { emptyVerdicts, scoreRubric } from '@/domain/rubric';
 import { grade } from '@/domain/scoring';
 import type { StatuteRefTarget } from '@/domain/statuteRef';
+import { splitLongNarrative, structureLegalStem } from '@/domain/stemFormat';
 import type { Attempt, DisputeType, Question, RubricVerdict, Session, Source } from '@/schemas';
 import { QUESTION_TYPE_LABELS } from '@shared/constants';
-import { finishSession, getSessionDetail, recordAnswer } from '@/useCases/practice';
+import {
+  finishSession,
+  getSessionDetail,
+  markAttemptUncertain,
+  recordAnswer,
+} from '@/useCases/practice';
 import { createAtomicCardFromQuestion, importAtomicCardJsonForQuestion } from '@/useCases/review';
 import { createSubjectiveCards } from '@/useCases/subjectiveCards';
 
@@ -47,7 +64,10 @@ function QuestionPanel({
   total,
   hasPrev,
   quickSubmit,
+  readingScale,
+  highlightActors,
   onToggleQuickSubmit,
+  onToggleHighlightActors,
   onSelectionDirtyChange,
   onPrev,
   onNext,
@@ -63,7 +83,10 @@ function QuestionPanel({
   total: number;
   hasPrev: boolean;
   quickSubmit: boolean;
+  readingScale: ReadingScale;
+  highlightActors: boolean;
   onToggleQuickSubmit: () => void;
+  onToggleHighlightActors: () => void;
   /** 把"这一题有选了但没提交的答案"上报给外层，退出确认靠它判断 */
   onSelectionDirtyChange: (dirty: boolean) => void;
   onPrev: () => void;
@@ -76,10 +99,14 @@ function QuestionPanel({
   // 主观案例题与法条背诵共用同一条自评链路（草稿 → 逐点自评 → 提交）
   const isSubjective = isRubricScored(question.type);
   const caseSplit = splitCaseMaterial(question.stem, question.type);
+  const structuredStem = useMemo(() => structureLegalStem(question.stem), [question.stem]);
   const [materialCollapsed, setMaterialCollapsed] = useState(false);
   const [selected, setSelected] = useState<string[]>(attempt?.selectedKeys ?? []);
   /** 排除法划线选项（存 originalKey）：刷法考多选题的核心减负工具 */
   const [eliminated, setEliminated] = useState<string[]>([]);
+  /** 不确定（蒙题）标记：勾选后即使答对也会进错题重刷池并生成 SM-2 记忆卡 */
+  const [uncertain, setUncertain] = useState<boolean>(() => attempt?.confidence === 1);
+  const [uncertainBusy, setUncertainBusy] = useState(false);
   const [draftAnswer, setDraftAnswer] = useState('');
   const [evaluating, setEvaluating] = useState(false);
   const [subjectiveVerdicts, setSubjectiveVerdicts] = useState<RubricVerdict[]>(() => {
@@ -282,6 +309,7 @@ function QuestionPanel({
         sessionId: session.id,
         questionId: question.id,
         selectedKeys: keys,
+        uncertain,
         elapsedMs: Date.now() - startedAt,
       });
       onSubmitted();
@@ -291,6 +319,30 @@ function QuestionPanel({
       onError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function handleToggleUncertain() {
+    if (uncertainBusy || busy) return;
+    if (!attempt) {
+      setUncertain((v) => !v);
+      return;
+    }
+    // 已提交后也可以追记「不确定（蒙题）」，将蒙对的题立刻补入错题重刷池与 SM-2 记忆卡
+    if (uncertain) return;
+    setUncertainBusy(true);
+    try {
+      const res = await markAttemptUncertain(session.id, question.id);
+      setUncertain(true);
+      setCardNotice(
+        res.cardCreated
+          ? '已标记不确定：已加入错题重刷池并生成 SM-2 记忆卡'
+          : '已标记不确定：已加入错题重刷池（保留已有记忆卡进度）',
+      );
+    } catch (e) {
+      onError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setUncertainBusy(false);
     }
   }
 
@@ -305,6 +357,7 @@ function QuestionPanel({
         sessionId: session.id,
         questionId: question.id,
         rubricVerdicts: verdicts,
+        uncertain,
         elapsedMs: Date.now() - startedAt,
       });
       onSubmitted();
@@ -381,15 +434,30 @@ function QuestionPanel({
   }
 
   const dispute = resolveDisputeMeta(question);
+  const stemTextStyle = {
+    fontSize: `${readingScale.stemFontPx}px`,
+    lineHeight: readingScale.stemLineHeight,
+    letterSpacing: '0.02em',
+  };
+  const optionTextStyle = {
+    fontSize: `${readingScale.optionFontPx}px`,
+    lineHeight: readingScale.optionLineHeight,
+  };
+  const useSubjectiveMaterialBox = isSubjective && caseSplit.hasLongMaterial;
+  const materialParagraphs = useMemo(
+    () => (useSubjectiveMaterialBox ? splitLongNarrative(caseSplit.material) : []),
+    [useSubjectiveMaterialBox, caseSplit.material],
+  );
 
   return (
     <div>
-      <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
+      {/* 顶行元数据 + 阅读/减负微工具条 */}
+      <div className="mb-3 flex flex-wrap items-center gap-1.5">
         <Badge tone="accent">{QUESTION_TYPE_LABELS[question.type]}</Badge>
         {isWrongbookMode ? <Badge tone="bad">错题重刷</Badge> : null}
-        {shuffleActive ? <Badge tone="neutral">选项已乱序</Badge> : null}
+        {shuffleActive ? <Badge tone="neutral">乱序</Badge> : null}
         {question.type === 'multi' || question.type === 'indefinite' ? (
-          <Badge tone="warn">少选 / 多选 / 错选均不得分</Badge>
+          <Badge tone="warn">多选/少选/错选均不得分</Badge>
         ) : null}
         {dispute ? (
           <Badge tone={dispute.tone} title={dispute.title}>
@@ -401,36 +469,66 @@ function QuestionPanel({
             模拟题
           </Badge>
         ) : null}
-        {question.stats.attempts > 0 ? <Badge>历史作答 {question.stats.attempts} 次</Badge> : null}
-        {question.type === 'single' ? (
+
+        <div className="ml-auto flex items-center gap-1.5">
           <button
             type="button"
             role="switch"
-            aria-checked={quickSubmit}
-            onClick={onToggleQuickSubmit}
-            title="开启后点选选项即提交本题"
-            className={`ml-auto inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors ${
-              quickSubmit
+            aria-checked={highlightActors}
+            onClick={onToggleHighlightActors}
+            title="为案情中的甲、乙、丙、丁添加不同颜色的轻量胶囊底纹"
+            className={`lm-press inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors ${
+              highlightActors
                 ? 'border-accent/40 bg-accent-soft text-accent'
                 : 'border-line text-muted hover:text-ink'
             }`}
           >
-            <span
-              className={`inline-block h-2 w-2 rounded-full ${quickSubmit ? 'bg-accent' : 'bg-surface-3'}`}
-            />
-            快刷
+            人物标色
           </button>
-        ) : null}
+          <button
+            type="button"
+            aria-pressed={uncertain}
+            disabled={uncertainBusy}
+            onClick={() => void handleToggleUncertain()}
+            title="勾选后即使本题答对，也会加入错题重刷池并生成 SM-2 记忆卡"
+            className={`lm-press inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors ${
+              uncertain
+                ? 'border-warn/50 bg-warn-soft text-warn'
+                : 'border-line text-muted hover:text-ink'
+            }`}
+          >
+            {uncertain ? '已标不确定' : '不确定'}
+          </button>
+          {question.type === 'single' ? (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={quickSubmit}
+              onClick={onToggleQuickSubmit}
+              title="开启后点选选项即提交本题"
+              className={`lm-press inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                quickSubmit
+                  ? 'border-accent/40 bg-accent-soft text-accent'
+                  : 'border-line text-muted hover:text-ink'
+              }`}
+            >
+              <span
+                className={`inline-block h-1.5 w-1.5 rounded-full ${quickSubmit ? 'bg-accent' : 'bg-surface-3'}`}
+              />
+              快刷
+            </button>
+          ) : null}
+        </div>
       </div>
 
-      {caseSplit.hasLongMaterial ? (
+      {useSubjectiveMaterialBox ? (
         <div className="space-y-3">
-          {/* 案情材料独立折叠对照区：固定最大高度内独立滚动，避免手机端在材料与作答区之间大跨度来回滑动 */}
+          {/* 主观题案情材料独立折叠对照区 */}
           <section
             aria-label="案情材料"
-            className="overflow-hidden rounded-ctl border border-line bg-surface"
+            className="border-b border-line pb-3"
           >
-            <div className="flex items-center justify-between gap-2 border-b border-line bg-surface-2 px-3 py-2">
+            <div className="mb-2 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs">
                 <span className="font-medium text-ink-2">案情材料</span>
                 <span className="tabular-nums text-muted">{caseSplit.material.length} 字</span>
@@ -445,18 +543,36 @@ function QuestionPanel({
               </button>
             </div>
             {materialCollapsed ? (
-              <p className="line-clamp-1 px-3 py-2 text-xs text-muted">{caseSplit.material}</p>
+              <p className="line-clamp-1 text-xs text-muted">{caseSplit.material}</p>
             ) : (
-              <div className="max-h-48 overflow-y-auto px-3 py-2.5 text-sm leading-relaxed whitespace-pre-wrap text-ink sm:max-h-60">
-                <LinkedLegalText text={caseSplit.material} onOpenStatute={onOpenStatute} />
+              <div
+                className="max-h-52 space-y-3 overflow-y-auto overscroll-contain pr-1 text-ink sm:max-h-64"
+                style={stemTextStyle}
+              >
+                {materialParagraphs.map((p, i) => (
+                  <p key={i} className="lm-prose whitespace-pre-wrap">
+                    <LinkedLegalText
+                      text={p}
+                      onOpenStatute={onOpenStatute}
+                      highlightActors={highlightActors}
+                    />
+                  </p>
+                ))}
               </div>
             )}
           </section>
 
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex items-start justify-between gap-2.5">
             {caseSplit.prompt ? (
-              <h1 className="min-w-0 flex-1 text-base leading-relaxed font-medium whitespace-pre-wrap text-ink">
-                <LinkedLegalText text={caseSplit.prompt} onOpenStatute={onOpenStatute} />
+              <h1
+                className="min-w-0 flex-1 rounded-lg border-l-[3px] border-accent/65 bg-accent-soft/55 px-3 py-2 font-sans font-semibold whitespace-pre-wrap text-ink"
+                style={stemTextStyle}
+              >
+                <LinkedLegalText
+                  text={caseSplit.prompt}
+                  onOpenStatute={onOpenStatute}
+                  highlightActors={highlightActors}
+                />
               </h1>
             ) : (
               <span className="text-xs text-muted">请结合上方案情材料作答</span>
@@ -467,7 +583,7 @@ function QuestionPanel({
                 aria-pressed={flagged}
                 onClick={toggleFlag}
                 title="只在本机标记，不写入题库"
-                className={`inline-flex h-10 items-center rounded-ctl border px-2.5 text-[11px] font-medium transition-colors ${
+                className={`inline-flex h-8 items-center rounded-ctl border px-2 text-[11px] font-medium transition-colors ${
                   flagged
                     ? 'border-warn/40 bg-warn/10 text-warn'
                     : 'border-line text-muted hover:bg-surface-2 hover:text-ink'
@@ -485,29 +601,53 @@ function QuestionPanel({
           </div>
         </div>
       ) : (
-        <div
-          className={
-            useScrollableStem
-              ? 'flex items-start justify-between gap-3 rounded-ctl border border-line bg-surface px-3.5 py-3'
-              : 'flex items-start justify-between gap-3'
-          }
-        >
-          <h1
+        /* 客观题通栏清爽排版：去外层冗余边框与阴影，支持长案情独立滚动 + 自动分段 + 末尾设问高亮剥离 */
+        <div className={useScrollableStem ? 'border-b border-line/65 pb-3' : 'pb-1'}>
+          <div
             className={
               useScrollableStem
-                ? 'min-w-0 flex-1 max-h-[38dvh] overflow-y-auto overscroll-contain pr-1 text-[15.5px] leading-relaxed font-medium whitespace-pre-wrap text-ink'
-                : 'min-w-0 flex-1 text-lg leading-relaxed font-medium whitespace-pre-wrap text-ink'
+                ? 'max-h-[40dvh] space-y-3 overflow-y-auto overscroll-contain pr-0.5'
+                : 'space-y-3'
             }
+            style={stemTextStyle}
           >
-            <LinkedLegalText text={question.stem} onOpenStatute={onOpenStatute} />
-          </h1>
-          <div className="flex shrink-0 items-center gap-1 pt-0.5">
+            {structuredStem.narrativeParagraphs.length > 0 ? (
+              <div className="space-y-3 text-ink">
+                {structuredStem.narrativeParagraphs.map((para, idx) => (
+                  <p key={idx} className="lm-prose whitespace-pre-wrap">
+                    <LinkedLegalText
+                      text={para}
+                      onOpenStatute={onOpenStatute}
+                      highlightActors={highlightActors}
+                    />
+                  </p>
+                ))}
+              </div>
+            ) : null}
+
+            {structuredStem.prompt ? (
+              <h1 className="rounded-lg border-l-[3px] border-accent/65 bg-accent-soft/55 px-3 py-2 font-sans font-semibold whitespace-pre-wrap text-ink">
+                <LinkedLegalText
+                  text={structuredStem.prompt}
+                  onOpenStatute={onOpenStatute}
+                  highlightActors={highlightActors}
+                />
+              </h1>
+            ) : null}
+          </div>
+
+          <div className="mt-2.5 flex items-center justify-end gap-1.5">
+            {question.stats.attempts > 0 ? (
+              <span className="mr-auto text-[11px] text-faint tabular-nums">
+                历史作答 {question.stats.attempts} 次
+              </span>
+            ) : null}
             <button
               type="button"
               aria-pressed={flagged}
               onClick={toggleFlag}
               title="只在本机标记，不写入题库"
-              className={`inline-flex h-10 items-center rounded-ctl border px-2.5 text-[11px] font-medium transition-colors ${
+              className={`inline-flex h-7 items-center rounded-ctl border px-2 text-[11px] font-medium transition-colors ${
                 flagged
                   ? 'border-warn/40 bg-warn/10 text-warn'
                   : 'border-line text-muted hover:bg-surface-2 hover:text-ink'
@@ -525,10 +665,10 @@ function QuestionPanel({
         </div>
       )}
 
-      {/* 客观题分支：渲染选项列表与解析反馈 */}
+      {/* 客观题分支：10px 选项间距 + 12px 14px 内边距 + Flex 顶部对齐 + 最右侧内置低对比度 × 排除 */}
       {!isSubjective ? (
         <>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-4 space-y-[10px]">
             {displayOptions.map((o) => {
               const isSelected = selected.includes(o.originalKey);
               const isEliminated = !feedback && !attempt && eliminated.includes(o.originalKey);
@@ -536,77 +676,73 @@ function QuestionPanel({
               const isWrongPick = feedback !== null && isSelected && !isCorrect;
               const canEliminate = !busy && !attempt && feedback === null && question.type !== 'tf';
               return (
-                <li key={o.originalKey}>
-                  <div className="flex items-stretch gap-1.5">
+                <li
+                  key={o.originalKey}
+                  className={`flex items-stretch rounded-ctl border transition-all ${
+                    isCorrect
+                      ? 'border-good/50 bg-good/10'
+                      : isWrongPick
+                        ? 'lm-shake border-bad/50 bg-bad/10'
+                        : isSelected
+                          ? 'border-accent bg-accent-soft'
+                          : isEliminated
+                            ? 'border-line bg-surface opacity-45'
+                            : 'border-line bg-surface hover:border-line-strong hover:bg-surface-2/50'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    disabled={busy || Boolean(attempt) || feedback !== null}
+                    onClick={() => choose(o.originalKey)}
+                    onContextMenu={(e) => {
+                      if (!canEliminate) return;
+                      e.preventDefault();
+                      toggleEliminate(o.originalKey);
+                    }}
+                    className="lm-press flex min-w-0 flex-1 items-start gap-3 px-[14px] py-[12px] text-left disabled:cursor-default"
+                    style={optionTextStyle}
+                  >
+                    <span
+                      className={`mt-[2px] flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-medium ${
+                        isCorrect
+                          ? 'border-good/50 bg-good/15 text-good'
+                          : isWrongPick
+                            ? 'border-bad/50 bg-bad/15 text-bad'
+                            : isSelected
+                              ? 'border-accent bg-accent text-on-accent'
+                              : 'border-line text-muted'
+                      }`}
+                    >
+                      {o.displayKey}
+                    </span>
+                    <span
+                      className={`min-w-0 flex-1 whitespace-pre-wrap text-ink ${
+                        isEliminated ? 'line-through text-muted' : ''
+                      }`}
+                    >
+                      <LinkedLegalText
+                        text={o.text}
+                        highlightActors={highlightActors}
+                      />
+                    </span>
+                    {isCorrect ? (
+                      <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-good" />
+                    ) : null}
+                    {isWrongPick ? (
+                      <Icon name="cross" className="mt-1 h-4 w-4 shrink-0 text-bad" />
+                    ) : null}
+                  </button>
+                  {canEliminate ? (
                     <button
                       type="button"
-                      disabled={busy || Boolean(attempt) || feedback !== null}
-                      onClick={() => choose(o.originalKey)}
-                      onContextMenu={(e) => {
-                        if (!canEliminate) return;
-                        e.preventDefault();
-                        toggleEliminate(o.originalKey);
-                      }}
-                      className={`lm-press flex min-w-0 flex-1 items-start gap-3 rounded-ctl border px-3.5 py-3 text-left text-sm transition-colors ${
-                        isCorrect
-                          ? 'border-good/50 bg-good/10'
-                          : isWrongPick
-                            ? 'lm-shake border-bad/50 bg-bad/10'
-                            : isSelected
-                              ? 'border-accent bg-accent-soft'
-                              : isEliminated
-                                ? 'border-line/60 bg-surface-2/50 opacity-60'
-                                : 'border-line bg-surface hover:border-line-strong hover:bg-surface-2/60'
-                      } disabled:cursor-default`}
+                      aria-pressed={isEliminated}
+                      aria-label={isEliminated ? `取消排除选项 ${o.displayKey}` : `排除选项 ${o.displayKey}`}
+                      title={isEliminated ? '取消排除' : '划掉排除此项'}
+                      onClick={() => toggleEliminate(o.originalKey)}
+                      className="flex w-9 shrink-0 items-center justify-center border-l border-line/50 text-[13px] text-faint/75 transition-colors hover:text-muted"
                     >
-                      <span
-                        className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-medium ${
-                          isCorrect
-                            ? 'border-good/50 bg-good/15 text-good'
-                            : isWrongPick
-                              ? 'border-bad/50 bg-bad/15 text-bad'
-                              : isSelected
-                                ? 'border-accent bg-accent text-on-accent'
-                                : 'border-line text-muted'
-                        }`}
-                      >
-                        {o.displayKey}
-                      </span>
-                      <span
-                        className={`flex-1 leading-relaxed whitespace-pre-wrap ${
-                          isEliminated ? 'line-through text-faint' : ''
-                        }`}
-                      >
-                        {o.text}
-                      </span>
-                      {isCorrect ? (
-                        <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-good" />
-                      ) : null}
-                      {isWrongPick ? (
-                        <Icon name="cross" className="mt-1 h-4 w-4 shrink-0 text-bad" />
-                      ) : null}
+                      ×
                     </button>
-                    {canEliminate ? (
-                      <button
-                        type="button"
-                        aria-pressed={isEliminated}
-                        aria-label={isEliminated ? `取消排除选项 ${o.displayKey}` : `排除选项 ${o.displayKey}`}
-                        title={isEliminated ? '取消排除' : '排除法划掉此项（桌面可右键）'}
-                        onClick={() => toggleEliminate(o.originalKey)}
-                        className={`lm-press flex w-9 shrink-0 items-center justify-center rounded-ctl border text-[11px] font-medium transition-colors ${
-                          isEliminated
-                            ? 'border-line-strong bg-surface-3 text-ink-2'
-                            : 'border-line bg-surface text-faint hover:border-line-strong hover:text-muted'
-                        }`}
-                      >
-                        {isEliminated ? '复' : '×'}
-                      </button>
-                    ) : null}
-                  </div>
-                  {feedback && o.explain ? (
-                    <p className="mt-1.5 ml-10 text-xs leading-relaxed text-muted">
-                      <LinkedLegalText text={o.explain} onOpenStatute={onOpenStatute} />
-                    </p>
                   ) : null}
                 </li>
               );
@@ -615,7 +751,7 @@ function QuestionPanel({
 
           {feedback ? (
             <div
-              className={`lm-rise mt-4 rounded-card border px-4 py-3.5 text-sm ${
+              className={`lm-rise mt-4 rounded-card border px-4 py-3.5 ${
                 feedback.verdict === 'correct'
                   ? 'border-good/40 bg-good/5'
                   : feedback.verdict === 'partial'
@@ -623,59 +759,71 @@ function QuestionPanel({
                     : 'border-bad/40 bg-bad/5'
               }`}
             >
-              <p className="flex items-center gap-2 font-medium">
-                <Icon
-                  name={
-                    feedback.verdict === 'correct'
-                      ? 'check'
-                      : feedback.verdict === 'partial'
-                        ? 'more'
-                        : 'cross'
-                  }
-                  className={`h-4 w-4 shrink-0 ${
-                    feedback.verdict === 'correct'
-                      ? 'text-good'
-                      : feedback.verdict === 'partial'
-                        ? 'text-warn'
-                        : 'text-bad'
-                  }`}
-                />
-                <span
-                  className={
-                    feedback.verdict === 'correct'
-                      ? 'text-good'
-                      : feedback.verdict === 'partial'
-                        ? 'text-warn'
-                        : 'text-bad'
-                  }
-                >
-                  {verdictText}
-                </span>
-                {feedback.reason && feedback.reason !== verdictText ? (
-                  <span className="text-xs font-normal text-muted">{feedback.reason}</span>
-                ) : null}
-              </p>
-              <p className="mt-1.5 text-xs">
-                <span className="text-muted">正确答案：</span>
-                <span className="font-medium text-good">
-                  {mapOriginalKeysToDisplay(feedback.correctKeys, displayOptions).join('、') || '—'}
-                </span>
-                {attempt && attempt.selectedKeys.length > 0 ? (
-                  <>
-                    <span className="ml-3 text-muted">你的答案：</span>
-                    <span className="font-medium text-ink">
-                      {mapOriginalKeysToDisplay(attempt.selectedKeys, displayOptions).join('、')}
-                    </span>
-                  </>
-                ) : null}
-              </p>
-              {question.analysis ? (
-                <p className="mt-2 leading-relaxed whitespace-pre-wrap text-ink-2">
-                  <LinkedLegalText text={question.analysis} onOpenStatute={onOpenStatute} />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="flex items-center gap-2 text-sm font-medium">
+                  <Icon
+                    name={
+                      feedback.verdict === 'correct'
+                        ? 'check'
+                        : feedback.verdict === 'partial'
+                          ? 'more'
+                          : 'cross'
+                    }
+                    className={`h-4 w-4 shrink-0 ${
+                      feedback.verdict === 'correct'
+                        ? 'text-good'
+                        : feedback.verdict === 'partial'
+                          ? 'text-warn'
+                          : 'text-bad'
+                    }`}
+                  />
+                  <span
+                    className={
+                      feedback.verdict === 'correct'
+                        ? 'text-good'
+                        : feedback.verdict === 'partial'
+                          ? 'text-warn'
+                          : 'text-bad'
+                    }
+                  >
+                    {verdictText}
+                  </span>
+                </p>
+                <p className="text-xs">
+                  <span className="text-muted">正解 </span>
+                  <span className="font-semibold text-good">
+                    {mapOriginalKeysToDisplay(feedback.correctKeys, displayOptions).join('、') || '—'}
+                  </span>
+                  {attempt && attempt.selectedKeys.length > 0 ? (
+                    <>
+                      <span className="ml-2.5 text-muted">你选 </span>
+                      <span className="font-semibold text-ink">
+                        {mapOriginalKeysToDisplay(attempt.selectedKeys, displayOptions).join('、')}
+                      </span>
+                    </>
+                  ) : null}
+                </p>
+              </div>
+
+              {uncertain && feedback.verdict === 'correct' ? (
+                <p className="mt-2 rounded-ctl border border-warn/30 bg-warn-soft px-2.5 py-1.5 text-xs text-warn">
+                  已标记「不确定（蒙题）」：本题虽答对，仍已加入错题重刷池并生成 SM-2 记忆卡。
                 </p>
               ) : null}
 
-              {feedback.verdict !== 'correct' ? (
+              {/* 解析区三标签折叠面板：默认仅展开「核心考点」 */}
+              <AnalysisTabs
+                key={question.id}
+                question={question}
+                displayOptions={displayOptions}
+                correctOriginalKeys={feedback.correctKeys}
+                selectedOriginalKeys={attempt?.selectedKeys ?? []}
+                scale={readingScale}
+                highlightActors={highlightActors}
+                onOpenStatute={onOpenStatute}
+              />
+
+              {feedback.verdict !== 'correct' || uncertain ? (
                 <div className="mt-3 space-y-2 border-t border-line/60 pt-2.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <button
@@ -978,11 +1126,30 @@ export default function PracticeSession() {
   const [statuteOpen, setStatuteOpen] = useState(false);
   const [statuteLookup, setStatuteLookup] = useState<{ law?: string; query?: string }>({});
   const [exitOpen, setExitOpen] = useState(false);
+  const [aaOpen, setAaOpen] = useState(false);
+  const [readingDensity, setReadingDensity] = useState<ReadingDensity>(() => loadReadingDensity());
+  const [highlightActors, setHighlightActors] = useState<boolean>(() => loadHighlightActors());
   const [pendingSelection, setPendingSelection] = useState(false);
   const [quickSubmit, setQuickSubmit] = useState(() => localStorage.getItem(QUICK_SUBMIT_KEY) === '1');
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
 
+  const readingScale = READING_SCALES[readingDensity];
+
+  function handleChangeDensity(next: ReadingDensity) {
+    setReadingDensity(next);
+    saveReadingDensity(next);
+  }
+
+  function handleToggleHighlightActors() {
+    setHighlightActors((prev) => {
+      const next = !prev;
+      saveHighlightActors(next);
+      return next;
+    });
+  }
+
   function openStatuteDrawer(target?: StatuteRefTarget) {
+    setAaOpen(false);
     if (target) {
       setStatuteLookup({ law: target.filterLaw, query: target.searchQuery });
     } else {
@@ -1102,50 +1269,135 @@ export default function PracticeSession() {
     <div
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="mx-auto max-w-2xl px-4 pt-3.5 pb-[calc(env(safe-area-inset-bottom)+7rem)]"
+      className="mx-auto max-w-2xl px-[18px] pt-3.5 pb-[calc(env(safe-area-inset-bottom)+7rem)]"
     >
-      <header className="mb-3.5">
-        <div className="flex items-center justify-between gap-1.5">
+      <header className="relative mb-3.5">
+        <div className="flex items-center justify-between gap-1">
           <button
             type="button"
             disabled={busy}
             onClick={handleExit}
-            className={`${btn.quiet} h-9 px-2 whitespace-nowrap`}
+            className={`${btn.quiet} h-9 px-1.5 whitespace-nowrap`}
           >
             <Icon name="chevronLeft" className="h-4 w-4" />
             退出
           </button>
-          <div className="flex items-center gap-2 text-xs text-ink-2 tabular-nums">
+          <div className="flex items-center gap-1.5 text-xs text-ink-2 tabular-nums">
             <span className="font-semibold">
-              {index + 1} / {questions.length}
+              {index + 1}/{questions.length}
             </span>
             <QuestionTimer key={question.id} />
           </div>
           <div className="flex items-center gap-1 sm:gap-1.5">
             <button
               type="button"
+              aria-expanded={aaOpen}
+              aria-label="阅读排版偏好"
+              onClick={() => setAaOpen((v) => !v)}
+              className={`lm-press inline-flex h-9 items-center justify-center rounded-ctl border px-2 text-xs font-semibold tracking-tight transition-colors ${
+                aaOpen
+                  ? 'border-accent bg-accent-soft text-accent'
+                  : 'border-line bg-card text-ink-2 hover:bg-surface-2'
+              }`}
+            >
+              Aa
+            </button>
+            <button
+              type="button"
               onClick={() => openStatuteDrawer()}
-              className={`${btn.outline} h-9 px-2.5 text-xs whitespace-nowrap`}
+              className={`${btn.outline} h-9 px-2 text-xs whitespace-nowrap`}
             >
               查法条
             </button>
             <button
               type="button"
-              onClick={() => setSheetOpen(true)}
-              className={`${btn.outline} h-9 px-2.5 text-xs whitespace-nowrap`}
+              onClick={() => {
+                setAaOpen(false);
+                setSheetOpen(true);
+              }}
+              className={`${btn.outline} h-9 px-2 text-xs whitespace-nowrap`}
             >
               答题卡
             </button>
             <button
               type="button"
               disabled={busy}
-              onClick={() => void handleFinish()}
-              className={`${btn.quiet} h-9 px-2 text-xs whitespace-nowrap`}
+              onClick={() => {
+                setAaOpen(false);
+                void handleFinish();
+              }}
+              className={`${btn.quiet} h-9 px-1.5 text-xs whitespace-nowrap`}
             >
               交卷
             </button>
           </div>
         </div>
+
+        {/* 顶部 Aa 阅读偏好轻量浮层 */}
+        {aaOpen ? (
+          <>
+            <div
+              className="fixed inset-0 z-30"
+              aria-hidden="true"
+              onClick={() => setAaOpen(false)}
+            />
+            <div
+              role="dialog"
+              aria-label="阅读偏好"
+              className="lm-rise absolute top-11 right-0 z-40 w-64 rounded-card border border-line bg-card p-3.5 shadow-pop"
+            >
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-xs font-semibold text-ink">阅读密度</span>
+                <span className="text-[11px] text-faint">实时生效</span>
+              </div>
+              <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="阅读密度">
+                {READING_DENSITY_LIST.map((d) => {
+                  const item = READING_SCALES[d];
+                  const active = readingDensity === d;
+                  return (
+                    <button
+                      key={d}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => handleChangeDensity(d)}
+                      className={`lm-press rounded-ctl border py-2 text-center text-xs font-medium transition-colors ${
+                        active
+                          ? 'border-accent bg-accent-soft text-accent font-semibold'
+                          : 'border-line bg-surface text-ink-2 hover:bg-surface-2'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-[11px] text-muted">
+                {readingScale.desc} · 行高 {readingScale.stemLineHeight}
+              </p>
+              <div className="mt-3 flex items-center justify-between border-t border-line pt-2.5">
+                <div>
+                  <p className="text-xs font-medium text-ink">人物代号标色</p>
+                  <p className="text-[10.5px] text-faint">甲 / 乙 / 丙 / 丁胶囊底纹</p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={highlightActors}
+                  onClick={handleToggleHighlightActors}
+                  className={`lm-press rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                    highlightActors
+                      ? 'border-accent bg-accent text-on-accent'
+                      : 'border-line bg-surface text-muted'
+                  }`}
+                >
+                  {highlightActors ? '已开启' : '已关闭'}
+                </button>
+              </div>
+            </div>
+          </>
+        ) : null}
+
         <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-faint">
           <span className="tabular-nums">
             第 {index + 1} / {questions.length} 题 · 已答 {answered}
@@ -1170,14 +1422,17 @@ export default function PracticeSession() {
         total={questions.length}
         hasPrev={index > 0}
         quickSubmit={quickSubmit}
+        readingScale={readingScale}
+        highlightActors={highlightActors}
         onToggleQuickSubmit={toggleQuickSubmit}
+        onToggleHighlightActors={handleToggleHighlightActors}
         onSelectionDirtyChange={setPendingSelection}
         onPrev={() => setIndex((i) => Math.max(0, i - 1))}
         onNext={goNext}
         onOpenStatute={openStatuteDrawer}
         onSubmitted={() => setError(null)}
         onError={setError}
-        hotkeysDisabled={sheetOpen || statuteOpen || exitOpen}
+        hotkeysDisabled={sheetOpen || statuteOpen || exitOpen || aaOpen}
       />
 
       {error ? <p className="mt-3 text-sm text-bad">{error}</p> : null}
