@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { Segmented } from '@/components/kit';
 import { btn } from '@/components/ui';
 import { db, writeAtomically } from '@/db/db';
+import { distillAtomicCardOffline } from '@/domain/atomicCard';
 import { percent } from '@/lib/format';
 import { RubricBreakdown } from '@/components/question/RubricBreakdown';
 import { formatScore } from '@/lib/score';
@@ -147,34 +148,59 @@ function formatDuration(ms: number): string {
   return restMinutes > 0 ? `${hours} 小时 ${restMinutes} 分` : `${hours} 小时`;
 }
 
-/** 错题制卡：字段与 ReviewHub 的 buildCardsFromWrong 完全一致，卡 id 按题目去重。 */
-function cardRowFromQuestion(question: Question, now: number): CardRow {
-  const back =
-    isRubricScored(question.type) && question.rubric
-      ? [
-          `【采分点参考】满分 ${question.rubric.maxScore} 分`,
-          ...RUBRIC_DIMENSION_ORDER.map((dim) => {
-            const pts = question.rubric!.points.filter((p) => p.dimension === dim);
-            if (pts.length === 0) return null;
-            return `【${rubricDimensionLabel[dim]}】\n` + pts.map((p) => `· ${p.label}（${p.maxScore}分）`).join('\n');
-          }).filter(Boolean),
-          ...(question.analysis ? [`【整体解析】\n${question.analysis}`] : []),
-        ].join('\n\n')
-      : [
-          `正确答案：${question.answerKeys.join('、')}`,
-          ...question.options.map(
-            (option) => `${option.key}. ${option.text}${option.explain ? `\n解析：${option.explain}` : ''}`,
-          ),
-          ...(question.analysis ? [`整体解析：${question.analysis}`] : []),
-        ].join('\n\n');
+/** 错题制卡：客观题采用原子化提炼引擎（去题干故事、去选项字母），主观题保留采分点结构。 */
+function cardRowFromQuestion(question: Question, userKeys: readonly string[], now: number): CardRow {
+  if (isRubricScored(question.type) && question.rubric) {
+    const back = [
+      `【采分点参考】满分 ${question.rubric.maxScore} 分`,
+      ...RUBRIC_DIMENSION_ORDER.map((dim) => {
+        const pts = question.rubric!.points.filter((p) => p.dimension === dim);
+        if (pts.length === 0) return null;
+        return (
+          `【${rubricDimensionLabel[dim]}】\n` +
+          pts.map((p) => `· ${p.label}（${p.maxScore}分）`).join('\n')
+        );
+      }).filter(Boolean),
+      ...(question.analysis ? [`【整体解析】\n${question.analysis}`] : []),
+    ].join('\n\n');
+    const title = question.stem.trim().slice(0, 50);
+    return {
+      id: `cd_q_${question.id}`,
+      refType: 'question',
+      refId: question.id,
+      subjectId: question.subjectId,
+      front: title,
+      back,
+      frontTitle: title,
+      backRule: back,
+      sourceQuestionId: question.id,
+      tags: question.tags,
+      state: 'new',
+      dueAt: now,
+      intervalDays: 0,
+      ease: 2.5,
+      reps: 0,
+      lapses: 0,
+      lastReviewedAt: null,
+      suspendedReason: '',
+      createdAt: now,
+      updatedAt: now,
+    };
+  }
 
+  const draft = distillAtomicCardOffline(question, userKeys);
   return {
-    id: `cd_${question.id}`,
+    id: `cd_q_${question.id}`,
     refType: 'question',
     refId: question.id,
     subjectId: question.subjectId,
-    front: question.stem.trim().slice(0, 500),
-    back,
+    front: draft.frontTitle,
+    back: draft.backRule,
+    frontTitle: draft.frontTitle,
+    backRule: draft.backRule,
+    pitfallNote: draft.pitfallNote,
+    sourceQuestionId: question.id,
+    tags: draft.tags,
     state: 'new',
     dueAt: now,
     intervalDays: 0,
@@ -253,20 +279,25 @@ export default function PracticeResult() {
     if (busy || wrongQuestions.length === 0) return;
     setBusy(true);
     try {
-      const existing = await db.cards.where('refType').equals('question').toArray();
-      const taken = new Set(existing.map((c) => c.refId));
+      const existing = await db.cards.toArray();
+      const taken = new Set(
+        existing
+          .map((c) => c.sourceQuestionId ?? (c.refType === 'question' ? c.refId : null))
+          .filter((id): id is string => Boolean(id)),
+      );
       const now = Date.now();
       const rowsToAdd: CardRow[] = [];
       for (const q of wrongQuestions) {
         if (taken.has(q.id)) continue;
         taken.add(q.id);
-        rowsToAdd.push(cardRowFromQuestion(q, now));
+        const userKeys = attemptByQuestion.get(q.id)?.selectedKeys ?? [];
+        rowsToAdd.push(cardRowFromQuestion(q, userKeys, now));
       }
       if (rowsToAdd.length > 0) {
         await writeAtomically(['cards'], async () => {
-          await db.cards.bulkAdd(rowsToAdd);
+          await db.cards.bulkPut(rowsToAdd);
         });
-        setNotice(`已从本组错题新建 ${rowsToAdd.length} 张卡片`);
+        setNotice(`已从本组错题提炼 ${rowsToAdd.length} 张原子化记忆卡`);
       } else {
         setNotice('这些错题都已经建过卡了');
       }

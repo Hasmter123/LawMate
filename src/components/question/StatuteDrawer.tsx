@@ -13,6 +13,10 @@ const FILTER_OPTIONS = LAW_FILTERS.map((l) => ({ value: l, label: l }));
 interface StatuteDrawerProps {
   open: boolean;
   onClose: () => void;
+  /** 点击题干/解析中的法条引用时预选法域（如「民法典」「刑法」「行政」）。 */
+  initialLaw?: string;
+  /** 点击法条引用时预填条号或关键词（如「172」）。 */
+  initialQuery?: string;
 }
 
 /**
@@ -20,12 +24,23 @@ interface StatuteDrawerProps {
  * 直接复用本地 IndexedDB 法条数据与纯函数 filterStatutes，不触发路由跳转；
  * 关闭后原地保留刷题页的作答内容与计时器状态。
  */
-export function StatuteDrawer({ open, onClose }: StatuteDrawerProps) {
-  const [law, setLaw] = useState<string>('全部');
-  const [query, setQuery] = useState('');
+export function StatuteDrawer({
+  open,
+  onClose,
+  initialLaw,
+  initialQuery,
+}: StatuteDrawerProps) {
+  const [law, setLaw] = useState<string>(initialLaw ?? '全部');
+  const [query, setQuery] = useState(initialQuery ?? '');
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    if (initialLaw !== undefined) setLaw(initialLaw);
+    if (initialQuery !== undefined) setQuery(initialQuery);
+  }, [open, initialLaw, initialQuery]);
 
   const statutes = useLiveQuery(
     () => (open ? listStatutes() : Promise.resolve([] as Statute[])),

@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Badge } from '@/components/Badge';
@@ -7,6 +7,7 @@ import { Icon } from '@/components/Icon';
 import { btn } from '@/components/ui';
 import { AnswerSheet } from '@/components/question/AnswerSheet';
 import { DisputeButton } from '@/components/question/DisputeButton';
+import { LinkedLegalText } from '@/components/question/LinkedLegalText';
 import { QuestionTimer } from '@/components/question/QuestionTimer';
 import { RubricBreakdown } from '@/components/question/RubricBreakdown';
 import { RubricPanel } from '@/components/question/RubricPanel';
@@ -22,6 +23,7 @@ import { isAiSimulated } from '@/domain/questionOrigin';
 import { isRubricScored } from '@/domain/questionKind';
 import { emptyVerdicts, scoreRubric } from '@/domain/rubric';
 import { grade } from '@/domain/scoring';
+import type { StatuteRefTarget } from '@/domain/statuteRef';
 import type { Attempt, DisputeType, Question, RubricVerdict, Session, Source } from '@/schemas';
 import { QUESTION_TYPE_LABELS } from '@shared/constants';
 import { finishSession, getSessionDetail, recordAnswer } from '@/useCases/practice';
@@ -49,8 +51,10 @@ function QuestionPanel({
   onSelectionDirtyChange,
   onPrev,
   onNext,
+  onOpenStatute,
   onSubmitted,
   onError,
+  hotkeysDisabled,
 }: {
   question: Question;
   session: Session;
@@ -64,14 +68,18 @@ function QuestionPanel({
   onSelectionDirtyChange: (dirty: boolean) => void;
   onPrev: () => void;
   onNext: () => void;
+  onOpenStatute: (target?: StatuteRefTarget) => void;
   onSubmitted: () => void;
   onError: (message: string) => void;
+  hotkeysDisabled: boolean;
 }) {
   // 主观案例题与法条背诵共用同一条自评链路（草稿 → 逐点自评 → 提交）
   const isSubjective = isRubricScored(question.type);
   const caseSplit = splitCaseMaterial(question.stem, question.type);
   const [materialCollapsed, setMaterialCollapsed] = useState(false);
   const [selected, setSelected] = useState<string[]>(attempt?.selectedKeys ?? []);
+  /** 排除法划线选项（存 originalKey）：刷法考多选题的核心减负工具 */
+  const [eliminated, setEliminated] = useState<string[]>([]);
   const [draftAnswer, setDraftAnswer] = useState('');
   const [evaluating, setEvaluating] = useState(false);
   const [subjectiveVerdicts, setSubjectiveVerdicts] = useState<RubricVerdict[]>(() => {
@@ -160,6 +168,7 @@ function QuestionPanel({
 
   function choose(key: string) {
     if (busy || attempt || feedback || isSubjective) return;
+    setEliminated((prev) => prev.filter((k) => k !== key));
     if (question.type === 'multi' || question.type === 'indefinite') {
       setSelected((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
       return;
@@ -168,6 +177,73 @@ function QuestionPanel({
     // 快刷只对单选题生效：多选/不定项永远手动提交，否则手指一滑就交了一个漏选的答案
     if (question.type === 'single' && quickSubmit) void submit([key]);
   }
+
+  function toggleEliminate(originalKey: string) {
+    if (busy || attempt || feedback || isSubjective) return;
+    setEliminated((prev) => {
+      const next = prev.includes(originalKey)
+        ? prev.filter((k) => k !== originalKey)
+        : [...prev, originalKey];
+      if (!prev.includes(originalKey)) {
+        setSelected((sel) => sel.filter((k) => k !== originalKey));
+      }
+      return next;
+    });
+  }
+
+  // 桌面端全键盘疾速刷题流：A-F / 1-6 选选项，Enter/Space 提交或下一题，←/→ 切题，S 查法条，X 标疑
+  useEffect(() => {
+    if (hotkeysDisabled) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const upper = e.key.toUpperCase();
+      if (upper === 'S') {
+        e.preventDefault();
+        onOpenStatute();
+        return;
+      }
+      if (upper === 'X') {
+        e.preventDefault();
+        toggleFlag();
+        return;
+      }
+      if (e.key === 'ArrowLeft' && hasPrev) {
+        e.preventDefault();
+        onPrev();
+        return;
+      }
+      if (e.key === 'ArrowRight' && !isLast) {
+        e.preventDefault();
+        onNext();
+        return;
+      }
+      if (isSubjective) return;
+
+      if (!attempt && !feedback) {
+        let optIdx = -1;
+        if (/^[A-F]$/.test(upper)) optIdx = upper.charCodeAt(0) - 65;
+        else if (/^[1-6]$/.test(e.key)) optIdx = Number(e.key) - 1;
+        if (optIdx >= 0 && optIdx < displayOptions.length) {
+          e.preventDefault();
+          choose(displayOptions[optIdx]!.originalKey);
+          return;
+        }
+        if ((e.key === 'Enter' || e.code === 'Space') && selected.length > 0 && !busy) {
+          e.preventDefault();
+          void submit(selected);
+          return;
+        }
+      } else if ((e.key === 'Enter' || e.code === 'Space') && (feedback || rubricFeedback)) {
+        e.preventDefault();
+        onNext();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
 
   function toggleFlag() {
     const next = !flagged;
@@ -372,7 +448,7 @@ function QuestionPanel({
               <p className="line-clamp-1 px-3 py-2 text-xs text-muted">{caseSplit.material}</p>
             ) : (
               <div className="max-h-48 overflow-y-auto px-3 py-2.5 text-sm leading-relaxed whitespace-pre-wrap text-ink sm:max-h-60">
-                {caseSplit.material}
+                <LinkedLegalText text={caseSplit.material} onOpenStatute={onOpenStatute} />
               </div>
             )}
           </section>
@@ -380,7 +456,7 @@ function QuestionPanel({
           <div className="flex items-start justify-between gap-3">
             {caseSplit.prompt ? (
               <h1 className="min-w-0 flex-1 text-base leading-relaxed font-medium whitespace-pre-wrap text-ink">
-                {caseSplit.prompt}
+                <LinkedLegalText text={caseSplit.prompt} onOpenStatute={onOpenStatute} />
               </h1>
             ) : (
               <span className="text-xs text-muted">请结合上方案情材料作答</span>
@@ -423,7 +499,7 @@ function QuestionPanel({
                 : 'min-w-0 flex-1 text-lg leading-relaxed font-medium whitespace-pre-wrap text-ink'
             }
           >
-            {question.stem}
+            <LinkedLegalText text={question.stem} onOpenStatute={onOpenStatute} />
           </h1>
           <div className="flex shrink-0 items-center gap-1 pt-0.5">
             <button
@@ -455,47 +531,82 @@ function QuestionPanel({
           <ul className="mt-4 space-y-2">
             {displayOptions.map((o) => {
               const isSelected = selected.includes(o.originalKey);
+              const isEliminated = !feedback && !attempt && eliminated.includes(o.originalKey);
               const isCorrect = feedback?.correctKeys.includes(o.originalKey) ?? false;
               const isWrongPick = feedback !== null && isSelected && !isCorrect;
+              const canEliminate = !busy && !attempt && feedback === null && question.type !== 'tf';
               return (
                 <li key={o.originalKey}>
-                  <button
-                    type="button"
-                    disabled={busy || Boolean(attempt) || feedback !== null}
-                    onClick={() => choose(o.originalKey)}
-                    className={`lm-press flex w-full items-start gap-3 rounded-ctl border px-3.5 py-3 text-left text-sm transition-colors ${
-                      isCorrect
-                        ? 'border-good/50 bg-good/10'
-                        : isWrongPick
-                          ? 'lm-shake border-bad/50 bg-bad/10'
-                          : isSelected
-                            ? 'border-accent bg-accent-soft'
-                            : 'border-line hover:border-line-strong hover:bg-surface-2/60'
-                    } disabled:cursor-default`}
-                  >
-                    <span
-                      className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-medium ${
+                  <div className="flex items-stretch gap-1.5">
+                    <button
+                      type="button"
+                      disabled={busy || Boolean(attempt) || feedback !== null}
+                      onClick={() => choose(o.originalKey)}
+                      onContextMenu={(e) => {
+                        if (!canEliminate) return;
+                        e.preventDefault();
+                        toggleEliminate(o.originalKey);
+                      }}
+                      className={`lm-press flex min-w-0 flex-1 items-start gap-3 rounded-ctl border px-3.5 py-3 text-left text-sm transition-colors ${
                         isCorrect
-                          ? 'border-good/50 bg-good/15 text-good'
+                          ? 'border-good/50 bg-good/10'
                           : isWrongPick
-                            ? 'border-bad/50 bg-bad/15 text-bad'
+                            ? 'lm-shake border-bad/50 bg-bad/10'
                             : isSelected
-                              ? 'border-accent bg-accent text-on-accent'
-                              : 'border-line text-muted'
-                      }`}
+                              ? 'border-accent bg-accent-soft'
+                              : isEliminated
+                                ? 'border-line/60 bg-surface-2/50 opacity-60'
+                                : 'border-line bg-surface hover:border-line-strong hover:bg-surface-2/60'
+                      } disabled:cursor-default`}
                     >
-                      {o.displayKey}
-                    </span>
-                    <span className="flex-1 leading-relaxed whitespace-pre-wrap">{o.text}</span>
-                    {isCorrect ? (
-                      <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-good" />
+                      <span
+                        className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-medium ${
+                          isCorrect
+                            ? 'border-good/50 bg-good/15 text-good'
+                            : isWrongPick
+                              ? 'border-bad/50 bg-bad/15 text-bad'
+                              : isSelected
+                                ? 'border-accent bg-accent text-on-accent'
+                                : 'border-line text-muted'
+                        }`}
+                      >
+                        {o.displayKey}
+                      </span>
+                      <span
+                        className={`flex-1 leading-relaxed whitespace-pre-wrap ${
+                          isEliminated ? 'line-through text-faint' : ''
+                        }`}
+                      >
+                        {o.text}
+                      </span>
+                      {isCorrect ? (
+                        <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-good" />
+                      ) : null}
+                      {isWrongPick ? (
+                        <Icon name="cross" className="mt-1 h-4 w-4 shrink-0 text-bad" />
+                      ) : null}
+                    </button>
+                    {canEliminate ? (
+                      <button
+                        type="button"
+                        aria-pressed={isEliminated}
+                        aria-label={isEliminated ? `取消排除选项 ${o.displayKey}` : `排除选项 ${o.displayKey}`}
+                        title={isEliminated ? '取消排除' : '排除法划掉此项（桌面可右键）'}
+                        onClick={() => toggleEliminate(o.originalKey)}
+                        className={`lm-press flex w-9 shrink-0 items-center justify-center rounded-ctl border text-[11px] font-medium transition-colors ${
+                          isEliminated
+                            ? 'border-line-strong bg-surface-3 text-ink-2'
+                            : 'border-line bg-surface text-faint hover:border-line-strong hover:text-muted'
+                        }`}
+                      >
+                        {isEliminated ? '复' : '×'}
+                      </button>
                     ) : null}
-                    {isWrongPick ? (
-                      <Icon name="cross" className="mt-1 h-4 w-4 shrink-0 text-bad" />
-                    ) : null}
-                  </button>
+                  </div>
                   {feedback && o.explain ? (
-                    <p className="mt-1.5 ml-10 text-xs leading-relaxed text-muted">{o.explain}</p>
+                    <p className="mt-1.5 ml-10 text-xs leading-relaxed text-muted">
+                      <LinkedLegalText text={o.explain} onOpenStatute={onOpenStatute} />
+                    </p>
                   ) : null}
                 </li>
               );
@@ -560,7 +671,7 @@ function QuestionPanel({
               </p>
               {question.analysis ? (
                 <p className="mt-2 leading-relaxed whitespace-pre-wrap text-ink-2">
-                  {question.analysis}
+                  <LinkedLegalText text={question.analysis} onOpenStatute={onOpenStatute} />
                 </p>
               ) : null}
 
@@ -724,7 +835,7 @@ function QuestionPanel({
                 {question.analysis ? (
                   <div className="mt-2.5 border-t border-line/60 pt-2 text-xs leading-relaxed whitespace-pre-wrap text-ink-2">
                     <span className="font-medium text-ink block mb-0.5">参考解析：</span>
-                    {question.analysis}
+                    <LinkedLegalText text={question.analysis} onOpenStatute={onOpenStatute} />
                   </div>
                 ) : null}
               </div>
@@ -865,9 +976,20 @@ export default function PracticeSession() {
   const [error, setError] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [statuteOpen, setStatuteOpen] = useState(false);
+  const [statuteLookup, setStatuteLookup] = useState<{ law?: string; query?: string }>({});
   const [exitOpen, setExitOpen] = useState(false);
   const [pendingSelection, setPendingSelection] = useState(false);
   const [quickSubmit, setQuickSubmit] = useState(() => localStorage.getItem(QUICK_SUBMIT_KEY) === '1');
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  function openStatuteDrawer(target?: StatuteRefTarget) {
+    if (target) {
+      setStatuteLookup({ law: target.filterLaw, query: target.searchQuery });
+    } else {
+      setStatuteLookup({});
+    }
+    setStatuteOpen(true);
+  }
 
   const detail = useLiveQuery(
     () =>
@@ -952,32 +1074,65 @@ export default function PracticeSession() {
     );
   }
 
+  function handleTouchStart(e: React.TouchEvent) {
+    const target = e.target as HTMLElement | null;
+    if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+    const t = e.touches[0];
+    if (!t) return;
+    swipeStartRef.current = { x: t.clientX, y: t.clientY };
+  }
+
+  function handleTouchEnd(e: React.TouchEvent) {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || sheetOpen || statuteOpen || exitOpen) return;
+    const t = e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    if (dx < 0 && index < questions.length - 1) {
+      setIndex((i) => i + 1);
+    } else if (dx > 0 && index > 0) {
+      setIndex((i) => i - 1);
+    }
+  }
+
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+7rem)]">
-      <header className="mb-4">
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+    <div
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="mx-auto max-w-2xl px-4 pt-3.5 pb-[calc(env(safe-area-inset-bottom)+7rem)]"
+    >
+      <header className="mb-3.5">
+        <div className="flex items-center justify-between gap-1.5">
           <button
             type="button"
             disabled={busy}
             onClick={handleExit}
-            className={`${btn.quiet} h-10 justify-self-start whitespace-nowrap`}
+            className={`${btn.quiet} h-9 px-2 whitespace-nowrap`}
           >
             <Icon name="chevronLeft" className="h-4 w-4" />
             退出
           </button>
-          <QuestionTimer key={question.id} />
-          <div className="flex items-center gap-1.5 justify-self-end sm:gap-2">
+          <div className="flex items-center gap-2 text-xs text-ink-2 tabular-nums">
+            <span className="font-semibold">
+              {index + 1} / {questions.length}
+            </span>
+            <QuestionTimer key={question.id} />
+          </div>
+          <div className="flex items-center gap-1 sm:gap-1.5">
             <button
               type="button"
-              onClick={() => setStatuteOpen(true)}
-              className={`${btn.outline} h-10 whitespace-nowrap`}
+              onClick={() => openStatuteDrawer()}
+              className={`${btn.outline} h-9 px-2.5 text-xs whitespace-nowrap`}
             >
               查法条
             </button>
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
-              className={`${btn.outline} h-10 whitespace-nowrap`}
+              className={`${btn.outline} h-9 px-2.5 text-xs whitespace-nowrap`}
             >
               答题卡
             </button>
@@ -985,19 +1140,20 @@ export default function PracticeSession() {
               type="button"
               disabled={busy}
               onClick={() => void handleFinish()}
-              className={`${btn.quiet} h-10 whitespace-nowrap`}
+              className={`${btn.quiet} h-9 px-2 text-xs whitespace-nowrap`}
             >
               交卷
             </button>
           </div>
         </div>
-        <div className="mt-2.5 flex items-center justify-between gap-2">
-          <span className="text-sm text-ink-2 tabular-nums">
-            第 {index + 1} / {questions.length} 题
+        <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-faint">
+          <span className="tabular-nums">
+            第 {index + 1} / {questions.length} 题 · 已答 {answered}
           </span>
-          <span className="text-xs text-muted tabular-nums">已答 {answered}</span>
+          <span className="hidden sm:inline">A-D 选答 · Enter 提交/下题 · ←→ 切题 · S 查法条</span>
+          <span className="sm:hidden">左右滑动切题 · 点击法条直查</span>
         </div>
-        <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-surface-3">
+        <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-surface-3">
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-[220ms] ease-out"
             style={{ width: `${Math.round((answered / questions.length) * 100)}%` }}
@@ -1018,8 +1174,10 @@ export default function PracticeSession() {
         onSelectionDirtyChange={setPendingSelection}
         onPrev={() => setIndex((i) => Math.max(0, i - 1))}
         onNext={goNext}
+        onOpenStatute={openStatuteDrawer}
         onSubmitted={() => setError(null)}
         onError={setError}
+        hotkeysDisabled={sheetOpen || statuteOpen || exitOpen}
       />
 
       {error ? <p className="mt-3 text-sm text-bad">{error}</p> : null}
@@ -1039,7 +1197,12 @@ export default function PracticeSession() {
         onClose={() => setSheetOpen(false)}
       />
 
-      <StatuteDrawer open={statuteOpen} onClose={() => setStatuteOpen(false)} />
+      <StatuteDrawer
+        open={statuteOpen}
+        onClose={() => setStatuteOpen(false)}
+        initialLaw={statuteLookup.law}
+        initialQuery={statuteLookup.query}
+      />
 
       <Sheet
         open={exitOpen}
