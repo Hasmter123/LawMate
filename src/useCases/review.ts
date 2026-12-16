@@ -10,6 +10,8 @@ import {
   parseAtomicCardJson,
   type AtomicCardDraft,
 } from '@/domain/atomicCard';
+import { hasClozeSyntax, type CardType } from '@/domain/cloze';
+import { BUILT_IN_CLOZE_PERIOD_SEEDS } from '@/domain/clozeSeeds';
 import { scheduler } from '@/domain/srs';
 import type { Card, CaseEntry, Question, ReviewLog, ReviewRating, Statute, SubjectCode } from '@/schemas';
 
@@ -99,6 +101,8 @@ export async function undoCardReview(token: ReviewUndoToken): Promise<void> {
 export interface CreateManualCardInput {
   front: string;
   back: string;
+  cardType?: CardType;
+  contrastNote?: string;
   pitfallNote?: string;
   sourceQuestionId?: string | null;
   tags?: string[];
@@ -106,12 +110,14 @@ export interface CreateManualCardInput {
   now?: number;
 }
 
-/** 手动新建自定义记忆卡（支持原子化正面设问、核心规范与踩坑提示）。 */
+/** 手动新建自定义记忆卡（支持标准原子卡与 `{{...}}` 遮字挖空卡）。 */
 export async function createManualCard(input: CreateManualCardInput): Promise<Card> {
   const front = input.front.trim().slice(0, 500);
   if (!front) throw new Error('卡片正面不能为空');
   const back = input.back.trim().slice(0, 4000);
   const pitfallNote = (input.pitfallNote ?? '').trim().slice(0, 500);
+  const contrastNote = (input.contrastNote ?? '').trim().slice(0, 500);
+  const cardType: CardType = input.cardType ?? (hasClozeSyntax(front) ? 'cloze' : 'standard');
   const now = input.now ?? Date.now();
   const id = makeManualCardId(now);
 
@@ -122,9 +128,11 @@ export async function createManualCard(input: CreateManualCardInput): Promise<Ca
     subjectId: input.subjectId,
     front,
     back,
-    frontTitle: front.slice(0, 120),
+    frontTitle: cardType === 'cloze' ? undefined : front.slice(0, 120),
     backRule: back,
     pitfallNote: pitfallNote || undefined,
+    cardType,
+    contrastNote: contrastNote || undefined,
     sourceQuestionId: input.sourceQuestionId ?? null,
     tags: input.tags ?? [],
     state: 'new',
@@ -236,6 +244,8 @@ export interface UpdateCardContentInput {
   cardId: string;
   front: string;
   back: string;
+  cardType?: CardType;
+  contrastNote?: string;
   pitfallNote?: string;
   subjectId?: SubjectCode | null;
   now?: number;
@@ -252,16 +262,92 @@ export async function updateCardContent(input: UpdateCardContentInput): Promise<
     const patch: Partial<Card> = {
       front,
       back,
-      frontTitle: front.slice(0, 120),
+      frontTitle: input.cardType === 'cloze' ? undefined : front.slice(0, 120),
       backRule: back,
       updatedAt: now,
     };
+    if (input.cardType !== undefined) patch.cardType = input.cardType;
+    if (input.contrastNote !== undefined) {
+      patch.contrastNote = input.contrastNote.trim().slice(0, 500);
+    }
     if (input.pitfallNote !== undefined) {
       patch.pitfallNote = input.pitfallNote.trim().slice(0, 500);
     }
     if (input.subjectId !== undefined) patch.subjectId = input.subjectId;
     await db.cards.update(input.cardId, patch);
   });
+}
+
+/** 批量导入内置 30 组中国现行法高频法定期间/易混数字遮字卡组（按固定 ID 幂等去重，保留已有进度）。 */
+export async function importBuiltInClozeCards(
+  now = Date.now(),
+): Promise<{ created: number; skipped: number; total: number }> {
+  const existing = await db.cards.bulkGet(BUILT_IN_CLOZE_PERIOD_SEEDS.map((s) => s.id));
+  const existingIds = new Set(existing.filter((c): c is Card => Boolean(c)).map((c) => c.id));
+
+  const toAdd: Card[] = [];
+  for (const seed of BUILT_IN_CLOZE_PERIOD_SEEDS) {
+    if (existingIds.has(seed.id)) continue;
+    toAdd.push({
+      id: seed.id,
+      refType: 'knowledge',
+      refId: seed.id,
+      subjectId: seed.subjectId,
+      cardType: 'cloze',
+      front: seed.clozeText,
+      back: seed.ruleNote,
+      backRule: seed.ruleNote,
+      contrastNote: seed.contrastNote,
+      sourceQuestionId: null,
+      tags: seed.tags,
+      state: 'new',
+      dueAt: now,
+      intervalDays: 0,
+      ease: 2.5,
+      reps: 0,
+      lapses: 0,
+      lastReviewedAt: null,
+      suspendedReason: '',
+      createdAt: now,
+      updatedAt: now,
+    });
+  }
+
+  if (toAdd.length > 0) {
+    await writeAtomically(['cards'], async () => {
+      await db.cards.bulkAdd(toAdd);
+    });
+  }
+
+  return {
+    created: toAdd.length,
+    skipped: BUILT_IN_CLOZE_PERIOD_SEEDS.length - toAdd.length,
+    total: BUILT_IN_CLOZE_PERIOD_SEEDS.length,
+  };
+}
+
+/** 切换记忆卡「收藏」标签（供快捷键 S 快速标星/取消收藏）。 */
+export async function toggleCardFavorite(cardId: string, now = Date.now()): Promise<boolean> {
+  let favored = false;
+  await writeAtomically(['cards'], async () => {
+    const card = await db.cards.get(cardId);
+    if (!card) return;
+    const tags = card.tags ?? [];
+    if (tags.includes('收藏')) {
+      favored = false;
+      await db.cards.update(cardId, {
+        tags: tags.filter((t) => t !== '收藏'),
+        updatedAt: now,
+      });
+    } else {
+      favored = true;
+      await db.cards.update(cardId, {
+        tags: ['收藏', ...tags],
+        updatedAt: now,
+      });
+    }
+  });
+  return favored;
 }
 
 /** 暂停或恢复一张卡片；恢复时按已有 reps 回到 review 或 new，并立即可复习。 */

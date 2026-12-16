@@ -24,6 +24,10 @@ export const cardSchema = z.object({
   frontTitle: z.string().trim().max(120).optional(),
   backRule: z.string().trim().max(4000).optional(),
   pitfallNote: z.string().trim().max(500).optional(),
+  /** 卡片类型：standard（默认问答/原子卡）或 cloze（法定期间/易混数字遮字挖空卡）。缺省视为 standard。 */
+  cardType: z.enum(['standard', 'cloze']).optional(),
+  /** 遮字卡背面易混对比栏（如「判决上诉 15 日 vs 裁定上诉 10 日」）。 */
+  contrastNote: z.string().trim().max(500).optional(),
   sourceQuestionId: idSchema.nullable().optional(),
   tags: z.array(z.string().trim().min(1).max(40)).optional(),
   state: cardStateSchema.default('new'),

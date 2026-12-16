@@ -1,31 +1,34 @@
 /**
- * 单卡复习（T2.7）：回忆 → 翻答案 → 自评四档 → 排下次到期 → 落一条 reviewLog。
+ * 单卡复习（T2.7）：回忆 → 翻答案/揭晓遮字 → 自评四档 → 排下次到期 → 落一条 reviewLog。
  *
- * 换卡靠外层 `key={cardId}` 重挂载来重置"已翻答案/提交中"，与 PracticeSession 同一手法：
- * 比在 effect 里手动同步内部状态更不容易漏依赖。
- * 一次自评只写一条日志：提交中四档全部禁用，重复点击不会产生第二条。
+ * - 支持标准问答/原子卡与法定期间遮字挖空（Cloze）卡；
+ * - 桌面端快捷键：Enter / Space 揭晓答案，1–4 自评，S 收藏标星，C 切换法典速查抽屉。
  */
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Badge } from '@/components/Badge';
+import { StatuteDrawer } from '@/components/question/StatuteDrawer';
 import { AtomicRuleText } from '@/components/review/AtomicRuleText';
+import { ClozeText, ContrastNoteBox } from '@/components/review/ClozeText';
 import { SourceQuestionSheet } from '@/components/review/SourceQuestionSheet';
 import { btn } from '@/components/ui';
 import { db } from '@/db/db';
 import { resolveCardView } from '@/domain/atomicCard';
+import { haptic } from '@/domain/haptic';
+import { isTypingInEditable } from '@/domain/keyboard';
 import { isLeech, previewRatingIntervals } from '@/domain/reviewQueue';
 import { formatDateTime } from '@/lib/format';
 import type { Card, ReviewRating } from '@/schemas';
-import { submitCardReview } from '@/useCases/review';
+import { submitCardReview, toggleCardFavorite } from '@/useCases/review';
 import { SUBJECT_LABELS } from '@shared/constants';
 
-const RATINGS: { value: ReviewRating; label: string }[] = [
-  { value: 0, label: '忘记' },
-  { value: 1, label: '困难' },
-  { value: 2, label: '良好' },
-  { value: 3, label: '容易' },
+const RATINGS: { value: ReviewRating; label: string; keyHint: string }[] = [
+  { value: 0, label: '忘记', keyHint: '1' },
+  { value: 1, label: '困难', keyHint: '2' },
+  { value: 2, label: '良好', keyHint: '3' },
+  { value: 3, label: '容易', keyHint: '4' },
 ];
 
 const STATE_LABELS: Record<Card['state'], string> = {
@@ -45,36 +48,97 @@ function ReviewPanel({
 }) {
   const card = useLiveQuery(() => db.cards.get(cardId), [cardId]);
   const [revealed, setRevealed] = useState(false);
+  const [revealedBlanks, setRevealedBlanks] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [sourceQuestionId, setSourceQuestionId] = useState<string | null>(null);
+  const [statuteOpen, setStatuteOpen] = useState(false);
   const [startedAt] = useState(() => Date.now());
 
-  async function rate(rating: ReviewRating) {
+  useEffect(() => {
+    if (!notice) return;
+    const t = window.setTimeout(() => setNotice(null), 2000);
+    return () => window.clearTimeout(t);
+  }, [notice]);
+
+  const rate = useCallback(
+    async (rating: ReviewRating) => {
+      if (!card || busy) return;
+      setBusy(true);
+      setError(null);
+
+      const now = Date.now();
+      try {
+        await submitCardReview({
+          card,
+          rating,
+          elapsedMs: Math.max(0, now - startedAt),
+          now,
+        });
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+        setBusy(false);
+        return;
+      }
+
+      const rest = await db.cards
+        .filter((c) => c.state !== 'suspended' && c.id !== card.id && c.dueAt <= Date.now())
+        .sortBy('dueAt');
+      onNext(rest[0]?.id ?? null);
+    },
+    [busy, card, onNext, startedAt],
+  );
+
+  const handleToggleFavorite = useCallback(async () => {
     if (!card || busy) return;
-    setBusy(true);
-    setError(null);
+    const favored = await toggleCardFavorite(card.id);
+    setNotice(favored ? '已加入收藏标签' : '已取消收藏标签');
+  }, [busy, card]);
 
-    const now = Date.now();
-    try {
-      await submitCardReview({
-        card,
-        rating,
-        elapsedMs: Math.max(0, now - startedAt),
-        now,
-      });
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-      setBusy(false);
-      return;
-    }
+  // 桌面端全局快捷键（检查 document.activeElement，避免输入框打字误触）
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isTypingInEditable(e)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
 
-    // 刚评过的那张即使又到期也不回流：否则「忘记」会把同一张卡无限重放。
-    const rest = await db.cards
-      .filter((c) => c.state !== 'suspended' && c.id !== card.id && c.dueAt <= Date.now())
-      .sortBy('dueAt');
-    onNext(rest[0]?.id ?? null);
-  }
+      const upper = e.key.toUpperCase();
+      if (upper === 'C') {
+        e.preventDefault();
+        setStatuteOpen((v) => !v);
+        return;
+      }
+      if (statuteOpen || sourceQuestionId) return;
+
+      if (upper === 'S' && card) {
+        e.preventDefault();
+        void handleToggleFavorite();
+        return;
+      }
+      if ((e.code === 'Space' || e.key === 'Enter') && card && !revealed) {
+        e.preventDefault();
+        setRevealed(true);
+        return;
+      }
+      if (revealed && card && !busy) {
+        if (e.key === '1') {
+          e.preventDefault();
+          void rate(0);
+        } else if (e.key === '2') {
+          e.preventDefault();
+          void rate(1);
+        } else if (e.key === '3') {
+          e.preventDefault();
+          void rate(2);
+        } else if (e.key === '4') {
+          e.preventDefault();
+          void rate(3);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [busy, card, handleToggleFavorite, rate, revealed, sourceQuestionId, statuteOpen]);
 
   if (card === undefined) {
     return <p className="p-6 text-sm text-muted">加载中…</p>;
@@ -90,6 +154,21 @@ function ReviewPanel({
     );
   }
 
+  const view = resolveCardView(card);
+  const isCloze = view.cardType === 'cloze';
+  const isFavored = (card.tags ?? []).includes('收藏');
+
+  function handleRevealBlank(blankIdx: number, totalBlanks: number) {
+    haptic(10);
+    setRevealedBlanks((prev) => {
+      const next = prev.includes(blankIdx) ? prev : [...prev, blankIdx];
+      if (totalBlanks <= 1 || next.length >= totalBlanks) {
+        setRevealed(true);
+      }
+      return next;
+    });
+  }
+
   return (
     <div className="mx-auto max-w-2xl px-4 pt-4 pb-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -97,65 +176,101 @@ function ReviewPanel({
           <Badge tone="accent">
             {card.subjectId ? (SUBJECT_LABELS[card.subjectId] ?? card.subjectId) : '未分科目'}
           </Badge>
+          {isCloze ? <Badge tone="warn">遮字自测</Badge> : null}
           <Badge tone={card.state === 'new' ? 'warn' : 'neutral'}>{STATE_LABELS[card.state]}</Badge>
+          {isFavored ? <Badge tone="accent">★ 收藏</Badge> : null}
           {card.lapses > 0 ? (
             <Badge tone="bad">
               {isLeech(card) ? `易忘 · 已忘 ${card.lapses} 次` : `已忘 ${card.lapses} 次`}
             </Badge>
           ) : null}
         </div>
-        <Link to="/review" className={`${btn.quiet} ml-auto`}>
-          退出复习
-        </Link>
+        <div className="ml-auto flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => void handleToggleFavorite()}
+            className="rounded-ctl border border-line bg-card px-2 py-1 text-xs text-muted hover:text-accent"
+            title="快捷键 S 收藏/取消收藏"
+          >
+            {isFavored ? '已收藏' : '收藏'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setStatuteOpen(true)}
+            className="rounded-ctl border border-line bg-card px-2 py-1 text-xs text-muted hover:text-accent"
+            title="快捷键 C 打开/关闭法典抽屉"
+          >
+            查法条
+          </button>
+          <Link to="/review" className={btn.quiet}>
+            退出复习
+          </Link>
+        </div>
       </div>
 
-      {(() => {
-        const view = resolveCardView(card);
-        return (
-          <article className="mt-4 rounded-card border border-line bg-surface px-5 py-5 shadow-card">
-            <h1 className="text-center text-lg leading-relaxed font-semibold whitespace-pre-wrap text-ink">
-              {view.title}
-            </h1>
-            <p className="mt-3 text-center text-[11px] text-muted tabular-nums">
-              本次到期 {formatDateTime(card.dueAt)} · 当前间隔 {card.intervalDays} 天 · ease{' '}
-              {card.ease.toFixed(2)} · 已复习 {card.reps} 次
-            </p>
+      <article className="mt-4 rounded-card border border-line bg-surface px-5 py-5 shadow-card">
+        {isCloze ? (
+          <ClozeText
+            text={card.front}
+            revealed={revealed}
+            revealedBlanks={revealedBlanks}
+            onRevealBlank={handleRevealBlank}
+          />
+        ) : (
+          <h1 className="text-center text-lg leading-relaxed font-semibold whitespace-pre-wrap text-ink">
+            {view.title}
+          </h1>
+        )}
 
-            {revealed ? (
-              <div className="mt-4 space-y-3 border-t border-line pt-4">
-                <p className="text-xs font-medium text-accent">核心规则与法条依据</p>
+        <p className="mt-3 text-center text-[11px] text-muted tabular-nums">
+          本次到期 {formatDateTime(card.dueAt)} · 当前间隔 {card.intervalDays} 天 · ease{' '}
+          {card.ease.toFixed(2)} · 已复习 {card.reps} 次
+        </p>
+
+        {revealed ? (
+          <div className="lm-rise mt-4 space-y-3 border-t border-line pt-4">
+            {isCloze && view.contrastNote ? <ContrastNoteBox note={view.contrastNote} /> : null}
+            {view.rule ? (
+              <div className="space-y-1.5">
+                <p className="text-xs font-medium text-accent">
+                  {isCloze ? '规范依据与要点' : '核心规则与法条依据'}
+                </p>
                 <AtomicRuleText text={view.rule} />
-                {view.pitfall ? (
-                  <div className="rounded-ctl border border-warn/35 bg-warn-soft px-3 py-2 text-xs leading-relaxed text-ink-2">
-                    <span className="mr-1.5 font-semibold text-warn">踩坑提示：</span>
-                    <span>{view.pitfall}</span>
-                  </div>
-                ) : null}
-                {view.sourceQuestionId ? (
-                  <div className="border-t border-line/60 pt-2.5 text-right">
-                    <button
-                      type="button"
-                      onClick={() => setSourceQuestionId(view.sourceQuestionId)}
-                      className="inline-flex items-center gap-1 rounded-ctl border border-line bg-card px-2.5 py-1 text-xs font-medium text-muted hover:border-accent/50 hover:text-accent"
-                    >
-                      查看关联原题 →
-                    </button>
-                  </div>
-                ) : null}
               </div>
-            ) : (
-              <p className="mt-4 text-center text-xs leading-relaxed text-muted">
-                先在脑子里把核心规范说完整，再翻开对照。没想出来就选「忘记」，别给自己面子。
-              </p>
-            )}
-          </article>
-        );
-      })()}
+            ) : null}
+            {view.pitfall ? (
+              <div className="rounded-ctl border border-warn/35 bg-warn-soft px-3 py-2 text-xs leading-relaxed text-ink-2">
+                <span className="mr-1.5 font-semibold text-warn">踩坑提示：</span>
+                <span>{view.pitfall}</span>
+              </div>
+            ) : null}
+            {view.sourceQuestionId ? (
+              <div className="border-t border-line/60 pt-2.5 text-right">
+                <button
+                  type="button"
+                  onClick={() => setSourceQuestionId(view.sourceQuestionId)}
+                  className="inline-flex items-center gap-1 rounded-ctl border border-line bg-card px-2.5 py-1 text-xs font-medium text-muted hover:border-accent/50 hover:text-accent"
+                >
+                  查看关联原题 →
+                </button>
+              </div>
+            ) : null}
+          </div>
+        ) : (
+          <p className="mt-4 text-center text-xs leading-relaxed text-muted">
+            {isCloze
+              ? '先回忆遮挡的法定期间或关键数字，点击胶囊或按 Space / Enter 揭晓答案。'
+              : '先在脑子里把核心规范说完整，再翻开对照。没想出来就选「忘记」，别给自己面子。'}
+          </p>
+        )}
+      </article>
 
       <SourceQuestionSheet
         questionId={sourceQuestionId}
         onClose={() => setSourceQuestionId(null)}
       />
+
+      <StatuteDrawer open={statuteOpen} onClose={() => setStatuteOpen(false)} />
 
       <div className="sticky bottom-0 -mx-4 mt-5 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur">
         {revealed ? (
@@ -170,7 +285,12 @@ function ReviewPanel({
                   onClick={() => void rate(r.value)}
                   className={`${btn.outline} flex h-auto flex-col items-center py-2`}
                 >
-                  <span>{r.label}</span>
+                  <span>
+                    {r.label}{' '}
+                    <span className="hidden text-[10.5px] font-normal text-faint sm:inline">
+                      [{r.keyHint}]
+                    </span>
+                  </span>
                   <span className="text-[11px] font-normal text-muted">
                     {previews[r.value].label}
                   </span>
@@ -185,11 +305,20 @@ function ReviewPanel({
             onClick={() => setRevealed(true)}
             className={`${btn.primary} w-full py-2.5`}
           >
-            显示答案
+            {isCloze ? '揭晓答案' : '显示答案'}
           </button>
         )}
+        <p className="mt-2 hidden text-center text-[11px] text-faint sm:block">
+          Space / Enter 翻面揭晓 · 1-4 评分 · S 收藏 · C 查法条
+        </p>
         {error ? <p className="mt-2 text-sm text-bad">保存失败：{error}</p> : null}
       </div>
+
+      {notice ? (
+        <p className="lm-toast" role="status">
+          {notice}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -30,6 +30,57 @@ function cellClass(item: AnswerSheetItem, isCurrent: boolean): string {
   return `${base} border-line text-muted hover:bg-surface-2${current}`;
 }
 
+export function AnswerSheetGrid({
+  items,
+  currentIndex,
+  onJump,
+  columnsClass = 'grid-cols-6',
+}: {
+  items: AnswerSheetItem[];
+  currentIndex: number;
+  onJump: (index: number) => void;
+  columnsClass?: string;
+}) {
+  return (
+    <div className={`grid ${columnsClass} gap-2`}>
+      {items.map((item) => (
+        <button
+          key={item.index}
+          type="button"
+          onClick={() => onJump(item.index)}
+          className={cellClass(item, item.index === currentIndex)}
+          aria-label={`第 ${item.index + 1} 题${item.verdict ? '，已作答' : '，未作答'}`}
+        >
+          {item.index + 1}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function AnswerSheetLegend() {
+  return (
+    <div className="flex flex-wrap gap-3 text-[11px] text-muted">
+      <span className="flex items-center gap-1">
+        <span className="h-2.5 w-2.5 rounded-sm border border-good/50 bg-good/10" />
+        正确
+      </span>
+      <span className="flex items-center gap-1">
+        <span className="h-2.5 w-2.5 rounded-sm border border-bad/50 bg-bad/10" />
+        错误
+      </span>
+      <span className="flex items-center gap-1">
+        <span className="h-2.5 w-2.5 rounded-sm border border-amber-500/50 bg-amber-500/10" />
+        部分
+      </span>
+      <span className="flex items-center gap-1">
+        <span className="h-2.5 w-2.5 rounded-sm border border-line bg-surface-2" />
+        未答
+      </span>
+    </div>
+  );
+}
+
 export function AnswerSheet({
   open,
   items,
@@ -71,41 +122,18 @@ export function AnswerSheet({
         </div>
 
         <div className="max-h-[55vh] overflow-y-auto pb-1">
-          <div className="grid grid-cols-6 gap-2">
-            {items.map((item) => (
-              <button
-                key={item.index}
-                type="button"
-                onClick={() => {
-                  onJump(item.index);
-                  onClose();
-                }}
-                className={cellClass(item, item.index === currentIndex)}
-                aria-label={`第 ${item.index + 1} 题${item.verdict ? '，已作答' : '，未作答'}`}
-              >
-                {item.index + 1}
-              </button>
-            ))}
-          </div>
+          <AnswerSheetGrid
+            items={items}
+            currentIndex={currentIndex}
+            onJump={(idx) => {
+              onJump(idx);
+              onClose();
+            }}
+          />
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-3 border-t border-line pt-3 text-[11px] text-muted">
-          <span className="flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-sm border border-good/50 bg-good/10" />
-            正确
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-sm border border-bad/50 bg-bad/10" />
-            错误
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-sm border border-amber-500/50 bg-amber-500/10" />
-            部分
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-sm border border-line bg-surface-2" />
-            未答
-          </span>
+        <div className="mt-3 border-t border-line pt-3">
+          <AnswerSheetLegend />
         </div>
       </div>
     </div>

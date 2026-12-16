@@ -21,11 +21,17 @@ import {
   StatusPill,
   SubjectPill,
 } from '@/components/kit';
+import { StatuteDrawer } from '@/components/question/StatuteDrawer';
 import { AtomicRuleText } from '@/components/review/AtomicRuleText';
+import { ClozeText, ContrastNoteBox } from '@/components/review/ClozeText';
 import { SourceQuestionSheet } from '@/components/review/SourceQuestionSheet';
 import { db, writeAtomically } from '@/db/db';
 import { getSettings } from '@/db/repos/settings';
 import { distillAtomicCardOffline, resolveCardView } from '@/domain/atomicCard';
+import { hasClozeSyntax, stripClozeMarkers, type CardType } from '@/domain/cloze';
+import { BUILT_IN_CLOZE_PERIOD_SEEDS } from '@/domain/clozeSeeds';
+import { haptic } from '@/domain/haptic';
+import { isTypingInEditable } from '@/domain/keyboard';
 import { isRubricScored } from '@/domain/questionKind';
 import {
   buildDailyReviewQueue,
@@ -41,9 +47,11 @@ import {
   createAtomicCardFromQuestion,
   createManualCard,
   deleteCard,
+  importBuiltInClozeCards,
   resetCardProgress,
   setCardSuspended,
   submitCardReview,
+  toggleCardFavorite,
   undoCardReview,
   updateCardContent,
   type ReviewUndoToken,
@@ -58,13 +66,17 @@ const RATING_META: { value: ReviewRating; label: string; keyHint: string; tone: 
   { value: 3, label: '容易', keyHint: '4', tone: 'text-good' },
 ];
 
-type LibraryFilter = 'all' | 'due' | 'new' | 'leech' | 'suspended';
+type LibraryFilter = 'all' | 'cloze' | 'due' | 'new' | 'leech' | 'suspended';
+
+const CLOZE_SEED_BOOTSTRAPPED_KEY = 'lawmate.clozeSeedsBootstrapped';
 
 interface EditorDraft {
   mode: 'create' | 'edit';
   cardId?: string;
+  cardType: CardType;
   front: string;
   back: string;
+  contrastNote: string;
   pitfallNote: string;
   subjectId: SubjectCode | null;
 }
@@ -83,6 +95,8 @@ export default function ReviewHub() {
   const tab = params.get('tab') === 'mistakes' ? 'mistakes' : 'cards';
 
   const [flipped, setFlipped] = useState(false);
+  /** 遮字卡单空位已揭晓集合 */
+  const [revealedBlanks, setRevealedBlanks] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   /** 评分后先让卡片左滑淡出再换卡：150ms 动画 + 数据写入，避免"点完瞬移" */
@@ -97,6 +111,8 @@ export default function ReviewHub() {
   const [libraryFilter, setLibraryFilter] = useState<LibraryFilter>('all');
   const [editor, setEditor] = useState<EditorDraft | null>(null);
   const [sourceModalQuestionId, setSourceModalQuestionId] = useState<string | null>(null);
+  const [statuteOpen, setStatuteOpen] = useState(false);
+  const bootstrapAttemptedRef = useRef(false);
 
   /** 记录当前卡片展示的起始时刻，用于写入真实 elapsedMs 思考耗时。 */
   const cardShownAtRef = useRef<number>(Date.now());
@@ -184,12 +200,37 @@ export default function ReviewHub() {
     }));
   }, [snapshot.cards]);
 
+  // 首次打开记忆中心且尚无任何卡片时，自动写入首批 30 组法定期间/易混数字遮字卡组
+  useEffect(() => {
+    if (bootstrapAttemptedRef.current) return;
+    bootstrapAttemptedRef.current = true;
+    try {
+      if (localStorage.getItem(CLOZE_SEED_BOOTSTRAPPED_KEY) === '1') return;
+    } catch {
+      return;
+    }
+    void (async () => {
+      const count = await db.cards.count();
+      try {
+        localStorage.setItem(CLOZE_SEED_BOOTSTRAPPED_KEY, '1');
+      } catch {
+        /* ignore */
+      }
+      if (count > 0) return;
+      const res = await importBuiltInClozeCards();
+      if (res.created > 0) {
+        setNotice(`已自动载入 ${res.created} 组高频法定期间遮字记忆卡，点胶囊即可自测`);
+      }
+    })();
+  }, []);
+
   // 卡片库管理列表
   const libraryCards = useMemo(() => {
     const now = snapshot.now;
     return snapshot.cards
       .filter((c) => {
         if (subjectFilter && c.subjectId !== subjectFilter) return false;
+        if (libraryFilter === 'cloze') return c.cardType === 'cloze';
         if (libraryFilter === 'due') return c.state !== 'suspended' && c.dueAt <= now;
         if (libraryFilter === 'new') return c.state === 'new';
         if (libraryFilter === 'leech') return c.state !== 'suspended' && isLeech(c);
@@ -203,9 +244,20 @@ export default function ReviewHub() {
       });
   }, [snapshot.cards, snapshot.now, subjectFilter, libraryFilter]);
 
-  // 换卡时回到正面并重置思考计时器
+  const builtInClozeExistingCount = useMemo(() => {
+    const seedIds = new Set(BUILT_IN_CLOZE_PERIOD_SEEDS.map((s) => s.id));
+    return snapshot.cards.filter((c) => seedIds.has(c.id)).length;
+  }, [snapshot.cards]);
+
+  const clozeTotalCount = useMemo(
+    () => snapshot.cards.filter((c) => c.cardType === 'cloze').length,
+    [snapshot.cards],
+  );
+
+  // 换卡时回到正面、清空局部揭晓状态并重置思考计时器
   useEffect(() => {
     setFlipped(false);
+    setRevealedBlanks([]);
     cardShownAtRef.current = Date.now();
   }, [current?.id]);
 
@@ -252,33 +304,91 @@ export default function ReviewHub() {
     }
   }, [busy, lastUndo]);
 
-  // 桌面端快捷键：Space 翻面，1/2/3/4 评分，Z 撤销
+  const handleToggleFavoriteCurrent = useCallback(async () => {
+    if (!current || busy) return;
+    const favored = await toggleCardFavorite(current.id);
+    setNotice(favored ? '已收藏当前记忆卡' : '已取消收藏');
+  }, [busy, current]);
+
+  const handleDeferCurrent = useCallback(() => {
+    if (!current || queue.length <= 1) return;
+    setDeferredIds((prev) => [...prev.filter((id) => id !== current.id), current.id]);
+    setNotice('已暂移到本轮队尾，切换下一张');
+  }, [current, queue.length]);
+
+  // 桌面端全局快捷键：Space/Enter 翻面或揭晓遮字，1-4 评分，S 收藏，C 查法条，←/→ 切卡，Z 撤销
   useEffect(() => {
     if (tab !== 'cards' || showLibrary || editor) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (isTypingInEditable(e)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
-      if (e.code === 'Space' && current && !flipped) {
+      const upper = e.key.toUpperCase();
+      if (upper === 'C') {
+        e.preventDefault();
+        setStatuteOpen((v) => !v);
+        return;
+      }
+      if (statuteOpen || sourceModalQuestionId) return;
+
+      if (upper === 'S' && current) {
+        e.preventDefault();
+        void handleToggleFavoriteCurrent();
+        return;
+      }
+      if (e.key === 'ArrowRight' && current && queue.length > 1) {
+        e.preventDefault();
+        handleDeferCurrent();
+        return;
+      }
+      if (e.key === 'ArrowLeft' && lastUndo && !busy) {
+        e.preventDefault();
+        void handleUndo();
+        return;
+      }
+      if ((e.code === 'Space' || e.key === 'Enter') && current && !flipped) {
         e.preventDefault();
         setFlipped(true);
         return;
       }
       if (flipped && current && !busy) {
-        if (e.key === '1') void rate(0);
-        else if (e.key === '2') void rate(1);
-        else if (e.key === '3') void rate(2);
-        else if (e.key === '4') void rate(3);
+        if (e.key === '1') {
+          e.preventDefault();
+          void rate(0);
+        } else if (e.key === '2') {
+          e.preventDefault();
+          void rate(1);
+        } else if (e.key === '3') {
+          e.preventDefault();
+          void rate(2);
+        } else if (e.key === '4') {
+          e.preventDefault();
+          void rate(3);
+        }
       }
-      if ((e.key === 'z' || e.key === 'Z') && lastUndo && !busy) {
+      if (upper === 'Z' && lastUndo && !busy) {
         e.preventDefault();
         void handleUndo();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [tab, showLibrary, editor, current, flipped, busy, rate, lastUndo, handleUndo]);
+  }, [
+    tab,
+    showLibrary,
+    editor,
+    statuteOpen,
+    sourceModalQuestionId,
+    current,
+    queue.length,
+    flipped,
+    busy,
+    rate,
+    lastUndo,
+    handleUndo,
+    handleToggleFavoriteCurrent,
+    handleDeferCurrent,
+  ]);
 
   /** 待消错题一键提炼原子化知识卡片：废弃“照抄题干+选项”，改用最小信息原则结构化制卡。 */
   async function buildCardsFromWrong() {
@@ -391,10 +501,33 @@ export default function ReviewHub() {
     }
   }
 
+  async function handleImportBuiltInCloze() {
+    setBusy(true);
+    try {
+      const res = await importBuiltInClozeCards();
+      try {
+        localStorage.setItem(CLOZE_SEED_BOOTSTRAPPED_KEY, '1');
+      } catch {
+        /* ignore */
+      }
+      setNotice(
+        res.created > 0
+          ? `已导入 ${res.created} 组高频法定期间遮字卡（共 ${res.total} 组）`
+          : `全部 ${res.total} 组内置高频期间遮字卡已在库中`,
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function handleSaveEditor() {
     if (!editor || busy) return;
     if (!editor.front.trim()) {
       setNotice('卡片正面不能为空');
+      return;
+    }
+    if (editor.cardType === 'cloze' && !hasClozeSyntax(editor.front)) {
+      setNotice('遮字卡正面请用 {{...}} 包裹需要遮挡的期间或数字');
       return;
     }
     setBusy(true);
@@ -403,15 +536,19 @@ export default function ReviewHub() {
         await createManualCard({
           front: editor.front,
           back: editor.back,
+          cardType: editor.cardType,
+          contrastNote: editor.contrastNote,
           pitfallNote: editor.pitfallNote,
           subjectId: editor.subjectId,
         });
-        setNotice('已新建记忆卡片');
+        setNotice(editor.cardType === 'cloze' ? '已新建遮字记忆卡' : '已新建记忆卡片');
       } else if (editor.cardId) {
         await updateCardContent({
           cardId: editor.cardId,
           front: editor.front,
           back: editor.back,
+          cardType: editor.cardType,
+          contrastNote: editor.contrastNote,
           pitfallNote: editor.pitfallNote,
           subjectId: editor.subjectId,
         });
@@ -520,7 +657,7 @@ export default function ReviewHub() {
               ))}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               {lastUndo && !showLibrary ? (
                 <button
                   type="button"
@@ -531,13 +668,25 @@ export default function ReviewHub() {
                   撤销
                 </button>
               ) : null}
+              {builtInClozeExistingCount < BUILT_IN_CLOZE_PERIOD_SEEDS.length ? (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void handleImportBuiltInCloze()}
+                  className="rounded-ctl border border-accent/40 bg-accent-soft px-2.5 py-1 text-[11.5px] font-medium text-accent hover:border-accent disabled:opacity-50"
+                >
+                  导入内置高频期间卡组
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={() =>
                   setEditor({
                     mode: 'create',
+                    cardType: 'standard',
                     front: '',
                     back: '',
+                    contrastNote: '',
                     pitfallNote: '',
                     subjectId: subjectFilter,
                   })
@@ -575,6 +724,27 @@ export default function ReviewHub() {
                   取消
                 </button>
               </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[12px] text-muted">卡片类型</span>
+                <div className="lm-seg" role="tablist" aria-label="卡片类型">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={editor.cardType === 'standard'}
+                    onClick={() => setEditor({ ...editor, cardType: 'standard' })}
+                  >
+                    标准问答卡
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={editor.cardType === 'cloze'}
+                    onClick={() => setEditor({ ...editor, cardType: 'cloze' })}
+                  >
+                    期间遮字卡 (Cloze)
+                  </button>
+                </div>
+              </div>
               <label className="block text-[12px]">
                 <span className="text-muted">科目</span>
                 <select
@@ -596,22 +766,50 @@ export default function ReviewHub() {
                 </select>
               </label>
               <label className="block text-[12px]">
-                <span className="text-muted">正面设问（控制在 50 字以内，精准提问考点）</span>
+                <span className="text-muted">
+                  {editor.cardType === 'cloze'
+                    ? '遮字正文（用 {{...}} 包裹期间、数字或关键要件）'
+                    : '正面设问（控制在 50 字以内，精准提问考点）'}
+                </span>
                 <textarea
-                  rows={2}
+                  rows={editor.cardType === 'cloze' ? 3 : 2}
                   value={editor.front}
                   onChange={(e) => setEditor({ ...editor, front: e.target.value })}
-                  placeholder="例如：表见代理与狭义无权代理在法律后果上的核心区别是什么？"
+                  placeholder={
+                    editor.cardType === 'cloze'
+                      ? '例如：民事诉讼中，当事人不服第一审判决的，有权在判决书送达之日起 {{15日}} 内提起上诉。'
+                      : '例如：表见代理与狭义无权代理在法律后果上的核心区别是什么？'
+                  }
                   className="mt-1 w-full rounded-ctl border border-line bg-surface px-2.5 py-2 text-[13px] text-ink"
                 />
               </label>
+              {editor.cardType === 'cloze' ? (
+                <label className="block text-[12px]">
+                  <span className="text-muted">易混对比栏（背面重点对比易混淆期间/数字）</span>
+                  <input
+                    type="text"
+                    value={editor.contrastNote}
+                    onChange={(e) => setEditor({ ...editor, contrastNote: e.target.value })}
+                    placeholder="例如：判决上诉 15 日 vs 裁定上诉 10 日（刑诉为 10 日 / 5 日）"
+                    className="mt-1 w-full rounded-ctl border border-line bg-surface px-2.5 py-1.5 text-[12.5px] text-ink"
+                  />
+                </label>
+              ) : null}
               <label className="block text-[12px]">
-                <span className="text-muted">背面核心规范（分点列出要件与法条，关键词可用【】加粗）</span>
+                <span className="text-muted">
+                  {editor.cardType === 'cloze'
+                    ? '法条依据与补充说明（可选，关键词可用【】加粗）'
+                    : '背面核心规范（分点列出要件与法条，关键词可用【】加粗）'}
+                </span>
                 <textarea
-                  rows={4}
+                  rows={editor.cardType === 'cloze' ? 2 : 4}
                   value={editor.back}
                   onChange={(e) => setEditor({ ...editor, back: e.target.value })}
-                  placeholder="1. 【表见代理】有效，由被代理人直接承担法律后果；2. 【狭义无权代理】效力待定…"
+                  placeholder={
+                    editor.cardType === 'cloze'
+                      ? '【《民事诉讼法》第171条】上诉期间属于法定不变期间。'
+                      : '1. 【表见代理】有效，由被代理人直接承担法律后果；2. 【狭义无权代理】效力待定…'
+                  }
                   className="mt-1 w-full rounded-ctl border border-line bg-surface px-2.5 py-2 text-[13px] text-ink"
                 />
               </label>
@@ -639,29 +837,40 @@ export default function ReviewHub() {
           {showLibrary ? (
             /* 卡片库管理视图 */
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {(
-                  [
-                    ['all', `全部 (${totalCards})`],
-                    ['due', '待复习'],
-                    ['new', '新卡'],
-                    ['leech', `易忘 (${stats.leechCount})`],
-                    ['suspended', `已暂停 (${suspendedCount})`],
-                  ] as [LibraryFilter, string][]
-                ).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setLibraryFilter(key)}
-                    className={`rounded-ctl px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
-                      libraryFilter === key
-                        ? 'bg-accent-soft text-accent'
-                        : 'bg-surface-2 text-muted hover:text-ink'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(
+                    [
+                      ['all', `全部 (${totalCards})`],
+                      ['cloze', `遮字期间 (${clozeTotalCount})`],
+                      ['due', '待复习'],
+                      ['new', '新卡'],
+                      ['leech', `易忘 (${stats.leechCount})`],
+                      ['suspended', `已暂停 (${suspendedCount})`],
+                    ] as [LibraryFilter, string][]
+                  ).map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setLibraryFilter(key)}
+                      className={`rounded-ctl px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
+                        libraryFilter === key
+                          ? 'bg-accent-soft text-accent'
+                          : 'bg-surface-2 text-muted hover:text-ink'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void handleImportBuiltInCloze()}
+                  className="rounded-ctl border border-accent/40 bg-accent-soft px-2.5 py-1 text-[11.5px] font-medium text-accent hover:border-accent disabled:opacity-50"
+                >
+                  导入内置高频期间卡组 ({builtInClozeExistingCount}/{BUILT_IN_CLOZE_PERIOD_SEEDS.length})
+                </button>
               </div>
 
               {libraryCards.length === 0 ? (
@@ -677,6 +886,9 @@ export default function ReviewHub() {
                       <div className="flex flex-wrap items-center justify-between gap-1.5">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <SubjectPill name={SUBJECT_LABELS[c.subjectId ?? ''] ?? '自定义'} />
+                          {c.cardType === 'cloze' ? (
+                            <StatusPill tone="warn">遮字期间</StatusPill>
+                          ) : null}
                           <span className="text-[11px] text-muted">{STATE_LABELS[c.state]}</span>
                           {isLeech(c) ? <StatusPill tone="bad">易忘 ×{c.lapses}</StatusPill> : null}
                         </div>
@@ -690,7 +902,9 @@ export default function ReviewHub() {
                         </span>
                       </div>
                       <p className="lm-prose line-clamp-2 text-[13px] font-medium text-ink">
-                        {resolveCardView(c).title}
+                        {c.cardType === 'cloze'
+                          ? stripClozeMarkers(c.front)
+                          : resolveCardView(c).title}
                       </p>
                       <div className="flex flex-wrap items-center gap-3 border-t border-surface-2 pt-2 text-[11.5px]">
                         <button
@@ -700,8 +914,10 @@ export default function ReviewHub() {
                             setEditor({
                               mode: 'edit',
                               cardId: c.id,
-                              front: view.title,
+                              cardType: view.cardType,
+                              front: view.cardType === 'cloze' ? c.front : view.title,
                               back: view.rule,
+                              contrastNote: view.contrastNote,
                               pitfallNote: view.pitfall,
                               subjectId: c.subjectId,
                             });
@@ -751,65 +967,120 @@ export default function ReviewHub() {
               )}
             </div>
           ) : current && previews ? (
-            /* 正在复习卡片 */
-            <div className="space-y-3">
-              <div
-                key={current.id}
-                className={`lm-flip lm-card-in ${leaving ? 'pointer-events-none lm-card-out' : ''}`}
-              >
-                <div className="lm-flip-inner min-h-[248px]" data-flipped={flipped}>
-                  <button
-                    type="button"
-                    onClick={() => setFlipped(true)}
-                    className={`lm-card lm-flip-face flex min-h-[248px] w-full flex-col justify-between p-5 text-left ${
-                      flipped ? 'opacity-0' : ''
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <SubjectPill name={SUBJECT_LABELS[current.subjectId ?? ''] ?? '题目'} />
-                        <span className="text-[11.5px] text-muted">
-                          {current.state === 'relearning'
-                            ? '重学中'
-                            : current.state === 'new'
-                              ? '新卡'
-                              : `第 ${current.reps + 1} 次`}
-                        </span>
-                        {isLeech(current) ? (
-                          <StatusPill tone="bad">易忘 ×{current.lapses}</StatusPill>
-                        ) : null}
-                      </div>
-                      <span className="text-[11px] text-faint lm-mono">
-                        ease {current.ease.toFixed(1)}
-                      </span>
-                    </div>
-                    <p className="lm-prose py-4 text-center font-display text-[17px] leading-relaxed font-bold text-ink">
-                      {resolveCardView(current).title}
-                    </p>
-                    <p className="text-center text-[11.5px] text-faint">点击或按空格查看核心规范</p>
-                  </button>
+            /* 正在复习卡片（区分遮字挖空卡与标准问答/原子卡） */
+            (() => {
+              const view = resolveCardView(current);
+              const isCloze = view.cardType === 'cloze';
+              const isFavored = (current.tags ?? []).includes('收藏');
 
-                  {(() => {
-                    const view = resolveCardView(current);
-                    return (
-                      <div
-                        className={`lm-card lm-flip-face flex min-h-[248px] flex-col justify-between gap-3 overflow-y-auto border-accent/25 p-5 ${
-                          flipped ? '' : 'pointer-events-none opacity-0'
-                        }`}
-                        data-face="back"
-                      >
-                        <div className="space-y-3">
-                          <div className="flex items-center justify-between border-b border-surface-2 pb-2">
-                            <span className="text-[11.5px] font-semibold text-accent">核心规则与法条</span>
-                            <div className="flex items-center gap-3 text-[11px]">
+              function handleRevealClozeBlank(blankIdx: number, totalBlanks: number) {
+                haptic(10);
+                setRevealedBlanks((prev) => {
+                  const next = prev.includes(blankIdx) ? prev : [...prev, blankIdx];
+                  if (totalBlanks <= 1 || next.length >= totalBlanks) {
+                    setFlipped(true);
+                  }
+                  return next;
+                });
+              }
+
+              return (
+                <div className="space-y-3">
+                  {isCloze ? (
+                    <div
+                      key={current.id}
+                      className={`lm-card lm-card-in flex min-h-[256px] flex-col justify-between gap-4 border-accent/25 p-5 ${
+                        leaving ? 'pointer-events-none lm-card-out' : ''
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <SubjectPill name={SUBJECT_LABELS[current.subjectId ?? ''] ?? '题目'} />
+                          <StatusPill tone="warn">法定期间 · 遮字自测</StatusPill>
+                          <span className="text-[11.5px] text-muted">
+                            {current.state === 'relearning'
+                              ? '重学中'
+                              : current.state === 'new'
+                                ? '新卡'
+                                : `第 ${current.reps + 1} 次`}
+                          </span>
+                          {isFavored ? <StatusPill tone="good">★ 收藏</StatusPill> : null}
+                          {isLeech(current) ? (
+                            <StatusPill tone="bad">易忘 ×{current.lapses}</StatusPill>
+                          ) : null}
+                        </div>
+                        <div className="flex items-center gap-2.5 text-[11px]">
+                          <button
+                            type="button"
+                            onClick={() => void handleToggleFavoriteCurrent()}
+                            className="text-muted hover:text-accent"
+                            title="快捷键 S 收藏/取消收藏"
+                          >
+                            {isFavored ? '已收藏' : '收藏'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setStatuteOpen(true)}
+                            className="text-muted hover:text-accent"
+                            title="快捷键 C 打开法典速查抽屉"
+                          >
+                            查法条
+                          </button>
+                          <span className="text-faint lm-mono">ease {current.ease.toFixed(1)}</span>
+                        </div>
+                      </div>
+
+                      <div className="py-2">
+                        <ClozeText
+                          text={current.front}
+                          revealed={flipped}
+                          revealedBlanks={revealedBlanks}
+                          onRevealBlank={handleRevealClozeBlank}
+                        />
+                      </div>
+
+                      {flipped ? (
+                        <div className="lm-rise space-y-3 border-t border-line/80 pt-3.5">
+                          <ContrastNoteBox note={view.contrastNote} />
+
+                          {view.rule ? (
+                            <div className="space-y-1">
+                              <p className="text-[11.5px] font-semibold text-accent">
+                                规范依据与要点
+                              </p>
+                              <AtomicRuleText text={view.rule} />
+                            </div>
+                          ) : null}
+
+                          {view.pitfall ? (
+                            <div className="rounded-ctl border border-warn/35 bg-warn-soft px-3 py-2 text-[12px] leading-relaxed text-ink-2">
+                              <span className="mr-1.5 font-semibold text-warn">踩坑提示：</span>
+                              <span>{view.pitfall}</span>
+                            </div>
+                          ) : null}
+
+                          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+                            <div className="flex flex-wrap gap-1.5">
+                              {view.tags.map((t) => (
+                                <span
+                                  key={t}
+                                  className="rounded-full bg-surface-2 px-2 py-0.5 text-[10.5px] text-muted"
+                                >
+                                  #{t}
+                                </span>
+                              ))}
+                            </div>
+                            <div className="flex items-center gap-3">
                               <button
                                 type="button"
                                 onClick={() =>
                                   setEditor({
                                     mode: 'edit',
                                     cardId: current.id,
-                                    front: view.title,
+                                    cardType: 'cloze',
+                                    front: current.front,
                                     back: view.rule,
+                                    contrastNote: view.contrastNote,
                                     pitfallNote: view.pitfall,
                                     subjectId: current.subjectId,
                                   })
@@ -828,83 +1099,211 @@ export default function ReviewHub() {
                               </button>
                               <button
                                 type="button"
-                                onClick={() => setFlipped(false)}
+                                onClick={() => {
+                                  setFlipped(false);
+                                  setRevealedBlanks([]);
+                                }}
                                 className="text-faint hover:text-ink"
                               >
-                                翻回正面
+                                重新遮挡
                               </button>
                             </div>
                           </div>
-
-                          <AtomicRuleText text={view.rule} />
-
-                          {view.pitfall ? (
-                            <div className="rounded-ctl border border-warn/35 bg-warn-soft px-3 py-2 text-[12px] leading-relaxed text-ink-2">
-                              <span className="mr-1.5 font-semibold text-warn">踩坑提示：</span>
-                              <span>{view.pitfall}</span>
+                        </div>
+                      ) : (
+                        <div className="flex flex-col items-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              haptic(10);
+                              setFlipped(true);
+                            }}
+                            className="lm-press rounded-full border border-accent/45 bg-accent-soft px-4 py-1.5 text-xs font-semibold text-accent hover:border-accent"
+                          >
+                            揭晓答案
+                          </button>
+                          <p className="text-center text-[11px] text-faint">
+                            点击任意 [ 遮挡期间 ] 胶囊，或按 Space / Enter 揭晓
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div
+                      key={current.id}
+                      className={`lm-flip lm-card-in ${leaving ? 'pointer-events-none lm-card-out' : ''}`}
+                    >
+                      <div className="lm-flip-inner min-h-[248px]" data-flipped={flipped}>
+                        <button
+                          type="button"
+                          onClick={() => setFlipped(true)}
+                          className={`lm-card lm-flip-face flex min-h-[248px] w-full flex-col justify-between p-5 text-left ${
+                            flipped ? 'opacity-0' : ''
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <SubjectPill name={SUBJECT_LABELS[current.subjectId ?? ''] ?? '题目'} />
+                              <span className="text-[11.5px] text-muted">
+                                {current.state === 'relearning'
+                                  ? '重学中'
+                                  : current.state === 'new'
+                                    ? '新卡'
+                                    : `第 ${current.reps + 1} 次`}
+                              </span>
+                              {isFavored ? <StatusPill tone="good">★ 收藏</StatusPill> : null}
+                              {isLeech(current) ? (
+                                <StatusPill tone="bad">易忘 ×{current.lapses}</StatusPill>
+                              ) : null}
                             </div>
-                          ) : null}
+                            <span className="text-[11px] text-faint lm-mono">
+                              ease {current.ease.toFixed(1)}
+                            </span>
+                          </div>
+                          <p className="lm-prose py-4 text-center font-display text-[17px] leading-relaxed font-bold text-ink">
+                            {view.title}
+                          </p>
+                          <p className="text-center text-[11.5px] text-faint">
+                            点击或按空格 / Enter 查看核心规范
+                          </p>
+                        </button>
 
-                          {view.tags.length > 0 ? (
-                            <div className="flex flex-wrap gap-1.5">
-                              {view.tags.map((t) => (
-                                <span
-                                  key={t}
-                                  className="rounded-full bg-surface-2 px-2 py-0.5 text-[10.5px] text-muted"
+                        <div
+                          className={`lm-card lm-flip-face flex min-h-[248px] flex-col justify-between gap-3 overflow-y-auto border-accent/25 p-5 ${
+                            flipped ? '' : 'pointer-events-none opacity-0'
+                          }`}
+                          data-face="back"
+                        >
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between border-b border-surface-2 pb-2">
+                              <span className="text-[11.5px] font-semibold text-accent">
+                                核心规则与法条
+                              </span>
+                              <div className="flex items-center gap-3 text-[11px]">
+                                <button
+                                  type="button"
+                                  onClick={() => setStatuteOpen(true)}
+                                  className="text-muted hover:text-accent"
                                 >
-                                  #{t}
-                                </span>
-                              ))}
+                                  查法条
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setEditor({
+                                      mode: 'edit',
+                                      cardId: current.id,
+                                      cardType: 'standard',
+                                      front: view.title,
+                                      back: view.rule,
+                                      contrastNote: view.contrastNote,
+                                      pitfallNote: view.pitfall,
+                                      subjectId: current.subjectId,
+                                    })
+                                  }
+                                  className="text-muted hover:text-accent"
+                                >
+                                  编辑
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={busy}
+                                  onClick={() => void handleSuspendCurrent()}
+                                  className="text-muted hover:text-bad"
+                                >
+                                  暂停
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setFlipped(false)}
+                                  className="text-faint hover:text-ink"
+                                >
+                                  翻回正面
+                                </button>
+                              </div>
+                            </div>
+
+                            <AtomicRuleText text={view.rule} />
+
+                            {view.contrastNote ? <ContrastNoteBox note={view.contrastNote} /> : null}
+
+                            {view.pitfall ? (
+                              <div className="rounded-ctl border border-warn/35 bg-warn-soft px-3 py-2 text-[12px] leading-relaxed text-ink-2">
+                                <span className="mr-1.5 font-semibold text-warn">踩坑提示：</span>
+                                <span>{view.pitfall}</span>
+                              </div>
+                            ) : null}
+
+                            {view.tags.length > 0 ? (
+                              <div className="flex flex-wrap gap-1.5">
+                                {view.tags.map((t) => (
+                                  <span
+                                    key={t}
+                                    className="rounded-full bg-surface-2 px-2 py-0.5 text-[10.5px] text-muted"
+                                  >
+                                    #{t}
+                                  </span>
+                                ))}
+                              </div>
+                            ) : null}
+                          </div>
+
+                          {view.sourceQuestionId ? (
+                            <div className="border-t border-surface-2 pt-2.5 text-right">
+                              <button
+                                type="button"
+                                onClick={() => setSourceModalQuestionId(view.sourceQuestionId)}
+                                className="inline-flex items-center gap-1 rounded-ctl border border-line bg-surface px-2.5 py-1 text-[11.5px] font-medium text-muted transition-colors hover:border-accent/50 hover:text-accent"
+                              >
+                                查看关联原题 →
+                              </button>
                             </div>
                           ) : null}
                         </div>
-
-                        {view.sourceQuestionId ? (
-                          <div className="border-t border-surface-2 pt-2.5 text-right">
-                            <button
-                              type="button"
-                              onClick={() => setSourceModalQuestionId(view.sourceQuestionId)}
-                              className="inline-flex items-center gap-1 rounded-ctl border border-line bg-surface px-2.5 py-1 text-[11.5px] font-medium text-muted transition-colors hover:border-accent/50 hover:text-accent"
-                            >
-                              查看关联原题 →
-                            </button>
-                          </div>
-                        ) : null}
                       </div>
-                    );
-                  })()}
+                    </div>
+                  )}
+
+                  {/* 四档评分：实时显示 scheduler.next 推演的真实间隔 */}
+                  <div className="grid grid-cols-4 gap-2">
+                    {RATING_META.map((r) => (
+                      <button
+                        key={r.value}
+                        type="button"
+                        disabled={busy}
+                        onClick={() => {
+                          if (!flipped) {
+                            setFlipped(true);
+                            return;
+                          }
+                          void rate(r.value);
+                        }}
+                        className="rounded-ctl border border-line bg-card py-2 text-center transition-colors hover:border-accent/50 disabled:opacity-50"
+                      >
+                        <div className={`text-[12px] font-semibold ${r.tone}`}>
+                          {r.label}
+                          <span className="ml-0.5 hidden text-[10px] font-normal text-faint sm:inline">
+                            [{r.keyHint}]
+                          </span>
+                        </div>
+                        <div className="text-[10px] text-faint">{previews[r.value].label}</div>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11.5px] text-faint">
+                    <span>
+                      {queue.length > 1
+                        ? `队列里还有 ${queue.length - 1} 张待学卡片`
+                        : '这是本轮最后一张'}
+                    </span>
+                    <span className="hidden sm:inline">
+                      Space/Enter 翻面 · 1-4 评分 · S 收藏 · C 查法条 · Z 撤销
+                    </span>
+                  </div>
                 </div>
-              </div>
-
-              {/* 四档评分：实时显示 scheduler.next 推演的真实间隔 */}
-              <div className="grid grid-cols-4 gap-2">
-                {RATING_META.map((r) => (
-                  <button
-                    key={r.value}
-                    type="button"
-                    disabled={busy}
-                    onClick={() => {
-                      if (!flipped) {
-                        setFlipped(true);
-                        return;
-                      }
-                      void rate(r.value);
-                    }}
-                    className="rounded-ctl border border-line bg-card py-2 text-center transition-colors hover:border-accent/50 disabled:opacity-50"
-                  >
-                    <div className={`text-[12px] font-semibold ${r.tone}`}>{r.label}</div>
-                    <div className="text-[10px] text-faint">{previews[r.value].label}</div>
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between text-[11.5px] text-faint">
-                <span>
-                  {queue.length > 1 ? `队列里还有 ${queue.length - 1} 张待学卡片` : '这是本轮最后一张'}
-                </span>
-                <span className="hidden sm:inline">Space 翻面 · 1-4 评分 · Z 撤销</span>
-              </div>
-            </div>
+              );
+            })()
           ) : stats.hitDailyLimit ? (
             /* 触发每日配额上限，提供主动突破上限继续学 */
             <EmptyState
@@ -927,13 +1326,30 @@ export default function ReviewHub() {
                     : '当前筛选下没有待复习卡片，可以切换科目或先去消几道错题。'
               }
               action={
-                snapshot.wrongs.length > 0 ? (
-                  <Button onClick={buildCardsFromWrong} disabled={busy}>
-                    从 {snapshot.wrongs.length} 道错题生成卡片
-                  </Button>
-                ) : (
-                  <Button onClick={() => navigate('/practice')}>去刷一组题</Button>
-                )
+                <div className="flex flex-wrap justify-center gap-2">
+                  {builtInClozeExistingCount < BUILT_IN_CLOZE_PERIOD_SEEDS.length ? (
+                    <Button onClick={() => void handleImportBuiltInCloze()} disabled={busy}>
+                      导入内置高频期间卡组（30 组）
+                    </Button>
+                  ) : null}
+                  {snapshot.wrongs.length > 0 ? (
+                    <Button
+                      variant={
+                        builtInClozeExistingCount < BUILT_IN_CLOZE_PERIOD_SEEDS.length
+                          ? 'ghost'
+                          : 'primary'
+                      }
+                      onClick={buildCardsFromWrong}
+                      disabled={busy}
+                    >
+                      从 {snapshot.wrongs.length} 道错题生成卡片
+                    </Button>
+                  ) : (
+                    <Button variant="ghost" onClick={() => navigate('/practice')}>
+                      去刷一组题
+                    </Button>
+                  )}
+                </div>
               }
             />
           )}
@@ -1053,6 +1469,8 @@ export default function ReviewHub() {
         questionId={sourceModalQuestionId}
         onClose={() => setSourceModalQuestionId(null)}
       />
+
+      <StatuteDrawer open={statuteOpen} onClose={() => setStatuteOpen(false)} />
 
       {notice ? (
         <p className="lm-toast" role="status">

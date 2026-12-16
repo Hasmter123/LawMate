@@ -6,7 +6,11 @@ import { Badge } from '@/components/Badge';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/kit';
 import { AnalysisTabs } from '@/components/question/AnalysisTabs';
-import { AnswerSheet } from '@/components/question/AnswerSheet';
+import {
+  AnswerSheet,
+  AnswerSheetGrid,
+  AnswerSheetLegend,
+} from '@/components/question/AnswerSheet';
 import { DisputeButton } from '@/components/question/DisputeButton';
 import { LinkedLegalText } from '@/components/question/LinkedLegalText';
 import { QuestionTimer } from '@/components/question/QuestionTimer';
@@ -21,6 +25,7 @@ import { buildAtomicCardPrompt } from '@/domain/atomicCard';
 import { splitCaseMaterial } from '@/domain/caseMaterial';
 import { resolveDisputeMeta } from '@/domain/dispute';
 import { haptic } from '@/domain/haptic';
+import { isTypingInEditable } from '@/domain/keyboard';
 import { buildDisplayOptions, mapOriginalKeysToDisplay } from '@/domain/optionShuffle';
 import { isRubricScored } from '@/domain/questionKind';
 import { isAiSimulated } from '@/domain/questionOrigin';
@@ -420,18 +425,18 @@ function QuestionPanel({
     });
   }
 
-  // 桌面端全键盘疾速刷题流
+  // 桌面端全键盘疾速刷题流（严格判断 document.activeElement，避免主观题输入误触）：
+  // A-D/1-4 选答，Enter/Space 提交或下一题，←/→ 切题（带滑动动画），S 标记不确定，C 由外层一键开关法典抽屉
   useEffect(() => {
     if (hotkeysDisabled) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (isTypingInEditable(e)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       const upper = e.key.toUpperCase();
       if (upper === 'S') {
         e.preventDefault();
-        onOpenStatute();
+        void handleToggleUncertain();
         return;
       }
       if (upper === 'X') {
@@ -439,14 +444,16 @@ function QuestionPanel({
         toggleFlag();
         return;
       }
-      if (e.key === 'ArrowLeft' && hasPrev) {
+      if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        onPrev();
+        if (hasPrev) onPrev();
+        else onBoundaryHit('start');
         return;
       }
-      if (e.key === 'ArrowRight' && !isLast) {
+      if (e.key === 'ArrowRight') {
         e.preventDefault();
-        onNext();
+        if (!isLast) onNext();
+        else onBoundaryHit('end');
         return;
       }
       if (isSubjective) return;
@@ -1209,7 +1216,7 @@ function QuestionPanel({
               type="button"
               onClick={onOpenSheet}
               aria-label={`答题卡，已答 ${answeredCount} 题`}
-              className="lm-press inline-flex h-10 items-center gap-1 rounded-ctl border border-line bg-card px-2.5 text-xs font-medium whitespace-nowrap text-ink-2 hover:bg-surface-2"
+              className="lm-press inline-flex h-10 items-center gap-1 rounded-ctl border border-line bg-card px-2.5 text-xs font-medium whitespace-nowrap text-ink-2 hover:bg-surface-2 md:hidden"
             >
               <Icon name="bank" className="h-3.5 w-3.5 text-muted" />
               <span>答题卡</span>
@@ -1364,6 +1371,25 @@ export default function PracticeSession() {
       if (stampDoneTimerRef.current !== null) window.clearTimeout(stampDoneTimerRef.current);
     };
   }, []);
+
+  // 全局 C 快捷键一键切换打开/关闭「法典速查抽屉」（严格判断焦点不在输入框中）
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (sheetOpen || exitOpen || submitConfirmOpen || stamping) return;
+      if (isTypingInEditable(e)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key.toUpperCase() === 'C') {
+        e.preventDefault();
+        setAaOpen(false);
+        setStatuteOpen((prev) => {
+          if (!prev) setStatuteLookup({});
+          return !prev;
+        });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [sheetOpen, exitOpen, submitConfirmOpen, stamping]);
 
   const showTopToast = useCallback((message: string) => {
     setTopToast(message);
@@ -1563,7 +1589,7 @@ export default function PracticeSession() {
     >
       {/* 顶部固定栏：严格 48px，左题号+细进度条+连斩徽章，右 Aa / 人物标色 / 胶囊「交卷」 */}
       <header className="relative z-20 shrink-0 border-b border-line bg-paper/95 backdrop-blur-md">
-        <div className="mx-auto flex h-12 max-w-2xl items-center justify-between gap-2 px-3">
+        <div className="mx-auto flex h-12 max-w-2xl items-center justify-between gap-2 px-3 md:max-w-6xl md:px-5">
           <div className="flex min-w-0 items-center gap-1.5">
             <button
               type="button"
@@ -1731,37 +1757,113 @@ export default function PracticeSession() {
         </div>
       ) : null}
 
-      {/* 中间独立滚动题卡 + 底部固定操作栏 */}
-      <QuestionPanel
-        key={question.id}
-        question={question}
-        session={session}
-        attempt={attempt}
-        index={safeIndex}
-        total={questions.length}
-        hasPrev={safeIndex > 0}
-        answeredCount={answered}
-        quickSubmit={quickSubmit}
-        readingScale={readingScale}
-        highlightActors={highlightActors}
-        enterDirection={enterDirection}
-        error={error}
-        onToggleQuickSubmit={toggleQuickSubmit}
-        onSelectionDirtyChange={setPendingSelection}
-        onPrev={goPrev}
-        onNext={goNext}
-        onOpenSheet={() => {
-          setAaOpen(false);
-          setSheetOpen(true);
-        }}
-        onOpenStatute={openStatuteDrawer}
-        onSwipeCommit={handleSwipeCommit}
-        onBoundaryHit={handleBoundaryHit}
-        onVerdictRecorded={handleVerdictRecorded}
-        onError={setError}
-        hotkeysDisabled={modalsOpen}
-        gesturesDisabled={modalsOpen}
-      />
+      {/* 主工作区：<768px 保持安卓 100dvh 紧凑单栏；>=768px 自动切换为左作答区 + 右常驻答题卡与快捷键双栏 */}
+      <div className="mx-auto flex min-h-0 w-full flex-1 md:max-w-6xl">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <QuestionPanel
+            key={question.id}
+            question={question}
+            session={session}
+            attempt={attempt}
+            index={safeIndex}
+            total={questions.length}
+            hasPrev={safeIndex > 0}
+            answeredCount={answered}
+            quickSubmit={quickSubmit}
+            readingScale={readingScale}
+            highlightActors={highlightActors}
+            enterDirection={enterDirection}
+            error={error}
+            onToggleQuickSubmit={toggleQuickSubmit}
+            onSelectionDirtyChange={setPendingSelection}
+            onPrev={goPrev}
+            onNext={goNext}
+            onOpenSheet={() => {
+              setAaOpen(false);
+              setSheetOpen(true);
+            }}
+            onOpenStatute={openStatuteDrawer}
+            onSwipeCommit={handleSwipeCommit}
+            onBoundaryHit={handleBoundaryHit}
+            onVerdictRecorded={handleVerdictRecorded}
+            onError={setError}
+            hotkeysDisabled={modalsOpen}
+            gesturesDisabled={modalsOpen}
+          />
+        </div>
+
+        {/* 宽屏（>= 768px）常驻右侧栏：答题卡网格 + 快捷键小提示 */}
+        <aside
+          data-testid="practice-desktop-sidebar"
+          aria-label="答题卡与快捷键"
+          className="hidden min-h-0 shrink-0 flex-col border-l border-line bg-surface/65 md:flex md:w-[288px] lg:w-[316px]"
+        >
+          <div className="flex shrink-0 items-center justify-between border-b border-line/80 px-4 py-3">
+            <div>
+              <p className="text-[13px] font-semibold text-ink">答题卡</p>
+              <p className="mt-0.5 text-[11px] text-muted tabular-nums">
+                共 {questions.length} 题 · 已答 {answered} 题
+              </p>
+            </div>
+            <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent tabular-nums">
+              {Math.round((answered / Math.max(1, questions.length)) * 100)}%
+            </span>
+          </div>
+
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+            <AnswerSheetGrid
+              items={sheetItems}
+              currentIndex={safeIndex}
+              onJump={handleJump}
+              columnsClass="grid-cols-5"
+            />
+            <div className="mt-3.5 border-t border-line/70 pt-3">
+              <AnswerSheetLegend />
+            </div>
+          </div>
+
+          <div className="shrink-0 border-t border-line bg-paper/80 px-4 py-3">
+            <p className="mb-2 text-[11.5px] font-semibold text-ink-2">键盘快捷键</p>
+            <dl className="space-y-1.5 text-[11px] text-muted">
+              <div className="flex items-center justify-between gap-2">
+                <dt>选答选项</dt>
+                <dd className="flex items-center gap-1 font-mono text-[10.5px] text-ink">
+                  <kbd className="rounded border border-line bg-card px-1.5 py-[1px]">A-D</kbd>
+                  <span className="text-faint">/</span>
+                  <kbd className="rounded border border-line bg-card px-1.5 py-[1px]">1-4</kbd>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <dt>确认提交 / 下一题</dt>
+                <dd className="flex items-center gap-1 font-mono text-[10.5px] text-ink">
+                  <kbd className="rounded border border-line bg-card px-1.5 py-[1px]">Enter</kbd>
+                  <span className="text-faint">/</span>
+                  <kbd className="rounded border border-line bg-card px-1.5 py-[1px]">Space</kbd>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <dt>上一题 / 下一题</dt>
+                <dd className="flex items-center gap-1 font-mono text-[10.5px] text-ink">
+                  <kbd className="rounded border border-line bg-card px-1.5 py-[1px]">←</kbd>
+                  <kbd className="rounded border border-line bg-card px-1.5 py-[1px]">→</kbd>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <dt>标记不确定</dt>
+                <dd className="font-mono text-[10.5px] text-ink">
+                  <kbd className="rounded border border-line bg-card px-1.5 py-[1px]">S</kbd>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <dt>开 / 关法典抽屉</dt>
+                <dd className="font-mono text-[10.5px] text-ink">
+                  <kbd className="rounded border border-line bg-card px-1.5 py-[1px]">C</kbd>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
 
       <AnswerSheet
         open={sheetOpen}

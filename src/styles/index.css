@@ -671,11 +671,32 @@ button {
   animation: lm-card-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 挖空揭晓：底色与文字色过渡，宽度不变所以不会引起换行跳动 */
+/* 挖空揭晓：胶囊平滑翻转展开为高亮正解文本 */
 .lm-cloze-reveal {
   transition:
-    background-color 150ms ease-out,
-    color 150ms ease-out;
+    background-color 180ms ease-out,
+    color 180ms ease-out,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lm-cloze-flip-in {
+  0% {
+    opacity: 0.4;
+    transform: perspective(400px) rotateX(-75deg) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(400px) rotateX(8deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(400px) rotateX(0deg) scale(1);
+  }
+}
+
+.lm-cloze-flip {
+  display: inline-flex;
+  animation: lm-cloze-flip-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 结算圆环：从满周长描到目标弧长 */

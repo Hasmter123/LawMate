@@ -220,17 +220,21 @@ export function distillAtomicCardOffline(
   };
 }
 
-/** 统一读取一张卡片的展示结构（兼容旧卡片与新版原子化卡片）。 */
+/** 统一读取一张卡片的展示结构（兼容旧卡片、新版原子化卡片与遮字挖空卡片）。 */
 export function resolveCardView(card: Card): {
+  cardType: 'standard' | 'cloze';
   title: string;
   rule: string;
   pitfall: string;
+  contrastNote: string;
   sourceQuestionId: string | null;
   tags: string[];
 } {
+  const cardType = card.cardType === 'cloze' ? 'cloze' : 'standard';
   const title = (card.frontTitle && card.frontTitle.trim()) || card.front;
   const rule = (card.backRule && card.backRule.trim()) || card.back;
   const pitfall = (card.pitfallNote && card.pitfallNote.trim()) || '';
+  const contrastNote = (card.contrastNote && card.contrastNote.trim()) || '';
   const sourceQuestionId =
     card.sourceQuestionId !== undefined
       ? card.sourceQuestionId
@@ -238,7 +242,7 @@ export function resolveCardView(card: Card): {
         ? card.refId
         : null;
   const tags = card.tags ?? [];
-  return { title, rule, pitfall, sourceQuestionId, tags };
+  return { cardType, title, rule, pitfall, contrastNote, sourceQuestionId, tags };
 }
 
 /** 把 `【术语】` 拆分为普通文本与加粗高亮片段，便于在卡片背面安全渲染（无 dangerouslySetInnerHTML）。 */
