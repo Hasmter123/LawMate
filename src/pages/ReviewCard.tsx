@@ -11,17 +11,18 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Badge } from '@/components/Badge';
 import { btn } from '@/components/ui';
-import { db, writeAtomically } from '@/db/db';
-import { scheduler } from '@/domain/srs';
+import { db } from '@/db/db';
+import { isLeech, previewRatingIntervals } from '@/domain/reviewQueue';
 import { formatDateTime } from '@/lib/format';
 import type { Card, ReviewRating } from '@/schemas';
+import { submitCardReview } from '@/useCases/review';
 import { SUBJECT_LABELS } from '@shared/constants';
 
-const RATINGS: { value: ReviewRating; label: string; hint: string }[] = [
-  { value: 0, label: '忘记', hint: '今天再学一次' },
-  { value: 1, label: '困难', hint: '间隔只小幅拉长' },
-  { value: 2, label: '良好', hint: '按 ease 正常推进' },
-  { value: 3, label: '容易', hint: '间隔明显拉长' },
+const RATINGS: { value: ReviewRating; label: string }[] = [
+  { value: 0, label: '忘记' },
+  { value: 1, label: '困难' },
+  { value: 2, label: '良好' },
+  { value: 3, label: '容易' },
 ];
 
 const STATE_LABELS: Record<Card['state'], string> = {
@@ -31,11 +32,6 @@ const STATE_LABELS: Record<Card['state'], string> = {
   relearning: '重学中',
   suspended: '已暂停',
 };
-
-/** 日志 id：卡片 + 时刻 + 随机后缀，同一张卡连点两次也不会撞 key。 */
-function logId(cardId: string, now: number): string {
-  return `rl_${cardId}_${now.toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-}
 
 function ReviewPanel({
   cardId,
@@ -56,34 +52,12 @@ function ReviewPanel({
     setError(null);
 
     const now = Date.now();
-    const prevDueAt = card.dueAt;
-    const prevState = card.state;
-    const next = scheduler.next(card, rating, now);
-
     try {
-      await writeAtomically(['cards', 'reviewLogs'], async () => {
-        await db.cards.update(card.id, {
-          state: next.state,
-          dueAt: next.dueAt,
-          intervalDays: next.intervalDays,
-          ease: next.ease,
-          reps: next.reps,
-          lapses: next.lapses,
-          lastReviewedAt: now,
-          updatedAt: now,
-        });
-        await db.reviewLogs.add({
-          id: logId(card.id, now),
-          cardId: card.id,
-          rating,
-          prevState,
-          nextState: next.state,
-          prevDueAt,
-          nextDueAt: next.dueAt,
-          intervalDays: next.intervalDays,
-          elapsedMs: Math.max(0, now - startedAt),
-          reviewedAt: now,
-        });
+      await submitCardReview({
+        card,
+        rating,
+        elapsedMs: Math.max(0, now - startedAt),
+        now,
       });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -120,7 +94,11 @@ function ReviewPanel({
             {card.subjectId ? (SUBJECT_LABELS[card.subjectId] ?? card.subjectId) : '未分科目'}
           </Badge>
           <Badge tone={card.state === 'new' ? 'warn' : 'neutral'}>{STATE_LABELS[card.state]}</Badge>
-          {card.lapses > 0 ? <Badge tone="bad">已忘 {card.lapses} 次</Badge> : null}
+          {card.lapses > 0 ? (
+            <Badge tone="bad">
+              {isLeech(card) ? `易忘 · 已忘 ${card.lapses} 次` : `已忘 ${card.lapses} 次`}
+            </Badge>
+          ) : null}
         </div>
         <Link to="/review" className={`${btn.quiet} ml-auto`}>
           退出复习
@@ -153,18 +131,23 @@ function ReviewPanel({
       <div className="sticky bottom-0 -mx-4 mt-5 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur">
         {revealed ? (
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {RATINGS.map((r) => (
-              <button
-                key={r.value}
-                type="button"
-                disabled={busy}
-                onClick={() => void rate(r.value)}
-                className={`${btn.outline} h-auto py-2.5`}
-                title={r.hint}
-              >
-                {r.label}
-              </button>
-            ))}
+            {(() => {
+              const previews = previewRatingIntervals(card, Date.now());
+              return RATINGS.map((r) => (
+                <button
+                  key={r.value}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void rate(r.value)}
+                  className={`${btn.outline} flex h-auto flex-col items-center py-2`}
+                >
+                  <span>{r.label}</span>
+                  <span className="text-[11px] font-normal text-muted">
+                    {previews[r.value].label}
+                  </span>
+                </button>
+              ));
+            })()}
             {busy ? <p className="col-span-full text-xs text-muted">保存中…</p> : null}
           </div>
         ) : (

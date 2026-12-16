@@ -13,6 +13,7 @@ import { Icon } from '@/components/Icon';
 import { useOpenImport } from '@/components/import/importContext';
 import { Button, Card, EmptyState, PageHead, SubjectPill } from '@/components/kit';
 import { db } from '@/db/db';
+import { buildDailyReviewQueue, startOfLocalDay } from '@/domain/reviewQueue';
 
 const EMPTY = { questions: 0, wrong: 0, due: 0, cards: 0, attempts: 0, correct: 0 };
 
@@ -35,18 +36,21 @@ export default function Today() {
 
   const stats = useLiveQuery(async () => {
     const now = Date.now();
-    const [questions, wrong, cards, due, attempts] = await Promise.all([
+    const dayStart = startOfLocalDay(now);
+    const [questions, wrong, allCards, todayLogs, settings, attempts] = await Promise.all([
       db.questions.count(),
       db.wrongItems.where('status').equals('open').count(),
-      db.cards.count(),
-      db.cards.where('dueAt').belowOrEqual(now).count(),
+      db.cards.toArray(),
+      db.reviewLogs.where('reviewedAt').aboveOrEqual(dayStart).toArray(),
+      getSettings(),
       db.attempts.toArray(),
     ]);
+    const { stats: reviewStats } = buildDailyReviewQueue(allCards, todayLogs, settings, now);
     return {
       questions,
       wrong,
-      cards,
-      due,
+      cards: allCards.length,
+      due: reviewStats.dueNow,
       attempts: attempts.length,
       correct: attempts.filter((a) => a.verdict === 'correct').length,
     };
