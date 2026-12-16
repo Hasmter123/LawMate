@@ -460,6 +460,21 @@ export default function ReviewHub() {
             <div className="text-[11px] text-muted">卡片总数</div>
           </div>
         </div>
+        {tab === 'cards' && stats.reviewedToday + stats.dueNow > 0 ? (() => {
+          const totalTarget = stats.reviewedToday + stats.dueNow;
+          const pct = Math.min(100, Math.round((stats.reviewedToday / totalTarget) * 100));
+          return (
+            <div className="mt-2.5 flex items-center gap-2 px-1">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-3">
+                <div
+                  className="h-full rounded-full bg-accent transition-[width] duration-300"
+                  style={{ width: `${pct}%` }}
+                />
+              </div>
+              <span className="text-[10.5px] text-faint tabular-nums">{pct}%</span>
+            </div>
+          );
+        })() : null}
         {tab === 'cards' && totalCards > 0 ? (
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-surface-2 pt-2 text-[11px] text-muted">
             <span className="tabular-nums">

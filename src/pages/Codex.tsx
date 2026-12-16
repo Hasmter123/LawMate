@@ -28,6 +28,7 @@ import { db } from '@/db/db';
 import { fetchLibraryStats, listStatutes, loadLawLibrary, type LibraryStats } from '@/db/repos/law';
 import { filterStatutes, LAW_FILTERS } from '@/domain/statuteSearch';
 import type { CaseEntry, Statute } from '@/schemas';
+import { createCardFromCase, createCardFromStatute } from '@/useCases/review';
 
 const PAGE = 40;
 
@@ -55,6 +56,18 @@ export default function Codex() {
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [cloze, setCloze] = useState(() => localStorage.getItem(CLOZE_KEY) === '1');
+  const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = window.setTimeout(() => setToast(null), 2400);
+    return () => window.clearTimeout(t);
+  }, [toast]);
+
+  async function handleSaveCaseCard(entry: CaseEntry) {
+    const res = await createCardFromCase(entry);
+    setToast(res.created ? '已将裁判要旨存入 SM-2 记忆卡' : '该案例已在记忆卡库中');
+  }
 
   // 用 repos 里的顺序（单行本序 + 条号按数字），不要自己 localeCompare：
   // 中文数字按字典序排会把「第八十八条」排在「第八十二条」前面
@@ -200,7 +213,12 @@ export default function Codex() {
           {tab === 'statutes' ? (
             <div className="space-y-3">
               {filteredStatutes.slice(0, visible).map((s) => (
-                <StatuteCard key={s.id} statute={s} cloze={cloze} />
+                <StatuteCard
+                  key={s.id}
+                  statute={s}
+                  cloze={cloze}
+                  onNotify={setToast}
+                />
               ))}
               {filteredStatutes.length === 0 ? (
                 <Card className="px-4 py-8 text-center text-[12.5px] text-muted">
@@ -263,6 +281,15 @@ export default function Codex() {
         title="案例"
         footer={
           <div className="flex gap-2">
+            {openCase ? (
+              <Button
+                variant="ghost"
+                className="flex-1"
+                onClick={() => void handleSaveCaseCard(openCase)}
+              >
+                存入记忆卡
+              </Button>
+            ) : null}
             {openCase?.sourceUrl ? (
               <a
                 href={openCase.sourceUrl}
@@ -323,12 +350,27 @@ export default function Codex() {
           </div>
         ) : null}
       </Sheet>
+
+      {toast ? (
+        <p className="lm-toast" role="status">
+          {toast}
+        </p>
+      ) : null}
     </div>
   );
 }
 
-function StatuteCard({ statute, cloze }: { statute: Statute; cloze: boolean }) {
+function StatuteCard({
+  statute,
+  cloze,
+  onNotify,
+}: {
+  statute: Statute;
+  cloze: boolean;
+  onNotify: (msg: string) => void;
+}) {
   const [copied, setCopied] = useState(false);
+  const [savingCard, setSavingCard] = useState(false);
 
   async function onCopy() {
     try {
@@ -337,6 +379,17 @@ function StatuteCard({ statute, cloze }: { statute: Statute; cloze: boolean }) {
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
       /* 剪贴板不可用（非安全上下文）时静默失败，不弹提示打断阅读 */
+    }
+  }
+
+  async function onSaveCard() {
+    if (savingCard) return;
+    setSavingCard(true);
+    try {
+      const res = await createCardFromStatute(statute);
+      onNotify(res.created ? `已将${statute.articleNo}存入 SM-2 记忆卡` : `${statute.articleNo}已在记忆卡库中`);
+    } finally {
+      setSavingCard(false);
     }
   }
 
@@ -374,13 +427,23 @@ function StatuteCard({ statute, cloze }: { statute: Statute; cloze: boolean }) {
           原文
           <Icon name="arrowRight" className="h-3 w-3" />
         </a>
-        <button
-          type="button"
-          onClick={onCopy}
-          className="text-[11.5px] text-muted hover:text-accent"
-        >
-          {copied ? '已复制' : '复制条文'}
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            disabled={savingCard}
+            onClick={() => void onSaveCard()}
+            className="text-[11.5px] font-medium text-accent hover:underline disabled:opacity-50"
+          >
+            {savingCard ? '存入中…' : '存入记忆卡'}
+          </button>
+          <button
+            type="button"
+            onClick={onCopy}
+            className="text-[11.5px] text-muted hover:text-accent"
+          >
+            {copied ? '已复制' : '复制条文'}
+          </button>
+        </div>
       </div>
     </Card>
   );

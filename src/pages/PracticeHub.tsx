@@ -108,7 +108,11 @@ export default function PracticeHub() {
       .filter((item) => subject === 'all' || item.subjectId === subject)
       .filter((item) => {
         if (!q) return true;
-        return item.stem.toLowerCase().includes(q);
+        return (
+          item.stem.toLowerCase().includes(q) ||
+          item.analysis.toLowerCase().includes(q) ||
+          item.tags.some((t) => t.toLowerCase().includes(q))
+        );
       });
   }, [questions, subject, query]);
 
@@ -198,6 +202,28 @@ export default function PracticeHub() {
     }
   }
 
+  async function handleQuickStartLatestBank() {
+    if (!settings || !latestBank) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const hasUnattempted = latestBank.attemptedCount < latestBank.actualCount;
+      const { session } = await startSession({
+        mode: 'practice',
+        bankIds: [latestBank.id],
+        ...(hasUnattempted ? { unattemptedOnly: true } : {}),
+        count: Math.min(10, latestBank.actualCount),
+        policy: settings.scoringPolicy,
+        instantFeedback: true,
+      });
+      navigate(`/practice/session/${session.id}`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function toggleSelectedBank(bankId: string) {
     setSelectedBankIds((prev) =>
       prev.includes(bankId) ? prev.filter((id) => id !== bankId) : [...prev, bankId],
@@ -223,6 +249,46 @@ export default function PracticeHub() {
           </>
         }
       />
+
+      {latestBank ? (() => {
+        const remaining = Math.max(0, latestBank.actualCount - latestBank.attemptedCount);
+        const pct =
+          latestBank.actualCount > 0
+            ? Math.round((latestBank.attemptedCount / latestBank.actualCount) * 100)
+            : 0;
+        return (
+          <Card className="space-y-2.5 border-accent/25 bg-accent-soft/20 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="rounded bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-accent">
+                    最近导入
+                  </span>
+                  <span className="truncate text-[13.5px] font-semibold text-ink">
+                    {latestBank.name}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[11.5px] text-muted tabular-nums">
+                  {latestBank.category} · 已刷 {latestBank.attemptedCount} / {latestBank.actualCount} 题
+                  {remaining > 0 ? `（剩 ${remaining} 道新题）` : '（已全刷完）'}
+                </p>
+              </div>
+              <Button
+                onClick={() => void handleQuickStartLatestBank()}
+                disabled={busy || !settings || latestBank.actualCount === 0}
+              >
+                {remaining > 0 ? `速刷 ${Math.min(10, remaining)} 道新题` : '再刷 10 题'}
+              </Button>
+            </div>
+            <div className="h-1 w-full overflow-hidden rounded-full bg-surface-3">
+              <div
+                className="h-full rounded-full bg-accent transition-[width] duration-300"
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+          </Card>
+        );
+      })() : null}
 
       {openWrongs.length > 0 ? (
         <Card className="flex flex-wrap items-center justify-between gap-3 border-bad/25 bg-bad-soft/30 px-4 py-3">

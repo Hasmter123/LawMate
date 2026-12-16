@@ -11,7 +11,7 @@ import {
   type AtomicCardDraft,
 } from '@/domain/atomicCard';
 import { scheduler } from '@/domain/srs';
-import type { Card, Question, ReviewLog, ReviewRating, SubjectCode } from '@/schemas';
+import type { Card, CaseEntry, Question, ReviewLog, ReviewRating, Statute, SubjectCode } from '@/schemas';
 
 export interface ReviewUndoToken {
   prevCard: Card;
@@ -314,4 +314,117 @@ export async function deleteCard(cardId: string): Promise<void> {
     await db.reviewLogs.where('cardId').equals(cardId).delete();
     await db.cards.delete(cardId);
   });
+}
+
+function inferSubjectFromLawName(lawName: string): SubjectCode | null {
+  if (/民法/.test(lawName)) return 'civil-law';
+  if (/刑事诉讼/.test(lawName)) return 'criminal-procedure';
+  if (/刑法/.test(lawName)) return 'criminal-law';
+  if (/民事诉讼/.test(lawName)) return 'civil-procedure';
+  if (/行政/.test(lawName)) return 'administrative-law';
+  if (/宪法/.test(lawName)) return 'constitutional-law';
+  return null;
+}
+
+/** 将一条法典条文一键存入 SM-2 记忆卡（同条文幂等去重）。 */
+export async function createCardFromStatute(
+  statute: Statute,
+  now = Date.now(),
+): Promise<{ card: Card; created: boolean }> {
+  const cardId = `cd_st_${statute.id}`;
+  const shortLaw = statute.lawName.replace(/^中华人民共和国/, '').trim();
+  const title = statute.heading
+    ? `《${shortLaw}》${statute.articleNo}（${statute.heading}）的核心规定是什么？`.slice(0, 50)
+    : `《${shortLaw}》${statute.articleNo}的核心内容是什么？`.slice(0, 50);
+  const body = `【《${shortLaw}》${statute.articleNo}】\n${statute.paragraphs.join('\n')}`.slice(0, 4000);
+  const pitfall =
+    statute.issues.length > 0
+      ? `高频关联考点：${statute.issues.slice(0, 3).join('、')}，注意条文中的限定词（应当/可以/除外）。`
+      : '背诵时重点区分「应当 / 可以」「不得 / 除外」等刚性限定词。';
+
+  let saved!: Card;
+  let created = false;
+  await writeAtomically(['cards'], async () => {
+    const existing = await db.cards.get(cardId);
+    if (existing) {
+      saved = existing;
+      return;
+    }
+    created = true;
+    saved = {
+      id: cardId,
+      refType: 'knowledge',
+      refId: statute.id,
+      subjectId: inferSubjectFromLawName(shortLaw),
+      front: title,
+      back: body,
+      frontTitle: title,
+      backRule: body,
+      pitfallNote: pitfall.slice(0, 500),
+      sourceQuestionId: null,
+      tags: [shortLaw, ...statute.issues.slice(0, 2)].slice(0, 4),
+      state: 'new',
+      dueAt: now,
+      intervalDays: 0,
+      ease: 2.5,
+      reps: 0,
+      lapses: 0,
+      lastReviewedAt: null,
+      suspendedReason: '',
+      createdAt: now,
+      updatedAt: now,
+    };
+    await db.cards.add(saved);
+  });
+
+  return { card: saved, created };
+}
+
+/** 将一条指导案例裁判要旨一键存入 SM-2 记忆卡（同案例幂等去重）。 */
+export async function createCardFromCase(
+  entry: CaseEntry,
+  now = Date.now(),
+): Promise<{ card: Card; created: boolean }> {
+  const cardId = `cd_case_${entry.id}`;
+  const issueHint = entry.issues[0] ?? '裁判规则';
+  const title = `【指导案例】${entry.title}确立了什么裁判规则？`.slice(0, 50);
+  const body = `【${entry.caseNo || `${entry.year}年案例`} · ${issueHint}】\n${entry.holding}`.slice(0, 4000);
+  const pitfall = entry.court ? `审理法院：${entry.court}；作答案例题时可直接援引该裁判要旨。` : '';
+
+  let saved!: Card;
+  let created = false;
+  await writeAtomically(['cards'], async () => {
+    const existing = await db.cards.get(cardId);
+    if (existing) {
+      saved = existing;
+      return;
+    }
+    created = true;
+    saved = {
+      id: cardId,
+      refType: 'knowledge',
+      refId: entry.id,
+      subjectId: inferSubjectFromLawName(entry.issues.join(' ')),
+      front: title,
+      back: body,
+      frontTitle: title,
+      backRule: body,
+      pitfallNote: pitfall || undefined,
+      sourceQuestionId: null,
+      tags: ['指导案例', ...entry.issues.slice(0, 2)].slice(0, 4),
+      state: 'new',
+      dueAt: now,
+      intervalDays: 0,
+      ease: 2.5,
+      reps: 0,
+      lapses: 0,
+      lastReviewedAt: null,
+      suspendedReason: '',
+      createdAt: now,
+      updatedAt: now,
+    };
+    await db.cards.add(saved);
+  });
+
+  return { card: saved, created };
 }
