@@ -8,12 +8,14 @@
  * env(safe-area-inset-top)；底栏这里补 env(safe-area-inset-bottom) 让出手势条。
  */
 
+import { useLiveQuery } from 'dexie-react-hooks';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import markUrl from '@/assets/fayan-mark.png';
 import { Icon } from '@/components/Icon';
 import { ImportLauncher } from '@/components/import/ImportLauncher';
 import { useOpenImport } from '@/components/import/importContext';
+import { db } from '@/db/db';
 import { MOBILE_PRIMARY_ITEMS, SECONDARY_ITEMS } from '@/navigation';
 import { APP_VERSION } from '@shared/constants';
 
@@ -39,8 +41,8 @@ const sideNavClass = (isActive: boolean): string =>
   }`;
 
 const tabClass = (isActive: boolean): string =>
-  `flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] transition-colors ${
-    isActive ? 'bg-accent-soft/60 font-semibold text-accent' : 'font-medium text-faint'
+  `lm-press relative flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] transition-colors ${
+    isActive ? 'bg-accent-soft/70 font-semibold text-accent' : 'font-medium text-faint'
   }`;
 
 export default function AppShell() {
@@ -58,6 +60,22 @@ function ShellBody() {
 
   // 答题页要专注：不显示任何导航，避免误触离开而丢掉作答。
   const isFocusMode = location.pathname.startsWith('/practice/session/');
+
+  // 复习角标：到期卡片 + 待攻克错题（非专注态下实时更新，极轻查询）
+  const reviewPending = useLiveQuery(
+    async () => {
+      if (isFocusMode) return 0;
+      const now = Date.now();
+      const [dueCards, openWrongs] = await Promise.all([
+        db.cards.filter((c) => c.state !== 'suspended' && c.dueAt <= now).count(),
+        db.wrongItems.where('status').equals('open').count(),
+      ]);
+      return dueCards + openWrongs;
+    },
+    [isFocusMode],
+    0,
+  );
+  const badgeText = reviewPending > 99 ? '99+' : reviewPending > 0 ? String(reviewPending) : '';
 
   if (isFocusMode) {
     return (
@@ -96,7 +114,12 @@ function ShellBody() {
               className={({ isActive }) => sideNavClass(isActive)}
             >
               <Icon name={item.icon} className="h-[17px] w-[17px]" />
-              <span>{item.label}</span>
+              <span className="flex-1">{item.label}</span>
+              {item.to === '/review' && badgeText ? (
+                <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] leading-none font-semibold text-on-accent tabular-nums">
+                  {badgeText}
+                </span>
+              ) : null}
             </NavLink>
           ))}
         </nav>
@@ -150,7 +173,14 @@ function ShellBody() {
               end={item.to === '/'}
               className={({ isActive }) => tabClass(isActive)}
             >
-              <Icon name={item.icon} className="h-5 w-5" />
+              <span className="relative">
+                <Icon name={item.icon} className="h-5 w-5" />
+                {item.to === '/review' && badgeText ? (
+                  <span className="absolute -top-1 -right-2.5 min-w-[16px] rounded-full bg-accent px-1 py-[1px] text-center text-[9.5px] leading-tight font-bold text-on-accent tabular-nums">
+                    {badgeText}
+                  </span>
+                ) : null}
+              </span>
               <span>{item.label}</span>
             </NavLink>
           ))}

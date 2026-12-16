@@ -184,20 +184,17 @@ body,
  * 页面会多出一截或底部操作栏浮空。用 dvh 跟随可见视口。
  */
 body {
+  margin: 0;
   min-height: 100dvh;
   /* 外层不再做橡皮筋回弹：这一层回弹会把固定底栏一起拖动，看起来像错位 */
   overscroll-behavior-y: none;
-}
-
-body {
-  margin: 0;
   /*
    * Android 原生壳（Capacitor）里 WebView 是 edge-to-edge 的：内容会铺到状态栏底下，
    * 页头被时钟和信号压住。@capacitor/status-bar 的 overlay:false 在 targetSdk 35+ 已失效，
    * 只能由页面自己让出安全区。env() 在浏览器里为 0，桌面端不受影响。
    */
   padding-top: env(safe-area-inset-top);
-  background-color: var(--lm-surface);
+  background-color: var(--lm-paper);
   color: var(--lm-fg);
   font-family:
     'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
@@ -298,48 +295,10 @@ button {
   background: transparent;
 }
 
-/* 移动端点击不要出现灰色高亮块 */
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* 唯一一处特意设计的动效：答题卡自下而上出现（桌面居中面板时位移看不出来） */
-@keyframes lm-sheet-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.lm-sheet {
-  animation: lm-sheet-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-
 /* ==========================================================================
  * 组件级工具类（对应 UI 原型的卡片语言）
  * 只在多处复用时才抽到这里；一次性样式仍写在组件里。
  * ========================================================================== */
-
-/* 纸色页底 + 白卡：卡片必须有 1px 描边，只靠阴影在白底上会糊成一片 */
-body {
-  background-color: var(--lm-paper);
-}
 
 .lm-card {
   border-radius: var(--radius-card);
@@ -490,6 +449,7 @@ body {
   bottom: calc(env(safe-area-inset-bottom) + 76px);
   transform: translateX(-50%);
   z-index: 60;
+  max-width: calc(100vw - 32px);
   border-radius: 999px;
   background-color: var(--lm-fg);
   color: var(--lm-paper);
@@ -498,15 +458,8 @@ body {
   font-weight: 500;
   box-shadow: var(--shadow-pop);
   white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lm-flip-inner,
-  .lm-sheet,
-  .lm-fade-in {
-    animation: none;
-    transition: none;
-  }
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 

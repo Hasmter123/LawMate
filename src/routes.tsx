@@ -1,27 +1,35 @@
+import { lazy, Suspense, type ReactNode } from 'react';
 import { Navigate, createBrowserRouter, type RouteObject } from 'react-router-dom';
 
 import AppShell from '@/components/layout/AppShell';
-import Codex from '@/pages/Codex';
-import KnowledgeDetail from '@/pages/KnowledgeDetail';
-import NotFound from '@/pages/NotFound';
 import PracticeHub from '@/pages/PracticeHub';
-import PracticeResult from '@/pages/PracticeResult';
 import PracticeSession from '@/pages/PracticeSession';
-import Profile from '@/pages/Profile';
-import QuestionDetail from '@/pages/QuestionDetail';
-import ReviewCard from '@/pages/ReviewCard';
 import ReviewHub from '@/pages/ReviewHub';
-import Settings from '@/pages/Settings';
-import SettingsData from '@/pages/settings/Data';
-import Stats from '@/pages/Stats';
 import Today from '@/pages/Today';
+
+const Codex = lazy(() => import('@/pages/Codex'));
+const KnowledgeDetail = lazy(() => import('@/pages/KnowledgeDetail'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
+const PracticeResult = lazy(() => import('@/pages/PracticeResult'));
+const Profile = lazy(() => import('@/pages/Profile'));
+const QuestionDetail = lazy(() => import('@/pages/QuestionDetail'));
+const ReviewCard = lazy(() => import('@/pages/ReviewCard'));
+const Settings = lazy(() => import('@/pages/Settings'));
+const SettingsData = lazy(() => import('@/pages/settings/Data'));
+const Stats = lazy(() => import('@/pages/Stats'));
+
+const fallback = <div className="py-12 text-center text-xs text-faint">加载中…</div>;
+
+function wrap(node: ReactNode) {
+  return <Suspense fallback={fallback}>{node}</Suspense>;
+}
 
 /**
  * 路由表（唯一来源）。单独导出 routeObjects，测试可用 createMemoryRouter 复用，
  * 不必依赖真实 history。
  *
  * 五个主入口（今日/法典/刷题/复习/我的）对应底栏；旧路径 /bank、/wrong 保留重定向，
- * 免得书签与历史记录变成 404。
+ * 免得书签与历史记录变成 404。次级页面按需懒加载，压低首屏包体积。
  */
 export const routeObjects: RouteObject[] = [
   {
@@ -29,21 +37,21 @@ export const routeObjects: RouteObject[] = [
     element: <AppShell />,
     children: [
       { index: true, element: <Today /> },
-      { path: 'knowledge', element: <Codex /> },
-      { path: 'knowledge/:knowledgeId', element: <KnowledgeDetail /> },
+      { path: 'knowledge', element: wrap(<Codex />) },
+      { path: 'knowledge/:knowledgeId', element: wrap(<KnowledgeDetail />) },
       { path: 'practice', element: <PracticeHub /> },
       { path: 'practice/session/:sessionId', element: <PracticeSession /> },
-      { path: 'practice/result/:sessionId', element: <PracticeResult /> },
-      { path: 'bank/q/:questionId', element: <QuestionDetail /> },
+      { path: 'practice/result/:sessionId', element: wrap(<PracticeResult />) },
+      { path: 'bank/q/:questionId', element: wrap(<QuestionDetail />) },
       { path: 'review', element: <ReviewHub /> },
-      { path: 'review/card/:cardId', element: <ReviewCard /> },
-      { path: 'profile', element: <Profile /> },
-      { path: 'stats', element: <Stats /> },
-      { path: 'settings', element: <Settings /> },
-      { path: 'settings/data', element: <SettingsData /> },
+      { path: 'review/card/:cardId', element: wrap(<ReviewCard />) },
+      { path: 'profile', element: wrap(<Profile />) },
+      { path: 'stats', element: wrap(<Stats />) },
+      { path: 'settings', element: wrap(<Settings />) },
+      { path: 'settings/data', element: wrap(<SettingsData />) },
       { path: 'bank', element: <Navigate to="/practice" replace /> },
       { path: 'wrong', element: <Navigate to="/review?tab=mistakes" replace /> },
-      { path: '*', element: <NotFound /> },
+      { path: '*', element: wrap(<NotFound />) },
     ],
   },
 ];

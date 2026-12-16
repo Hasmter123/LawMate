@@ -146,6 +146,14 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-data': ['dexie', 'dexie-react-hooks', 'zod'],
+        },
+      },
+    },
   },
   test: {
     environment: 'jsdom',

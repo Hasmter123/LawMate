@@ -115,7 +115,7 @@ export function Chips<T extends string>({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(opt.value)}
-            className={`shrink-0 rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
+            className={`lm-press shrink-0 rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
               active
                 ? 'border-accent bg-accent text-on-accent'
                 : 'border-line bg-card text-muted hover:text-ink'
@@ -214,16 +214,21 @@ export function Sheet({
         aria-label={title}
         className="lm-sheet flex max-h-[88%] w-full flex-col overflow-hidden rounded-t-3xl border border-line bg-paper shadow-pop sm:max-w-lg sm:rounded-2xl"
       >
-        <div className="flex shrink-0 items-center justify-between border-b border-line bg-card px-4 py-3">
-          <h2 className="font-display text-base font-semibold text-ink">{title}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="关闭"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-surface-2"
-          >
-            <Icon name="close" className="h-4 w-4" />
-          </button>
+        <div className="flex shrink-0 flex-col border-b border-line bg-card">
+          <div className="flex justify-center pt-2 sm:hidden" aria-hidden="true">
+            <span className="h-1 w-9 rounded-full bg-line-strong" />
+          </div>
+          <div className="flex items-center justify-between px-4 py-2.5 sm:py-3">
+            <h2 className="font-display text-base font-semibold text-ink">{title}</h2>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="关闭"
+              className="lm-press flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-surface-2"
+            >
+              <Icon name="close" className="h-4 w-4" />
+            </button>
+          </div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">{children}</div>
         {footer ? <div className="shrink-0 border-t border-line bg-card px-4 py-3">{footer}</div> : null}
@@ -298,7 +303,7 @@ export function Button({
   ariaLabel?: string;
 }) {
   const base =
-    'inline-flex items-center justify-center gap-1.5 rounded-ctl px-3.5 py-2 text-[13px] font-semibold transition-colors disabled:opacity-50';
+    'lm-press inline-flex items-center justify-center gap-1.5 rounded-ctl px-3.5 py-2 text-[13px] font-semibold transition-colors disabled:opacity-50';
   const style =
     variant === 'primary'
       ? 'bg-accent text-on-accent hover:bg-accent-hover'
