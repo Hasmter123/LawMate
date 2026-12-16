@@ -245,8 +245,9 @@ h3 {
 @supports (-webkit-touch-callout: none) {
   input,
   textarea,
-  select {
-    font-size: 16px;
+  select,
+  .lm-input {
+    font-size: 16px !important;
   }
 }
 

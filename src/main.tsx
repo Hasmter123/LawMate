@@ -53,9 +53,12 @@ async function bootstrap(): Promise<void> {
      * IndexedDB 里的题库与错题会一起没。Safari 可能直接拒绝（返回 false），
      * 这里只记录结果，不阻断启动——用户点「立即备份」才是真正的兜底。
      */
-    void navigator.storage?.persist?.().then((granted) => {
-      if (!granted) console.info('[storage] 持久化存储未授予，建议定期导出备份');
-    });
+    void navigator.storage
+      ?.persist?.()
+      .then((granted) => {
+        if (!granted) console.info('[storage] 持久化存储未授予，建议定期导出备份');
+      })
+      .catch(() => undefined);
     await setupNativeShell();
     // 主题在渲染前落地，避免"先白后黑"闪一下
     const settings = await getSettings();

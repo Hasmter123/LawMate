@@ -2,9 +2,11 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { BackupReminderBanner } from '@/components/BackupReminderBanner';
 import { Segmented } from '@/components/kit';
 import { btn } from '@/components/ui';
 import { getSettings, updateSettings } from '@/db/repos/settings';
+import { formatBytes, requestPersistentStorage, type StorageStatus } from '@/lib/storage';
 import { applyTheme, type ThemeMode } from '@/lib/theme';
 import { APP_VERSION, SCORING_POLICY_LABELS } from '@shared/constants';
 import type { AppSettings, ScoringPolicy } from '@/schemas';
@@ -151,13 +153,56 @@ function ThemePicker() {
   );
 }
 
+function StorageProtectionRow() {
+  const [status, setStatus] = useState<StorageStatus | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    requestPersistentStorage()
+      .then((s) => {
+        if (!cancelled) setStatus(s);
+      })
+      .catch(() => {
+        if (!cancelled) setStatus({ supported: false, persisted: false, usageBytes: 0, quotaBytes: 0 });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const label =
+    status === null
+      ? '正在读取存储保护状态…'
+      : !status.supported
+        ? '当前浏览器不支持持久化存储接口，建议定期手动备份'
+        : status.persisted
+          ? `已开启持久化存储保护（已用 ${formatBytes(status.usageBytes)} / ${formatBytes(status.quotaBytes)}）`
+          : `未授予持久化存储保护（已用 ${formatBytes(status.usageBytes)}），清缓存可能丢数据`;
+
+  return (
+    <div className="px-5 py-3.5 text-xs">
+      <p className="font-medium text-ink-2">存储保护状态（只读）</p>
+      <p
+        className={`mt-0.5 ${
+          status?.persisted ? 'text-good' : status === null ? 'text-muted' : 'text-warn'
+        }`}
+      >
+        {label}
+      </p>
+    </div>
+  );
+}
+
 export default function Settings() {
   return (
     <section className="mx-auto max-w-3xl">
       <header className="mb-6">
         <h1 className="text-2xl font-semibold tracking-[-0.015em] text-ink">系统</h1>
-
       </header>
+
+      <div className="mb-6">
+        <BackupReminderBanner />
+      </div>
 
       <h2 className="mb-2 text-sm font-medium">练习与复习</h2>
       <SettingsForm />
@@ -167,6 +212,7 @@ export default function Settings() {
 
       <h2 className="mt-8 mb-2 text-sm font-medium">数据与服务</h2>
       <div className="divide-y divide-line rounded-xl border border-line">
+        <StorageProtectionRow />
         <Link to="/settings/data" className="block px-5 py-4 hover:bg-surface-2/60">
           <p className="text-sm font-medium">数据与备份</p>
           <p className="mt-0.5 text-xs text-muted">存储占用、持久化状态、导出与恢复</p>

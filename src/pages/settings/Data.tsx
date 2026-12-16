@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { btn, sectionTitle } from '@/components/ui';
 import { CURRENT_SCHEMA_VERSION, db, writeAtomically, type TableName } from '@/db/db';
+import { formatBackupFileName, LAST_BACKUP_KEY } from '@/domain/backup';
 import { formatBytes, requestPersistentStorage, type StorageStatus } from '@/lib/storage';
 import { saveJson } from '@/useCases/exportBank';
 
@@ -41,11 +42,6 @@ function reason(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
 
-/** 文件名用的时间戳（UTC，与 exportedAt 同口径）：20261112-083015。 */
-function fileStamp(): string {
-  return new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
-}
-
 export default function SettingsData() {
   const [status, setStatus] = useState<StorageStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -79,20 +75,21 @@ export default function SettingsData() {
         tables[table.name] = await table.toArray();
       }
       const total = Object.values(tables).reduce((sum, rows) => sum + rows.length, 0);
+      const now = Date.now();
       const outcome = await saveJson(
         {
           app: 'lawmate',
           schemaVersion: CURRENT_SCHEMA_VERSION,
-          exportedAt: new Date().toISOString(),
+          exportedAt: new Date(now).toISOString(),
           tables,
         },
-        `fayan_backup_${fileStamp()}.json`,
+        formatBackupFileName(now),
       );
       if (outcome === 'cancelled') {
         setMessage(null);
       } else {
-        // 「我的」页的备份提醒读这个键；只在真的存下来之后写，取消分享不算备份
-        localStorage.setItem('lawmate.lastBackupAt', String(Date.now()));
+        // 「我的 / 设置」页的备份提醒读这个键；只在真的存下来之后写，取消分享不算备份
+        localStorage.setItem(LAST_BACKUP_KEY, String(now));
         setMessage(
           outcome === 'shared'
             ? `已保存到「文件」：${db.tables.length} 张表、${total} 条记录。`

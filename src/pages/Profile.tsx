@@ -6,52 +6,15 @@
  */
 import { Capacitor } from '@capacitor/core';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { BackupReminderBanner } from '@/components/BackupReminderBanner';
 import { Icon } from '@/components/Icon';
 import { Button, Card, PageHead } from '@/components/kit';
 import { db } from '@/db/db';
 import { getSettings, updateSettings } from '@/db/repos/settings';
 import { SUBJECTS } from '@shared/constants';
-
-/** 最近一次导出备份的时间戳键名沿用 lawmate.*：显示名改了，本地键不改，老用户才不会丢提醒。 */
-const LAST_BACKUP_KEY = 'lawmate.lastBackupAt';
-const BACKUP_REMIND_DAYS = 7;
-
-function BackupReminder() {
-  const [last, setLast] = useState<number | null>(() => {
-    const raw = localStorage.getItem(LAST_BACKUP_KEY);
-    return raw ? Number(raw) : null;
-  });
-
-  useEffect(() => {
-    const onFocus = () => {
-      const raw = localStorage.getItem(LAST_BACKUP_KEY);
-      setLast(raw ? Number(raw) : null);
-    };
-    window.addEventListener('focus', onFocus);
-    return () => window.removeEventListener('focus', onFocus);
-  }, []);
-
-  const days = last === null ? null : Math.floor((Date.now() - last) / 86_400_000);
-  const stale = days === null || days >= BACKUP_REMIND_DAYS;
-  if (!stale) return null;
-
-  return (
-    <div className="flex items-center justify-between gap-3 rounded-card border border-warn/30 bg-warn-soft px-4 py-3">
-      <p className="min-w-0 text-[12.5px] font-medium text-warn">
-        {days === null ? '还没备份过，清缓存会丢数据' : `距上次备份已过 ${days} 天`}
-      </p>
-      <Link
-        to="/settings/data"
-        className="shrink-0 rounded-ctl bg-warn px-3 py-1.5 text-[12px] font-semibold text-white"
-      >
-        立即备份
-      </Link>
-    </div>
-  );
-}
 
 /**
  * iOS 浏览器（Safari）用户未装原生包时，提示「分享 → 添加到主屏幕」获得离线体验。
@@ -259,7 +222,7 @@ export default function Profile() {
       <PageHead title="学习统计与设置" />
 
       <IosInstallTip />
-      <BackupReminder />
+      <BackupReminderBanner />
 
       <Card className="space-y-3 p-4">
         <div className="flex items-center justify-between">
