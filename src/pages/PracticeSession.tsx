@@ -6,19 +6,24 @@ import { Badge } from '@/components/Badge';
 import { Icon } from '@/components/Icon';
 import { btn } from '@/components/ui';
 import { AnswerSheet } from '@/components/question/AnswerSheet';
+import { DisputeButton } from '@/components/question/DisputeButton';
 import { QuestionTimer } from '@/components/question/QuestionTimer';
 import { RubricBreakdown } from '@/components/question/RubricBreakdown';
 import { RubricPanel } from '@/components/question/RubricPanel';
+import { StatuteDrawer } from '@/components/question/StatuteDrawer';
 import { Sheet } from '@/components/kit';
 import { db } from '@/db/db';
 import { setDisputed } from '@/db/repos/questions';
+import { splitCaseMaterial } from '@/domain/caseMaterial';
+import { resolveDisputeMeta } from '@/domain/dispute';
 import { isAiSimulated } from '@/domain/questionOrigin';
 import { isRubricScored } from '@/domain/questionKind';
 import { emptyVerdicts, scoreRubric } from '@/domain/rubric';
 import { grade } from '@/domain/scoring';
-import type { Attempt, Question, RubricVerdict, Session, Source } from '@/schemas';
+import type { Attempt, DisputeType, Question, RubricVerdict, Session, Source } from '@/schemas';
 import { QUESTION_TYPE_LABELS } from '@shared/constants';
 import { finishSession, getSessionDetail, recordAnswer } from '@/useCases/practice';
+import { createSubjectiveCards } from '@/useCases/subjectiveCards';
 
 /** 快刷开关与"标疑"都只存本机：前者是习惯，后者是临时的阅读批注，都不该进题库。 */
 const QUICK_SUBMIT_KEY = 'lawmate.quickSubmit';
@@ -61,6 +66,8 @@ function QuestionPanel({
 }) {
   // 主观案例题与法条背诵共用同一条自评链路（草稿 → 逐点自评 → 提交）
   const isSubjective = isRubricScored(question.type);
+  const caseSplit = splitCaseMaterial(question.stem, question.type);
+  const [materialCollapsed, setMaterialCollapsed] = useState(false);
   const [selected, setSelected] = useState<string[]>(attempt?.selectedKeys ?? []);
   const [draftAnswer, setDraftAnswer] = useState('');
   const [evaluating, setEvaluating] = useState(false);
@@ -72,6 +79,8 @@ function QuestionPanel({
   });
   const [busy, setBusy] = useState(false);
   const [flagBusy, setFlagBusy] = useState(false);
+  const [cardBusy, setCardBusy] = useState(false);
+  const [cardNotice, setCardNotice] = useState<string | null>(null);
   const [flagged, setFlagged] = useState(
     () => localStorage.getItem(`${FLAGGED_KEY_PREFIX}${question.id}`) === '1',
   );
@@ -155,10 +164,21 @@ function QuestionPanel({
     setFlagged(next);
   }
 
-  async function toggleDisputed() {
+  async function markDisputed(type: DisputeType) {
     setFlagBusy(true);
     try {
-      await setDisputed(question.id, !question.disputed, question.disputedNote);
+      await setDisputed(question.id, true, question.disputedNote, type);
+    } catch (e) {
+      onError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setFlagBusy(false);
+    }
+  }
+
+  async function clearDisputed() {
+    setFlagBusy(true);
+    try {
+      await setDisputed(question.id, false, question.disputedNote, null);
     } catch (e) {
       onError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -207,6 +227,25 @@ function QuestionPanel({
     }
   }
 
+  async function handleBuildSubjectiveCards() {
+    if (!rubricFeedback || !question.rubric) return;
+    setCardBusy(true);
+    try {
+      const res = await createSubjectiveCards({
+        question,
+        scoreResult: rubricFeedback,
+        sources,
+      });
+      setCardNotice(res.message);
+    } catch (e) {
+      onError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setCardBusy(false);
+    }
+  }
+
+  const dispute = resolveDisputeMeta(question);
+
   return (
     <div>
       <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
@@ -214,7 +253,11 @@ function QuestionPanel({
         {question.type === 'multi' || question.type === 'indefinite' ? (
           <Badge tone="warn">少选 / 多选 / 错选均不得分</Badge>
         ) : null}
-        {question.disputed ? <Badge tone="bad">有争议</Badge> : null}
+        {dispute ? (
+          <Badge tone={dispute.tone} title={dispute.title}>
+            {dispute.badgeLabel}
+          </Badge>
+        ) : null}
         {simulated ? (
           <Badge tone="warn" title="AI 生成的模拟题，非真题；答案需人工核对">
             模拟题
@@ -242,39 +285,95 @@ function QuestionPanel({
         ) : null}
       </div>
 
-      <div className="flex items-start justify-between gap-3">
-        <h1 className="min-w-0 flex-1 text-lg leading-relaxed font-medium whitespace-pre-wrap text-ink">
-          {question.stem}
-        </h1>
-        <div className="flex shrink-0 items-center gap-1 pt-0.5">
-          <button
-            type="button"
-            aria-pressed={flagged}
-            onClick={toggleFlag}
-            title="只在本机标记，不写入题库"
-            className={`inline-flex h-10 items-center rounded-ctl border px-2.5 text-[11px] font-medium transition-colors ${
-              flagged
-                ? 'border-warn/40 bg-warn/10 text-warn'
-                : 'border-line text-muted hover:bg-surface-2 hover:text-ink'
-            }`}
+      {caseSplit.hasLongMaterial ? (
+        <div className="space-y-3">
+          {/* 案情材料独立折叠对照区：固定最大高度内独立滚动，避免手机端在材料与作答区之间大跨度来回滑动 */}
+          <section
+            aria-label="案情材料"
+            className="overflow-hidden rounded-ctl border border-line bg-surface"
           >
-            标疑
-          </button>
-          <button
-            type="button"
-            disabled={flagBusy}
-            aria-pressed={question.disputed}
-            onClick={() => void toggleDisputed()}
-            className={`inline-flex h-10 items-center rounded-ctl border px-2.5 text-[11px] font-medium transition-colors disabled:opacity-45 ${
-              question.disputed
-                ? 'border-bad/40 bg-bad/10 text-bad'
-                : 'border-line text-muted hover:bg-surface-2 hover:text-ink'
-            }`}
-          >
-            {question.disputed ? '取消争议' : '标争议'}
-          </button>
+            <div className="flex items-center justify-between gap-2 border-b border-line bg-surface-2 px-3 py-2">
+              <div className="flex items-center gap-2 text-xs">
+                <span className="font-medium text-ink-2">案情材料</span>
+                <span className="tabular-nums text-muted">{caseSplit.material.length} 字</span>
+              </div>
+              <button
+                type="button"
+                aria-expanded={!materialCollapsed}
+                onClick={() => setMaterialCollapsed((v) => !v)}
+                className="rounded px-2 py-0.5 text-xs font-medium text-accent transition-colors hover:bg-accent-soft motion-reduce:transition-none"
+              >
+                {materialCollapsed ? '展开材料' : '折叠材料'}
+              </button>
+            </div>
+            {materialCollapsed ? (
+              <p className="line-clamp-1 px-3 py-2 text-xs text-muted">{caseSplit.material}</p>
+            ) : (
+              <div className="max-h-48 overflow-y-auto px-3 py-2.5 text-sm leading-relaxed whitespace-pre-wrap text-ink sm:max-h-60">
+                {caseSplit.material}
+              </div>
+            )}
+          </section>
+
+          <div className="flex items-start justify-between gap-3">
+            {caseSplit.prompt ? (
+              <h1 className="min-w-0 flex-1 text-base leading-relaxed font-medium whitespace-pre-wrap text-ink">
+                {caseSplit.prompt}
+              </h1>
+            ) : (
+              <span className="text-xs text-muted">请结合上方案情材料作答</span>
+            )}
+            <div className="flex shrink-0 items-center gap-1 pt-0.5">
+              <button
+                type="button"
+                aria-pressed={flagged}
+                onClick={toggleFlag}
+                title="只在本机标记，不写入题库"
+                className={`inline-flex h-10 items-center rounded-ctl border px-2.5 text-[11px] font-medium transition-colors ${
+                  flagged
+                    ? 'border-warn/40 bg-warn/10 text-warn'
+                    : 'border-line text-muted hover:bg-surface-2 hover:text-ink'
+                }`}
+              >
+                标疑
+              </button>
+              <DisputeButton
+                disputed={question.disputed}
+                busy={flagBusy}
+                onMark={(type) => void markDisputed(type)}
+                onClear={() => void clearDisputed()}
+              />
+            </div>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="min-w-0 flex-1 text-lg leading-relaxed font-medium whitespace-pre-wrap text-ink">
+            {question.stem}
+          </h1>
+          <div className="flex shrink-0 items-center gap-1 pt-0.5">
+            <button
+              type="button"
+              aria-pressed={flagged}
+              onClick={toggleFlag}
+              title="只在本机标记，不写入题库"
+              className={`inline-flex h-10 items-center rounded-ctl border px-2.5 text-[11px] font-medium transition-colors ${
+                flagged
+                  ? 'border-warn/40 bg-warn/10 text-warn'
+                  : 'border-line text-muted hover:bg-surface-2 hover:text-ink'
+              }`}
+            >
+              标疑
+            </button>
+            <DisputeButton
+              disputed={question.disputed}
+              busy={flagBusy}
+              onMark={(type) => void markDisputed(type)}
+              onClear={() => void clearDisputed()}
+            />
+          </div>
+        </div>
+      )}
 
       {/* 客观题分支：渲染选项列表与解析反馈 */}
       {!isSubjective ? (
@@ -493,6 +592,30 @@ function QuestionPanel({
                 ) : null}
               </div>
 
+              {question.rubric &&
+              rubricFeedback.verdict !== 'unanswered' &&
+              rubricFeedback.verdict !== 'invalid' ? (
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    disabled={cardBusy}
+                    onClick={() => void handleBuildSubjectiveCards()}
+                    className={`${btn.outline} py-1.5 text-xs`}
+                  >
+                    {cardBusy ? '正在制卡…' : '将缺失段落制卡'}
+                  </button>
+                  {cardNotice ? (
+                    <span role="status" className="text-xs text-good">
+                      {cardNotice}
+                    </span>
+                  ) : (
+                    <span className="text-xs text-muted">
+                      仅针对未满分段落生成 SM-2 记忆卡，全对时生成要点总卡
+                    </span>
+                  )}
+                </div>
+              ) : null}
+
               {question.rubric ? (
                 <RubricBreakdown rubric={question.rubric} verdicts={attempt?.rubricVerdicts ?? []} />
               ) : null}
@@ -604,6 +727,7 @@ export default function PracticeSession() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [statuteOpen, setStatuteOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
   const [pendingSelection, setPendingSelection] = useState(false);
   const [quickSubmit, setQuickSubmit] = useState(() => localStorage.getItem(QUICK_SUBMIT_KEY) === '1');
@@ -705,7 +829,14 @@ export default function PracticeSession() {
             退出
           </button>
           <QuestionTimer key={question.id} />
-          <div className="flex items-center gap-2 justify-self-end">
+          <div className="flex items-center gap-1.5 justify-self-end sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setStatuteOpen(true)}
+              className={`${btn.outline} h-10 whitespace-nowrap`}
+            >
+              查法条
+            </button>
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
@@ -770,6 +901,8 @@ export default function PracticeSession() {
         onJump={setIndex}
         onClose={() => setSheetOpen(false)}
       />
+
+      <StatuteDrawer open={statuteOpen} onClose={() => setStatuteOpen(false)} />
 
       <Sheet
         open={exitOpen}

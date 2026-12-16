@@ -26,6 +26,7 @@ import {
 } from '@/components/kit';
 import { db } from '@/db/db';
 import { fetchLibraryStats, listStatutes, loadLawLibrary, type LibraryStats } from '@/db/repos/law';
+import { filterStatutes, LAW_FILTERS } from '@/domain/statuteSearch';
 import type { CaseEntry, Statute } from '@/schemas';
 
 const PAGE = 40;
@@ -35,9 +36,6 @@ const CLOZE_KEY = 'lawmate.cloze';
 
 type Tab = 'statutes' | 'cases';
 
-/** 只保留常用法域做筛选，避免 chips 行变成法律清单（2900 条里 10 部法，扫起来太长）。 */
-const LAW_FILTERS = ['全部', '民法典', '刑法', '刑事诉讼法', '民事诉讼法', '行政'] as const;
-
 /**
  * 从裁判要旨里取「一句话规则」：取第一个句号前的部分（没有句号就整段），
  * 再压到 60 字内。要旨原文不改，详情弹层里仍然是全文。
@@ -45,10 +43,6 @@ const LAW_FILTERS = ['全部', '民法典', '刑法', '刑事诉讼法', '民事
 function ruleOf(holding: string): string {
   const first = holding.split('。')[0]?.trim() || holding.trim();
   return first.length > 60 ? `${first.slice(0, 60)}…` : first;
-}
-
-function matchesLaw(lawName: string, filter: string): boolean {
-  return filter === '全部' || lawName.includes(filter);
 }
 
 export default function Codex() {
@@ -80,18 +74,10 @@ export default function Codex() {
   }, [params]);
 
   const q = query.trim().toLowerCase();
-  const filteredStatutes = useMemo(() => {
-    return statutes
-      .filter((s) => matchesLaw(s.lawName, law))
-      .filter((s) => {
-        if (!q) return true;
-        return (
-          s.articleNo.includes(query.trim()) ||
-          s.heading.toLowerCase().includes(q) ||
-          s.paragraphs.join('').toLowerCase().includes(q)
-        );
-      });
-  }, [statutes, law, q, query]);
+  const filteredStatutes = useMemo(
+    () => filterStatutes(statutes, { law, query }),
+    [statutes, law, query],
+  );
 
   const filteredCases = useMemo(() => {
     return cases
