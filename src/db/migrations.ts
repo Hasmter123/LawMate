@@ -8,7 +8,15 @@
  */
 import type { Transaction } from 'dexie';
 
-import { STORE_SCHEMA_V1, STORE_SCHEMA_V2, STORE_SCHEMA_V3, type StoreSchema } from './storeSchema';
+import { LEGACY_DEFAULT_BANK_ID, LEGACY_DEFAULT_BANK_NAME } from '@/schemas';
+import { SUBJECT_LABELS } from '@shared/constants';
+import {
+  STORE_SCHEMA_V1,
+  STORE_SCHEMA_V2,
+  STORE_SCHEMA_V3,
+  STORE_SCHEMA_V4,
+  type StoreSchema,
+} from './storeSchema';
 
 export interface Migration {
   version: number;
@@ -34,6 +42,62 @@ export const migrations: readonly Migration[] = [
     version: 3,
     stores: { ...STORE_SCHEMA_V3 },
     note: '主观题：questions 新增可选 rubric（三段论采分点）字段；无索引变更，upgrade 为空',
+  },
+  {
+    version: 4,
+    stores: { ...STORE_SCHEMA_V4 },
+    async upgrade(tx) {
+      const questionsTable = tx.table('questions');
+      const banksTable = tx.table('question_banks');
+
+      const allQuestions = (await questionsTable.toArray()) as Array<{
+        id: string;
+        bankId?: string;
+        subjectId?: string;
+        createdAt?: number;
+      }>;
+
+      let legacyCount = 0;
+      let earliestAt = Number.POSITIVE_INFINITY;
+      const legacySubjects = new Set<string>();
+
+      await questionsTable.toCollection().modify((q: { bankId?: string }) => {
+        if (!q.bankId) {
+          q.bankId = LEGACY_DEFAULT_BANK_ID;
+        }
+      });
+
+      for (const q of allQuestions) {
+        if (!q.bankId || q.bankId === LEGACY_DEFAULT_BANK_ID) {
+          legacyCount += 1;
+          if (typeof q.createdAt === 'number' && q.createdAt < earliestAt) {
+            earliestAt = q.createdAt;
+          }
+          if (q.subjectId) legacySubjects.add(q.subjectId);
+        }
+      }
+
+      const existingLegacy = await banksTable.get(LEGACY_DEFAULT_BANK_ID);
+      if (!existingLegacy) {
+        const singleSubject =
+          legacySubjects.size === 1 ? [...legacySubjects][0] : undefined;
+        const category = singleSubject
+          ? (SUBJECT_LABELS[singleSubject] ?? '综合')
+          : '综合';
+        await banksTable.put({
+          id: LEGACY_DEFAULT_BANK_ID,
+          name: LEGACY_DEFAULT_BANK_NAME,
+          importedAt: Number.isFinite(earliestAt) ? earliestAt : Date.now(),
+          questionCount: legacyCount,
+          category,
+        });
+      } else if (legacyCount > 0 && existingLegacy.questionCount !== legacyCount) {
+        await banksTable.update(LEGACY_DEFAULT_BANK_ID, {
+          questionCount: legacyCount,
+        });
+      }
+    },
+    note: '本地题库管理：新增 question_banks 表与 questions.bankId 索引，存量未绑定题目自动归入 legacy_default（历史默认题库）',
   },
 ];
 

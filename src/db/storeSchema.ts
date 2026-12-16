@@ -55,3 +55,18 @@ export const STORE_SCHEMA_V2: StoreSchema = {
 export const STORE_SCHEMA_V3: StoreSchema = {
   ...STORE_SCHEMA_V2,
 };
+
+/**
+ * v4：本地题库分库管理与筛选。
+ *
+ * - 新增 `question_banks` 表记录每次导入的题库元信息（按 `importedAt` 倒序展示、`category` 分类）；
+ * - `questions` 新增 `bankId` 索引，支持按题库范围筛选与级联删除。
+ */
+export const STORE_SCHEMA_V4 = {
+  ...STORE_SCHEMA_V1,
+  statutes: 'id, lawVersionId, lawName, articleNo, *issues, status',
+  cases: 'id, year, *issues, *statuteIds',
+  question_banks: 'id, importedAt, category',
+  questions:
+    'id, bankId, subjectId, chapterId, type, status, reviewStatus, difficulty, *knowledgeIds, *sourceIds, *tags, contentHash, createdAt, [subjectId+chapterId+type], [status+reviewStatus]',
+} as const;

@@ -11,10 +11,26 @@ import { z } from 'zod';
 
 import { questionImportSchema } from './question';
 import { sourceImportSchema } from './source';
-import { idSchema, subjectCodeSchema } from './common';
+import { epochMsSchema, idSchema, subjectCodeSchema } from './common';
 
 export const QUESTION_BANK_SPEC = 'lawmate.questionbank';
 export const QUESTION_BANK_SPEC_VERSION = 1;
+
+export const LEGACY_DEFAULT_BANK_ID = 'legacy_default';
+export const LEGACY_DEFAULT_BANK_NAME = '历史默认题库';
+
+/**
+ * 本地题库元数据记录（存放在 IndexedDB `question_banks` 表）。
+ * 每次 JSON 导入生成一条记录；旧库升级时自动把存量题目归入 `legacy_default`。
+ */
+export const questionBankRecordSchema = z.object({
+  id: z.string().trim().min(1).max(120),
+  name: z.string().trim().min(1).max(120),
+  importedAt: epochMsSchema,
+  questionCount: z.number().int().nonnegative().default(0),
+  category: z.string().trim().min(1).max(40).default('综合'),
+});
+export type QuestionBankRecord = z.infer<typeof questionBankRecordSchema>;
 
 export const questionBankSchema = z
   .object({

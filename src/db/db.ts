@@ -20,6 +20,7 @@ import type {
   LawVersion,
   MetaRow,
   Question,
+  QuestionBankRecord,
   ReviewLog,
   Session,
   CaseEntry,
@@ -31,9 +32,9 @@ import type {
 } from '@/schemas';
 
 import { CURRENT_SCHEMA_VERSION, migrations } from './migrations';
-import type { STORE_SCHEMA_V1 } from './storeSchema';
+import type { STORE_SCHEMA_V4 } from './storeSchema';
 
-export type TableName = keyof typeof STORE_SCHEMA_V1;
+export type TableName = keyof typeof STORE_SCHEMA_V4;
 
 export class LawMateDB extends Dexie {
   meta!: EntityTable<MetaRow, 'key'>;
@@ -42,6 +43,7 @@ export class LawMateDB extends Dexie {
   knowledgePoints!: EntityTable<KnowledgePoint, 'id'>;
   sources!: EntityTable<Source, 'id'>;
   lawVersions!: EntityTable<LawVersion, 'id'>;
+  question_banks!: EntityTable<QuestionBankRecord, 'id'>;
   questions!: EntityTable<Question, 'id'>;
   sessions!: EntityTable<Session, 'id'>;
   attempts!: EntityTable<Attempt, 'id'>;

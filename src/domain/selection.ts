@@ -1,10 +1,14 @@
 /** 抽题（组卷）。纯函数 + 可注入随机源，保证测试可复现。 */
-import type { Question, QuestionType } from '@/schemas';
+import { LEGACY_DEFAULT_BANK_ID, type Question, type QuestionType } from '@/schemas';
 
 export interface SelectionFilter {
   subjectId?: string;
   chapterId?: string;
   type?: QuestionType;
+  /** 限定所属本地题库 ID 集合；不设或为空数组时不限题库。 */
+  bankIds?: readonly string[];
+  /** 仅练未刷新题（stats.attempts === 0），可与题库/科目等范围叠加。 */
+  unattemptedOnly?: boolean;
   /** 每题可能挂多个知识点，此处做包含匹配。 */
   knowledgeId?: string;
   difficultyMin?: number;
@@ -24,6 +28,11 @@ export interface SelectionResult {
 export function matchesFilter(q: Question, f: SelectionFilter): boolean {
   // 审核机制已取消：导入即用，只有明确退役的题不参与抽题
   if (q.status === 'retired') return false;
+  if (f.bankIds && f.bankIds.length > 0) {
+    const qBankId = q.bankId && q.bankId.trim().length > 0 ? q.bankId : LEGACY_DEFAULT_BANK_ID;
+    if (!f.bankIds.includes(qBankId)) return false;
+  }
+  if (f.unattemptedOnly && q.stats.attempts > 0) return false;
   if (f.subjectId && q.subjectId !== f.subjectId) return false;
   if (f.chapterId && q.chapterId !== f.chapterId) return false;
   if (f.type && q.type !== f.type) return false;

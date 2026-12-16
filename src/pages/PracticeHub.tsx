@@ -21,11 +21,13 @@ import {
   SubjectPill,
 } from '@/components/kit';
 import { useOpenImport } from '@/components/import/importContext';
+import { QuestionBankManager } from '@/components/import/QuestionBankManager';
 import { db } from '@/db/db';
+import { listQuestionBanksWithStats, resolveQuestionBankId, type QuestionBankSummary } from '@/db/repos/questionBanks';
 import { getSettings } from '@/db/repos/settings';
 import { resolveDisputeMeta } from '@/domain/dispute';
-import type { Question, QuestionType } from '@/schemas';
-import { startSession } from '@/useCases/practice';
+import type { Question, QuestionType, WrongItem } from '@/schemas';
+import { startSession, startWrongbookSession } from '@/useCases/practice';
 import { CHAPTERS, QUESTION_TYPE_LABELS, SUBJECTS, SUBJECT_LABELS } from '@shared/constants';
 
 const SUBJECT_FILTERS = [
@@ -40,6 +42,12 @@ export default function PracticeHub() {
   const [query, setQuery] = useState('');
   const [subject, setSubject] = useState('all');
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [bankManagerOpen, setBankManagerOpen] = useState(false);
+
+  // 刷题范围筛选（位于组卷配置栏顶部）
+  const [bankScope, setBankScope] = useState<'latest' | 'selected' | 'all'>('latest');
+  const [selectedBankIds, setSelectedBankIds] = useState<string[]>([]);
+  const [unattemptedOnly, setUnattemptedOnly] = useState(false);
 
   // 组卷参数
   const [pickSubject, setPickSubject] = useState('');
@@ -56,7 +64,31 @@ export default function PracticeHub() {
     [],
     [] as Question[],
   );
+  const banks = useLiveQuery(
+    () => listQuestionBanksWithStats(),
+    [],
+    [] as QuestionBankSummary[],
+  );
+  const openWrongs = useLiveQuery(
+    () => db.wrongItems.where('status').equals('open').toArray(),
+    [],
+    [] as WrongItem[],
+  );
   const settings = useLiveQuery(() => getSettings(), []);
+
+  const latestBank = banks[0] ?? null;
+
+  /** 解析当前生效的题库 ID 范围：undefined 表示全部本地题库。 */
+  const effectiveBankIds = useMemo<string[] | undefined>(() => {
+    if (banks.length === 0) return undefined;
+    if (bankScope === 'latest') {
+      return latestBank ? [latestBank.id] : undefined;
+    }
+    if (bankScope === 'selected') {
+      return selectedBankIds;
+    }
+    return undefined;
+  }, [banks.length, bankScope, latestBank, selectedBankIds]);
 
   // 结算页的「重练错题」带 ?wrongOnly=<sessionId>：只组这一组里答错的题，并直接开考
   const wrongOnly = params.get('wrongOnly');
@@ -97,13 +129,18 @@ export default function PracticeHub() {
   /** 当前组卷条件下还剩多少题——组出 0 题再报错，体验太差。 */
   const available = useMemo(
     () =>
-      questions.filter(
-        (q) =>
-          (!pickSubject || q.subjectId === pickSubject) &&
-          (!chapterId || q.chapterId === chapterId) &&
-          (!pickType || q.type === pickType),
-      ).length,
-    [questions, pickSubject, chapterId, pickType],
+      questions.filter((q) => {
+        if (effectiveBankIds !== undefined) {
+          if (effectiveBankIds.length === 0) return false;
+          if (!effectiveBankIds.includes(resolveQuestionBankId(q))) return false;
+        }
+        if (unattemptedOnly && q.stats.attempts > 0) return false;
+        if (pickSubject && q.subjectId !== pickSubject) return false;
+        if (chapterId && q.chapterId !== chapterId) return false;
+        if (pickType && q.type !== pickType) return false;
+        return true;
+      }).length,
+    [questions, effectiveBankIds, unattemptedOnly, pickSubject, chapterId, pickType],
   );
 
   useEffect(() => {
@@ -130,6 +167,8 @@ export default function PracticeHub() {
         ...(pickSubject ? { subjectId: pickSubject as (typeof SUBJECTS)[number]['code'] } : {}),
         ...(chapterId ? { chapterId } : {}),
         ...(pickType ? { type: pickType } : {}),
+        ...(effectiveBankIds && effectiveBankIds.length > 0 ? { bankIds: effectiveBankIds } : {}),
+        ...(unattemptedOnly ? { unattemptedOnly: true } : {}),
         ...(wrongOnly && wrongIds.length > 0
           ? { questionIds: wrongIds, count: wrongIds.length }
           : { count: Math.min(count, available) }),
@@ -145,12 +184,35 @@ export default function PracticeHub() {
     }
   }
 
+  async function handleStartWrongbook() {
+    if (!settings) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const { session } = await startWrongbookSession(settings.scoringPolicy);
+      navigate(`/practice/session/${session.id}`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function toggleSelectedBank(bankId: string) {
+    setSelectedBankIds((prev) =>
+      prev.includes(bankId) ? prev.filter((id) => id !== bankId) : [...prev, bankId],
+    );
+  }
+
   return (
     <div className="space-y-3.5 lm-fade-in">
       <PageHead
         title="题库与刷题"
         actions={
           <>
+            <Button variant="ghost" onClick={() => setBankManagerOpen(true)}>
+              管理题库
+            </Button>
             <Button variant="ghost" onClick={() => setSheetOpen(true)}>
               组卷
             </Button>
@@ -161,6 +223,25 @@ export default function PracticeHub() {
           </>
         }
       />
+
+      {openWrongs.length > 0 ? (
+        <Card className="flex flex-wrap items-center justify-between gap-3 border-bad/25 bg-bad-soft/30 px-4 py-3">
+          <div className="min-w-0">
+            <p className="text-[13px] font-semibold text-ink">
+              错题重刷 · {openWrongs.length} 道待攻克
+            </p>
+            <p className="text-[11.5px] text-muted">
+              选项自动打乱防背位置，连续答对自动移出活跃错题池
+            </p>
+          </div>
+          <Button
+            onClick={() => void handleStartWrongbook()}
+            disabled={busy || !settings}
+          >
+            错题重刷
+          </Button>
+        </Card>
+      ) : null}
 
       {questions.length === 0 ? (
         <EmptyState
@@ -257,6 +338,113 @@ export default function PracticeHub() {
         }
       >
         <div className="space-y-4">
+          {/* 刷题范围选择器（置顶） */}
+          <div className="space-y-2.5 rounded-ctl border border-line bg-surface-2/40 p-3">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[12.5px] font-medium text-ink">刷题范围</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSheetOpen(false);
+                  setBankManagerOpen(true);
+                }}
+                className="text-[11.5px] font-medium text-accent hover:underline"
+              >
+                管理本地题库
+              </button>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="刷题范围">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={bankScope === 'latest'}
+                onClick={() => setBankScope('latest')}
+                className={`rounded-ctl border px-2 py-2 text-center text-[12px] font-medium transition-colors ${
+                  bankScope === 'latest'
+                    ? 'border-accent bg-accent-soft text-accent'
+                    : 'border-line bg-card text-ink-2'
+                }`}
+              >
+                <div>最近导入</div>
+                <div className="text-[10px] font-normal opacity-80">推荐</div>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={bankScope === 'selected'}
+                onClick={() => {
+                  setBankScope('selected');
+                  if (selectedBankIds.length === 0 && latestBank) {
+                    setSelectedBankIds([latestBank.id]);
+                  }
+                }}
+                className={`rounded-ctl border px-2 py-2 text-center text-[12px] font-medium transition-colors ${
+                  bankScope === 'selected'
+                    ? 'border-accent bg-accent-soft text-accent'
+                    : 'border-line bg-card text-ink-2'
+                }`}
+              >
+                <div>指定题库</div>
+                <div className="text-[10px] font-normal opacity-80">可多选</div>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={bankScope === 'all'}
+                onClick={() => setBankScope('all')}
+                className={`rounded-ctl border px-2 py-2 text-center text-[12px] font-medium transition-colors ${
+                  bankScope === 'all'
+                    ? 'border-accent bg-accent-soft text-accent'
+                    : 'border-line bg-card text-ink-2'
+                }`}
+              >
+                <div>全部题库</div>
+                <div className="text-[10px] font-normal opacity-80">{banks.length} 个</div>
+              </button>
+            </div>
+
+            {bankScope === 'latest' && latestBank ? (
+              <p className="text-[11.5px] text-muted">
+                已锁定最新导入：<strong className="font-medium text-ink">{latestBank.name}</strong>（
+                {latestBank.actualCount} 题）
+              </p>
+            ) : null}
+
+            {bankScope === 'selected' ? (
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {banks.map((b) => {
+                  const checked = selectedBankIds.includes(b.id);
+                  return (
+                    <button
+                      key={b.id}
+                      type="button"
+                      aria-pressed={checked}
+                      onClick={() => toggleSelectedBank(b.id)}
+                      className={`rounded-full border px-2.5 py-1 text-[11.5px] transition-colors ${
+                        checked
+                          ? 'border-accent bg-accent-soft font-medium text-accent'
+                          : 'border-line bg-card text-muted hover:text-ink'
+                      }`}
+                    >
+                      {checked ? '✓ ' : ''}
+                      {b.name}（{b.actualCount}）
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+
+            <label className="flex cursor-pointer items-center justify-between gap-2 border-t border-line/70 pt-2 text-[12px]">
+              <span className="text-ink-2">仅练未刷新题（做过 0 次）</span>
+              <input
+                type="checkbox"
+                checked={unattemptedOnly}
+                onChange={(e) => setUnattemptedOnly(e.target.checked)}
+                className="h-4 w-4 accent-[var(--accent)]"
+              />
+            </label>
+          </div>
+
           <div>
             <p className="mb-2 text-[12.5px] font-medium text-ink-2">科目</p>
             <Chips
@@ -345,6 +533,11 @@ export default function PracticeHub() {
           ) : null}
         </div>
       </Sheet>
+
+      <QuestionBankManager
+        open={bankManagerOpen}
+        onClose={() => setBankManagerOpen(false)}
+      />
     </div>
   );
 }

@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 
 import { Badge } from '@/components/Badge';
+import { QuestionBankManager } from '@/components/import/QuestionBankManager';
 import {
   importBank,
   loadExistingIndex,
@@ -43,6 +44,7 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
   /** 粘贴导入：手机上从聊天软件/笔记里复制一段 JSON 直接贴进来，比导文件快 */
   const [pasteOpen, setPasteOpen] = useState(false);
   const [pasteText, setPasteText] = useState('');
+  const [managerOpen, setManagerOpen] = useState(false);
 
   // 内置题库清单：由 vite 插件把 seed/ 目录挂到 /seed 下（手机没法选电脑上的文件）
   useEffect(() => {
@@ -158,6 +160,13 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
           className="rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-surface-2"
         >
           粘贴 JSON
+        </button>
+        <button
+          type="button"
+          onClick={() => setManagerOpen(true)}
+          className="rounded-lg border border-accent/40 bg-accent-soft px-3 py-1.5 text-sm font-medium text-accent hover:border-accent"
+        >
+          管理本地题库
         </button>
         {fileName ? <span className="text-xs text-muted">已选：{fileName}</span> : null}
       </div>
@@ -370,6 +379,11 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
           )}
         </div>
       ) : null}
+      <QuestionBankManager
+        open={managerOpen}
+        onClose={() => setManagerOpen(false)}
+        onChanged={(msg) => setMessage(msg)}
+      />
     </div>
   );
 }

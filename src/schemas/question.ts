@@ -189,6 +189,8 @@ export const questionStatsSchema = z.object({
 export const questionSchema = z
   .object({
     id: idSchema,
+    /** 所属本地题库 ID（IndexedDB `question_banks` 主键）。缺省时视为 `legacy_default`。 */
+    bankId: z.string().trim().min(1).max(120).optional(),
     ...questionFields,
     /** 由题干+选项+答案归一化后计算，用于导入去重与冲突检测。 */
     contentHash: z.string().trim().max(64).default(''),

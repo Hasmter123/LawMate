@@ -23,7 +23,8 @@ import { scanLegacyLaws } from '@/domain/legacyLaw';
 import { z } from 'zod';
 
 import { db, writeAtomically } from '@/db/db';
-import type { ImportBatch } from '@/schemas';
+import { deriveBankCategory, deriveBankName } from '@/db/repos/questionBanks';
+import type { ImportBatch, QuestionBankRecord } from '@/schemas';
 
 export type ConflictPolicy = 'skip' | 'overwrite' | 'keep-both';
 
@@ -336,15 +337,16 @@ export async function loadExistingIndex(): Promise<ExistingIndex> {
 export interface ImportResult {
   report: PreflightReport;
   batchId: string | null;
+  bankId: string | null;
 }
 
 /**
  * 执行导入。只有在 report.ok 且存在 create/update 时才写库；
- * 写入与批次记录在同一事务内，任何一步失败都不留下半批数据。
+ * 写入、题库元数据登记与批次记录在同一事务内，任何一步失败都不留下半批数据。
  */
 export async function importBank(
   raw: unknown,
-  options: { policy?: ConflictPolicy; fileName?: string; now?: number } = {},
+  options: { policy?: ConflictPolicy; fileName?: string; bankName?: string; now?: number } = {},
 ): Promise<ImportResult> {
   const now = options.now ?? Date.now();
   const existing = await loadExistingIndex();
@@ -352,10 +354,26 @@ export async function importBank(
 
   const writable = report.items.filter((i) => i.row !== undefined);
   if (!report.ok || writable.length === 0) {
-    return { report, batchId: null };
+    return { report, batchId: null, bankId: null };
   }
 
-  const batchId = `imp_${now.toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  const suffix = Math.random().toString(36).slice(2, 8);
+  const batchId = `imp_${now.toString(36)}_${suffix}`;
+  const bankId = `bank_${now.toString(36)}_${suffix}`;
+  const bankName = options.bankName?.trim() || deriveBankName(options.fileName, report.title);
+  const writableRows = writable
+    .map((i) => i.row)
+    .filter((r): r is Question => r !== undefined)
+    .map((r) => ({ ...r, bankId }));
+
+  const bankRecord: QuestionBankRecord = {
+    id: bankId,
+    name: bankName,
+    importedAt: now,
+    questionCount: writableRows.length,
+    category: deriveBankCategory(writableRows),
+  };
+
   const batch: ImportBatch = {
     id: batchId,
     kind: 'json',
@@ -370,24 +388,25 @@ export async function importBank(
     },
     createdIds: writable.map((i) => ({ table: 'questions', id: i.id })),
     rolledBack: false,
-    note: `导入「${report.title}」`,
+    note: `导入「${bankName}」`,
     createdAt: now,
   };
 
-  await writeAtomically(['sources', 'questions', 'importBatches'], async () => {
+  await writeAtomically(['sources', 'questions', 'question_banks', 'importBatches'], async () => {
     for (const s of report.sources) {
       const exists = await db.sources.get(s.id);
       if (!exists) {
         await db.sources.add({ ...s, createdAt: now, updatedAt: now });
       }
     }
-    for (const item of writable) {
-      if (item.row) await db.questions.put(item.row);
+    for (const row of writableRows) {
+      await db.questions.put(row);
     }
+    await db.question_banks.put(bankRecord);
     await db.importBatches.add(batch);
   });
 
-  return { report, batchId };
+  return { report, batchId, bankId };
 }
 
 /** 回滚一个导入批次：只删除本批次创建、且此后未被修改过的记录。 */
