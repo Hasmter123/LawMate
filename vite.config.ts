@@ -141,7 +141,7 @@ export default defineConfig({
     host: true,
     // 允许通过隧道域名与 Tailscale MagicDNS 名称访问（Vite 6 默认拦截未声明的 Host；
     // 直接用 IP 访问不受限制，用主机名访问必须在这里列出）
-    allowedHosts: ['.trycloudflare.com', 'lawmate', 'lawmate.tail0cad91.ts.net'],
+    allowedHosts: ['.trycloudflare.com', 'lawmate', '.ts.net'],
   },
   build: {
     target: 'es2022',
