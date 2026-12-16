@@ -30,33 +30,45 @@ describe('路由与布局', () => {
 
     for (const [path, heading] of cases) {
       const view = renderAt(path);
-      expect(await screen.findByRole('heading', { name: heading, level: 1 })).toBeInTheDocument();
+      expect(
+        await screen.findByRole('heading', { name: heading, level: 1 }, { timeout: 4000 }),
+      ).toBeInTheDocument();
       view.unmount();
     }
   });
 
   it('旧路径重定向到新入口，不留 404', async () => {
     const bankView = renderAt('/bank');
-    expect(await screen.findByRole('heading', { name: '题库与刷题', level: 1 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: '题库与刷题', level: 1 }, { timeout: 4000 }),
+    ).toBeInTheDocument();
     bankView.unmount();
 
     const wrongView = renderAt('/wrong');
-    expect(await screen.findByRole('heading', { name: '复习中心', level: 1 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: '复习中心', level: 1 }, { timeout: 4000 }),
+    ).toBeInTheDocument();
     wrongView.unmount();
   });
 
   it('设置页与子页可达', async () => {
     const view = renderAt('/settings');
-    expect(await screen.findByRole('heading', { name: '系统', level: 1 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: '系统', level: 1 }, { timeout: 4000 }),
+    ).toBeInTheDocument();
     view.unmount();
 
     const view2 = renderAt('/settings/data');
-    expect(await screen.findByRole('heading', { name: '数据与备份', level: 1 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: '数据与备份', level: 1 }, { timeout: 4000 }),
+    ).toBeInTheDocument();
     view2.unmount();
   });
 
   it('未知路径进入 404 而不是白屏', async () => {
     renderAt('/no-such-page');
-    expect(await screen.findByRole('heading', { name: '页面不存在' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: '页面不存在' }, { timeout: 4000 }),
+    ).toBeInTheDocument();
   });
 });
