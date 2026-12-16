@@ -1,7 +1,15 @@
 {
-  "version": 8,
-  "generatedAt": "2026-11-12",
+  "version": 9,
+  "generatedAt": "2026-12-16",
   "files": [
+    {
+      "file": "administrative-law-course.json",
+      "title": "行政法课程专题题库（12专题·59题）",
+      "subject": "administrative-law",
+      "count": 59,
+      "kind": "模拟题",
+      "note": "源自行政法12专题题目·选项版（去重后59题），按现行行政法补全答案与解析，需核对"
+    },
     {
       "file": "criminal-law.json",
       "title": "刑法客观题真题（233网校汇编）",

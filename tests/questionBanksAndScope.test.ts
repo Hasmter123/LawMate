@@ -8,6 +8,11 @@ import {
   renameQuestionBank,
 } from '@/db/repos/questionBanks';
 import { STORE_SCHEMA_V3 } from '@/db/storeSchema';
+import {
+  getHiddenBuiltInFiles,
+  hideBuiltInFile,
+  restoreAllBuiltInFiles,
+} from '@/domain/hiddenBuiltInBanks';
 import { pickQuestions } from '@/domain/selection';
 import { importBank } from '@/importers/questionBank';
 import {
@@ -200,5 +205,18 @@ describe('IndexedDB v4 迁移与本地题库管理', () => {
     expect(resDelete.deletedQuestions).toBe(2);
     expect(resDelete.affectedCards).toBe(1);
     expect(await db.cards.get(cardB.card.id)).toBeUndefined();
+  });
+
+  it('内置题库隐藏列表支持删除、去重持久化与一键恢复', () => {
+    restoreAllBuiltInFiles();
+    expect(getHiddenBuiltInFiles()).toEqual([]);
+
+    hideBuiltInFile('simulated/maogai.json');
+    hideBuiltInFile('simulated/maogai.json');
+    hideBuiltInFile('lawbench-mcq.json');
+    expect(getHiddenBuiltInFiles()).toEqual(['simulated/maogai.json', 'lawbench-mcq.json']);
+
+    restoreAllBuiltInFiles();
+    expect(getHiddenBuiltInFiles()).toEqual([]);
   });
 });

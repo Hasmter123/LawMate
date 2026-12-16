@@ -9,6 +9,17 @@ import { useEffect, useState } from 'react';
 import { Badge } from '@/components/Badge';
 import { QuestionBankManager } from '@/components/import/QuestionBankManager';
 import {
+  deleteQuestionBankCascade,
+  deriveBankName,
+  listQuestionBanksWithStats,
+  type QuestionBankSummary,
+} from '@/db/repos/questionBanks';
+import {
+  getHiddenBuiltInFiles,
+  hideBuiltInFile,
+  restoreAllBuiltInFiles,
+} from '@/domain/hiddenBuiltInBanks';
+import {
   importBank,
   loadExistingIndex,
   preflight,
@@ -45,6 +56,13 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
   const [pasteOpen, setPasteOpen] = useState(false);
   const [pasteText, setPasteText] = useState('');
   const [managerOpen, setManagerOpen] = useState(false);
+  const [hiddenBuiltIns, setHiddenBuiltIns] = useState<string[]>(() => getHiddenBuiltInFiles());
+  const [pendingDeleteBuiltIn, setPendingDeleteBuiltIn] = useState<{
+    entry: BuiltInFile;
+    matchedLocalBank: QuestionBankSummary | null;
+  } | null>(null);
+  const [alsoDeleteLocal, setAlsoDeleteLocal] = useState(true);
+  const [deletingBuiltIn, setDeletingBuiltIn] = useState(false);
 
   // 内置题库清单：由 vite 插件把 seed/ 目录挂到 /seed 下（手机没法选电脑上的文件）
   useEffect(() => {
@@ -85,6 +103,42 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
     } finally {
       setFetching(false);
     }
+  }
+
+  async function handleRequestDeleteBuiltIn(entry: BuiltInFile) {
+    const localBanks = await listQuestionBanksWithStats();
+    const expectedName = deriveBankName(entry.file, entry.title);
+    const matched =
+      localBanks.find((b) => b.name === expectedName || b.name === entry.title) ?? null;
+    setAlsoDeleteLocal(Boolean(matched));
+    setPendingDeleteBuiltIn({ entry, matchedLocalBank: matched });
+  }
+
+  async function handleConfirmDeleteBuiltIn() {
+    if (!pendingDeleteBuiltIn) return;
+    setDeletingBuiltIn(true);
+    try {
+      const { entry, matchedLocalBank } = pendingDeleteBuiltIn;
+      const nextHidden = hideBuiltInFile(entry.file);
+      setHiddenBuiltIns(nextHidden);
+      let extra = '';
+      if (matchedLocalBank && alsoDeleteLocal) {
+        const res = await deleteQuestionBankCascade(matchedLocalBank.id, 'unlink');
+        extra = `，并同步清理本地已导入的 ${res.deletedQuestions} 题`;
+      }
+      setPendingDeleteBuiltIn(null);
+      setMessage(`已移除内置题库「${entry.title}」${extra}。`);
+    } catch (e) {
+      setMessage(`移除内置题库失败：${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setDeletingBuiltIn(false);
+    }
+  }
+
+  function handleRestoreBuiltIns() {
+    setHiddenBuiltIns(restoreAllBuiltInFiles());
+    setPendingDeleteBuiltIn(null);
+    setMessage('已恢复全部隐藏的内置题库。');
   }
 
   async function handlePaste() {
@@ -204,31 +258,101 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
         </div>
       ) : null}
 
-      {manifest && manifest.files.length > 0 ? (
-        <div className="mt-3 rounded-lg border border-line bg-surface-2/40 p-3">
-          <p className="text-xs font-medium">内置题库</p>
-          <ul className="mt-2 space-y-1.5">
-            {manifest.files.map((f) => (
-              <li key={f.file} className="flex flex-wrap items-center gap-2 text-xs">
-                <Badge tone={f.kind === '真题' ? 'accent' : 'warn'}>{f.kind}</Badge>
-                <span className="flex-1">{f.title}</span>
-                <span className="text-muted">{f.count} 题</span>
+      {manifest && manifest.files.length > 0 ? (() => {
+        const visibleBuiltIns = manifest.files.filter((f) => !hiddenBuiltIns.includes(f.file));
+        const hiddenCount = manifest.files.length - visibleBuiltIns.length;
+        return (
+          <div className="mt-3 rounded-lg border border-line bg-surface-2/40 p-3">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium">内置题库</p>
+              {hiddenCount > 0 ? (
                 <button
                   type="button"
-                  disabled={fetching}
-                  onClick={() => void handleBuiltIn(f)}
-                  className="rounded border border-line px-2 py-0.5 hover:bg-surface disabled:opacity-40"
+                  onClick={handleRestoreBuiltIns}
+                  className="text-[11px] font-medium text-accent hover:underline"
                 >
-                  导入
+                  恢复已删内置题库（{hiddenCount}）
                 </button>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-[11px] text-muted">
-            先出预检报告，确认后才写库。
-          </p>
-        </div>
-      ) : null}
+              ) : null}
+            </div>
+
+            {pendingDeleteBuiltIn ? (
+              <div className="mt-2 space-y-2 rounded-lg border border-bad/40 bg-bad-soft/40 p-2.5 text-xs">
+                <p className="font-medium text-bad">
+                  确认从内置题库列表删除「{pendingDeleteBuiltIn.entry.title}」？
+                </p>
+                {pendingDeleteBuiltIn.matchedLocalBank ? (
+                  <label className="flex cursor-pointer items-start gap-2 text-ink-2">
+                    <input
+                      type="checkbox"
+                      checked={alsoDeleteLocal}
+                      onChange={(e) => setAlsoDeleteLocal(e.target.checked)}
+                      className="mt-0.5"
+                    />
+                    <span>
+                      同步删除本地已导入的「{pendingDeleteBuiltIn.matchedLocalBank.name}」（
+                      {pendingDeleteBuiltIn.matchedLocalBank.actualCount} 题；记忆卡将保留并解除关联）
+                    </span>
+                  </label>
+                ) : null}
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    disabled={deletingBuiltIn}
+                    onClick={() => setPendingDeleteBuiltIn(null)}
+                    className="rounded px-2 py-1 text-muted hover:text-ink"
+                  >
+                    取消
+                  </button>
+                  <button
+                    type="button"
+                    disabled={deletingBuiltIn}
+                    onClick={() => void handleConfirmDeleteBuiltIn()}
+                    className="rounded bg-bad px-2.5 py-1 font-medium text-white disabled:opacity-50"
+                  >
+                    {deletingBuiltIn ? '删除中…' : '确认删除'}
+                  </button>
+                </div>
+              </div>
+            ) : null}
+
+            {visibleBuiltIns.length === 0 ? (
+              <p className="mt-2 text-[11.5px] text-muted">
+                内置题库已全部清空，可点右上角「恢复已删内置题库」找回。
+              </p>
+            ) : (
+              <ul className="mt-2 space-y-1.5">
+                {visibleBuiltIns.map((f) => (
+                  <li key={f.file} className="flex flex-wrap items-center gap-2 text-xs">
+                    <Badge tone={f.kind === '真题' ? 'accent' : 'warn'}>{f.kind}</Badge>
+                    <span className="flex-1">{f.title}</span>
+                    <span className="text-muted">{f.count} 题</span>
+                    <button
+                      type="button"
+                      disabled={fetching || deletingBuiltIn}
+                      onClick={() => void handleBuiltIn(f)}
+                      className="rounded border border-line px-2 py-0.5 hover:bg-surface disabled:opacity-40"
+                    >
+                      导入
+                    </button>
+                    <button
+                      type="button"
+                      disabled={fetching || deletingBuiltIn}
+                      onClick={() => void handleRequestDeleteBuiltIn(f)}
+                      className="rounded border border-bad/30 px-2 py-0.5 text-bad hover:bg-bad-soft disabled:opacity-40"
+                    >
+                      删除
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="mt-2 text-[11px] text-muted">
+              先出预检报告，确认后才写库；不需要的内置题库可直接点右侧「删除」。
+            </p>
+          </div>
+        );
+      })() : null}
 
       {message ? <p className="mt-3 text-sm text-muted">{message}</p> : null}
 

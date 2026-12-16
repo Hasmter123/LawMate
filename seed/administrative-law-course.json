@@ -1,0 +1,2993 @@
+{
+  "spec": "lawmate.questionbank",
+  "specVersion": 1,
+  "meta": {
+    "title": "行政法课程专题题库（12专题·59题）",
+    "subjectCode": "administrative-law",
+    "exportedAt": "2026-12-16T20:00:00+08:00",
+    "generator": "lawmate-import",
+    "note": "源自用户提供的《行政法题库（题目·选项版）》，已去重 1 道重复题（原第5/6题），并按现行行政法补全答案与法条解析（需核对）"
+  },
+  "sources": [
+    {
+      "id": "src_adm_course_2026",
+      "kind": "ai_generated",
+      "title": "行政法课程专题题库（原题 + AI 补全现行法答案解析，需核对）",
+      "reliability": 3,
+      "note": "原题来自用户上传的行政法12专题题目·选项版，答案与解析由 AI 按现行中国行政法补全，使用前请结合课堂课件复核"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_adm_course_001",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列关于行政的表述，正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政就是行政机关所做的行为或活动",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政机关的所有活动都是行政法的调整对象",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政具有能动性",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政具有受监督性",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C",
+        "D"
+      ],
+      "analysis": "行政除行政机关外还包括法律法规授权组织的公共行政，且行政机关民事活动不由行政法调整；行政具有能动性与受监督性。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题一",
+        "行政与行政法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题一 · 行政与行政法（2026-09-03）"
+    },
+    {
+      "id": "q_adm_course_002",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列关于行政法的说法正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政法是国内公法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "相对于宪法行政法是技术法，相对于民法行政法是政治法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政法能为行政主体行使职权提供行为指南",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政法能为法院解决行政纠纷提供裁判规范",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政法是国内公法，兼具行为规范与裁判规范功能，相对宪法偏技术法、相对民法偏政治法。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题一",
+        "行政与行政法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题一 · 行政与行政法（2026-09-03）"
+    },
+    {
+      "id": "q_adm_course_003",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列关于行政法的说法正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政法是有关于行政的法律规范的总称",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政法是政治性与技术性的统一法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政法可以预防行政纠纷",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "我国目前没有统一的行政法典",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政法是关于行政的法律规范总称，兼具政治性与技术性，可预防纠纷，我国目前尚无统一行政法典。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题一",
+        "行政与行政法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题一 · 行政与行政法（2026-09-03）"
+    },
+    {
+      "id": "q_adm_course_004",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "对“行政法是具有多元性的法”的正确理解是",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政法的表现形式多元",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政法的内容广泛易变",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政法规范的效力多元",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政法的制定主体多元",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "analysis": "行政法的多元性主要指制定主体多元、表现形式多元与规范效力等级多元；“内容广泛易变”属广泛性与易变性特征。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题一",
+        "行政与行政法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题一 · 行政与行政法（2026-09-03）"
+    },
+    {
+      "id": "q_adm_course_005",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列属于我国行政法法源的有",
+      "options": [
+        {
+          "key": "A",
+          "text": "中华人民共和国民法典",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "中华人民共和国治安管理处罚法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院某部委的会议纪要",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "最高人民法院关于执行《中华人民共和国行政诉讼法》若干问题的解释",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B",
+        "D"
+      ],
+      "analysis": "法律与司法解释属我国行政法渊源；《民法典》属民事基本法，部委会议纪要一般不构成正式法源。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题一",
+        "行政与行政法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题一 · 行政与行政法（2026-09-03）"
+    },
+    {
+      "id": "q_adm_course_007",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "下列关于我国行政法渊源说法正确的有",
+      "options": [
+        {
+          "key": "A",
+          "text": "因为宪法在我国人民法院的判决中不宜直接引用，所以，宪法不是我国行政法的法源",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "我国虽然不是判例法国家，但是最高人民法院在《最高人民法院公报》上发布的判例，下级法院应当参照，因此，这些判例具有准法源的作用",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "宪法是我国的根本大法，具有最高的法律效力，因此，当我国加入的条约或协定的内容与宪法不一致时，应当以我国宪法为准",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国务院关于法律具体应用的解释是行政解释，只对下级行政机关具有拘束力，因此不是行政法的法源",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "宪法具有最高法律效力，条约或协定与宪法抵触时以我国宪法为准；宪法与国务院行政解释均属行政法法源。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题二",
+        "行政法的渊源、行政法律关系"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题二 · 行政法的渊源、行政法律关系（2026-09-07）"
+    },
+    {
+      "id": "q_adm_course_008",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "交警陈某对违章司机范某做出的处罚属于下列哪种行政法律关系：",
+      "options": [
+        {
+          "key": "A",
+          "text": "对外行政法律关系",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "对内行政法律关系",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "原生行政法律关系",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "派生行政法律关系",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "D"
+      ],
+      "analysis": "交警对违章司机处罚属于外部（对外）行政法律关系，且系因违法行为引发的派生行政法律关系。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题二",
+        "行政法的渊源、行政法律关系"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题二 · 行政法的渊源、行政法律关系（2026-09-07）"
+    },
+    {
+      "id": "q_adm_course_009",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列有关行政关系与行政法律关系的表述正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政关系是行政法的调整对象，行政法律关系是行政法的调整结果",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政关系是一种客观存在的社会关系，行政法律关系是行政法上的权利义务关系",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政法律关系的范围要广于行政关系",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政关系经行政法律规范调整后成为行政法律关系",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "analysis": "行政关系是客观社会关系和调整对象，经行政法调整形成行政法律关系；行政关系范围广于行政法律关系。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题二",
+        "行政法的渊源、行政法律关系"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题二 · 行政法的渊源、行政法律关系（2026-09-07）"
+    },
+    {
+      "id": "q_adm_course_010",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列关于行政法律关系的表述正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政法律关系在形成上具有意思表示的单方意志性",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政法律关系的形态具有多样性",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "在行政法律关系中必定有一方主体是行政主体",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "在行政法律关系中行政主体的权力和义务是统一的",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政法律关系必有一方为行政主体，形成具单方意志性、形态多样，且行政主体权力与职责统一。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题二",
+        "行政法的渊源、行政法律关系"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题二 · 行政法的渊源、行政法律关系（2026-09-07）"
+    },
+    {
+      "id": "q_adm_course_011",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "甲区婚姻登记管理中心撤销了李某被王某胁迫进行的结婚登记，违反了以下哪项原则：",
+      "options": [
+        {
+          "key": "A",
+          "text": "职权法定",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律优先",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法律保留",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "程序公正",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "依据《民法典》第1052条，因胁迫结婚的撤销权专属于人民法院，婚姻登记机关无权撤销，违反职权法定原则。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题三",
+        "行政法基本原则"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题三 · 行政法基本原则（2026-09-14）"
+    },
+    {
+      "id": "q_adm_course_012",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列哪些事项属于法律的绝对保留事项：",
+      "options": [
+        {
+          "key": "A",
+          "text": "基本经济制度以及财政、海关、金融和外贸的基本制度",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "犯罪与刑罚",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "对公民政治权利的剥夺、限制人身自由的强制措施和处罚",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "司法制度",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "依据《立法法》第12条，犯罪和刑罚、对公民政治权利的剥夺和限制人身自由的强制措施和处罚、司法制度属法律绝对保留事项。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题三",
+        "行政法基本原则"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题三 · 行政法基本原则（2026-09-14）"
+    },
+    {
+      "id": "q_adm_course_013",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列做法不符合比例原则的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲乙两人因纠纷发生口角，公安机关以扰乱社会秩序为由给予两人15 天的行政拘留",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "李某经过房管局批准建一栋五层小楼，但在施工过程中，私自加至七层，房管局以违章建筑要求把楼房全部拆除",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "某文化主管部门在打击盗版活动中指示，要把盗版者打个倾家荡产，永不翻身",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "某国计划在某海湾建立第十座核电站，经过多方面论证后，认为核辐射可能污染海水，对当地居民生活造成不良影响，并使栖居此地的一种珍贵海鸟绝迹，遂取消建设计划，而改用成本较低的风力发电",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "比例原则要求适当性、必要性与均衡性；A/B/C 均过罚失当或未选最小侵害手段，D 权衡利弊改用风电符合比例原则。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题三",
+        "行政法基本原则"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题三 · 行政法基本原则（2026-09-14）"
+    },
+    {
+      "id": "q_adm_course_014",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列哪些表述属于公民参与的基本要求：",
+      "options": [
+        {
+          "key": "A",
+          "text": "信息公开透明",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政主体在个案中就特定利害关系作出行政行为时，应当在最终作出决定前，给予当事人陈述与申辩的机会，并且回答当事人的疑虑，在充分考虑当事人合理意见的基础上作出合理决定",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政活动应具有真实性与确定性",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政主体在作出影响社会公众合法权益的公共政策或制定法律、规章及行政规范性文件时，应当充分保障公众的参与机会，特别是信息披露、理由说明、公众表达意见的机制保障以及对公众意见的处理情形的公布等",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "analysis": "公民参与要求信息公开、个案陈述申辩及抽象决策公众参与；C 项真实性与确定性属于信赖保护原则。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题三",
+        "行政法基本原则"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题三 · 行政法基本原则（2026-09-14）"
+    },
+    {
+      "id": "q_adm_course_015",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列哪些表述属于程序公正的基本要求：",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政机关工作人员不得处理与自己有利害关系的行政案件",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政机关对行政相对人做出负担行政行为之前，应当给予其陈述和申辩的机会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政主体应平等对待行政相对人",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政行为的作出要合乎行政目的的实现，不得与行政目的相偏离",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "程序公正核心包括回避、听取陈述申辩与平等对待；D 项合乎行政目的属于合理行政原则。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题三",
+        "行政法基本原则"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题三 · 行政法基本原则（2026-09-14）"
+    },
+    {
+      "id": "q_adm_course_016",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列哪些表述是行政主体：",
+      "options": [
+        {
+          "key": "A",
+          "text": "依法享有行政职权，独立对外进行管理的组织",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "依法设置的承担行政事务、实现行政目的并能独立对外进行管理的基本组织体",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "依法享有行政职权或负担行政职责，能够以自己的名义对外行使行政职权且能对外独立承担法律责任的国家行政机关和法律法规授权组织",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "在种种具体的行政法律关系中享有或者行使权利（力）和承担义务的当事人",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "行政主体是依法享有行政职权、能以自己名义对外管理并独立承担责任的行政机关或法律法规授权组织；D 项涵盖相对人。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题四",
+        "行政主体"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题四 · 行政主体（2026-09-17）"
+    },
+    {
+      "id": "q_adm_course_017",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "一个主体具有行政主体资格应具备下列哪些条件：",
+      "options": [
+        {
+          "key": "A",
+          "text": "该主体是依法成立的行政机关或社会组织",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "该主体依法享有行政职权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "该主体能以自己的名义行使行政职权",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "该主体能独立承担行使行政职权产生的法律责任",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政主体资格需同时具备依法成立、享有行政职权、以自己名义行使职权、独立承担法律责任四要件（权、名、责）。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题四",
+        "行政主体"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题四 · 行政主体（2026-09-17）"
+    },
+    {
+      "id": "q_adm_course_018",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列哪些表述是法律、法规授权组织与受委托组织的区别：",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律、法规授权组织行使的行政职权来源于法律、法规的规定，受委托组织行使的行政职权来源于行政机关的委托",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "法律、法规授权组织能以自己的名义行使行政职权，受委托组织只能以委托行政机关的名义行使行政职权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "法律、法规授权组织能对外独立承担行使职权产生的法律后果，能在行政诉讼中做被告，受委托组织不承担行使行政职权产生的法律后果，不能在行政诉讼中做被告",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "法律、法规授权组织是行政主体，受委托组织不是行政主体",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "法律法规授权组织职权源于法定、以自己名义独立担责且是行政主体；受委托组织职权源于委托、以委托机关名义行事且非行政主体。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题四",
+        "行政主体"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题四 · 行政主体（2026-09-17）"
+    },
+    {
+      "id": "q_adm_course_019",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "根据现行的公务员制度，公务员不包括",
+      "options": [
+        {
+          "key": "A",
+          "text": "党群机关专职工作人员",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "公安局工勤人员",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "市长秘书",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国务院各部部长",
+          "explain": ""
+        },
+        {
+          "key": "E",
+          "text": "某市人大常委会工作人员",
+          "explain": ""
+        },
+        {
+          "key": "F",
+          "text": "法官",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "依据《公务员法》，工勤人员不属于公务员范围；党群机关专职工作人员、部长、人大机关工作人员、法官等均属公务员。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题四",
+        "行政主体"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题四 · 行政主体（2026-09-17）"
+    },
+    {
+      "id": "q_adm_course_020",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "根据《公务员法》规定，下列哪一选项不是公务员应当履行的义务？",
+      "options": [
+        {
+          "key": "A",
+          "text": "公道正派",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "忠于职守",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "恪守职业道德",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "参加培训",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "依据《公务员法》第14条与第15条，“参加培训”是公务员享有的权利，而非义务。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题四",
+        "行政主体"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题四 · 行政主体（2026-09-17）"
+    },
+    {
+      "id": "q_adm_course_021",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "关于公务员的辞职和辞退，下列哪些说法是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "重要公务尚未处理完毕的公务员，不得辞去公职",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "领导成员对重大事故负有领导责任的，应引咎辞去公职",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "对患重病且在规定的医疗期内的公务员，不得辞退",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "被辞退的公务员，可根据国家有关规定享受失业保险",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C",
+        "D"
+      ],
+      "analysis": "《公务员法》第86/89/90条：重要公务未完且须由本人继续处理的才不得辞职；引咎辞去的是领导职务而非公职；医疗期内不得辞退，被辞退可享失业保险。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题五",
+        "公务员法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题五 · 公务员法（2026-09-21）"
+    },
+    {
+      "id": "q_adm_course_022",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "县公安局刘某对下列哪些事项可以依法申诉",
+      "options": [
+        {
+          "key": "A",
+          "text": "刘某被县公安局辞退",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "刘某被县公安局定期考核为基本称职",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "刘某认为自己应获奖励而未获",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "刘某申请提前退休而未获批准",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "D"
+      ],
+      "analysis": "《公务员法》第95条：辞退、申请提前退休未获批准可申诉；定期考核“不称职”才可申诉，基本称职及未获奖励不在申诉范围。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题五",
+        "公务员法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题五 · 公务员法（2026-09-21）"
+    },
+    {
+      "id": "q_adm_course_023",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "关于聘任制公务员，下列做法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "某县保密局聘任两名负责保密工作的计算机程序员",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "某县财政局与所聘任的一名精算师实行协议工资制",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "某市林业局聘任公务员的合同期限为十年",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "某县公安局聘任网络管理员的合同需经上级公安机关批准",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "《公务员法》第100-103条：涉密职位不实行聘任制；合同期1至5年；须省级以上公务员主管部门批准；实行协议工资制。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题五",
+        "公务员法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题五 · 公务员法（2026-09-21）"
+    },
+    {
+      "id": "q_adm_course_024",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "single",
+      "stem": "关于公务员录用的做法，下列哪一选项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "县公安局经市公安局批准，简化程序录用一名特殊职位的公务员",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "区财政局录用一名曾被开除过公职但业务和能力优秀的人为公务员",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "市环保局以新录用的公务员李某试用期满不合格为由，决定取消录用",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国务院卫生行政部门规定公务员录用体检项目和标准，报中央公务员主管部门备案",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "《公务员法》第26/33/34条：简化程序须省级以上主管部门批准；曾被开除公职不得录用；试用期不合格取消录用；体检标准由中央主管部门会同卫生部门制定。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题五",
+        "公务员法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题五 · 公务员法（2026-09-21）"
+    },
+    {
+      "id": "q_adm_course_025",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-01",
+      "type": "multi",
+      "stem": "下列哪些人员不得担任公务员",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲：曾被法院列为失信联合惩戒对象",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "乙：曾被行政拘留15 日",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "丙：曾做过警察，后被县公安局辞退",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "丁：曾被开除中国共产党党籍",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "D"
+      ],
+      "analysis": "《公务员法》第26条：曾被开除党籍、被依法列为失信联合惩戒对象者不得录用为公务员。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题五",
+        "公务员法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题五 · 公务员法（2026-09-21）"
+    },
+    {
+      "id": "q_adm_course_026",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "下列有关行政立法的分类说法正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政机关对根据《立法法》规定的应当由行政法规、规章规定的事项进行的行政立法是职权立法",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政机关根据国家权力机关的特别授权，对依据《立法法》规定应由法律或地方性法规规定的事项而进行的行政立法是授权立法",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国务院和国务院部门制定行政法规和规章，就全国人大或全国人大常委会制定的法律规定实施办法、实施细则，明确具体法律规范的含义和适用范围是执行性立法",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "国务院和国务院部门依据法律或根据全国人大、全国人大常委会的授权制定行政法规和规章，为公民、法人或其他组织创新新的权利义务规范是创制性立法",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政立法按权力来源分为职权立法与授权立法，按内容功能分为执行性立法与创制性立法。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题六",
+        "抽象行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题六 · 抽象行政行为（2026-10-12）"
+    },
+    {
+      "id": "q_adm_course_027",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "下列关于行政立法的备案说法正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "法规和规章应该在生效后30 日内备案",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政法规报全国人大常委会备案，部门规章报国务院备案",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "地方政府规章报国务院和同级人大常委会备案",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "设区的市、自治州的人民政府制定的规章应当同时报省、自治区的人民代表大会常务委员会和人民政府备案",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "《立法法》第109条：法规和规章应当自“公布”之日起30日内备案（非生效后30日内）；B/C/D 备案机关表述正确。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题六",
+        "抽象行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题六 · 抽象行政行为（2026-10-12）"
+    },
+    {
+      "id": "q_adm_course_028",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "2022 年2 月10 日武汉市人民政府令第310 号公布《武汉市绿色建筑管理办法》，该办法应报哪些部门备案：",
+      "options": [
+        {
+          "key": "A",
+          "text": "国务院",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "湖北省人大常委会",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "湖北省人民政府",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "武汉市人大常委会",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "《立法法》第109条：设区的市人民政府规章应同时报国务院、省人大常委会、省政府以及本级（武汉市）人大常委会备案。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题六",
+        "抽象行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题六 · 抽象行政行为（2026-10-12）"
+    },
+    {
+      "id": "q_adm_course_029",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "哪些机关有权改变或撤销行政立法：",
+      "options": [
+        {
+          "key": "A",
+          "text": "全国人民代表大会常务委员会有权撤销同宪法和法律相抵触的行政法规",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "国务院有权改变或者撤销不适当的部门规章和地方政府规章",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "地方人民代表大会常务委员会有权撤销本级人民政府制定的不适当的规章，省、自治区的人民政府有权改变或者撤销下一级人民政府制定的不适当的规章",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "授权机关有权撤销被授权机关制定的超越授权范围或者违背授权目的的法规，必要时可以撤销授权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "《立法法》第108条完整规定了全国人大常委会、国务院、地方人大常委会、省级政府及授权机关的改变或撤销权。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题六",
+        "抽象行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题六 · 抽象行政行为（2026-10-12）"
+    },
+    {
+      "id": "q_adm_course_030",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "下列关于行政规范性文件的说法正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政规范性文件不同于行政立法，行政立法必须经相应行政立法机关的正式会议审议通过，由行政首长签署发布，而行政规范性文件没有这样的程序要求",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政规范性文件的制定主体既可以是有行政立法权的行政机关，也可以是不享有行政立法权的行政机关",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政规范性文件属于抽象行政行为，是具体行政行为的依据",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政规范性文件是一种政令，具有普遍约束力，需要依靠具体行政行为来实现",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政规范性文件属抽象行政行为，制定主体广泛、不具行政立法严格程序要件，具有普遍约束力并需靠具体行政行为落实。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题六",
+        "抽象行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题六 · 抽象行政行为（2026-10-12）"
+    },
+    {
+      "id": "q_adm_course_031",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "《中华人民共和国道路交通安全法实施条例》第二十一条规定，公安机关交通管理部门应当对申请机动车驾驶证的人进行考试，对考试合格的，在5 日内核发机动车驾驶证；对考试不合格的，书面说明理由。请问公安机关交通管理部门核发机动车驾驶证的行为属于下列哪种行政行为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "依职权行政行为",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "要式行政行为",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "授益性行政行为",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "羁束行政行为",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "核发驾驶证须当事人申请（依申请，非依职权），需核发书面证件（要式）、赋予资格（授益）、合格即须5日内核发（羁束）。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题七",
+        "具体行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题七 · 具体行政行为（2026-10-15）"
+    },
+    {
+      "id": "q_adm_course_032",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "关于行政行为的状态说法正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "有效的行政行为不一定是合法的行政行为",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "合法的行政行为不一定是有效的行政行为",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "违法的行政行为不一定是失效的行政行为",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "失效的行政行为不一定是违法的行政行为",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政行为的合法性与效力状态可分离：一般违法行为在撤销前仍有效，合法行为未送达前尚未生效，也可因废止或期满而失效。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题七",
+        "具体行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题七 · 具体行政行为（2026-10-15）"
+    },
+    {
+      "id": "q_adm_course_033",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "下列关于行政行为的效力说法正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "公定力是指行政行为一经作出，所有的机关、组织和个人都要对该行为表示尊重，不得违反，也不得做出与之相抵触的行为",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "确定力是指行政行为作出后，行政主体和行政相对人不得任意改变行为的内容",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "拘束力是指行政行为生效后，行政相对人与行政主体都要受该行为的约束，履行该行为确定的义务",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "执行力是指行政主体和行政相对人如果没有自觉履行行为确定的义务，可依法采取强制措施保障义务得以履行",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政行为具有公定力、确定力、拘束力与执行力四项经典效力。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题七",
+        "具体行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题七 · 具体行政行为（2026-10-15）"
+    },
+    {
+      "id": "q_adm_course_034",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "行政立法与具体行政行为的区别表现在：",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政立法调整的对象是普遍的、不特定的人和事，而具体行政行为所针对的对象通常是特定的人和事",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政立法的时间效力一般长于具体行政行为，行政立法通常能多次反复适用，而具体行政行为的效力通常是一次性的",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政立法的程序具有立法程序的形式特征，具体行政行为的程序则是典型的行政程序",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政立法必须以正式法律文件的形式向社会公开发布，而具体行政行为则可以采取一般的书面决定形式直接送达相对人，有时甚至可以采取口头形式告知相对人",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政立法与具体行政行为在对象特定性、反复适用性、程序特征及公布送达形式上均有显著区别。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题七",
+        "具体行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题七 · 具体行政行为（2026-10-15）"
+    },
+    {
+      "id": "q_adm_course_035",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "下列关于行政行为的撤销、行政行为的无效与行政行为的废止说法正确的有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "存在违法情形的行政行为都要被撤销",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政行为因行政主体的过错被撤销后给行政相对人造成损失，行政主体应当补偿",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "因客观情况发生了重大变化需要废止行政行为，给相对人的合法权益造成了损失，行政机关应当赔偿",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "对于无效的行政行为，行政相对人可以不受该行为的约束，也可以在任何时候向有权机关申请确认该行为无效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "analysis": "无效行政行为自始无效，相对人可不受约束并可随时请求确认无效；违法撤销致损应“赔偿”，合法废止致损应“补偿”。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题七",
+        "具体行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题七 · 具体行政行为（2026-10-15）"
+    },
+    {
+      "id": "q_adm_course_036",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "下列哪些行为属于行政给付？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对公民法律援助申请的审批",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "对城市生活无着的流浪乞讨人员进行救助",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "最低生活保障金的给付",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "为严重精神障碍患者免费提供基本公共卫生服务",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "法律援助、流浪乞讨救助、最低生活保障及免费基本公共卫生服务均属行政主体向公民提供物质或权益帮助的行政给付。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题八",
+        "行政许可",
+        "行政给付"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题八 · 行政许可（2026-10-22）"
+    },
+    {
+      "id": "q_adm_course_037",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "某市安监局向甲公司发放《烟花爆竹生产企业安全生产许可证》后，发现甲公司所提交的申请材料系伪造。对于该许可证的处理，下列哪一选项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "吊销",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "撤销",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "撤回",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "注销",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "依据《行政许可法》第69条第2款，被许可人以欺骗、贿赂等不正当手段取得行政许可的，应当予以撤销。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题八",
+        "行政许可"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题八 · 行政许可（2026-10-22）"
+    },
+    {
+      "id": "q_adm_course_038",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "对下列哪些情形，行政机关应当办理行政许可的注销手续？",
+      "options": [
+        {
+          "key": "A",
+          "text": "张某取得律师执业证书后，发生交通事故成为植物人",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "田某违法经营的网吧被吊销许可证",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "李某依法向国土资源管理部门申请延续采矿许可，国土资源管理部门在规定期限内未予答复",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "刘某通过行贿取得行政许可证后，被行政机关发现并撤销其许可",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "analysis": "依据《行政许可法》第70条，丧失行为能力、被吊销或撤销的应当注销；C 项逾期未答复视为准予延续，不注销。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题八",
+        "行政许可"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题八 · 行政许可（2026-10-22）"
+    },
+    {
+      "id": "q_adm_course_039",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "下列哪些规范性文件可以创设行政许可？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政法规",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "地方性法规",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "部门规章",
+          "explain": ""
+        },
+        {
+          "key": "E",
+          "text": "省、自治区、直辖市人民政府规章",
+          "explain": ""
+        },
+        {
+          "key": "F",
+          "text": "较大的市人民政府规章",
+          "explain": ""
+        },
+        {
+          "key": "G",
+          "text": "国务院决定",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "G"
+      ],
+      "analysis": "依据《行政许可法》第14-15条，法律、行政法规、国务院决定、地方性法规及省级政府规章（临时性）可设许可；部门规章与市级规章不得设定。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题八",
+        "行政许可"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题八 · 行政许可（2026-10-22）"
+    },
+    {
+      "id": "q_adm_course_040",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "天龙房地产开发有限公司拟兴建天龙金湾小区项目，向市规划局申请办理建设工程规划许可证，并提交了相关材料。下列哪一说法是正确的",
+      "options": [
+        {
+          "key": "A",
+          "text": "公司应到市规划局办公场所提出申请",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "公司应对其申请材料实质内容的真实性负责",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "公司的申请材料不齐全的，市规划局应作出不受理决定",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "市规划局为公司提供的申请格式文本可收取工本费",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "依据《行政许可法》第29/31/32/58条，申请人应对申请材料实质内容真实性负责；申请可电子提交，缺材料应一次告知补正，格式文本免费。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题八",
+        "行政许可"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题八 · 行政许可（2026-10-22）"
+    },
+    {
+      "id": "q_adm_course_041",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "下列哪些行为属于行政许可？",
+      "options": [
+        {
+          "key": "A",
+          "text": "机动车驾驶证核发、审验",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "中华人民共和国普通护照审批",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "国有建设用地使用权审批",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "建设工程消防设计审查",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "驾驶证核发审验、普通护照审批、国有建设用地使用权审批、消防设计审查均属法定行政许可事项。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题九",
+        "行政许可、行政处罚",
+        "行政许可"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题九 · 行政许可、行政处罚（2026-10-26）"
+    },
+    {
+      "id": "q_adm_course_042",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "关于行政许可程序，下列哪一选项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对依法不属于某行政机关职权范围内的行政许可申请，行政机关作出不予受理决定，应向当事人出具加盖该机关专用印章和注明日期的书面凭证",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政许可听证均为依当事人申请的听证，行政机关不能主动进行听证",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政机关作出的准予行政许可决定，除涉及国家秘密的，均应一律公开",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "所有的行政许可适用范围均没有地域限制，在全国范围内有效",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "analysis": "依据《行政许可法》第32条，不受理应出具加盖专用印章和注明日期的书面凭证；听证可依职权启动，公开不含商密隐私，部分许可有地域限制。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题九",
+        "行政许可、行政处罚",
+        "行政许可"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题九 · 行政许可、行政处罚（2026-10-26）"
+    },
+    {
+      "id": "q_adm_course_043",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "关于行政许可的设定权限，下列哪些说法是不正确的",
+      "options": [
+        {
+          "key": "A",
+          "text": "必要时省政府制定的规章可设定企业的设立登记及其前置性行政许可",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "地方性法规可设定应由国家统一确定的公民、法人或者其他组织的资格、资质的行政许可",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "必要时国务院部门可采用发布决定的方式设定临时性行政许可",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "省政府报国务院批准后可在本区域停止实施行政法规设定的有关经济事务的行政许可",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "《行政许可法》第15/21条：省级规章不得设企业设立登记及前置许可；地方性法规不得设国家统一资格资质；国务院部门不得以决定设许可；D 项正确。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题九",
+        "行政许可、行政处罚",
+        "行政许可"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题九 · 行政许可、行政处罚（2026-10-26）"
+    },
+    {
+      "id": "q_adm_course_044",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "下列《行政处罚法》哪些规定体现了行政公开原则",
+      "options": [
+        {
+          "key": "A",
+          "text": "对违法行为给予行政处罚的规定必须公布，未经公布的，不得作为行政处罚的依据",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政处罚裁量基准应当向社会公布",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政处罚的实施机关、立案依据、实施程序和救济渠道等信息应当公示",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政机关设置电子技术监控设备的地点应当向社会公布",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "2021年《行政处罚法》第5、34、39、41条分别规定处罚依据公布、裁量基准公布、实施信息公示及电子监控设备地点公布，均体现行政公开原则。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题九",
+        "行政许可、行政处罚"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题九 · 行政许可、行政处罚（2026-10-26）"
+    },
+    {
+      "id": "q_adm_course_045",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "行政相对人有下列哪种情形可以不予处罚",
+      "options": [
+        {
+          "key": "A",
+          "text": "不满十四周岁的未成年人有违法行为的",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "违法行为轻微并及时改正，没有造成危害后果的",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "初次违法且危害后果轻微并及时改正的",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "当事人有证据足以证明没有主观过错的",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "analysis": "依据《行政处罚法》第33条第1款，“初次违法且危害后果轻微并及时改正的，可以不予行政处罚”；A/B/D 均属法定“不予处罚”（应当）。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题九",
+        "行政许可、行政处罚",
+        "行政处罚"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题九 · 行政许可、行政处罚（2026-10-26）"
+    },
+    {
+      "id": "q_adm_course_046",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "李某自2017 年4 月起开始非法制造、贩卖匕首，至次年1 月停止。2018 年8 月公安机关根据举报发现了李某的违法行为。下列哪一种说法是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对李某违法行为的追究时效应从2017 年4 月起算",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "公安机关不应对李某予以处罚",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "李某系主动停止违法行为，可以从轻处罚",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "若李某配合查处违法行为，应当减轻处罚",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "依据《治安管理处罚法》第22条，违反治安管理行为在6个月内没有被公安机关发现的不再处罚；行为有连续状态的从终了之日（2018年1月）起算，至8月已超6个月。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十",
+        "行政处罚、治安管理处罚法",
+        "行政处罚"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十 · 行政处罚、治安管理处罚法（2026-11-02）"
+    },
+    {
+      "id": "q_adm_course_047",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "single",
+      "stem": "甲公司将承建的建筑工程承包给无特种作业操作资格证书的邓某，邓某在操作时引发事故。某省建设厅作出暂扣甲公司安全生产许可证三个月的决定，市安全监督管理局对甲公司罚款三万元。甲公司对市安全监督管理局罚款不服，向法院起诉。下列哪一选项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "如甲公司对某省建设厅的决定也不服，向同一法院起诉的，法院可以决定合并审理",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "市安全监督管理局不能适用简易程序作出罚款三万元的决定",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "某省建设厅作出暂扣安全生产许可证决定前，应为甲公司组织听证",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "因市安全监督管理局的罚款决定违反一事不再罚要求，法院应判决撤销",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "analysis": "依据《行政处罚法》第51条，对单位适用简易程序的罚款上限为3000元，罚款3万元不得适用简易程序；暂扣许可与罚款不违反一事不再罚。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十",
+        "行政处罚、治安管理处罚法",
+        "行政处罚"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十 · 行政处罚、治安管理处罚法（2026-11-02）"
+    },
+    {
+      "id": "q_adm_course_048",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "某企业生产伪劣产品，市场监督管理局工作人员陈某经过调查发现这一事实，于是提交市场监督管理局有关负责人，建议对其作出吊销营业执照的处罚。在处罚决定前，市场监督管理局告知该企业有权要求听证。两日后，该公司提出听证要求。市场监督管理局在5 天后通知该公司参加听证会。听证会由陈某主持，听证会上，陈某当场作出了吊销营业执照的处罚，并向该公司收取了100 元的听证费。请问：本案存在哪些错误的做法。",
+      "options": [
+        {
+          "key": "A",
+          "text": "市场监督管理局在收到听证申请5 天后通知该公司参加听证会",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "听证会由陈某主持",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "陈某当场作出了吊销营业执照的处罚",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "听证会收取了该公司100 元听证费",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "依据《行政处罚法》第64条：应在听证7日前通知，由非本案调查人员主持，听证后由机关负责人依法决定且不得收费，本案四项均违法。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十",
+        "行政处罚、治安管理处罚法"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十 · 行政处罚、治安管理处罚法（2026-11-02）"
+    },
+    {
+      "id": "q_adm_course_049",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "王某（15 周岁）和徐某发生争执，王某脚踹徐某和徐某的房门，经调查并对徐某进行伤情鉴定，区公安分局以故意伤害为由，给予王某行政拘留10 日并罚款500 元，以故意毁坏财物为由，对王某拘留5 日。下列哪些说法是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对王某的处罚决定，应当分别决定，可以合并执行",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "王某、徐某系因民事纠纷打架斗殴、毁损财物，公安机关应先行调解",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "王某已满14 周岁公安机关可以对其执行拘留决定",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "对徐某伤情鉴定时间不计入期限",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "C",
+        "D"
+      ],
+      "analysis": "依据《治安管理处罚法》：数行为应“分别决定，合并执行”（A错）；系“可以调解”非必经（B错）；伤情鉴定时间不计入办案期限（D对）；依2026年施行的新法，14-16周岁有多次或严重违法情形可依法执行拘留（C对）。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十",
+        "行政处罚、治安管理处罚法",
+        "行政处罚"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十 · 行政处罚、治安管理处罚法（2026-11-02）"
+    },
+    {
+      "id": "q_adm_course_050",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "2026 年8 月某公安局以刘某（成年人）引诱他人吸食毒品为由对其处以15 日拘留，并处3000 元罚款的处罚。刘某不服，向法院提起行政诉讼。下列哪些说法是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "公安局在作出处罚决定前传唤刘某询问查证，询问查证时间最长不得超过24小时",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "对刘某的处罚不适用听证程序",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "如刘某为外国人，可以附加适用限期出境",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "刘某向法院起诉的期限为3 个月",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C"
+      ],
+      "analysis": "依据《治安管理处罚法》及《行政诉讼法》：复杂案询问查证最长24小时（A对）；罚款3000元适用听证（B错）；外国人可附加限期出境（C对）；直接起诉期限为6个月（D错）。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十",
+        "行政处罚、治安管理处罚法",
+        "行政处罚"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十 · 行政处罚、治安管理处罚法（2026-11-02）"
+    },
+    {
+      "id": "q_adm_course_051",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "湖北省人民政府制定的规章可以设定下列哪些行政行为",
+      "options": [
+        {
+          "key": "A",
+          "text": "500 元的罚款",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "临时性行政许可",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "查封、扣押",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "划拨",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B"
+      ],
+      "analysis": "省级政府规章可设定限额内罚款及临时性行政许可；查封扣押等行政强制措施与划拨等行政强制执行，规章均无权设定。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十一",
+        "行政强制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十一 · 行政强制（2026-11-16）"
+    },
+    {
+      "id": "q_adm_course_052",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "某市场监督管理局发现一公司生产劣质产品，查封了该公司的生产厂房和生产设备，之后决定没收全部劣质产品并罚款10 万元。该公司逾期没有缴纳罚款，下列哪些选项是正确的",
+      "options": [
+        {
+          "key": "A",
+          "text": "对公司的处罚不能适用简易程序",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "对于该公司逾期未缴纳的罚款，市场监督管理局可以每日按罚款数额的3%加处罚款",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "该公司被处罚后，既不复议，也不诉讼，经催告也不缴纳10 万元的罚款，市场监督管理局可以通知该公司的开户银行划拨其存款来抵缴罚款",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "该公司被处罚后，既不复议，也不诉讼，经催告也不缴纳10 万元的罚款，市场监督管理局可以将之前查封的厂房或设备进行拍卖抵缴罚款",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "analysis": "10万元罚款不可走简易程序；逾期可每日加处3%罚款；市监局无直接划拨存款权，但依《行政强制法》第46条第3款可将已查封财物依法拍卖抵缴罚款。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十一",
+        "行政强制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十一 · 行政强制（2026-11-16）"
+    },
+    {
+      "id": "q_adm_course_053",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "下列关于行政征用与行政征收的说法正确的有",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政征收与行政征用都具有强制性、法定性、单方意志性",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政征收导致相对人对被征收物所有权的转移，行政征用只是限制了相对人对被征用物的使用权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "征税和征费不发生补偿，行政征用完全适用补偿原则",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政征用一般发生在应急状态下，行政征收不具有应急性",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政征收转移所有权、征税费无补偿且不具应急性；行政征用仅限使用权、一般具应急性且须依法补偿；二者均具强制性、法定性与单方意志性。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十一",
+        "行政强制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十一 · 行政强制（2026-11-16）"
+    },
+    {
+      "id": "q_adm_course_054",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "下列哪些执行方式属于间接执行：",
+      "options": [
+        {
+          "key": "A",
+          "text": "加处罚款或者滞纳金",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "划拨存款、汇款",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "拍卖或者依法处理查封、扣押的场所、设施或者财物",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "代履行",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "D"
+      ],
+      "analysis": "依据《行政强制法》第12条，加处罚款/滞纳金（执行罚）与代履行属于间接强制执行；划拨存款与拍卖财物属于直接强制执行。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十一",
+        "行政强制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十一 · 行政强制（2026-11-16）"
+    },
+    {
+      "id": "q_adm_course_055",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "下列哪些方式属于金钱给付义务的执行方式：",
+      "options": [
+        {
+          "key": "A",
+          "text": "加处罚款或者滞纳金",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "划拨存款、汇款",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "拍卖或者依法处理查封、扣押的场所、设施或者财物",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "代履行",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "加处罚款/滞纳金、划拨存款汇款、拍卖查封扣押财物均针对金钱给付义务；代履行针对可替代履行的作为义务。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十一",
+        "行政强制"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十一 · 行政强制（2026-11-16）"
+    },
+    {
+      "id": "q_adm_course_056",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "行政司法与法院普通司法有哪些不同？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政司法是不完全的司法权，法院拥有完全的司法权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政司法适用的是准司法程序，法院普通司法适用的是完全的司法程序",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政司法的结果一般不具有最终的法律效力，而法院的裁判结果具有最终的法律效力",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政司法机构分散的，相互之间没有关联，而法院的司法体系是统一有序的",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政司法是不完全司法权，适用准司法程序、结果一般非终局且机构相对分散；法院普通司法拥有完全司法权与统一审判体系。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十二",
+        "其他行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十二 · 其他行政行为（2026-11-19）"
+    },
+    {
+      "id": "q_adm_course_057",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "行政主体在行政协议当中的主导性权利主要表现在以下哪些方面？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政主体对履行协议有指导和监督权",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政主体对不履行协议的相对方有直接强制执行权",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政主体对严重违约的法律相对方有行政制裁权",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "若客观情况发生了变化，行政主体拥有单方面变更和解除协议的权利",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "analysis": "行政主体在行政协议中享有指导监督权、单方变更解除权与违约行政制裁权，但一般不享有直接强制执行权。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十二",
+        "其他行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十二 · 其他行政行为（2026-11-19）"
+    },
+    {
+      "id": "q_adm_course_058",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "行政司法行为与一般行政行为相比具有下列哪些区别？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在行政司法程序中，行政主体是处于居中的裁决者，在行政行为程序中，行政主体是管理者，是行政职权的行使者",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政司法适用的是准司法程序，行政行为适用的是行政程序",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政司法具有依申请性，行政行为具有依职权性",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政行为的主体范围比行政司法的主体范围要广",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政司法与一般行政行为在主体角色定位、程序性质、启动方式（依申请 vs 依职权）及主体范围上均有明确区别。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十二",
+        "其他行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十二 · 其他行政行为（2026-11-19）"
+    },
+    {
+      "id": "q_adm_course_059",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-02",
+      "type": "multi",
+      "stem": "行政协议与民事协议的区别主要表现在以下哪些方面？",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政协议必有一方是行政主体",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政协议的双方当事人地位不对等",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政协议的目的是为了实现国家的行政管理目标",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政主体在行政协议中享有行政优先权",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "行政协议必有一方为行政主体，以实现行政管理目标为目的，双方地位不对等且行政主体享有行政优益权/优先权。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十二",
+        "其他行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十二 · 其他行政行为（2026-11-19）"
+    },
+    {
+      "id": "q_adm_course_060",
+      "subjectId": "administrative-law",
+      "chapterId": "adm-04",
+      "type": "multi",
+      "stem": "行政相对人可以对行政协议的什么情况提起行政诉讼。",
+      "options": [
+        {
+          "key": "A",
+          "text": "行政主体没有依法履行行政协议",
+          "explain": ""
+        },
+        {
+          "key": "B",
+          "text": "行政主体没有按照约定履行行政协议",
+          "explain": ""
+        },
+        {
+          "key": "C",
+          "text": "行政主体违法变更和解除行政协议",
+          "explain": ""
+        },
+        {
+          "key": "D",
+          "text": "行政相对人要求撤销行政协议",
+          "explain": ""
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "依据《行政诉讼法》第12条及行政协议司法解释，相对人可就行政主体不依法/不按约履行、违法变更解除以及请求撤销行政协议提起行政诉讼。（AI 按现行行政法补全答案与解析，需核对）",
+      "difficulty": 3,
+      "knowledgeIds": [],
+      "sourceIds": [
+        "src_adm_course_2026"
+      ],
+      "tags": [
+        "专题十二",
+        "其他行政行为"
+      ],
+      "disputed": false,
+      "disputedNote": "",
+      "status": "active",
+      "reviewStatus": "reviewed",
+      "examProfile": "campus",
+      "note": "专题十二 · 其他行政行为（2026-11-19）"
+    }
+  ]
+}
