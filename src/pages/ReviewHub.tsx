@@ -21,8 +21,11 @@ import {
   StatusPill,
   SubjectPill,
 } from '@/components/kit';
+import { AtomicRuleText } from '@/components/review/AtomicRuleText';
+import { SourceQuestionSheet } from '@/components/review/SourceQuestionSheet';
 import { db, writeAtomically } from '@/db/db';
 import { getSettings } from '@/db/repos/settings';
+import { distillAtomicCardOffline, resolveCardView } from '@/domain/atomicCard';
 import { isRubricScored } from '@/domain/questionKind';
 import {
   buildDailyReviewQueue,
@@ -33,7 +36,9 @@ import {
   startOfLocalDay,
 } from '@/domain/reviewQueue';
 import type { Card as CardRow, Question, ReviewRating, SubjectCode, WrongItem } from '@/schemas';
+import { resetWrongItemStatus, startWrongbookSession } from '@/useCases/practice';
 import {
+  createAtomicCardFromQuestion,
   createManualCard,
   deleteCard,
   resetCardProgress,
@@ -60,6 +65,7 @@ interface EditorDraft {
   cardId?: string;
   front: string;
   back: string;
+  pitfallNote: string;
   subjectId: SubjectCode | null;
 }
 
@@ -90,6 +96,7 @@ export default function ReviewHub() {
   const [showLibrary, setShowLibrary] = useState(false);
   const [libraryFilter, setLibraryFilter] = useState<LibraryFilter>('all');
   const [editor, setEditor] = useState<EditorDraft | null>(null);
+  const [sourceModalQuestionId, setSourceModalQuestionId] = useState<string | null>(null);
 
   /** 记录当前卡片展示的起始时刻，用于写入真实 elapsedMs 思考耗时。 */
   const cardShownAtRef = useRef<number>(Date.now());
@@ -110,6 +117,7 @@ export default function ReviewHub() {
         todayLogs,
         settings,
         wrongs: wrongs.filter((w) => w.status === 'open'),
+        masteredItems: wrongs.filter((w) => w.status === 'mastered'),
         mastered: wrongs.filter((w) => w.status !== 'open').length,
       };
     },
@@ -119,23 +127,29 @@ export default function ReviewHub() {
       cards: [] as CardRow[],
       todayLogs: [],
       settings: {
+        scoringPolicy: DEFAULT_SETTINGS.scoringPolicy,
         dailyNewCards: DEFAULT_SETTINGS.dailyNewCards,
         dailyReviewLimit: DEFAULT_SETTINGS.dailyReviewLimit,
         masteryConsecutiveCorrect: DEFAULT_SETTINGS.masteryConsecutiveCorrect,
       },
       wrongs: [] as WrongItem[],
+      masteredItems: [] as WrongItem[],
       mastered: 0,
     },
   );
 
+  const allWrongIds = useMemo(
+    () => [...snapshot.wrongs, ...snapshot.masteredItems].map((w) => w.questionId),
+    [snapshot.wrongs, snapshot.masteredItems],
+  );
+
   const wrongQuestions = useLiveQuery(
     async () => {
-      const ids = snapshot.wrongs.map((w) => w.questionId);
-      if (ids.length === 0) return new Map<string, Question>();
-      const rows = await db.questions.bulkGet(ids);
+      if (allWrongIds.length === 0) return new Map<string, Question>();
+      const rows = await db.questions.bulkGet(allWrongIds);
       return new Map(rows.filter((q): q is Question => Boolean(q)).map((q) => [q.id, q]));
     },
-    [snapshot.wrongs.map((w) => w.questionId).join(',')],
+    [allWrongIds.join(',')],
     new Map<string, Question>(),
   );
 
@@ -266,12 +280,16 @@ export default function ReviewHub() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [tab, showLibrary, editor, current, flipped, busy, rate, lastUndo, handleUndo]);
 
-  /** 待消错题一键建卡：同题已有卡就跳过，重复点不会产生第二张。 */
+  /** 待消错题一键提炼原子化知识卡片：废弃“照抄题干+选项”，改用最小信息原则结构化制卡。 */
   async function buildCardsFromWrong() {
     setBusy(true);
     try {
-      const existing = await db.cards.where('refType').equals('question').toArray();
-      const taken = new Set(existing.map((c) => c.refId));
+      const existing = await db.cards.toArray();
+      const taken = new Set(
+        existing
+          .map((c) => c.sourceQuestionId ?? (c.refType === 'question' ? c.refId : null))
+          .filter((id): id is string => Boolean(id)),
+      );
       const now = Date.now();
       const rows: CardRow[] = [];
       for (const w of snapshot.wrongs) {
@@ -279,19 +297,19 @@ export default function ReviewHub() {
         const q = wrongQuestions.get(w.questionId);
         if (!q) continue;
         taken.add(w.questionId);
+        const draft = distillAtomicCardOffline(q);
         rows.push({
-          id: `cd_${q.id}`,
+          id: `cd_q_${q.id}`,
           refType: 'question',
           refId: q.id,
           subjectId: q.subjectId,
-          front: q.stem.trim().slice(0, 500),
-          back: [
-            `正确答案：${q.answerKeys.join('、')}`,
-            ...q.options.map(
-              (o) => `${o.key}. ${o.text}${o.explain ? `\n解析：${o.explain}` : ''}`,
-            ),
-            ...(q.analysis ? [`整体解析：${q.analysis}`] : []),
-          ].join('\n\n'),
+          front: draft.frontTitle,
+          back: draft.backRule,
+          frontTitle: draft.frontTitle,
+          backRule: draft.backRule,
+          pitfallNote: draft.pitfallNote,
+          sourceQuestionId: q.id,
+          tags: draft.tags,
           state: 'new',
           dueAt: now,
           intervalDays: 0,
@@ -306,12 +324,46 @@ export default function ReviewHub() {
       }
       if (rows.length > 0) {
         await writeAtomically(['cards'], async () => {
-          await db.cards.bulkAdd(rows);
+          await db.cards.bulkPut(rows);
         });
-        setNotice(`新建 ${rows.length} 张卡片`);
+        setNotice(`已提炼 ${rows.length} 张原子化记忆卡`);
       } else {
-        setNotice('这些错题都已经建过卡了');
+        setNotice('这些错题都已经提炼过记忆卡了');
       }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleStartWrongbook() {
+    setBusy(true);
+    try {
+      const { session } = await startWrongbookSession(
+        snapshot.settings.scoringPolicy ?? DEFAULT_SETTINGS.scoringPolicy,
+      );
+      navigate(`/practice/session/${session.id}`);
+    } catch (e) {
+      setNotice(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleDistillSingleWrong(q: Question) {
+    setBusy(true);
+    try {
+      const res = await createAtomicCardFromQuestion({ question: q });
+      setNotice(res.created ? '已提炼为原子化记忆卡' : '该题已有记忆卡，保留原进度');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleResetWrongStatus(wrongItemId: string) {
+    setBusy(true);
+    try {
+      await resetWrongItemStatus(wrongItemId);
+      setNotice('已重置为待攻克，重新加入错题重刷池');
     } finally {
       setBusy(false);
     }
@@ -351,6 +403,7 @@ export default function ReviewHub() {
         await createManualCard({
           front: editor.front,
           back: editor.back,
+          pitfallNote: editor.pitfallNote,
           subjectId: editor.subjectId,
         });
         setNotice('已新建记忆卡片');
@@ -359,6 +412,7 @@ export default function ReviewHub() {
           cardId: editor.cardId,
           front: editor.front,
           back: editor.back,
+          pitfallNote: editor.pitfallNote,
           subjectId: editor.subjectId,
         });
         setNotice('卡片内容已更新');
@@ -469,6 +523,7 @@ export default function ReviewHub() {
                     mode: 'create',
                     front: '',
                     back: '',
+                    pitfallNote: '',
                     subjectId: subjectFilter,
                   })
                 }
@@ -526,23 +581,33 @@ export default function ReviewHub() {
                 </select>
               </label>
               <label className="block text-[12px]">
-                <span className="text-muted">正面（提问 / 考点 / 法条标题）</span>
+                <span className="text-muted">正面设问（控制在 50 字以内，精准提问考点）</span>
                 <textarea
                   rows={2}
                   value={editor.front}
                   onChange={(e) => setEditor({ ...editor, front: e.target.value })}
-                  placeholder="例如：正当防卫的五个成立条件是什么？"
+                  placeholder="例如：表见代理与狭义无权代理在法律后果上的核心区别是什么？"
                   className="mt-1 w-full rounded-ctl border border-line bg-surface px-2.5 py-2 text-[13px] text-ink"
                 />
               </label>
               <label className="block text-[12px]">
-                <span className="text-muted">背面（答案 / 口诀 / 辨析）</span>
+                <span className="text-muted">背面核心规范（分点列出要件与法条，关键词可用【】加粗）</span>
                 <textarea
                   rows={4}
                   value={editor.back}
                   onChange={(e) => setEditor({ ...editor, back: e.target.value })}
-                  placeholder="写下核心要点或记忆口诀…"
+                  placeholder="1. 【表见代理】有效，由被代理人直接承担法律后果；2. 【狭义无权代理】效力待定…"
                   className="mt-1 w-full rounded-ctl border border-line bg-surface px-2.5 py-2 text-[13px] text-ink"
+                />
+              </label>
+              <label className="block text-[12px]">
+                <span className="text-muted">易错点 / 踩坑提示（可选，1-2 句话）</span>
+                <input
+                  type="text"
+                  value={editor.pitfallNote}
+                  onChange={(e) => setEditor({ ...editor, pitfallNote: e.target.value })}
+                  placeholder="例如：注意区分相对人是否善意且无过失。"
+                  className="mt-1 w-full rounded-ctl border border-line bg-surface px-2.5 py-1.5 text-[12.5px] text-ink"
                 />
               </label>
               <div className="flex justify-end gap-2">
@@ -609,19 +674,23 @@ export default function ReviewHub() {
                           {' · '}间隔 {formatIntervalDays(c.intervalDays)}
                         </span>
                       </div>
-                      <p className="lm-prose line-clamp-2 text-[13px] font-medium text-ink">{c.front}</p>
+                      <p className="lm-prose line-clamp-2 text-[13px] font-medium text-ink">
+                        {resolveCardView(c).title}
+                      </p>
                       <div className="flex flex-wrap items-center gap-3 border-t border-surface-2 pt-2 text-[11.5px]">
                         <button
                           type="button"
-                          onClick={() =>
+                          onClick={() => {
+                            const view = resolveCardView(c);
                             setEditor({
                               mode: 'edit',
                               cardId: c.id,
-                              front: c.front,
-                              back: c.back,
+                              front: view.title,
+                              back: view.rule,
+                              pitfallNote: view.pitfall,
                               subjectId: c.subjectId,
-                            })
-                          }
+                            });
+                          }}
                           className="font-medium text-accent"
                         >
                           编辑
@@ -699,57 +768,96 @@ export default function ReviewHub() {
                         ease {current.ease.toFixed(1)}
                       </span>
                     </div>
-                    <p className="lm-prose py-4 text-center font-display text-[16px] leading-relaxed font-bold text-ink">
-                      {current.front}
+                    <p className="lm-prose py-4 text-center font-display text-[17px] leading-relaxed font-bold text-ink">
+                      {resolveCardView(current).title}
                     </p>
-                    <p className="text-center text-[11.5px] text-faint">点击或按空格查看解析</p>
+                    <p className="text-center text-[11.5px] text-faint">点击或按空格查看核心规范</p>
                   </button>
 
-                  <div
-                    className={`lm-card lm-flip-face min-h-[248px] space-y-2 overflow-y-auto border-accent/25 p-5 ${
-                      flipped ? '' : 'pointer-events-none opacity-0'
-                    }`}
-                    data-face="back"
-                  >
-                    <div className="flex items-center justify-between border-b border-surface-2 pb-2">
-                      <span className="text-[11.5px] font-semibold text-accent">参考解析</span>
-                      <div className="flex items-center gap-3 text-[11px]">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setEditor({
-                              mode: 'edit',
-                              cardId: current.id,
-                              front: current.front,
-                              back: current.back,
-                              subjectId: current.subjectId,
-                            })
-                          }
-                          className="text-muted hover:text-accent"
-                        >
-                          编辑
-                        </button>
-                        <button
-                          type="button"
-                          disabled={busy}
-                          onClick={() => void handleSuspendCurrent()}
-                          className="text-muted hover:text-bad"
-                        >
-                          暂停
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setFlipped(false)}
-                          className="text-faint hover:text-ink"
-                        >
-                          翻回正面
-                        </button>
+                  {(() => {
+                    const view = resolveCardView(current);
+                    return (
+                      <div
+                        className={`lm-card lm-flip-face flex min-h-[248px] flex-col justify-between gap-3 overflow-y-auto border-accent/25 p-5 ${
+                          flipped ? '' : 'pointer-events-none opacity-0'
+                        }`}
+                        data-face="back"
+                      >
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between border-b border-surface-2 pb-2">
+                            <span className="text-[11.5px] font-semibold text-accent">核心规则与法条</span>
+                            <div className="flex items-center gap-3 text-[11px]">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setEditor({
+                                    mode: 'edit',
+                                    cardId: current.id,
+                                    front: view.title,
+                                    back: view.rule,
+                                    pitfallNote: view.pitfall,
+                                    subjectId: current.subjectId,
+                                  })
+                                }
+                                className="text-muted hover:text-accent"
+                              >
+                                编辑
+                              </button>
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => void handleSuspendCurrent()}
+                                className="text-muted hover:text-bad"
+                              >
+                                暂停
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setFlipped(false)}
+                                className="text-faint hover:text-ink"
+                              >
+                                翻回正面
+                              </button>
+                            </div>
+                          </div>
+
+                          <AtomicRuleText text={view.rule} />
+
+                          {view.pitfall ? (
+                            <div className="rounded-ctl border border-warn/35 bg-warn-soft px-3 py-2 text-[12px] leading-relaxed text-ink-2">
+                              <span className="mr-1.5 font-semibold text-warn">踩坑提示：</span>
+                              <span>{view.pitfall}</span>
+                            </div>
+                          ) : null}
+
+                          {view.tags.length > 0 ? (
+                            <div className="flex flex-wrap gap-1.5">
+                              {view.tags.map((t) => (
+                                <span
+                                  key={t}
+                                  className="rounded-full bg-surface-2 px-2 py-0.5 text-[10.5px] text-muted"
+                                >
+                                  #{t}
+                                </span>
+                              ))}
+                            </div>
+                          ) : null}
+                        </div>
+
+                        {view.sourceQuestionId ? (
+                          <div className="border-t border-surface-2 pt-2.5 text-right">
+                            <button
+                              type="button"
+                              onClick={() => setSourceModalQuestionId(view.sourceQuestionId)}
+                              className="inline-flex items-center gap-1 rounded-ctl border border-line bg-surface px-2.5 py-1 text-[11.5px] font-medium text-muted transition-colors hover:border-accent/50 hover:text-accent"
+                            >
+                              查看关联原题 →
+                            </button>
+                          </div>
+                        ) : null}
                       </div>
-                    </div>
-                    <p className="lm-prose text-[13px] leading-relaxed whitespace-pre-line text-ink">
-                      {current.back || '这道题暂无逐项解析，建议回到题目详情页核对。'}
-                    </p>
-                  </div>
+                    );
+                  })()}
                 </div>
               </div>
 
@@ -826,13 +934,18 @@ export default function ReviewHub() {
             />
           ) : (
             <>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11.5px] text-faint">
-                  待消错 {snapshot.wrongs.length} · 已掌握 {snapshot.mastered}
+                  待攻克 {snapshot.wrongs.length} · 已攻克 {snapshot.mastered}
                 </span>
-                <Button variant="ghost" onClick={buildCardsFromWrong} disabled={busy}>
-                  一键制卡
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button onClick={() => void handleStartWrongbook()} disabled={busy}>
+                    错题重刷（乱序）
+                  </Button>
+                  <Button variant="ghost" onClick={buildCardsFromWrong} disabled={busy}>
+                    一键提炼记忆卡
+                  </Button>
+                </div>
               </div>
               {snapshot.wrongs.map((w) => {
                 const q = wrongQuestions.get(w.questionId);
@@ -845,20 +958,30 @@ export default function ReviewHub() {
                           错 {w.wrongCount} 次 · 连对 {w.consecutiveCorrect}/{masteryTarget}
                         </span>
                       </div>
-                      <StatusPill tone="bad">待消错</StatusPill>
+                      <StatusPill tone="bad">待攻克</StatusPill>
                     </div>
                     <p className="lm-prose line-clamp-2 text-[13px] leading-relaxed font-medium text-ink">
                       {q?.stem ?? '（题目已被删除）'}
                     </p>
                     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-surface-2 pt-2">
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-3">
                         <button
                           type="button"
                           onClick={() => navigate(`/bank/q/${w.questionId}`)}
                           className="text-[12px] font-semibold text-accent"
                         >
-                          重做此题 →
+                          查看原题 →
                         </button>
+                        {q && !isRubricScored(q.type) ? (
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => void handleDistillSingleWrong(q)}
+                            className="rounded border border-accent/40 bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent transition-colors hover:border-accent disabled:opacity-45"
+                          >
+                            提炼为记忆卡
+                          </button>
+                        ) : null}
                         {q && isRubricScored(q.type) && q.rubric ? (
                           <button
                             type="button"
@@ -870,15 +993,51 @@ export default function ReviewHub() {
                           </button>
                         ) : null}
                       </div>
-                      <span className="text-[11px] text-faint">连续答对后自动归档</span>
+                      <span className="text-[11px] text-faint">连对 {masteryTarget} 次自动移出</span>
                     </div>
                   </Card>
                 );
               })}
+
+              {snapshot.masteredItems.length > 0 ? (
+                <details className="rounded-card border border-line bg-surface-2/30 p-3.5">
+                  <summary className="cursor-pointer text-[12.5px] font-medium text-muted select-none">
+                    已攻克错题（{snapshot.masteredItems.length} 题，支持手动重置）
+                  </summary>
+                  <div className="mt-3 space-y-2">
+                    {snapshot.masteredItems.map((w) => {
+                      const q = wrongQuestions.get(w.questionId);
+                      return (
+                        <div
+                          key={w.id}
+                          className="flex items-center justify-between gap-3 rounded-ctl border border-line bg-card px-3 py-2"
+                        >
+                          <p className="min-w-0 flex-1 truncate text-[12px] text-ink-2">
+                            {q?.stem ?? w.questionId}
+                          </p>
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => void handleResetWrongStatus(w.id)}
+                            className="shrink-0 text-[11.5px] font-medium text-accent hover:underline disabled:opacity-50"
+                          >
+                            重置为待攻克
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </details>
+              ) : null}
             </>
           )}
         </div>
       )}
+
+      <SourceQuestionSheet
+        questionId={sourceModalQuestionId}
+        onClose={() => setSourceModalQuestionId(null)}
+      />
 
       {notice ? (
         <p className="lm-toast" role="status">

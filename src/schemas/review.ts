@@ -20,6 +20,12 @@ export const cardSchema = z.object({
    */
   front: z.string().trim().min(1).max(500),
   back: z.string().trim().max(4000).default(''),
+  /** 原子化知识卡片字段（v4+）：精炼考点设问（≤50字）、核心规范分点、踩坑提示与原题溯源。 */
+  frontTitle: z.string().trim().max(120).optional(),
+  backRule: z.string().trim().max(4000).optional(),
+  pitfallNote: z.string().trim().max(500).optional(),
+  sourceQuestionId: idSchema.nullable().optional(),
+  tags: z.array(z.string().trim().min(1).max(40)).optional(),
   state: cardStateSchema.default('new'),
   dueAt: epochMsSchema,
   intervalDays: z.number().nonnegative().default(0),

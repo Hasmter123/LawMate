@@ -5,8 +5,13 @@
  * 失败整体回滚。
  */
 import { db, writeAtomically } from '@/db/db';
+import {
+  distillAtomicCardOffline,
+  parseAtomicCardJson,
+  type AtomicCardDraft,
+} from '@/domain/atomicCard';
 import { scheduler } from '@/domain/srs';
-import type { Card, ReviewLog, ReviewRating, SubjectCode } from '@/schemas';
+import type { Card, Question, ReviewLog, ReviewRating, SubjectCode } from '@/schemas';
 
 export interface ReviewUndoToken {
   prevCard: Card;
@@ -94,25 +99,34 @@ export async function undoCardReview(token: ReviewUndoToken): Promise<void> {
 export interface CreateManualCardInput {
   front: string;
   back: string;
+  pitfallNote?: string;
+  sourceQuestionId?: string | null;
+  tags?: string[];
   subjectId: SubjectCode | null;
   now?: number;
 }
 
-/** 手动新建自定义记忆卡（口诀、易混对比、个人法条笔记）。 */
+/** 手动新建自定义记忆卡（支持原子化正面设问、核心规范与踩坑提示）。 */
 export async function createManualCard(input: CreateManualCardInput): Promise<Card> {
   const front = input.front.trim().slice(0, 500);
   if (!front) throw new Error('卡片正面不能为空');
   const back = input.back.trim().slice(0, 4000);
+  const pitfallNote = (input.pitfallNote ?? '').trim().slice(0, 500);
   const now = input.now ?? Date.now();
   const id = makeManualCardId(now);
 
   const card: Card = {
     id,
-    refType: 'knowledge',
-    refId: id,
+    refType: input.sourceQuestionId ? 'question' : 'knowledge',
+    refId: input.sourceQuestionId ?? id,
     subjectId: input.subjectId,
     front,
     back,
+    frontTitle: front.slice(0, 120),
+    backRule: back,
+    pitfallNote: pitfallNote || undefined,
+    sourceQuestionId: input.sourceQuestionId ?? null,
+    tags: input.tags ?? [],
     state: 'new',
     dueAt: now,
     intervalDays: 0,
@@ -132,10 +146,97 @@ export async function createManualCard(input: CreateManualCardInput): Promise<Ca
   return card;
 }
 
+export interface CreateAtomicCardResult {
+  card: Card;
+  created: boolean;
+}
+
+/**
+ * 从错题生成（或更新）原子化 SM-2 记忆卡：
+ * - 不复制原题干故事、不出现 A/B/C/D 选项；
+ * - 若传了 `draft`（例如来自 AI JSON 解析），直接落库；否则走本地离线提炼器；
+ * - 同一原题默认幂等（已有未删除卡片时，若传了新 draft 则更新内容并保留 SM-2 进度，否则直接复用）。
+ */
+export async function createAtomicCardFromQuestion(input: {
+  question: Question;
+  userAnswer?: readonly string[];
+  draft?: AtomicCardDraft;
+  now?: number;
+}): Promise<CreateAtomicCardResult> {
+  const now = input.now ?? Date.now();
+  const cardId = `cd_q_${input.question.id}`;
+  const draft = input.draft ?? distillAtomicCardOffline(input.question, input.userAnswer ?? []);
+
+  let savedCard!: Card;
+  let created = false;
+
+  await writeAtomically(['cards'], async () => {
+    const existing = await db.cards.get(cardId);
+    if (existing) {
+      if (input.draft) {
+        savedCard = {
+          ...existing,
+          front: draft.frontTitle,
+          back: draft.backRule,
+          frontTitle: draft.frontTitle,
+          backRule: draft.backRule,
+          pitfallNote: draft.pitfallNote,
+          sourceQuestionId: input.question.id,
+          tags: draft.tags,
+          updatedAt: now,
+        };
+        await db.cards.put(savedCard);
+      } else {
+        savedCard = existing;
+      }
+      return;
+    }
+
+    created = true;
+    savedCard = {
+      id: cardId,
+      refType: 'question',
+      refId: input.question.id,
+      subjectId: input.question.subjectId,
+      front: draft.frontTitle,
+      back: draft.backRule,
+      frontTitle: draft.frontTitle,
+      backRule: draft.backRule,
+      pitfallNote: draft.pitfallNote,
+      sourceQuestionId: input.question.id,
+      tags: draft.tags,
+      state: 'new',
+      dueAt: now,
+      intervalDays: 0,
+      ease: 2.5,
+      reps: 0,
+      lapses: 0,
+      lastReviewedAt: null,
+      suspendedReason: '',
+      createdAt: now,
+      updatedAt: now,
+    };
+    await db.cards.add(savedCard);
+  });
+
+  return { card: savedCard, created };
+}
+
+/** 解析粘贴的 AI 提炼 JSON 并为原题写入原子化记忆卡。 */
+export async function importAtomicCardJsonForQuestion(
+  question: Question,
+  rawJson: string,
+  now = Date.now(),
+): Promise<CreateAtomicCardResult> {
+  const draft = parseAtomicCardJson(rawJson);
+  return createAtomicCardFromQuestion({ question, draft, now });
+}
+
 export interface UpdateCardContentInput {
   cardId: string;
   front: string;
   back: string;
+  pitfallNote?: string;
   subjectId?: SubjectCode | null;
   now?: number;
 }
@@ -148,7 +249,16 @@ export async function updateCardContent(input: UpdateCardContentInput): Promise<
   const now = input.now ?? Date.now();
 
   await writeAtomically(['cards'], async () => {
-    const patch: Partial<Card> = { front, back, updatedAt: now };
+    const patch: Partial<Card> = {
+      front,
+      back,
+      frontTitle: front.slice(0, 120),
+      backRule: back,
+      updatedAt: now,
+    };
+    if (input.pitfallNote !== undefined) {
+      patch.pitfallNote = input.pitfallNote.trim().slice(0, 500);
+    }
     if (input.subjectId !== undefined) patch.subjectId = input.subjectId;
     await db.cards.update(input.cardId, patch);
   });

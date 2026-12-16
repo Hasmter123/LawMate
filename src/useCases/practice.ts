@@ -23,6 +23,7 @@ import { grade, summarize, type GradeResult, type GradeSummary } from '@/domain/
 import { scoreRubric, type RubricScoreResult } from '@/domain/rubric';
 import { isRubricScored } from '@/domain/questionKind';
 import { contentHash } from '@/domain/questionHash';
+import { distillAtomicCardOffline } from '@/domain/atomicCard';
 import { getSettings } from '@/db/repos/settings';
 
 export interface StartSessionInput {
@@ -31,12 +32,18 @@ export interface StartSessionInput {
   chapterId?: string;
   /** 题型筛选。不设 = 不限（旧行为）；组卷面板选「法条背诵」时就传 subjective。 */
   type?: QuestionType;
+  /** 限定本地题库范围（空或不传 = 全部题库）。 */
+  bankIds?: string[];
+  /** 仅练未刷新题（attemptCount === 0）。 */
+  unattemptedOnly?: boolean;
+  /** 是否打乱客观题选项顺序（错题重刷默认开启，防背答案位置）。 */
+  shuffleOptions?: boolean;
   count: number;
   policy: ScoringPolicy;
   instantFeedback: boolean;
   includeDisputed?: boolean;
   /**
-   * 显式指定题目（如「重练本组错题」）。给了就不再按筛选条件抽题，
+   * 显式指定题目（如「重练本组错题」或「错题重刷」）。给了就不再按筛选条件抽题，
    * 顺序按传入顺序保留：错题的先后往往就是学生想复习的顺序。
    */
   questionIds?: string[];
@@ -58,6 +65,8 @@ export async function startSession(input: StartSessionInput): Promise<StartSessi
     ...(input.subjectId ? { subjectId: input.subjectId } : {}),
     ...(input.chapterId ? { chapterId: input.chapterId } : {}),
     ...(input.type ? { type: input.type } : {}),
+    ...(input.bankIds && input.bankIds.length > 0 ? { bankIds: input.bankIds } : {}),
+    ...(input.unattemptedOnly ? { unattemptedOnly: true } : {}),
     ...(input.includeDisputed === undefined ? {} : { includeDisputed: input.includeDisputed }),
   };
 
@@ -83,7 +92,7 @@ export async function startSession(input: StartSessionInput): Promise<StartSessi
     scoringPolicy: input.policy,
     config: {
       shuffleQuestions: false,
-      shuffleOptions: false,
+      shuffleOptions: input.shuffleOptions ?? input.mode === 'wrongbook',
       instantFeedback: input.instantFeedback,
       timeLimitSec: null,
     },
@@ -177,7 +186,7 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
   let attempt!: Attempt;
 
   await writeAtomically(
-    ['attempts', 'questions', 'wrongItems', 'sessions'],
+    ['attempts', 'questions', 'wrongItems', 'sessions', 'cards'],
     async () => {
       const prev = await db.attempts.get(attemptId);
       attempt = {
@@ -212,6 +221,42 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
       }
 
       await updateWrongItem(question, result, now, threshold);
+
+      // 若开启「错题自动提炼制卡」，答错客观题时自动写入一张原子化 SM-2 记忆卡（同题幂等）
+      if (
+        settings.autoCreateCardOnWrong &&
+        !isRubricScored(question.type) &&
+        (result.verdict === 'wrong' || result.verdict === 'partial')
+      ) {
+        const cardId = `cd_q_${question.id}`;
+        const existingCard = await db.cards.get(cardId);
+        if (!existingCard) {
+          const draft = distillAtomicCardOffline(question, result.selectedKeys);
+          await db.cards.add({
+            id: cardId,
+            refType: 'question',
+            refId: question.id,
+            subjectId: question.subjectId,
+            front: draft.frontTitle,
+            back: draft.backRule,
+            frontTitle: draft.frontTitle,
+            backRule: draft.backRule,
+            pitfallNote: draft.pitfallNote,
+            sourceQuestionId: question.id,
+            tags: draft.tags,
+            state: 'new',
+            dueAt: now,
+            intervalDays: 0,
+            ease: 2.5,
+            reps: 0,
+            lapses: 0,
+            lastReviewedAt: null,
+            suspendedReason: '',
+            createdAt: now,
+            updatedAt: now,
+          });
+        }
+      }
     },
   );
 
@@ -323,6 +368,43 @@ export async function finishSession(sessionId: string): Promise<FinishResult> {
   });
 
   return { session, summary };
+}
+
+/** 启动「错题重刷」独立模式：按最近出错时间倒序抽取全部活跃错题，并开启选项乱序防背答案。 */
+export async function startWrongbookSession(
+  policy: ScoringPolicy,
+  subjectId?: SubjectCode,
+): Promise<StartSessionResult> {
+  const wrongRows = await db.wrongItems
+    .filter((w) => w.status === 'open' && (!subjectId || w.subjectId === subjectId))
+    .toArray();
+  wrongRows.sort((a, b) => b.lastWrongAt - a.lastWrongAt);
+  const questionIds = wrongRows.map((w) => w.questionId);
+  if (questionIds.length === 0) {
+    throw new Error('当前没有待攻克的活跃错题。');
+  }
+  return startSession({
+    mode: 'wrongbook',
+    ...(subjectId ? { subjectId } : {}),
+    questionIds,
+    count: questionIds.length,
+    policy,
+    instantFeedback: true,
+    shuffleOptions: true,
+  });
+}
+
+/** 在错题本中手动重置错题状态（例如将「已攻克」重置回活跃错题池，连续答对归零）。 */
+export async function resetWrongItemStatus(wrongItemId: string): Promise<void> {
+  await writeAtomically(['wrongItems'], async () => {
+    const existing = await db.wrongItems.get(wrongItemId);
+    if (!existing) return;
+    await db.wrongItems.put({
+      ...existing,
+      status: 'open',
+      consecutiveCorrect: 0,
+    });
+  });
 }
 
 /** 复习评分档位（阶段 2 的 SM-2 会用；此处先给出类型，避免 UI 猜） */

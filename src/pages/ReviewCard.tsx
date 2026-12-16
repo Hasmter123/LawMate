@@ -10,8 +10,11 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Badge } from '@/components/Badge';
+import { AtomicRuleText } from '@/components/review/AtomicRuleText';
+import { SourceQuestionSheet } from '@/components/review/SourceQuestionSheet';
 import { btn } from '@/components/ui';
 import { db } from '@/db/db';
+import { resolveCardView } from '@/domain/atomicCard';
 import { isLeech, previewRatingIntervals } from '@/domain/reviewQueue';
 import { formatDateTime } from '@/lib/format';
 import type { Card, ReviewRating } from '@/schemas';
@@ -44,6 +47,7 @@ function ReviewPanel({
   const [revealed, setRevealed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sourceQuestionId, setSourceQuestionId] = useState<string | null>(null);
   const [startedAt] = useState(() => Date.now());
 
   async function rate(rating: ReviewRating) {
@@ -105,28 +109,53 @@ function ReviewPanel({
         </Link>
       </div>
 
-      <article className="mt-4 rounded-card border border-line bg-surface px-5 py-5 shadow-card">
-        <h1 className="text-lg leading-relaxed font-medium whitespace-pre-wrap text-ink">
-          {card.front}
-        </h1>
-        <p className="mt-3 text-[11px] text-muted tabular-nums">
-          本次到期 {formatDateTime(card.dueAt)} · 当前间隔 {card.intervalDays} 天 · ease{' '}
-          {card.ease.toFixed(2)} · 已复习 {card.reps} 次
-        </p>
-
-        {revealed ? (
-          <div className="mt-4 border-t border-line pt-4">
-            <p className="text-xs text-muted">答案与解析</p>
-            <p className="mt-1.5 text-sm leading-relaxed whitespace-pre-wrap text-ink-2">
-              {card.back || '（这张卡没有背面内容）'}
+      {(() => {
+        const view = resolveCardView(card);
+        return (
+          <article className="mt-4 rounded-card border border-line bg-surface px-5 py-5 shadow-card">
+            <h1 className="text-center text-lg leading-relaxed font-semibold whitespace-pre-wrap text-ink">
+              {view.title}
+            </h1>
+            <p className="mt-3 text-center text-[11px] text-muted tabular-nums">
+              本次到期 {formatDateTime(card.dueAt)} · 当前间隔 {card.intervalDays} 天 · ease{' '}
+              {card.ease.toFixed(2)} · 已复习 {card.reps} 次
             </p>
-          </div>
-        ) : (
-          <p className="mt-4 text-xs leading-relaxed text-muted">
-            先在脑子里把答案说完整，再翻开对照。没想出来就选「忘记」，别给自己面子。
-          </p>
-        )}
-      </article>
+
+            {revealed ? (
+              <div className="mt-4 space-y-3 border-t border-line pt-4">
+                <p className="text-xs font-medium text-accent">核心规则与法条依据</p>
+                <AtomicRuleText text={view.rule} />
+                {view.pitfall ? (
+                  <div className="rounded-ctl border border-warn/35 bg-warn-soft px-3 py-2 text-xs leading-relaxed text-ink-2">
+                    <span className="mr-1.5 font-semibold text-warn">踩坑提示：</span>
+                    <span>{view.pitfall}</span>
+                  </div>
+                ) : null}
+                {view.sourceQuestionId ? (
+                  <div className="border-t border-line/60 pt-2.5 text-right">
+                    <button
+                      type="button"
+                      onClick={() => setSourceQuestionId(view.sourceQuestionId)}
+                      className="inline-flex items-center gap-1 rounded-ctl border border-line bg-card px-2.5 py-1 text-xs font-medium text-muted hover:border-accent/50 hover:text-accent"
+                    >
+                      查看关联原题 →
+                    </button>
+                  </div>
+                ) : null}
+              </div>
+            ) : (
+              <p className="mt-4 text-center text-xs leading-relaxed text-muted">
+                先在脑子里把核心规范说完整，再翻开对照。没想出来就选「忘记」，别给自己面子。
+              </p>
+            )}
+          </article>
+        );
+      })()}
+
+      <SourceQuestionSheet
+        questionId={sourceQuestionId}
+        onClose={() => setSourceQuestionId(null)}
+      />
 
       <div className="sticky bottom-0 -mx-4 mt-5 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur">
         {revealed ? (

@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Badge } from '@/components/Badge';
@@ -14,8 +14,10 @@ import { StatuteDrawer } from '@/components/question/StatuteDrawer';
 import { Sheet } from '@/components/kit';
 import { db } from '@/db/db';
 import { setDisputed } from '@/db/repos/questions';
+import { buildAtomicCardPrompt } from '@/domain/atomicCard';
 import { splitCaseMaterial } from '@/domain/caseMaterial';
 import { resolveDisputeMeta } from '@/domain/dispute';
+import { buildDisplayOptions, mapOriginalKeysToDisplay } from '@/domain/optionShuffle';
 import { isAiSimulated } from '@/domain/questionOrigin';
 import { isRubricScored } from '@/domain/questionKind';
 import { emptyVerdicts, scoreRubric } from '@/domain/rubric';
@@ -23,6 +25,7 @@ import { grade } from '@/domain/scoring';
 import type { Attempt, DisputeType, Question, RubricVerdict, Session, Source } from '@/schemas';
 import { QUESTION_TYPE_LABELS } from '@shared/constants';
 import { finishSession, getSessionDetail, recordAnswer } from '@/useCases/practice';
+import { createAtomicCardFromQuestion, importAtomicCardJsonForQuestion } from '@/useCases/review';
 import { createSubjectiveCards } from '@/useCases/subjectiveCards';
 
 /** 快刷开关与"标疑"都只存本机：前者是习惯，后者是临时的阅读批注，都不该进题库。 */
@@ -81,10 +84,20 @@ function QuestionPanel({
   const [flagBusy, setFlagBusy] = useState(false);
   const [cardBusy, setCardBusy] = useState(false);
   const [cardNotice, setCardNotice] = useState<string | null>(null);
+  const [aiPasteOpen, setAiPasteOpen] = useState(false);
+  const [aiJsonText, setAiJsonText] = useState('');
   const [flagged, setFlagged] = useState(
     () => localStorage.getItem(`${FLAGGED_KEY_PREFIX}${question.id}`) === '1',
   );
   const [startedAt] = useState(() => Date.now());
+
+  const shuffleActive = Boolean(session.config.shuffleOptions) && !isSubjective && question.type !== 'tf';
+  const displayOptions = useMemo(
+    () => buildDisplayOptions(question, shuffleActive, `${session.id}:${question.id}`),
+    [question, shuffleActive, session.id],
+  );
+  const isWrongbookMode = session.mode === 'wrongbook';
+  const useScrollableStem = !isSubjective && (isWrongbookMode || question.stem.length > 100);
 
   // 这道题是不是 AI 模拟题：从它的来源推导（PRD 阶段 3 要求练习页显式标注）。
   const sourceIdsKey = question.sourceIds.join(',');
@@ -244,12 +257,61 @@ function QuestionPanel({
     }
   }
 
+  async function handleDistillObjectiveCard() {
+    setCardBusy(true);
+    setCardNotice(null);
+    try {
+      const res = await createAtomicCardFromQuestion({
+        question,
+        userAnswer: attempt?.selectedKeys ?? selected,
+      });
+      setCardNotice(
+        res.created
+          ? '已提炼为原子化记忆卡，可在「复习 → 记忆卡」背诵'
+          : '该题已有对应记忆卡（保留原 SM-2 进度）',
+      );
+    } catch (e) {
+      onError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setCardBusy(false);
+    }
+  }
+
+  async function handleCopyAiPrompt() {
+    const prompt = buildAtomicCardPrompt(question, attempt?.selectedKeys ?? selected);
+    try {
+      await navigator.clipboard.writeText(prompt);
+      setCardNotice('已复制 AI 提炼 Prompt，粘贴给大模型后可把返回的 JSON 贴回下方入库');
+      setAiPasteOpen(true);
+    } catch {
+      setCardNotice('复制失败，请手动展开粘贴区操作');
+      setAiPasteOpen(true);
+    }
+  }
+
+  async function handleImportAiJson() {
+    if (!aiJsonText.trim()) return;
+    setCardBusy(true);
+    try {
+      const res = await importAtomicCardJsonForQuestion(question, aiJsonText);
+      setAiPasteOpen(false);
+      setAiJsonText('');
+      setCardNotice(res.created ? '已写入 AI 提炼的原子化记忆卡' : '已更新该题的原子化记忆卡');
+    } catch (e) {
+      onError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setCardBusy(false);
+    }
+  }
+
   const dispute = resolveDisputeMeta(question);
 
   return (
     <div>
       <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
         <Badge tone="accent">{QUESTION_TYPE_LABELS[question.type]}</Badge>
+        {isWrongbookMode ? <Badge tone="bad">错题重刷</Badge> : null}
+        {shuffleActive ? <Badge tone="neutral">选项已乱序</Badge> : null}
         {question.type === 'multi' || question.type === 'indefinite' ? (
           <Badge tone="warn">少选 / 多选 / 错选均不得分</Badge>
         ) : null}
@@ -347,8 +409,20 @@ function QuestionPanel({
           </div>
         </div>
       ) : (
-        <div className="flex items-start justify-between gap-3">
-          <h1 className="min-w-0 flex-1 text-lg leading-relaxed font-medium whitespace-pre-wrap text-ink">
+        <div
+          className={
+            useScrollableStem
+              ? 'flex items-start justify-between gap-3 rounded-ctl border border-line bg-surface px-3.5 py-3'
+              : 'flex items-start justify-between gap-3'
+          }
+        >
+          <h1
+            className={
+              useScrollableStem
+                ? 'min-w-0 flex-1 max-h-[38dvh] overflow-y-auto overscroll-contain pr-1 text-[15.5px] leading-relaxed font-medium whitespace-pre-wrap text-ink'
+                : 'min-w-0 flex-1 text-lg leading-relaxed font-medium whitespace-pre-wrap text-ink'
+            }
+          >
             {question.stem}
           </h1>
           <div className="flex shrink-0 items-center gap-1 pt-0.5">
@@ -379,16 +453,16 @@ function QuestionPanel({
       {!isSubjective ? (
         <>
           <ul className="mt-4 space-y-2">
-            {question.options.map((o) => {
-              const isSelected = selected.includes(o.key);
-              const isCorrect = feedback?.correctKeys.includes(o.key) ?? false;
+            {displayOptions.map((o) => {
+              const isSelected = selected.includes(o.originalKey);
+              const isCorrect = feedback?.correctKeys.includes(o.originalKey) ?? false;
               const isWrongPick = feedback !== null && isSelected && !isCorrect;
               return (
-                <li key={o.key}>
+                <li key={o.originalKey}>
                   <button
                     type="button"
                     disabled={busy || Boolean(attempt) || feedback !== null}
-                    onClick={() => choose(o.key)}
+                    onClick={() => choose(o.originalKey)}
                     className={`lm-press flex w-full items-start gap-3 rounded-ctl border px-3.5 py-3 text-left text-sm transition-colors ${
                       isCorrect
                         ? 'border-good/50 bg-good/10'
@@ -410,7 +484,7 @@ function QuestionPanel({
                               : 'border-line text-muted'
                       }`}
                     >
-                      {o.key}
+                      {o.displayKey}
                     </span>
                     <span className="flex-1 leading-relaxed whitespace-pre-wrap">{o.text}</span>
                     {isCorrect ? (
@@ -472,11 +546,15 @@ function QuestionPanel({
               </p>
               <p className="mt-1.5 text-xs">
                 <span className="text-muted">正确答案：</span>
-                <span className="font-medium text-good">{feedback.correctKeys.join('、') || '—'}</span>
+                <span className="font-medium text-good">
+                  {mapOriginalKeysToDisplay(feedback.correctKeys, displayOptions).join('、') || '—'}
+                </span>
                 {attempt && attempt.selectedKeys.length > 0 ? (
                   <>
                     <span className="ml-3 text-muted">你的答案：</span>
-                    <span className="font-medium text-ink">{attempt.selectedKeys.join('、')}</span>
+                    <span className="font-medium text-ink">
+                      {mapOriginalKeysToDisplay(attempt.selectedKeys, displayOptions).join('、')}
+                    </span>
                   </>
                 ) : null}
               </p>
@@ -484,6 +562,65 @@ function QuestionPanel({
                 <p className="mt-2 leading-relaxed whitespace-pre-wrap text-ink-2">
                   {question.analysis}
                 </p>
+              ) : null}
+
+              {feedback.verdict !== 'correct' ? (
+                <div className="mt-3 space-y-2 border-t border-line/60 pt-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={cardBusy}
+                      onClick={() => void handleDistillObjectiveCard()}
+                      className={`${btn.outline} py-1.5 text-xs`}
+                    >
+                      {cardBusy ? '正在提炼…' : '提炼为记忆卡'}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={cardBusy}
+                      onClick={() => void handleCopyAiPrompt()}
+                      className="rounded-ctl border border-line px-2.5 py-1.5 text-xs text-muted hover:border-accent/40 hover:text-ink"
+                    >
+                      复制 AI 提炼 Prompt
+                    </button>
+                  </div>
+                  {cardNotice ? (
+                    <p role="status" className="text-xs text-good">
+                      {cardNotice}
+                    </p>
+                  ) : null}
+                  {aiPasteOpen ? (
+                    <div className="space-y-2 rounded-ctl border border-line bg-surface p-2.5">
+                      <textarea
+                        rows={4}
+                        value={aiJsonText}
+                        onChange={(e) => setAiJsonText(e.target.value)}
+                        placeholder='粘贴 AI 返回的原子化记忆卡 JSON（含 frontTitle / backRule / pitfallNote）…'
+                        className="w-full rounded border border-line bg-card px-2.5 py-1.5 font-mono text-xs text-ink"
+                      />
+                      <div className="flex justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAiPasteOpen(false);
+                            setAiJsonText('');
+                          }}
+                          className="text-xs text-muted"
+                        >
+                          收起
+                        </button>
+                        <button
+                          type="button"
+                          disabled={cardBusy || !aiJsonText.trim()}
+                          onClick={() => void handleImportAiJson()}
+                          className="rounded bg-accent px-2.5 py-1 text-xs font-medium text-on-accent disabled:opacity-50"
+                        >
+                          解析并保存卡片
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
               ) : null}
             </div>
           ) : null}
