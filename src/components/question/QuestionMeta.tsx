@@ -1,5 +1,6 @@
 import { Badge } from '@/components/Badge';
 import { DifficultyDots } from '@/components/question/DifficultyDots';
+import { resolveDisputeMeta } from '@/domain/dispute';
 import { QUESTION_TYPE_LABELS, SUBJECT_LABELS } from '@shared/constants';
 import type { Question } from '@/schemas';
 
@@ -15,6 +16,7 @@ export function QuestionMeta({
   question: Question;
   simulated?: boolean;
 }) {
+  const dispute = resolveDisputeMeta(question);
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       <Badge tone="accent">{QUESTION_TYPE_LABELS[question.type]}</Badge>
@@ -25,9 +27,9 @@ export function QuestionMeta({
           模拟题
         </Badge>
       ) : null}
-      {question.disputed ? (
-        <Badge tone="bad" title={question.disputedNote || '该题存在学理或答案争议'}>
-          有争议
+      {dispute ? (
+        <Badge tone={dispute.tone} title={dispute.title}>
+          {dispute.badgeLabel}
         </Badge>
       ) : null}
       {question.sourceIds.length === 0 ? (

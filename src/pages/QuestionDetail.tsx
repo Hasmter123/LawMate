@@ -3,13 +3,15 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import { Badge } from '@/components/Badge';
+import { DisputeButton } from '@/components/question/DisputeButton';
 import { QuestionMeta } from '@/components/question/QuestionMeta';
 import { db } from '@/db/db';
 import { setDisputed } from '@/db/repos/questions';
+import { resolveDisputeMeta } from '@/domain/dispute';
 import { isAiSimulated } from '@/domain/questionOrigin';
 import { formatDateTime } from '@/lib/format';
 import { SOURCE_KIND_LABELS, SUBJECT_LABELS } from '@shared/constants';
-import type { Source } from '@/schemas';
+import type { DisputeType, Source } from '@/schemas';
 
 export default function QuestionDetail() {
   const { questionId } = useParams();
@@ -43,17 +45,31 @@ export default function QuestionDetail() {
     );
   }
 
-  async function toggleDisputed() {
+  async function markDisputed(type: DisputeType) {
     setBusy(true);
     setError(null);
     try {
-      await setDisputed(questionId!, !question!.disputed, question!.disputedNote);
+      await setDisputed(questionId!, true, question!.disputedNote, type);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }
   }
+
+  async function clearDisputed() {
+    setBusy(true);
+    setError(null);
+    try {
+      await setDisputed(questionId!, false, question!.disputedNote, null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const dispute = resolveDisputeMeta(question);
 
   return (
     <section className="mx-auto max-w-3xl">
@@ -106,8 +122,14 @@ export default function QuestionDetail() {
       ) : null}
 
       {question.disputed && question.disputedNote ? (
-        <div className="mt-3 rounded-xl border border-bad/40 p-4">
-          <p className="text-xs text-bad">争议说明</p>
+        <div
+          className={`mt-3 rounded-xl border p-4 ${
+            dispute?.tone === 'warn' ? 'border-warn/40' : 'border-bad/40'
+          }`}
+        >
+          <p className={`text-xs ${dispute?.tone === 'warn' ? 'text-warn' : 'text-bad'}`}>
+            争议说明{dispute ? `（${dispute.typeLabel}）` : ''}
+          </p>
           <p className="mt-1 text-sm leading-relaxed">{question.disputedNote}</p>
         </div>
       ) : null}
@@ -141,16 +163,17 @@ export default function QuestionDetail() {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => void toggleDisputed()}
-          className="rounded-lg border border-line px-4 py-2 text-sm disabled:opacity-40"
-        >
-          {question.disputed ? '取消争议标记' : '标记为有争议'}
-        </button>
+        <DisputeButton
+          disputed={question.disputed}
+          busy={busy}
+          size="md"
+          labelMark="标记为有争议"
+          labelClear="取消争议标记"
+          onMark={(type) => void markDisputed(type)}
+          onClear={() => void clearDisputed()}
+        />
         <span className="text-xs text-muted">
-          题目导入即可练习，没有审核环节。发现答案或表述有问题，就标记争议——它会带红色提示，并在练习中出现。
+          题目导入即可练习，没有审核环节。发现旧法过时、学说争议或错漏时可选择对应分类——它会以区分色提示，并在练习中保留。
         </span>
       </div>
 

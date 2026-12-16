@@ -20,7 +20,11 @@ import {
   subjectCodeSchema,
   tagSchema,
 } from './common';
+import { DISPUTE_TYPES } from '@shared/constants';
 import { subjectiveRubricSchema } from './rubric';
+
+export const disputeTypeSchema = z.enum(DISPUTE_TYPES);
+export type DisputeType = z.infer<typeof disputeTypeSchema>;
 
 export const optionSchema = z.object({
   key: optionKeySchema,
@@ -48,6 +52,8 @@ const questionFields = {
   tags: z.array(tagSchema).default([]),
   /** 学理/答案存在争议时置 true：UI 必须显著标注，且默认不进自动复习。 */
   disputed: z.boolean().default(false),
+  /** 争议细分类型（可选，null 兼容旧版只含 disputed 布尔值的数据）。 */
+  disputeType: disputeTypeSchema.nullable().default(null),
   disputedNote: z.string().trim().max(1000).default(''),
   status: contentStatusSchema.default('draft'),
   reviewStatus: reviewStatusSchema.default('draft'),

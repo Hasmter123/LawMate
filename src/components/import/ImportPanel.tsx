@@ -250,6 +250,7 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
                   ['格式错误', report.tally.invalid],
                   ['无来源', report.tally.unsourced],
                   ['争议题', report.tally.disputed],
+                  ['旧法待核', report.tally.legacyLaw],
                   ['来源', report.sourceCount],
                 ].map(([label, value]) => (
                   <div key={String(label)} className="rounded border border-line px-3 py-2">
@@ -280,6 +281,29 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
                 ))}
               </div>
 
+              {report.legacyLawWarnings.length > 0 ? (
+                <div className="rounded-lg border border-warn/40 bg-warn-soft p-3 text-xs">
+                  <p className="font-medium text-warn">
+                    旧法时效提示：共 {report.legacyLawWarnings.length} 题疑似提及已废止旧法（非阻断提示，仍可导入）
+                  </p>
+                  <ul className="mt-1.5 space-y-1 text-muted">
+                    {report.legacyLawWarnings.slice(0, 20).map((w) => (
+                      <li key={`${w.index}-${w.id}`}>
+                        <span className="font-mono text-ink">
+                          #{w.index + 1}（{w.id}）
+                        </span>
+                        ：命中「{w.keywords.join('、')}」
+                      </li>
+                    ))}
+                  </ul>
+                  {report.legacyLawWarnings.length > 20 ? (
+                    <p className="mt-1 text-muted">
+                      …共 {report.legacyLawWarnings.length} 题命中旧法关键词
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+
               {report.danglingSourceRefs.length > 0 ? (
                 <p className="text-xs text-muted">
                   引用了 {report.danglingSourceRefs.length} 个文件外来源（可能是库里已有的，导入时不校验）。
@@ -309,6 +333,11 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
                       </Badge>
                       <span className="flex-1">
                         <span className="font-mono text-muted">{item.id || '(无 id)'}</span>
+                        {item.legacyLaws.length > 0 ? (
+                          <span className="ml-1.5">
+                            <Badge tone="warn">旧法待核</Badge>
+                          </span>
+                        ) : null}
                         {item.reasons.length > 0 ? ` — ${item.reasons.join('；')}` : ''}
                       </span>
                     </li>

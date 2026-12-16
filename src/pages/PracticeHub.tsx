@@ -23,6 +23,7 @@ import {
 import { useOpenImport } from '@/components/import/importContext';
 import { db } from '@/db/db';
 import { getSettings } from '@/db/repos/settings';
+import { resolveDisputeMeta } from '@/domain/dispute';
 import type { Question, QuestionType } from '@/schemas';
 import { startSession } from '@/useCases/practice';
 import { CHAPTERS, QUESTION_TYPE_LABELS, SUBJECTS, SUBJECT_LABELS } from '@shared/constants';
@@ -184,34 +185,44 @@ export default function PracticeHub() {
           </p>
 
           <div className="space-y-2.5">
-            {filtered.slice(0, 60).map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => navigate(`/bank/q/${item.id}`)}
-                className="lm-card block w-full p-3.5 text-left transition-colors hover:border-accent/40"
-              >
-                <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <SubjectPill name={SUBJECT_LABELS[item.subjectId] ?? item.subjectId} />
-                    <span className="shrink-0 text-[11px] text-muted">
-                      {QUESTION_TYPE_LABELS[item.type]}
-                    </span>
-                    {item.disputed ? (
-                      <span className="shrink-0 rounded bg-bad-soft px-1.5 py-0.5 text-[10.5px] font-medium text-bad">
-                        存疑
+            {filtered.slice(0, 60).map((item) => {
+              const dispute = resolveDisputeMeta(item);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => navigate(`/bank/q/${item.id}`)}
+                  className="lm-card block w-full p-3.5 text-left transition-colors hover:border-accent/40"
+                >
+                  <div className="mb-1.5 flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <SubjectPill name={SUBJECT_LABELS[item.subjectId] ?? item.subjectId} />
+                      <span className="shrink-0 text-[11px] text-muted">
+                        {QUESTION_TYPE_LABELS[item.type]}
                       </span>
-                    ) : null}
+                      {dispute ? (
+                        <span
+                          title={dispute.title}
+                          className={`shrink-0 rounded px-1.5 py-0.5 text-[10.5px] font-medium ${
+                            dispute.tone === 'warn'
+                              ? 'bg-warn-soft text-warn'
+                              : 'bg-bad-soft text-bad'
+                          }`}
+                        >
+                          {dispute.badgeLabel}
+                        </span>
+                      ) : null}
+                    </div>
+                    <span className="shrink-0 text-[11px] text-faint">
+                      {item.stats.attempts > 0 ? `做过 ${item.stats.attempts} 次` : ''}
+                    </span>
                   </div>
-                  <span className="shrink-0 text-[11px] text-faint">
-                    {item.stats.attempts > 0 ? `做过 ${item.stats.attempts} 次` : ''}
-                  </span>
-                </div>
-                <p className="lm-prose line-clamp-2 text-[13px] leading-relaxed font-medium text-ink">
-                  {item.stem}
-                </p>
-              </button>
-            ))}
+                  <p className="lm-prose line-clamp-2 text-[13px] leading-relaxed font-medium text-ink">
+                    {item.stem}
+                  </p>
+                </button>
+              );
+            })}
             {filtered.length === 0 ? (
               <Card className="px-4 py-8 text-center text-[12.5px] text-muted">
                 没有匹配的题目，换个关键词试试

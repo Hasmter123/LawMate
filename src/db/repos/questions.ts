@@ -1,5 +1,5 @@
 /** 题库读取：列表筛选、分页、计数。UI 只通过这里读题，不直接拼 Dexie 查询。 */
-import type { Question, QuestionType } from '@/schemas';
+import type { DisputeType, Question, QuestionType } from '@/schemas';
 import { db } from '@/db/db';
 
 export interface QuestionFilter {
@@ -62,7 +62,17 @@ export async function getQuestion(id: string): Promise<Question | undefined> {
   return db.questions.get(id);
 }
 
-/** 标记争议：有学理分歧的题不应默默当标准答案。审核机制已取消，争议标记是唯一的"存疑"开关。 */
-export async function setDisputed(id: string, disputed: boolean, note = ''): Promise<void> {
-  await db.questions.update(id, { disputed, disputedNote: note, updatedAt: Date.now() });
+/** 标记争议：有学理分歧或旧法疑点的题不应默默当标准答案。审核机制已取消，争议标记是唯一的"存疑"开关。 */
+export async function setDisputed(
+  id: string,
+  disputed: boolean,
+  note = '',
+  disputeType: DisputeType | null = null,
+): Promise<void> {
+  await db.questions.update(id, {
+    disputed,
+    disputeType: disputed ? disputeType : null,
+    disputedNote: note,
+    updatedAt: Date.now(),
+  });
 }

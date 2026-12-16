@@ -52,6 +52,7 @@ export async function exportBank(options: ExportOptions = {}): Promise<QuestionB
       sourceIds: q.sourceIds,
       tags: q.tags,
       disputed: q.disputed,
+      disputeType: q.disputeType ?? null,
       disputedNote: q.disputedNote,
       status: q.status,
       reviewStatus: q.reviewStatus,

@@ -19,6 +19,7 @@ import {
   type SourceImport,
 } from '@/schemas';
 import { contentHash, deriveQuestionId, subjectPrefix } from '@/domain/questionHash';
+import { scanLegacyLaws } from '@/domain/legacyLaw';
 import { z } from 'zod';
 
 import { db, writeAtomically } from '@/db/db';
@@ -44,6 +45,8 @@ export interface PreflightItem {
   /** 没有任何来源的题：会被强制降为 draft，不进正式练习。 */
   unsourced: boolean;
   disputed: boolean;
+  /** 命中的已废止旧法名称（非阻断式风险提示）。 */
+  legacyLaws: string[];
   /** action 为 create/update 时的完整待写行。 */
   row?: Question;
 }
@@ -57,6 +60,15 @@ export interface PreflightTally {
   invalid: number;
   unsourced: number;
   disputed: number;
+  legacyLaw: number;
+}
+
+export interface LegacyLawWarning {
+  /** 在文件中的 0-based 序号 */
+  index: number;
+  /** 题目 id（未提供时为按内容哈希派生的 id） */
+  id: string;
+  keywords: string[];
 }
 
 export interface PreflightReport {
@@ -72,6 +84,8 @@ export interface PreflightReport {
   sources: SourceImport[];
   /** 题目引用了文件里没有声明的来源（可能是库里已有的，故只警告不拦）。 */
   danglingSourceRefs: string[];
+  /** 扫描题干与解析命中的旧法风险提示（非阻断，仍可导入）。 */
+  legacyLawWarnings: LegacyLawWarning[];
 }
 
 const headerSchema = z.object({
@@ -98,6 +112,7 @@ function emptyTally(): PreflightTally {
     invalid: 0,
     unsourced: 0,
     disputed: 0,
+    legacyLaw: 0,
   };
 }
 
@@ -124,6 +139,7 @@ export function preflight(
       tally: emptyTally(),
       sources: [],
       danglingSourceRefs: [],
+      legacyLawWarnings: [],
     };
   }
 
@@ -160,6 +176,7 @@ export function preflight(
       tally: emptyTally(),
       sources: [],
       danglingSourceRefs: [],
+      legacyLawWarnings: [],
     };
   }
 
@@ -168,6 +185,7 @@ export function preflight(
   const seenHashes = new Set<string>();
   const seenIds = new Set<string>();
   const danglingSourceRefs = new Set<string>();
+  const legacyLawWarnings: LegacyLawWarning[] = [];
 
   header.data.questions.forEach((rawQuestion, index) => {
     tally.total += 1;
@@ -182,6 +200,7 @@ export function preflight(
         reasons: parsed.error.issues.map((i) => `${i.path.join('.') || '题目'}: ${i.message}`),
         unsourced: false,
         disputed: false,
+        legacyLaws: [],
       });
       return;
     }
@@ -231,6 +250,13 @@ export function preflight(
     }
     if (q.disputed) tally.disputed += 1;
 
+    const legacyLaws = scanLegacyLaws(q.stem, q.analysis);
+    if (legacyLaws.length > 0) {
+      tally.legacyLaw += 1;
+      legacyLawWarnings.push({ index, id, keywords: legacyLaws });
+      reasons.push(`疑似含已废止旧法：${legacyLaws.join('、')}`);
+    }
+
     for (const sid of q.sourceIds) {
       if (!declaredSourceIds.has(sid)) danglingSourceRefs.add(sid);
     }
@@ -259,6 +285,7 @@ export function preflight(
           reasons: built.error.issues.map((i) => `${i.path.join('.') || '题目'}: ${i.message}`),
           unsourced,
           disputed: q.disputed,
+          legacyLaws,
         });
         return;
       }
@@ -278,6 +305,7 @@ export function preflight(
       reasons,
       unsourced,
       disputed: q.disputed,
+      legacyLaws,
       row,
     });
   });
@@ -292,6 +320,7 @@ export function preflight(
     tally,
     sources,
     danglingSourceRefs: [...danglingSourceRefs],
+    legacyLawWarnings,
   };
 }
 

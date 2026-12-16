@@ -155,6 +155,21 @@ export const REVIEW_STATUS_LABELS = {
   rejected: '已驳回',
 } as const;
 
+export const DISPUTE_TYPES = ['legacy_law', 'doctrine_conflict', 'typo'] as const;
+export type DisputeType = (typeof DISPUTE_TYPES)[number];
+
+export const DISPUTE_TYPE_LABELS: Record<DisputeType, string> = {
+  legacy_law: '旧法过时',
+  doctrine_conflict: '学说争议',
+  typo: '题干/答案存疑',
+};
+
+export const DISPUTE_BADGE_LABELS: Record<DisputeType, string> = {
+  legacy_law: '旧法待核',
+  doctrine_conflict: '学说争议',
+  typo: '题干/答案存疑',
+};
+
 export const SCORING_POLICY_LABELS = {
   'all-or-nothing': '法考口径（少选、多选、错选均不得分）',
   'per-correct-option': '每选对一个给分，错选不扣分',
