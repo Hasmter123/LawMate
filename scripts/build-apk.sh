@@ -2,13 +2,17 @@
 # 构建 debug APK：web 产物 → 同步进 Android 工程 → gradle 打包。
 #
 # 依赖（本机一次性装好，不进仓库）：
-#   JDK 17      %LOCALAPPDATA%\Temp\android-tools\jdk
-#   Android SDK %LOCALAPPDATA%\Temp\android-tools\sdk  (platforms;android-36, build-tools;36.0.0)
+#   JDK 21      H:\tools\android-tools\jdk21（或 %LOCALAPPDATA%\Temp\android-tools\jdk21）
+#   Android SDK H:\tools\android-tools\sdk  （platforms;android-36, build-tools;36.0.0）
 # 换机器时把这两个路径换成自己的，或 export JAVA_HOME / ANDROID_HOME 后再跑。
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-T="${LOCALAPPDATA:-$HOME/AppData/Local}/Temp/android-tools"
+if [ -d "/h/tools/android-tools" ]; then
+  T="/h/tools/android-tools"
+else
+  T="${LOCALAPPDATA:-$HOME/AppData/Local}/Temp/android-tools"
+fi
 
 # Capacitor 8 的 Java 源级别是 21：优先用 jdk21，退回 jdk（17 会报「无效的源发行版:21」）
 if [ -x "$T/jdk21/bin/java.exe" ]; then
