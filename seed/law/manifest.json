@@ -58,5 +58,35 @@
   "lawId": "lv-admin-permit",
   "lawName": "中华人民共和国行政许可法",
   "count": 83
+ },
+ {
+  "file": "peoples-court-org.json",
+  "lawId": "lv-peoples-court-org",
+  "lawName": "中华人民共和国人民法院组织法",
+  "count": 59
+ },
+ {
+  "file": "public-official-sanction.json",
+  "lawId": "lv-public-official-sanction",
+  "lawName": "中华人民共和国公职人员政务处分法",
+  "count": 68
+ },
+ {
+  "file": "ethnic-regional-autonomy.json",
+  "lawId": "lv-ethnic-regional-autonomy",
+  "lawName": "中华人民共和国民族区域自治法",
+  "count": 74
+ },
+ {
+  "file": "maritime-law.json",
+  "lawId": "lv-maritime-law",
+  "lawName": "中华人民共和国海商法",
+  "count": 310
+ },
+ {
+  "file": "legislation-law.json",
+  "lawId": "lv-legislation-law",
+  "lawName": "中华人民共和国立法法",
+  "count": 120
  }
 ]

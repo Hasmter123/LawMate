@@ -38,6 +38,11 @@ SLUG = {
     "中华人民共和国行政许可法": "admin-permit",
     "中华人民共和国行政处罚法": "admin-penalty",
     "中华人民共和国行政诉讼法": "admin-litigation",
+    "中华人民共和国公职人员政务处分法": "public-official-sanction",
+    "中华人民共和国海商法": "maritime-law",
+    "中华人民共和国立法法": "legislation-law",
+    "中华人民共和国人民法院组织法": "peoples-court-org",
+    "中华人民共和国民族区域自治法": "ethnic-regional-autonomy",
 }
 
 
@@ -152,7 +157,15 @@ def main() -> int:
 
     outdir = Path(args.out)
     outdir.mkdir(parents=True, exist_ok=True)
-    manifest = []
+    manifest_path = outdir / "manifest.json"
+    existing_manifest: list[dict] = []
+    if manifest_path.exists():
+        try:
+            existing_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing_manifest = []
+    manifest_by_file: dict[str, dict] = {m["file"]: m for m in existing_manifest if "file" in m}
+    manifest_order: list[str] = [m["file"] for m in existing_manifest if "file" in m]
 
     for doc in args.docs:
         path = Path(doc)
@@ -204,12 +217,14 @@ def main() -> int:
 
         fname = f"{slug}.json"
         (outdir / fname).write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-        manifest.append(
-            {"file": fname, "lawId": f"lv-{slug}", "lawName": law_name, "count": len(payload["statutes"])}
-        )
+        entry = {"file": fname, "lawId": f"lv-{slug}", "lawName": law_name, "count": len(payload["statutes"])}
+        if fname not in manifest_by_file:
+            manifest_order.append(fname)
+        manifest_by_file[fname] = entry
         print(f"{law_name:<28} {len(payload['statutes']):>4} 条 → {fname}  (施行 {eff_date or '未识别'})")
 
-    (outdir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    manifest = [manifest_by_file[f] for f in manifest_order]
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     total = sum(m["count"] for m in manifest)
     print(f"\n合计 {len(manifest)} 部 / {total} 条")
     return 0

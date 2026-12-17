@@ -186,8 +186,20 @@ function articleOrder(s: Statute): number {
 }
 
 function lawRank(s: Statute): number {
-  // 单行本顺序：刑法 → 民法典 → 刑诉 → 民诉 → 行政 → 公务员；未登记的排后面
-  const order = ['刑法', '民法典', '刑事诉讼法', '民事诉讼法', '行政', '公务员'];
+  // 单行本顺序：核心部门法在前，单行法紧随其后；未登记的排后面
+  const order = [
+    '刑法',
+    '民法典',
+    '刑事诉讼法',
+    '民事诉讼法',
+    '行政',
+    '公务员',
+    '政务处分法',
+    '立法法',
+    '人民法院组织法',
+    '民族区域自治法',
+    '海商法',
+  ];
   const idx = order.findIndex((k) => s.lawName.includes(k));
   return idx === -1 ? order.length : idx;
 }
