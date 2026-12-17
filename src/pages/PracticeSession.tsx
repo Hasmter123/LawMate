@@ -46,7 +46,12 @@ import { splitLongNarrative, structureLegalStem } from '@/domain/stemFormat';
 import {
   computeSwipeFrame,
   evaluateSwipeRelease,
+  isSystemEdgeTouch,
   resolveSwipeLock,
+  SWIPE_CLICK_SUPPRESS_MS,
+  SWIPE_EASING,
+  SWIPE_EXIT_MS,
+  SWIPE_MAX_ROTATE_DEG,
   type SwipeDirection,
   type SwipeLock,
 } from '@/domain/swipePhysics';
@@ -70,6 +75,28 @@ import { createSubjectiveCards } from '@/useCases/subjectiveCards';
 
 /** 快刷开关与"标疑"都只存本机：前者是习惯，后者是临时的阅读批注，都不该进题库。 */
 const QUICK_SUBMIT_KEY = 'lawmate.quickSubmit';
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/** 避让输入框、显式禁滑区以及内部横向滚动容器，避免抢占手势。 */
+function shouldIgnoreSwipeStart(target: EventTarget | null, boundary: HTMLElement): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.closest('input, textarea, select, [contenteditable="true"], [data-no-swipe], .lm-chiprow')) {
+    return true;
+  }
+  let node: HTMLElement | null = target;
+  while (node && node !== boundary) {
+    if (node.scrollWidth > node.clientWidth + 2) {
+      const overflowX = window.getComputedStyle(node).overflowX;
+      if (overflowX === 'auto' || overflowX === 'scroll') return true;
+    }
+    node = node.parentElement;
+  }
+  return false;
+}
+
 const FLAGGED_KEY_PREFIX = 'lawmate.flagged.';
 
 /** 交卷印章动画总时长与落定震动时机（ms） */
@@ -183,6 +210,7 @@ function QuestionPanel({
   const gestureRef = useRef<SwipeGestureState | null>(null);
   const exitingRef = useRef(false);
   const animTimerRef = useRef<number | null>(null);
+  const suppressClickUntilRef = useRef(0);
 
   const shuffleActive =
     Boolean(session.config.shuffleOptions) && !isSubjective && question.type !== 'tf';
@@ -242,6 +270,13 @@ function QuestionPanel({
     onSelectionDirtyChange(selectedDirty);
   }, [selectedDirty, onSelectionDirtyChange]);
 
+  // 切题时确保内部滚动条归零，避免上一题滚动位置残留
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
+    }
+  }, [question.id]);
+
   // 刚提交判分后，若解析区刚好在折线下方，轻柔滚动进视野
   useEffect(() => {
     if (!justSubmitted || (!feedback && !rubricFeedback)) return;
@@ -272,11 +307,15 @@ function QuestionPanel({
     };
 
     const onTouchStart = (e: TouchEvent) => {
-      if (gesturesDisabled || exitingRef.current || e.touches.length !== 1) return;
-      const target = e.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      // 仅针对客观题（含错题重刷）接管水平切题，严禁拦截主观题草稿输入手势
+      if (gesturesDisabled || isSubjective || exitingRef.current || e.touches.length !== 1) return;
       const t = e.touches[0];
       if (!t) return;
+      const viewportWidth = window.innerWidth || stage.clientWidth || 360;
+      // 避让 Android 系统左右边缘侧滑返回（28px 安全区）
+      if (isSystemEdgeTouch(t.clientX, viewportWidth)) return;
+      if (shouldIgnoreSwipeStart(e.target, stage)) return;
+
       clearAnimTimer();
       gestureRef.current = {
         startX: t.clientX,
@@ -312,7 +351,7 @@ function QuestionPanel({
         if (nextLock === 'vertical') return;
       }
 
-      // 已锁定水平拖拽：清除可能尚未结束的入场动画，接管事件防止垂直抖动
+      // 已锁定水平拖拽：清除可能尚未结束的入场动画，接管事件防止水平误滚与垂直抖动
       if (e.cancelable) e.preventDefault();
       card.style.animation = 'none';
 
@@ -331,22 +370,29 @@ function QuestionPanel({
         g.thresholdCrossed = false;
       }
 
+      // 无障碍降级：系统开启减少动态效果时跳过倾角与跟手滑行位移
+      if (prefersReducedMotion()) return;
+
       card.style.transition = 'none';
       card.style.transform = `translate3d(${frame.effectiveDx.toFixed(1)}px, 0, 0) rotate(${frame.rotateDeg.toFixed(2)}deg)`;
       card.style.opacity = frame.opacity.toFixed(3);
     };
 
-    const onTouchFinish = (e: TouchEvent) => {
+    const onTouchEnd = (e: TouchEvent) => {
       const g = gestureRef.current;
       gestureRef.current = null;
       const card = cardRef.current;
       if (!g || !card || g.lock !== 'horizontal' || exitingRef.current) return;
+
+      // 本轮已判定为水平拖拽：拦截紧随其后的合成 click，防止松手误选选项
+      suppressClickUntilRef.current = performance.now() + SWIPE_CLICK_SUPPRESS_MS;
 
       const touch = e.changedTouches[0];
       const endX = touch ? touch.clientX : g.lastX;
       const dx = endX - g.startX;
       const elapsedMs = Math.max(1, performance.now() - g.startTime);
       const width = stage.clientWidth || window.innerWidth || 360;
+      const reducedMotion = prefersReducedMotion();
 
       const outcome = evaluateSwipeRelease({
         dx,
@@ -357,13 +403,17 @@ function QuestionPanel({
       });
 
       if (outcome.kind === 'commit') {
-        exitingRef.current = true;
         if (!g.thresholdCrossed) haptic(10);
+        if (reducedMotion) {
+          resetCardStyle();
+          onSwipeCommit(outcome.direction);
+          return;
+        }
+        exitingRef.current = true;
         const exitX = outcome.direction === 'next' ? -width * 1.04 : width * 1.04;
-        const exitRot = outcome.direction === 'next' ? -5.5 : 5.5;
-        // 退出略快于进入：180ms 滑出 vs 220ms 滑入
-        card.style.transition =
-          'transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out';
+        const exitRot =
+          outcome.direction === 'next' ? -SWIPE_MAX_ROTATE_DEG : SWIPE_MAX_ROTATE_DEG;
+        card.style.transition = `transform ${SWIPE_EXIT_MS}ms ${SWIPE_EASING}, opacity 180ms ease-out`;
         card.style.transform = `translate3d(${exitX.toFixed(1)}px, 0, 0) rotate(${exitRot}deg)`;
         card.style.opacity = '0';
 
@@ -371,7 +421,16 @@ function QuestionPanel({
           animTimerRef.current = null;
           exitingRef.current = false;
           onSwipeCommit(outcome.direction);
-        }, 175);
+        }, SWIPE_EXIT_MS);
+        return;
+      }
+
+      if (outcome.kind === 'boundary' && outcome.notify) {
+        onBoundaryHit(outcome.edge);
+      }
+
+      if (reducedMotion) {
+        resetCardStyle();
         return;
       }
 
@@ -381,29 +440,46 @@ function QuestionPanel({
       card.style.transform = 'translate3d(0px, 0, 0) rotate(0deg)';
       card.style.opacity = '1';
 
-      if (outcome.kind === 'boundary' && outcome.notify) {
-        onBoundaryHit(outcome.edge);
-      }
-
       animTimerRef.current = window.setTimeout(() => {
         animTimerRef.current = null;
         resetCardStyle();
       }, 270);
     };
 
+    // 异常中断（来电、通知栏下拉、系统接管手势）：立即归位清态，绝不误切题或弹窗
+    const onTouchCancel = () => {
+      const hadHorizontal = gestureRef.current?.lock === 'horizontal';
+      gestureRef.current = null;
+      exitingRef.current = false;
+      clearAnimTimer();
+      if (hadHorizontal) {
+        suppressClickUntilRef.current = performance.now() + SWIPE_CLICK_SUPPRESS_MS;
+      }
+      resetCardStyle();
+    };
+
+    const onClickCapture = (e: MouseEvent) => {
+      if (performance.now() < suppressClickUntilRef.current) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+
     stage.addEventListener('touchstart', onTouchStart, { passive: true });
     stage.addEventListener('touchmove', onTouchMove, { passive: false });
-    stage.addEventListener('touchend', onTouchFinish, { passive: true });
-    stage.addEventListener('touchcancel', onTouchFinish, { passive: true });
+    stage.addEventListener('touchend', onTouchEnd, { passive: true });
+    stage.addEventListener('touchcancel', onTouchCancel, { passive: true });
+    stage.addEventListener('click', onClickCapture, { capture: true });
 
     return () => {
       clearAnimTimer();
       stage.removeEventListener('touchstart', onTouchStart);
       stage.removeEventListener('touchmove', onTouchMove);
-      stage.removeEventListener('touchend', onTouchFinish);
-      stage.removeEventListener('touchcancel', onTouchFinish);
+      stage.removeEventListener('touchend', onTouchEnd);
+      stage.removeEventListener('touchcancel', onTouchCancel);
+      stage.removeEventListener('click', onClickCapture, { capture: true });
     };
-  }, [gesturesDisabled, hasPrev, isLast, onSwipeCommit, onBoundaryHit]);
+  }, [gesturesDisabled, isSubjective, hasPrev, isLast, onSwipeCommit, onBoundaryHit]);
 
   function choose(key: string) {
     if (busy || attempt || feedback || isSubjective) return;
