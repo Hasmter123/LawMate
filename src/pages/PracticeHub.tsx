@@ -23,7 +23,11 @@ import {
 import { useOpenImport } from '@/components/import/importContext';
 import { QuestionBankManager } from '@/components/import/QuestionBankManager';
 import { db } from '@/db/db';
-import { listQuestionBanksWithStats, type QuestionBankSummary } from '@/db/repos/questionBanks';
+import {
+  listQuestionBanksWithStats,
+  resolveQuestionBankId,
+  type QuestionBankSummary,
+} from '@/db/repos/questionBanks';
 import { getSettings } from '@/db/repos/settings';
 import { resolveDisputeMeta } from '@/domain/dispute';
 import {
@@ -35,7 +39,7 @@ import {
   type PracticeScopePrefs,
 } from '@/domain/practiceScope';
 import { matchesFilter, type SelectionFilter } from '@/domain/selection';
-import type { Question, QuestionType, WrongItem } from '@/schemas';
+import type { Question, QuestionType, SubjectCode, WrongItem } from '@/schemas';
 import { startSession, startWrongbookSession } from '@/useCases/practice';
 import { CHAPTERS, QUESTION_TYPE_LABELS, SUBJECTS, SUBJECT_LABELS } from '@shared/constants';
 
@@ -70,6 +74,10 @@ export default function PracticeHub() {
   function setUnattemptedOnly(next: boolean) {
     updateScopePrefs((prev) => ({ ...prev, unattemptedOnly: next }));
   }
+
+  // 错题重刷快捷入口筛选（按科目 / bankId 简单过滤）
+  const [wrongSubject, setWrongSubject] = useState<SubjectCode | ''>('');
+  const [wrongBankId, setWrongBankId] = useState('');
 
   // 组卷参数
   const [pickSubject, setPickSubject] = useState('');
@@ -242,12 +250,47 @@ export default function PracticeHub() {
     }
   }
 
+  const questionById = useMemo(
+    () => new Map(questions.map((q) => [q.id, q])),
+    [questions],
+  );
+
+  const wrongSubjectOptions = useMemo(() => {
+    const ids = new Set(openWrongs.map((w) => w.subjectId).filter(Boolean));
+    return SUBJECTS.filter((s) => ids.has(s.code));
+  }, [openWrongs]);
+
+  const wrongBankOptions = useMemo(() => {
+    const bankIds = new Set<string>();
+    for (const w of openWrongs) {
+      const q = questionById.get(w.questionId);
+      if (q) bankIds.add(resolveQuestionBankId(q));
+    }
+    return banks.filter((b) => bankIds.has(b.id));
+  }, [openWrongs, questionById, banks]);
+
+  const filteredOpenWrongs = useMemo(
+    () =>
+      openWrongs.filter((w) => {
+        if (wrongSubject && w.subjectId !== wrongSubject) return false;
+        if (wrongBankId) {
+          const q = questionById.get(w.questionId);
+          if (!q || resolveQuestionBankId(q) !== wrongBankId) return false;
+        }
+        return true;
+      }),
+    [openWrongs, wrongSubject, wrongBankId, questionById],
+  );
+
   async function handleStartWrongbook() {
     if (!settings) return;
     setBusy(true);
     setError(null);
     try {
-      const { session } = await startWrongbookSession(settings.scoringPolicy);
+      const { session } = await startWrongbookSession(settings.scoringPolicy, {
+        ...(wrongSubject ? { subjectId: wrongSubject } : {}),
+        ...(wrongBankId ? { bankId: wrongBankId } : {}),
+      });
       navigate(`/practice/session/${session.id}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -360,21 +403,58 @@ export default function PracticeHub() {
       })() : null}
 
       {openWrongs.length > 0 ? (
-        <Card className="flex flex-wrap items-center justify-between gap-3 border-bad/25 bg-bad-soft/30 px-4 py-3">
-          <div className="min-w-0">
-            <p className="text-[13px] font-semibold text-ink">
-              错题重刷 · {openWrongs.length} 道待攻克
-            </p>
-            <p className="text-[11.5px] text-muted">
-              选项自动打乱防背位置，连续答对自动移出活跃错题池
-            </p>
+        <Card className="space-y-2.5 border-bad/25 bg-bad-soft/30 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="min-w-0 flex-1">
+              <p className="text-[13px] font-semibold text-ink">
+                错题重刷 · {openWrongs.length} 道待攻克
+              </p>
+              <p className="text-[11.5px] text-muted">
+                选项随机洗牌防背位置，连续答对 {settings?.masteryConsecutiveCorrect ?? 2} 次自动移出活跃错题池
+              </p>
+            </div>
+            <Button
+              onClick={() => void handleStartWrongbook()}
+              disabled={busy || !settings || filteredOpenWrongs.length === 0}
+              className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
+            >
+              错题重刷（{filteredOpenWrongs.length} 题）
+            </Button>
           </div>
-          <Button
-            onClick={() => void handleStartWrongbook()}
-            disabled={busy || !settings}
-          >
-            错题重刷
-          </Button>
+          {wrongSubjectOptions.length > 1 || wrongBankOptions.length > 1 ? (
+            <div className="flex flex-wrap items-center gap-2 border-t border-bad/15 pt-2">
+              {wrongSubjectOptions.length > 1 ? (
+                <select
+                  aria-label="错题重刷按科目筛选"
+                  value={wrongSubject}
+                  onChange={(e) => setWrongSubject(e.target.value as SubjectCode | '')}
+                  className="min-h-[48px] rounded-ctl border border-line bg-card px-3 text-[12px] text-ink"
+                >
+                  <option value="">全部错题科目</option>
+                  {wrongSubjectOptions.map((s) => (
+                    <option key={s.code} value={s.code}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              ) : null}
+              {wrongBankOptions.length > 1 ? (
+                <select
+                  aria-label="错题重刷按题库筛选"
+                  value={wrongBankId}
+                  onChange={(e) => setWrongBankId(e.target.value)}
+                  className="min-h-[48px] rounded-ctl border border-line bg-card px-3 text-[12px] text-ink"
+                >
+                  <option value="">全部错题题库</option>
+                  {wrongBankOptions.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              ) : null}
+            </div>
+          ) : null}
         </Card>
       ) : null}
 

@@ -28,7 +28,11 @@ export function SourceQuestionSheet({
       title="关联原题回溯"
       footer={
         <div className="flex justify-end">
-          <Button variant="ghost" onClick={onClose}>
+          <Button
+            variant="ghost"
+            onClick={onClose}
+            className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
+          >
             返回记忆卡
           </Button>
         </div>

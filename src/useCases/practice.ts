@@ -18,6 +18,7 @@ import type {
   SubjectiveRubric,
 } from '@/schemas';
 import { db, writeAtomically } from '@/db/db';
+import { resolveQuestionBankId } from '@/db/repos/questionBanks';
 import { pickQuestions, type SelectionFilter } from '@/domain/selection';
 import { grade, summarize, type GradeResult, type GradeSummary } from '@/domain/scoring';
 import { scoreRubric, type RubricScoreResult } from '@/domain/rubric';
@@ -468,22 +469,45 @@ export async function finishSession(sessionId: string): Promise<FinishResult> {
   return { session, summary };
 }
 
-/** 启动「错题重刷」独立模式：按最近出错时间倒序抽取全部活跃错题，并开启选项乱序防背答案。 */
+export interface WrongbookFilter {
+  subjectId?: SubjectCode;
+  bankId?: string;
+}
+
+/**
+ * 启动「错题重刷」独立模式：按最近出错时间倒序抽取活跃错题，并开启选项乱序防背答案。
+ * 支持按科目（subjectId）与本地题库（bankId）组合过滤；兼容旧调用方直接传 SubjectCode 字符串。
+ */
 export async function startWrongbookSession(
   policy: ScoringPolicy,
-  subjectId?: SubjectCode,
+  filter?: SubjectCode | WrongbookFilter,
 ): Promise<StartSessionResult> {
+  const normalized: WrongbookFilter =
+    typeof filter === 'string' ? { subjectId: filter } : (filter ?? {});
+
   const wrongRows = await db.wrongItems
-    .filter((w) => w.status === 'open' && (!subjectId || w.subjectId === subjectId))
+    .filter((w) => w.status === 'open' && (!normalized.subjectId || w.subjectId === normalized.subjectId))
     .toArray();
   wrongRows.sort((a, b) => b.lastWrongAt - a.lastWrongAt);
-  const questionIds = wrongRows.map((w) => w.questionId);
+
+  let questionIds = wrongRows.map((w) => w.questionId);
+  if (normalized.bankId && questionIds.length > 0) {
+    const qs = await db.questions.bulkGet(questionIds);
+    const matchedIds = new Set(
+      qs
+        .filter((q): q is Question => q !== undefined && q.status !== 'retired')
+        .filter((q) => resolveQuestionBankId(q) === normalized.bankId)
+        .map((q) => q.id),
+    );
+    questionIds = questionIds.filter((id) => matchedIds.has(id));
+  }
+
   if (questionIds.length === 0) {
-    throw new Error('当前没有待攻克的活跃错题。');
+    throw new Error('当前筛选条件下没有待攻克的活跃错题。');
   }
   return startSession({
     mode: 'wrongbook',
-    ...(subjectId ? { subjectId } : {}),
+    ...(normalized.subjectId ? { subjectId: normalized.subjectId } : {}),
     questionIds,
     count: questionIds.length,
     policy,
@@ -492,9 +516,9 @@ export async function startWrongbookSession(
   });
 }
 
-/** 在错题本中手动重置错题状态（例如将「已攻克」重置回活跃错题池，连续答对归零）。 */
+/** 在错题本中手动重置错题状态（例如将「已攻克」重置回活跃错题池，连续答对归零并同步题目表）。 */
 export async function resetWrongItemStatus(wrongItemId: string): Promise<void> {
-  await writeAtomically(['wrongItems'], async () => {
+  await writeAtomically(['wrongItems', 'questions'], async () => {
     const existing = await db.wrongItems.get(wrongItemId);
     if (!existing) return;
     await db.wrongItems.put({
@@ -502,6 +526,10 @@ export async function resetWrongItemStatus(wrongItemId: string): Promise<void> {
       status: 'open',
       consecutiveCorrect: 0,
     });
+    const q = await db.questions.get(existing.questionId);
+    if (q) {
+      await db.questions.update(q.id, { consecutiveCorrect: 0 });
+    }
   });
 }
 

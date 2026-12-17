@@ -7,6 +7,7 @@
  * 3. `distillAtomicCardOffline()`：纯本地离线提炼器，无需网络或 API Key 也能把错题抽象为
  *    去案例化、去选项化的结构化原子卡（frontTitle + backRule + pitfallNote + tags）。
  */
+import { detectCardNeedsRefactor } from '@/domain/cardRefactor';
 import type { Card, Question } from '@/schemas';
 import { SUBJECT_LABELS } from '@shared/constants';
 
@@ -228,6 +229,8 @@ export function resolveCardView(card: Card): {
   pitfall: string;
   contrastNote: string;
   sourceQuestionId: string | null;
+  /** 是否为历史遗留长题干/选项旧卡（用于双轨降级折叠渲染与「待重构」极淡标签）。 */
+  needsRefactor: boolean;
   tags: string[];
 } {
   const cardType = card.cardType === 'cloze' ? 'cloze' : 'standard';
@@ -241,8 +244,10 @@ export function resolveCardView(card: Card): {
       : card.refType === 'question'
         ? card.refId
         : null;
+  const needsRefactor =
+    card.needsRefactor !== undefined ? card.needsRefactor : detectCardNeedsRefactor(card);
   const tags = card.tags ?? [];
-  return { cardType, title, rule, pitfall, contrastNote, sourceQuestionId, tags };
+  return { cardType, title, rule, pitfall, contrastNote, sourceQuestionId, needsRefactor, tags };
 }
 
 /** 把 `【术语】` 拆分为普通文本与加粗高亮片段，便于在卡片背面安全渲染（无 dangerouslySetInnerHTML）。 */

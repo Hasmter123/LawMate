@@ -47,6 +47,16 @@ function ReviewPanel({
   onNext: (nextCardId: string | null) => void;
 }) {
   const card = useLiveQuery(() => db.cards.get(cardId), [cardId]);
+  const linkedQuestionId = card ? resolveCardView(card).sourceQuestionId : null;
+  const sourceQuestionExists = useLiveQuery(
+    async () => {
+      if (!linkedQuestionId) return false;
+      const row = await db.questions.get(linkedQuestionId);
+      return Boolean(row);
+    },
+    [linkedQuestionId],
+    false,
+  );
   const [revealed, setRevealed] = useState(false);
   const [revealedBlanks, setRevealedBlanks] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
@@ -156,6 +166,9 @@ function ReviewPanel({
 
   const view = resolveCardView(card);
   const isCloze = view.cardType === 'cloze';
+  const isLegacyCard = !isCloze && view.needsRefactor;
+  const hadSourceQuestion =
+    Boolean(view.sourceQuestionId) || card.refType === 'question' || card.id.startsWith('cd_q_');
   const isFavored = (card.tags ?? []).includes('收藏');
 
   function handleRevealBlank(blankIdx: number, totalBlanks: number) {
@@ -177,6 +190,11 @@ function ReviewPanel({
             {card.subjectId ? (SUBJECT_LABELS[card.subjectId] ?? card.subjectId) : '未分科目'}
           </Badge>
           {isCloze ? <Badge tone="warn">遮字自测</Badge> : null}
+          {isLegacyCard ? (
+            <span className="shrink-0 whitespace-nowrap rounded border border-line bg-surface-2/80 px-1.5 py-0.5 text-[10.5px] text-faint">
+              待重构
+            </span>
+          ) : null}
           <Badge tone={card.state === 'new' ? 'warn' : 'neutral'}>{STATE_LABELS[card.state]}</Badge>
           {isFavored ? <Badge tone="accent">★ 收藏</Badge> : null}
           {card.lapses > 0 ? (
@@ -189,7 +207,7 @@ function ReviewPanel({
           <button
             type="button"
             onClick={() => void handleToggleFavorite()}
-            className="rounded-ctl border border-line bg-card px-2 py-1 text-xs text-muted hover:text-accent"
+            className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl border border-line bg-card px-3 text-xs text-muted hover:text-accent"
             title="快捷键 S 收藏/取消收藏"
           >
             {isFavored ? '已收藏' : '收藏'}
@@ -197,12 +215,15 @@ function ReviewPanel({
           <button
             type="button"
             onClick={() => setStatuteOpen(true)}
-            className="rounded-ctl border border-line bg-card px-2 py-1 text-xs text-muted hover:text-accent"
+            className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl border border-line bg-card px-3 text-xs text-muted hover:text-accent"
             title="快捷键 C 打开/关闭法典抽屉"
           >
             查法条
           </button>
-          <Link to="/review" className={btn.quiet}>
+          <Link
+            to="/review"
+            className={`${btn.quiet} inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap`}
+          >
             退出复习
           </Link>
         </div>
@@ -216,8 +237,17 @@ function ReviewPanel({
             revealedBlanks={revealedBlanks}
             onRevealBlank={handleRevealBlank}
           />
+        ) : isLegacyCard ? (
+          <details open className="rounded-ctl border border-line/80 bg-card/70 p-3">
+            <summary className="cursor-pointer text-[11.5px] font-medium text-muted select-none">
+              历史旧卡内容（完整保留，可折叠/滚动阅读）
+            </summary>
+            <div className="mt-2 max-h-52 overflow-y-auto pr-1 text-left text-[14.5px] leading-[1.68] whitespace-pre-wrap text-ink">
+              {view.title}
+            </div>
+          </details>
         ) : (
-          <h1 className="text-center text-lg leading-relaxed font-semibold whitespace-pre-wrap text-ink">
+          <h1 className="text-center text-[17px] leading-relaxed font-semibold whitespace-pre-wrap text-ink">
             {view.title}
           </h1>
         )}
@@ -235,7 +265,13 @@ function ReviewPanel({
                 <p className="text-xs font-medium text-accent">
                   {isCloze ? '规范依据与要点' : '核心规则与法条依据'}
                 </p>
-                <AtomicRuleText text={view.rule} />
+                {isLegacyCard ? (
+                  <div className="max-h-56 overflow-y-auto rounded-ctl border border-line/70 bg-card/60 p-3 text-[14px] leading-[1.65] whitespace-pre-wrap text-ink-2">
+                    {view.rule}
+                  </div>
+                ) : (
+                  <AtomicRuleText text={view.rule} />
+                )}
               </div>
             ) : null}
             {view.pitfall ? (
@@ -244,15 +280,21 @@ function ReviewPanel({
                 <span>{view.pitfall}</span>
               </div>
             ) : null}
-            {view.sourceQuestionId ? (
+            {view.sourceQuestionId && sourceQuestionExists ? (
               <div className="border-t border-line/60 pt-2.5 text-right">
                 <button
                   type="button"
                   onClick={() => setSourceQuestionId(view.sourceQuestionId)}
-                  className="inline-flex items-center gap-1 rounded-ctl border border-line bg-card px-2.5 py-1 text-xs font-medium text-muted hover:border-accent/50 hover:text-accent"
+                  className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-ctl border border-line bg-card px-3.5 text-xs font-medium text-muted hover:border-accent/50 hover:text-accent"
                 >
-                  查看关联原题 →
+                  查看关联原题
                 </button>
+              </div>
+            ) : hadSourceQuestion ? (
+              <div className="border-t border-line/60 pt-2.5 text-right">
+                <span className="inline-flex min-h-[32px] items-center whitespace-nowrap text-xs text-faint">
+                  关联原题已移除
+                </span>
               </div>
             ) : null}
           </div>
@@ -278,13 +320,13 @@ function ReviewPanel({
             {(() => {
               const previews = previewRatingIntervals(card, Date.now());
               return RATINGS.map((r) => (
-                <button
-                  key={r.value}
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void rate(r.value)}
-                  className={`${btn.outline} flex h-auto flex-col items-center py-2`}
-                >
+                  <button
+                    key={r.value}
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void rate(r.value)}
+                    className={`${btn.outline} flex min-h-[48px] min-w-[48px] shrink-0 flex-col items-center justify-center whitespace-nowrap py-2`}
+                  >
                   <span>
                     {r.label}{' '}
                     <span className="hidden text-[10.5px] font-normal text-faint sm:inline">
@@ -303,7 +345,7 @@ function ReviewPanel({
           <button
             type="button"
             onClick={() => setRevealed(true)}
-            className={`${btn.primary} w-full py-2.5`}
+            className={`${btn.primary} min-h-[48px] w-full shrink-0 whitespace-nowrap py-2.5`}
           >
             {isCloze ? '揭晓答案' : '显示答案'}
           </button>

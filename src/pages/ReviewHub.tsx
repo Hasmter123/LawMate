@@ -26,6 +26,11 @@ import { AtomicRuleText } from '@/components/review/AtomicRuleText';
 import { ClozeText, ContrastNoteBox } from '@/components/review/ClozeText';
 import { SourceQuestionSheet } from '@/components/review/SourceQuestionSheet';
 import { db, writeAtomically } from '@/db/db';
+import {
+  listQuestionBanksWithStats,
+  resolveQuestionBankId,
+  type QuestionBankSummary,
+} from '@/db/repos/questionBanks';
 import { getSettings } from '@/db/repos/settings';
 import { distillAtomicCardOffline, resolveCardView } from '@/domain/atomicCard';
 import { hasClozeSyntax, stripClozeMarkers, type CardType } from '@/domain/cloze';
@@ -112,6 +117,9 @@ export default function ReviewHub() {
   const [editor, setEditor] = useState<EditorDraft | null>(null);
   const [sourceModalQuestionId, setSourceModalQuestionId] = useState<string | null>(null);
   const [statuteOpen, setStatuteOpen] = useState(false);
+  const [wrongTab, setWrongTab] = useState<'open' | 'mastered'>('open');
+  const [wrongSubjectFilter, setWrongSubjectFilter] = useState<SubjectCode | ''>('');
+  const [wrongBankFilter, setWrongBankFilter] = useState('');
   const bootstrapAttemptedRef = useRef(false);
 
   /** 记录当前卡片展示的起始时刻，用于写入真实 elapsedMs 思考耗时。 */
@@ -169,6 +177,12 @@ export default function ReviewHub() {
     new Map<string, Question>(),
   );
 
+  const localBanks = useLiveQuery(
+    () => listQuestionBanksWithStats(),
+    [],
+    [] as QuestionBankSummary[],
+  );
+
   const { queue, stats } = useMemo(
     () =>
       buildDailyReviewQueue(snapshot.cards, snapshot.todayLogs, snapshot.settings, snapshot.now, {
@@ -180,6 +194,17 @@ export default function ReviewHub() {
   );
 
   const current = queue[0] ?? null;
+
+  const currentLinkedQuestionId = current ? resolveCardView(current).sourceQuestionId : null;
+  const currentSourceQuestionExists = useLiveQuery(
+    async () => {
+      if (!currentLinkedQuestionId) return false;
+      const row = await db.questions.get(currentLinkedQuestionId);
+      return Boolean(row);
+    },
+    [currentLinkedQuestionId],
+    false,
+  );
 
   const previews = useMemo(
     () => (current ? previewRatingIntervals(current, snapshot.now) : null),
@@ -450,6 +475,10 @@ export default function ReviewHub() {
     try {
       const { session } = await startWrongbookSession(
         snapshot.settings.scoringPolicy ?? DEFAULT_SETTINGS.scoringPolicy,
+        {
+          ...(wrongSubjectFilter ? { subjectId: wrongSubjectFilter } : {}),
+          ...(wrongBankFilter ? { bankId: wrongBankFilter } : {}),
+        },
       );
       navigate(`/practice/session/${session.id}`);
     } catch (e) {
@@ -562,7 +591,50 @@ export default function ReviewHub() {
 
   const totalCards = snapshot.cards.length;
   const suspendedCount = snapshot.cards.filter((c) => c.state === 'suspended').length;
-  const masteryTarget = snapshot.settings.masteryConsecutiveCorrect || 3;
+  const masteryTarget =
+    snapshot.settings.masteryConsecutiveCorrect || DEFAULT_SETTINGS.masteryConsecutiveCorrect;
+
+  const wrongSubjectOptions = useMemo(() => {
+    const ids = new Set(
+      [...snapshot.wrongs, ...snapshot.masteredItems].map((w) => w.subjectId).filter(Boolean),
+    );
+    return SUBJECTS.filter((s) => ids.has(s.code));
+  }, [snapshot.wrongs, snapshot.masteredItems]);
+
+  const wrongBankOptions = useMemo(() => {
+    const ids = new Set<string>();
+    for (const w of [...snapshot.wrongs, ...snapshot.masteredItems]) {
+      const q = wrongQuestions.get(w.questionId);
+      if (q) ids.add(resolveQuestionBankId(q));
+    }
+    return localBanks.filter((b) => ids.has(b.id));
+  }, [snapshot.wrongs, snapshot.masteredItems, wrongQuestions, localBanks]);
+
+  const filteredOpenWrongs = useMemo(
+    () =>
+      snapshot.wrongs.filter((w) => {
+        if (wrongSubjectFilter && w.subjectId !== wrongSubjectFilter) return false;
+        if (wrongBankFilter) {
+          const q = wrongQuestions.get(w.questionId);
+          if (!q || resolveQuestionBankId(q) !== wrongBankFilter) return false;
+        }
+        return true;
+      }),
+    [snapshot.wrongs, wrongSubjectFilter, wrongBankFilter, wrongQuestions],
+  );
+
+  const filteredMasteredWrongs = useMemo(
+    () =>
+      snapshot.masteredItems.filter((w) => {
+        if (wrongSubjectFilter && w.subjectId !== wrongSubjectFilter) return false;
+        if (wrongBankFilter) {
+          const q = wrongQuestions.get(w.questionId);
+          if (!q || resolveQuestionBankId(q) !== wrongBankFilter) return false;
+        }
+        return true;
+      }),
+    [snapshot.masteredItems, wrongSubjectFilter, wrongBankFilter, wrongQuestions],
+  );
 
   return (
     <div className="space-y-4 lm-fade-in">
@@ -888,6 +960,10 @@ export default function ReviewHub() {
                           <SubjectPill name={SUBJECT_LABELS[c.subjectId ?? ''] ?? '自定义'} />
                           {c.cardType === 'cloze' ? (
                             <StatusPill tone="warn">遮字期间</StatusPill>
+                          ) : resolveCardView(c).needsRefactor ? (
+                            <span className="shrink-0 whitespace-nowrap rounded border border-line bg-surface-2/80 px-1.5 py-0.5 text-[10.5px] text-faint">
+                              待重构
+                            </span>
                           ) : null}
                           <span className="text-[11px] text-muted">{STATE_LABELS[c.state]}</span>
                           {isLeech(c) ? <StatusPill tone="bad">易忘 ×{c.lapses}</StatusPill> : null}
@@ -971,6 +1047,11 @@ export default function ReviewHub() {
             (() => {
               const view = resolveCardView(current);
               const isCloze = view.cardType === 'cloze';
+              const isLegacyCard = !isCloze && view.needsRefactor;
+              const hadSourceQuestion =
+                Boolean(view.sourceQuestionId) ||
+                current.refType === 'question' ||
+                current.id.startsWith('cd_q_');
               const isFavored = (current.tags ?? []).includes('收藏');
 
               function handleRevealClozeBlank(blankIdx: number, totalBlanks: number) {
@@ -1144,7 +1225,12 @@ export default function ReviewHub() {
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <SubjectPill name={SUBJECT_LABELS[current.subjectId ?? ''] ?? '题目'} />
-                              <span className="text-[11.5px] text-muted">
+                              {isLegacyCard ? (
+                                <span className="shrink-0 whitespace-nowrap rounded border border-line bg-surface-2/80 px-1.5 py-0.5 text-[10.5px] text-faint">
+                                  待重构
+                                </span>
+                              ) : null}
+                              <span className="shrink-0 whitespace-nowrap text-[11.5px] text-muted">
                                 {current.state === 'relearning'
                                   ? '重学中'
                                   : current.state === 'new'
@@ -1156,13 +1242,24 @@ export default function ReviewHub() {
                                 <StatusPill tone="bad">易忘 ×{current.lapses}</StatusPill>
                               ) : null}
                             </div>
-                            <span className="text-[11px] text-faint lm-mono">
+                            <span className="shrink-0 whitespace-nowrap text-[11px] text-faint lm-mono">
                               ease {current.ease.toFixed(1)}
                             </span>
                           </div>
-                          <p className="lm-prose py-4 text-center font-display text-[17px] leading-relaxed font-bold text-ink">
-                            {view.title}
-                          </p>
+                          {isLegacyCard ? (
+                            <div className="my-2 w-full rounded-ctl border border-line/80 bg-surface-2/35 p-3 text-left">
+                              <p className="mb-1 text-[11px] text-faint">
+                                历史旧卡（待后续清洗，完整保留可滚动阅读）
+                              </p>
+                              <div className="max-h-48 overflow-y-auto pr-1 text-[14.5px] leading-[1.68] whitespace-pre-wrap text-ink">
+                                {view.title}
+                              </div>
+                            </div>
+                          ) : (
+                            <p className="lm-prose py-4 text-center font-display text-[17px] leading-relaxed font-bold text-ink">
+                              {view.title}
+                            </p>
+                          )}
                           <p className="text-center text-[11.5px] text-faint">
                             点击或按空格 / Enter 查看核心规范
                           </p>
@@ -1223,7 +1320,18 @@ export default function ReviewHub() {
                               </div>
                             </div>
 
-                            <AtomicRuleText text={view.rule} />
+                            {isLegacyCard ? (
+                              <details open className="rounded-ctl border border-line/80 bg-surface-2/30 p-3">
+                                <summary className="cursor-pointer text-[11.5px] font-medium text-muted select-none">
+                                  历史旧卡解析（可折叠/滚动完整阅读）
+                                </summary>
+                                <div className="mt-2 max-h-52 overflow-y-auto pr-1 text-[14px] leading-[1.65] whitespace-pre-wrap text-ink-2">
+                                  {view.rule}
+                                </div>
+                              </details>
+                            ) : (
+                              <AtomicRuleText text={view.rule} />
+                            )}
 
                             {view.contrastNote ? <ContrastNoteBox note={view.contrastNote} /> : null}
 
@@ -1239,7 +1347,7 @@ export default function ReviewHub() {
                                 {view.tags.map((t) => (
                                   <span
                                     key={t}
-                                    className="rounded-full bg-surface-2 px-2 py-0.5 text-[10.5px] text-muted"
+                                    className="shrink-0 whitespace-nowrap rounded-full bg-surface-2 px-2 py-0.5 text-[10.5px] text-muted"
                                   >
                                     #{t}
                                   </span>
@@ -1248,15 +1356,21 @@ export default function ReviewHub() {
                             ) : null}
                           </div>
 
-                          {view.sourceQuestionId ? (
-                            <div className="border-t border-surface-2 pt-2.5 text-right">
+                          {view.sourceQuestionId && currentSourceQuestionExists ? (
+                            <div className="border-t border-surface-2 pt-2 text-right">
                               <button
                                 type="button"
                                 onClick={() => setSourceModalQuestionId(view.sourceQuestionId)}
-                                className="inline-flex items-center gap-1 rounded-ctl border border-line bg-surface px-2.5 py-1 text-[11.5px] font-medium text-muted transition-colors hover:border-accent/50 hover:text-accent"
+                                className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-ctl border border-line bg-surface px-3.5 text-[12px] font-medium text-muted transition-colors hover:border-accent/50 hover:text-accent"
                               >
-                                查看关联原题 →
+                                查看关联原题
                               </button>
+                            </div>
+                          ) : hadSourceQuestion ? (
+                            <div className="border-t border-surface-2 pt-2 text-right">
+                              <span className="inline-flex min-h-[32px] items-center whitespace-nowrap text-[11.5px] text-faint">
+                                关联原题已移除
+                              </span>
                             </div>
                           ) : null}
                         </div>
@@ -1278,7 +1392,7 @@ export default function ReviewHub() {
                           }
                           void rate(r.value);
                         }}
-                        className="rounded-ctl border border-line bg-card py-2 text-center transition-colors hover:border-accent/50 disabled:opacity-50"
+                        className="flex min-h-[48px] min-w-[48px] shrink-0 flex-col items-center justify-center whitespace-nowrap rounded-ctl border border-line bg-card px-1.5 py-2 text-center transition-colors hover:border-accent/50 disabled:opacity-50"
                       >
                         <div className={`text-[12px] font-semibold ${r.tone}`}>
                           {r.label}
@@ -1356,110 +1470,202 @@ export default function ReviewHub() {
         </div>
       ) : (
         <div className="space-y-3">
-          {snapshot.wrongs.length === 0 ? (
+          {snapshot.wrongs.length === 0 && snapshot.masteredItems.length === 0 ? (
             <EmptyState
               icon="wrong"
               title="错题本是空的"
-              body="练一组题，答错的题目会自动进来；连续答对到上限会自动转为「已掌握」。"
-              action={<Button onClick={() => navigate('/practice')}>去刷一组题</Button>}
+              body="练一组题，答错或标为不确定的题目会自动进来；连续答对达到阈值后自动转为「已攻克」。"
+              action={
+                <Button
+                  onClick={() => navigate('/practice')}
+                  className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
+                >
+                  去刷一组题
+                </Button>
+              }
             />
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11.5px] text-faint">
-                  待攻克 {snapshot.wrongs.length} · 已攻克 {snapshot.mastered}
-                </span>
-                <div className="flex items-center gap-2">
-                  <Button onClick={() => void handleStartWrongbook()} disabled={busy}>
-                    错题重刷（乱序）
+                <Segmented
+                  label="错题状态筛选"
+                  value={wrongTab}
+                  onChange={setWrongTab}
+                  options={[
+                    { value: 'open', label: `待攻克 (${filteredOpenWrongs.length})` },
+                    { value: 'mastered', label: `已攻克 (${filteredMasteredWrongs.length})` },
+                  ]}
+                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    onClick={() => void handleStartWrongbook()}
+                    disabled={busy || filteredOpenWrongs.length === 0}
+                    className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
+                  >
+                    错题重刷（{filteredOpenWrongs.length} 题）
                   </Button>
-                  <Button variant="ghost" onClick={buildCardsFromWrong} disabled={busy}>
-                    一键提炼记忆卡
-                  </Button>
+                  {filteredOpenWrongs.length > 0 ? (
+                    <Button
+                      variant="ghost"
+                      onClick={buildCardsFromWrong}
+                      disabled={busy}
+                      className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
+                    >
+                      一键提炼记忆卡
+                    </Button>
+                  ) : null}
                 </div>
               </div>
-              {snapshot.wrongs.map((w) => {
-                const q = wrongQuestions.get(w.questionId);
-                return (
-                  <Card key={w.id} className="space-y-2.5 p-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <SubjectPill name={SUBJECT_LABELS[w.subjectId ?? ''] ?? '题目'} />
-                        <span className="text-[11.5px] text-muted lm-mono">
-                          错 {w.wrongCount} 次 · 连对 {w.consecutiveCorrect}/{masteryTarget}
-                        </span>
-                      </div>
-                      <StatusPill tone="bad">待攻克</StatusPill>
-                    </div>
-                    <p className="lm-prose line-clamp-2 text-[13px] leading-relaxed font-medium text-ink">
-                      {q?.stem ?? '（题目已被删除）'}
-                    </p>
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-surface-2 pt-2">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => navigate(`/bank/q/${w.questionId}`)}
-                          className="text-[12px] font-semibold text-accent"
-                        >
-                          查看原题 →
-                        </button>
-                        {q && !isRubricScored(q.type) ? (
-                          <button
-                            type="button"
-                            disabled={busy}
-                            onClick={() => void handleDistillSingleWrong(q)}
-                            className="rounded border border-accent/40 bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent transition-colors hover:border-accent disabled:opacity-45"
-                          >
-                            提炼为记忆卡
-                          </button>
-                        ) : null}
-                        {q && isRubricScored(q.type) && q.rubric ? (
-                          <button
-                            type="button"
-                            disabled={busy}
-                            onClick={() => void handleBuildSubjectiveWrongCards(q)}
-                            className="rounded border border-accent/40 bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent transition-colors hover:border-accent disabled:opacity-45"
-                          >
-                            将缺失段落制卡
-                          </button>
-                        ) : null}
-                      </div>
-                      <span className="text-[11px] text-faint">连对 {masteryTarget} 次自动移出</span>
-                    </div>
-                  </Card>
-                );
-              })}
 
-              {snapshot.masteredItems.length > 0 ? (
-                <details className="rounded-card border border-line bg-surface-2/30 p-3.5">
-                  <summary className="cursor-pointer text-[12.5px] font-medium text-muted select-none">
-                    已攻克错题（{snapshot.masteredItems.length} 题，支持手动重置）
-                  </summary>
-                  <div className="mt-3 space-y-2">
-                    {snapshot.masteredItems.map((w) => {
-                      const q = wrongQuestions.get(w.questionId);
-                      return (
-                        <div
-                          key={w.id}
-                          className="flex items-center justify-between gap-3 rounded-ctl border border-line bg-card px-3 py-2"
+              {wrongSubjectOptions.length > 1 || wrongBankOptions.length > 1 ? (
+                <div className="flex flex-wrap items-center gap-2">
+                  {wrongSubjectOptions.length > 1 ? (
+                    <select
+                      aria-label="错题本按科目筛选"
+                      value={wrongSubjectFilter}
+                      onChange={(e) => setWrongSubjectFilter(e.target.value as SubjectCode | '')}
+                      className="min-h-[48px] rounded-ctl border border-line bg-card px-3 text-[12px] text-ink"
+                    >
+                      <option value="">全部科目</option>
+                      {wrongSubjectOptions.map((s) => (
+                        <option key={s.code} value={s.code}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </select>
+                  ) : null}
+                  {wrongBankOptions.length > 1 ? (
+                    <select
+                      aria-label="错题本按题库筛选"
+                      value={wrongBankFilter}
+                      onChange={(e) => setWrongBankFilter(e.target.value)}
+                      className="min-h-[48px] rounded-ctl border border-line bg-card px-3 text-[12px] text-ink"
+                    >
+                      <option value="">全部题库</option>
+                      {wrongBankOptions.map((b) => (
+                        <option key={b.id} value={b.id}>
+                          {b.name}
+                        </option>
+                      ))}
+                    </select>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {wrongTab === 'open' ? (
+                filteredOpenWrongs.length === 0 ? (
+                  <EmptyState
+                    icon="wrong"
+                    title="当前没有待攻克错题"
+                    body={
+                      snapshot.masteredItems.length > 0
+                        ? `你已攻克 ${snapshot.masteredItems.length} 道错题，可切到「已攻克」查看或手动重置。`
+                        : '当前筛选下没有待攻克错题，可切换科目或题库查看。'
+                    }
+                    action={
+                      snapshot.masteredItems.length > 0 ? (
+                        <Button
+                          variant="ghost"
+                          onClick={() => setWrongTab('mastered')}
+                          className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
                         >
-                          <p className="min-w-0 flex-1 truncate text-[12px] text-ink-2">
-                            {q?.stem ?? w.questionId}
-                          </p>
+                          查看已攻克（{snapshot.masteredItems.length}）
+                        </Button>
+                      ) : null
+                    }
+                  />
+                ) : (
+                  filteredOpenWrongs.map((w) => {
+                    const q = wrongQuestions.get(w.questionId);
+                    return (
+                      <Card key={w.id} className="space-y-2.5 p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <SubjectPill name={SUBJECT_LABELS[w.subjectId ?? ''] ?? '题目'} />
+                            <span className="shrink-0 whitespace-nowrap text-[11.5px] text-muted lm-mono">
+                              错 {w.wrongCount} 次 · 连对 {w.consecutiveCorrect}/{masteryTarget}
+                            </span>
+                            {q?.isUncertain ? (
+                              <StatusPill tone="warn">不确定</StatusPill>
+                            ) : null}
+                          </div>
+                          <StatusPill tone="bad">待攻克</StatusPill>
+                        </div>
+                        <p className="lm-prose line-clamp-2 text-[13px] leading-relaxed font-medium text-ink">
+                          {q?.stem ?? '（题目已被删除）'}
+                        </p>
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-surface-2 pt-1.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => navigate(`/bank/q/${w.questionId}`)}
+                              className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl px-2.5 text-[12px] font-semibold text-accent hover:bg-accent-soft/60"
+                            >
+                              查看原题
+                            </button>
+                            {q && !isRubricScored(q.type) ? (
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => void handleDistillSingleWrong(q)}
+                                className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl border border-accent/40 bg-accent-soft px-3 text-[11.5px] font-medium text-accent transition-colors hover:border-accent disabled:opacity-45"
+                              >
+                                提炼为记忆卡
+                              </button>
+                            ) : null}
+                            {q && isRubricScored(q.type) && q.rubric ? (
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => void handleBuildSubjectiveWrongCards(q)}
+                                className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl border border-accent/40 bg-accent-soft px-3 text-[11.5px] font-medium text-accent transition-colors hover:border-accent disabled:opacity-45"
+                              >
+                                将缺失段落制卡
+                              </button>
+                            ) : null}
+                          </div>
+                          <span className="shrink-0 whitespace-nowrap text-[11px] text-faint">
+                            连对 {masteryTarget} 次自动移出
+                          </span>
+                        </div>
+                      </Card>
+                    );
+                  })
+                )
+              ) : filteredMasteredWrongs.length === 0 ? (
+                <EmptyState
+                  icon="wrong"
+                  title="还没有已攻克的错题"
+                  body={`在「错题重刷」中连续独立答对 ${masteryTarget} 次且未标记不确定，题目会自动进入已攻克列表。`}
+                />
+              ) : (
+                <div className="space-y-2.5">
+                  {filteredMasteredWrongs.map((w) => {
+                    const q = wrongQuestions.get(w.questionId);
+                    return (
+                      <Card key={w.id} className="space-y-2 p-3.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <SubjectPill name={SUBJECT_LABELS[w.subjectId ?? ''] ?? '题目'} />
+                            <StatusPill tone="good">已攻克</StatusPill>
+                          </div>
                           <button
                             type="button"
                             disabled={busy}
                             onClick={() => void handleResetWrongStatus(w.id)}
-                            className="shrink-0 text-[11.5px] font-medium text-accent hover:underline disabled:opacity-50"
+                            className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl border border-line bg-card px-3 text-[12px] font-medium text-accent hover:border-accent/50 disabled:opacity-50"
                           >
                             重置为待攻克
                           </button>
                         </div>
-                      );
-                    })}
-                  </div>
-                </details>
-              ) : null}
+                        <p className="lm-prose line-clamp-2 text-[13px] leading-relaxed text-ink-2">
+                          {q?.stem ?? w.questionId}
+                        </p>
+                      </Card>
+                    );
+                  })}
+                </div>
+              )}
             </>
           )}
         </div>
