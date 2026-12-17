@@ -195,6 +195,11 @@ export const questionSchema = z
     /** 由题干+选项+答案归一化后计算，用于导入去重与冲突检测。 */
     contentHash: z.string().trim().max(64).default(''),
     stats: questionStatsSchema.default({ attempts: 0, correct: 0, lastAnsweredAt: null }),
+    /** 刷题闭环预留扁平字段（v5 兼容扩展，与 stats / wrongItems 同步维护）。 */
+    attemptCount: z.number().int().nonnegative().optional(),
+    consecutiveCorrect: z.number().int().nonnegative().optional(),
+    isUncertain: z.boolean().optional(),
+    lastAttemptAt: epochMsSchema.nullable().optional(),
     createdAt: epochMsSchema,
     updatedAt: epochMsSchema,
   })

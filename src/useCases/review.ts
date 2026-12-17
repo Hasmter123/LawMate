@@ -61,6 +61,12 @@ export async function submitCardReview(input: ReviewCardInput): Promise<ReviewCa
     updatedAt: now,
   };
 
+  const MS_PER_DAY = 86_400_000;
+  const elapsedDays =
+    prevCard.lastReviewedAt !== null
+      ? Number((Math.max(0, now - prevCard.lastReviewedAt) / MS_PER_DAY).toFixed(4))
+      : 0;
+
   const log: ReviewLog = {
     id: makeLogId(prevCard.id, now),
     cardId: prevCard.id,
@@ -70,6 +76,9 @@ export async function submitCardReview(input: ReviewCardInput): Promise<ReviewCa
     prevDueAt: prevCard.dueAt,
     nextDueAt: next.dueAt,
     intervalDays: next.intervalDays,
+    state: prevCard.state,
+    elapsedDays,
+    scheduledDays: next.intervalDays,
     elapsedMs,
     reviewedAt: now,
   };

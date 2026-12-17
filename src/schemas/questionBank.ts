@@ -29,6 +29,8 @@ export const questionBankRecordSchema = z.object({
   importedAt: epochMsSchema,
   questionCount: z.number().int().nonnegative().default(0),
   category: z.string().trim().min(1).max(40).default('综合'),
+  /** 区分旧库迁移生成的历史默认题库（legacy_default）与用户主动导入题库。 */
+  isLegacy: z.boolean().optional(),
 });
 export type QuestionBankRecord = z.infer<typeof questionBankRecordSchema>;
 

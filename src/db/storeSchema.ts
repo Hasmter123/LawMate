@@ -70,3 +70,13 @@ export const STORE_SCHEMA_V4 = {
   questions:
     'id, bankId, subjectId, chapterId, type, status, reviewStatus, difficulty, *knowledgeIds, *sourceIds, *tags, contentHash, createdAt, [subjectId+chapterId+type], [status+reviewStatus]',
 } as const;
+
+/**
+ * v5：纯数据层兼容扩展（FSRS 复习日志预留、题库 isLegacy、题目刷题闭环字段、旧卡片 needsRefactor 识别）。
+ *
+ * - 严格保留全部 19 张既有表名，不 deleteObjectStore、不破坏存量索引；
+ * - 新增字段均作为非索引属性原地回填（布尔值不建索引，符合 IndexedDB 规范）。
+ */
+export const STORE_SCHEMA_V5 = {
+  ...STORE_SCHEMA_V4,
+} as const;

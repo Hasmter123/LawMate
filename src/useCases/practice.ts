@@ -214,12 +214,19 @@ export async function recordAnswer(input: AnswerInput): Promise<AnswerResult> {
       // 题目统计：只有真正判过的题（不含 invalid）才更新，避免坏题污染统计。
       if (result.verdict !== 'invalid') {
         const isCorrect = result.verdict === 'correct';
+        const nextAttempts = question.stats.attempts + 1;
+        const prevConsecutive = question.consecutiveCorrect ?? 0;
+        const nextConsecutive = isCorrect && !uncertain ? prevConsecutive + 1 : 0;
         await db.questions.update(question.id, {
           stats: {
-            attempts: question.stats.attempts + 1,
+            attempts: nextAttempts,
             correct: question.stats.correct + (isCorrect ? 1 : 0),
             lastAnsweredAt: now,
           },
+          attemptCount: nextAttempts,
+          consecutiveCorrect: nextConsecutive,
+          isUncertain: uncertain,
+          lastAttemptAt: now,
         });
       }
 

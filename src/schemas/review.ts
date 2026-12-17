@@ -28,6 +28,8 @@ export const cardSchema = z.object({
   cardType: z.enum(['standard', 'cloze']).optional(),
   /** 遮字卡背面易混对比栏（如「判决上诉 15 日 vs 裁定上诉 10 日」）。 */
   contrastNote: z.string().trim().max(500).optional(),
+  /** 存量卡片若仍为“长题干 + 选项”旧结构则置 true，供后续批量清洗干跑识别。 */
+  needsRefactor: z.boolean().optional(),
   sourceQuestionId: idSchema.nullable().optional(),
   tags: z.array(z.string().trim().min(1).max(40)).optional(),
   state: cardStateSchema.default('new'),
@@ -53,6 +55,10 @@ export const reviewLogSchema = z.object({
   prevDueAt: epochMsSchema,
   nextDueAt: epochMsSchema,
   intervalDays: z.number().nonnegative(),
+  /** FSRS 迁移预留字段（v5 兼容扩展）：复习时状态、距上次实际间隔天数、本次计划间隔天数。 */
+  state: cardStateSchema.optional(),
+  elapsedDays: z.number().nonnegative().optional(),
+  scheduledDays: z.number().nonnegative().optional(),
   elapsedMs: z.number().int().nonnegative().default(0),
   reviewedAt: epochMsSchema,
 });

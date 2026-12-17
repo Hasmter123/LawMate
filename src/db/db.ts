@@ -32,9 +32,9 @@ import type {
 } from '@/schemas';
 
 import { CURRENT_SCHEMA_VERSION, migrations } from './migrations';
-import type { STORE_SCHEMA_V4 } from './storeSchema';
+import type { STORE_SCHEMA_V5 } from './storeSchema';
 
-export type TableName = keyof typeof STORE_SCHEMA_V4;
+export type TableName = keyof typeof STORE_SCHEMA_V5;
 
 export class LawMateDB extends Dexie {
   meta!: EntityTable<MetaRow, 'key'>;
@@ -78,7 +78,7 @@ export const db = new LawMateDB();
 export async function openDb(instance: LawMateDB = db): Promise<void> {
   await instance.open();
   const row = await instance.meta.get('schemaVersion');
-  if (!row) {
+  if (!row || row.value !== CURRENT_SCHEMA_VERSION) {
     await instance.meta.put({
       key: 'schemaVersion',
       value: CURRENT_SCHEMA_VERSION,
