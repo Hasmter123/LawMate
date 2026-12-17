@@ -334,13 +334,17 @@ button {
   box-shadow: 0 1px 2px var(--lm-shadow-ink);
 }
 
-/* 横向 chip 行：不换行、隐藏滚动条，靠右侧渐隐提示还有内容 */
+/* 横向 chip 行：不换行、隐藏滚动条，右侧极淡边缘渐隐避免文字被硬切半个字 */
 .lm-chiprow {
   display: flex;
+  flex-wrap: nowrap;
   gap: 8px;
   overflow-x: auto;
   scrollbar-width: none;
+  padding-right: 24px;
   padding-bottom: 2px;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
 }
 
 .lm-chiprow::-webkit-scrollbar {

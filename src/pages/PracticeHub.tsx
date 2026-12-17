@@ -14,7 +14,6 @@ import {
   Card,
   Chips,
   EmptyState,
-  PageHead,
   SearchField,
   Segmented,
   Sheet,
@@ -331,36 +330,39 @@ export default function PracticeHub() {
   }
 
   return (
-    <div className="space-y-3.5 lm-fade-in">
-      <PageHead
-        title="题库与刷题"
-        actions={
-          <div className="flex flex-wrap items-center justify-end gap-2">
+    <div className="space-y-3.5 pb-[calc(76px+env(safe-area-inset-bottom))] lm-fade-in md:pb-0">
+      {/* 响应式顶部栏：<768px 纵向三层防挤竖排；>=768px 恢复左标题右按钮单行 */}
+      <header className="space-y-2.5 md:flex md:flex-wrap md:items-center md:justify-between md:gap-3 md:space-y-0">
+        <h1 className="m-0 min-w-0 whitespace-nowrap font-display text-[22px] leading-[1.3] font-bold text-ink md:text-[24px]">
+          题库与刷题
+        </h1>
+        <div className="space-y-2 md:flex md:min-w-0 md:flex-wrap md:items-center md:justify-end md:gap-2 md:space-y-0">
+          <div className="grid grid-cols-2 gap-2 md:contents">
             <Button
               variant="ghost"
               onClick={() => setBankManagerOpen(true)}
-              className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
+              className="h-11 w-full shrink-0 justify-center whitespace-nowrap md:h-auto md:min-h-[44px] md:w-auto"
             >
               管理本地题库
             </Button>
             <Button
               variant="ghost"
               onClick={() => setSheetOpen(true)}
-              className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
+              className="h-11 w-full shrink-0 justify-center whitespace-nowrap md:h-auto md:min-h-[44px] md:w-auto"
             >
               组卷
             </Button>
-            <Button
-              onClick={handleStart}
-              disabled={busy || !settings || available === 0}
-              className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
-            >
-              <Icon name="play" className="h-3.5 w-3.5 shrink-0" />
-              {questions.length > 0 ? `开始刷题（${available} 题）` : '开始刷题'}
-            </Button>
           </div>
-        }
-      />
+          <Button
+            onClick={handleStart}
+            disabled={busy || !settings || available === 0}
+            className="h-12 w-full shrink-0 justify-center whitespace-nowrap md:w-auto"
+          >
+            <Icon name="play" className="h-3.5 w-3.5 shrink-0" />
+            {questions.length > 0 ? `开始刷题（${available} 题）` : '开始刷题'}
+          </Button>
+        </div>
+      </header>
 
       {latestBank ? (() => {
         const remaining = Math.max(0, latestBank.actualCount - latestBank.attemptedCount);
@@ -370,24 +372,25 @@ export default function PracticeHub() {
             : 0;
         return (
           <Card className="space-y-2.5 border-accent/25 bg-accent-soft/20 px-4 py-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-2.5 min-[361px]:flex-row min-[361px]:items-center min-[361px]:justify-between">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-accent">
+                  <span className="shrink-0 whitespace-nowrap rounded bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-accent">
                     最近导入
                   </span>
                   <span className="truncate text-[13.5px] font-semibold text-ink">
                     {latestBank.name}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[11.5px] text-muted tabular-nums">
-                  {latestBank.category} · 已刷 {latestBank.attemptedCount} / {latestBank.actualCount} 题
-                  {remaining > 0 ? `（剩 ${remaining} 道新题）` : '（已全刷完）'}
+                <p className="mt-1 text-[11.5px] leading-relaxed text-muted tabular-nums">
+                  {latestBank.category} · 已刷 {latestBank.attemptedCount}/{latestBank.actualCount} 题
+                  {remaining > 0 ? ` · 剩 ${remaining} 未刷` : ' · 已全刷完'}
                 </p>
               </div>
               <Button
                 onClick={() => void handleQuickStartLatestBank()}
                 disabled={busy || !settings || latestBank.actualCount === 0}
+                className="min-h-[44px] w-full shrink-0 justify-center whitespace-nowrap min-[361px]:w-auto"
               >
                 {remaining > 0 ? `速刷 ${Math.min(10, remaining)} 道新题` : '再刷 10 题'}
               </Button>
@@ -404,31 +407,37 @@ export default function PracticeHub() {
 
       {openWrongs.length > 0 ? (
         <Card className="space-y-2.5 border-bad/25 bg-bad-soft/30 px-4 py-3">
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-col gap-2.5 min-[361px]:flex-row min-[361px]:items-center min-[361px]:justify-between">
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-semibold text-ink">
                 错题重刷 · {openWrongs.length} 道待攻克
               </p>
-              <p className="text-[11.5px] text-muted">
-                选项随机洗牌防背位置，连续答对 {settings?.masteryConsecutiveCorrect ?? 2} 次自动移出活跃错题池
+              <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
+                选项随机洗牌防背位置，连对 {settings?.masteryConsecutiveCorrect ?? 2} 次自动移出
               </p>
             </div>
             <Button
               onClick={() => void handleStartWrongbook()}
               disabled={busy || !settings || filteredOpenWrongs.length === 0}
-              className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
+              className="min-h-[48px] w-full shrink-0 justify-center whitespace-nowrap min-[361px]:w-auto"
             >
               错题重刷（{filteredOpenWrongs.length} 题）
             </Button>
           </div>
           {wrongSubjectOptions.length > 1 || wrongBankOptions.length > 1 ? (
-            <div className="flex flex-wrap items-center gap-2 border-t border-bad/15 pt-2">
+            <div
+              className={`grid gap-2 border-t border-bad/15 pt-2 ${
+                wrongSubjectOptions.length > 1 && wrongBankOptions.length > 1
+                  ? 'grid-cols-2'
+                  : 'grid-cols-1'
+              }`}
+            >
               {wrongSubjectOptions.length > 1 ? (
                 <select
                   aria-label="错题重刷按科目筛选"
                   value={wrongSubject}
                   onChange={(e) => setWrongSubject(e.target.value as SubjectCode | '')}
-                  className="min-h-[48px] rounded-ctl border border-line bg-card px-3 text-[12px] text-ink"
+                  className="h-11 w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap rounded-ctl border border-line bg-card px-2.5 text-[12px] text-ink"
                 >
                   <option value="">全部错题科目</option>
                   {wrongSubjectOptions.map((s) => (
@@ -443,7 +452,7 @@ export default function PracticeHub() {
                   aria-label="错题重刷按题库筛选"
                   value={wrongBankId}
                   onChange={(e) => setWrongBankId(e.target.value)}
-                  className="min-h-[48px] rounded-ctl border border-line bg-card px-3 text-[12px] text-ink"
+                  className="h-11 w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap rounded-ctl border border-line bg-card px-2.5 text-[12px] text-ink"
                 >
                   <option value="">全部错题题库</option>
                   {wrongBankOptions.map((b) => (
@@ -477,7 +486,10 @@ export default function PracticeHub() {
           <SearchField value={query} onChange={setQuery} placeholder="搜索题干、解析或来源标签" />
           <Chips label="按科目筛选" value={subject} onChange={setSubject} options={SUBJECT_FILTERS} />
           <p className="text-[11.5px] text-faint tabular-nums">
-            共 {filtered.length} 题{query.trim() ? ` · 关键词「${query.trim()}」` : ''}
+            {subject === 'all'
+              ? `全部题库 · 共 ${filtered.length} 题`
+              : `全部题库（${SUBJECT_LABELS[subject] ?? subject}）· 共 ${filtered.length} 题`}
+            {query.trim() ? ` · 关键词「${query.trim()}」` : ''}
           </p>
 
           <div className="space-y-2.5">

@@ -159,9 +159,11 @@ describe('Step 5A：错题重刷池过滤/攻克/重置 与 原子化/旧卡双�
       </MemoryRouter>,
     );
 
-    // 正面展示精炼设问，点击翻面
+    // 正面展示精炼设问，点击翻面并等待翻面状态稳定
     const frontBtn = await screen.findByRole('button', { name: new RegExp(card.frontTitle!.slice(0, 8)) });
+    await waitFor(() => expect(document.querySelector('[data-flipped]')).toBeTruthy());
     fireEvent.click(frontBtn);
+    await waitFor(() => expect(document.querySelector('[data-flipped="true"]')).toBeTruthy());
 
     // 背面存在「查看关联原题」按钮，点击打开抽屉看到原题干
     const sourceBtn = await screen.findByRole('button', { name: '查看关联原题' });
