@@ -88,5 +88,11 @@
   "lawId": "lv-legislation-law",
   "lawName": "中华人民共和国立法法",
   "count": 120
+ },
+ {
+  "file": "public-security-admin-penalty.json",
+  "lawId": "lv-public-security-admin-penalty",
+  "lawName": "中华人民共和国治安管理处罚法",
+  "count": 144
  }
 ]

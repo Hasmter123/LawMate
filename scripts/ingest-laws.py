@@ -43,6 +43,7 @@ SLUG = {
     "中华人民共和国立法法": "legislation-law",
     "中华人民共和国人民法院组织法": "peoples-court-org",
     "中华人民共和国民族区域自治法": "ethnic-regional-autonomy",
+    "中华人民共和国治安管理处罚法": "public-security-admin-penalty",
 }
 
 
