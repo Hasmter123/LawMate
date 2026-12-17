@@ -183,8 +183,8 @@ describe('IndexedDB v3 → v5 原地兼容迁移与幂等性', () => {
     const upgraded = new LawMateDB(dbName);
     await openDb(upgraded);
 
-    expect(CURRENT_SCHEMA_VERSION).toBe(5);
-    expect((await upgraded.meta.get('schemaVersion'))?.value).toBe(5);
+    expect(CURRENT_SCHEMA_VERSION).toBeGreaterThanOrEqual(5);
+    expect((await upgraded.meta.get('schemaVersion'))?.value).toBe(CURRENT_SCHEMA_VERSION);
 
     // 题目总数无丢失，全部归入 legacy_default 并回填刷题闭环字段
     const qs = await upgraded.questions.toArray();
@@ -356,9 +356,9 @@ describe('全量快照导出与旧版备份兼容恢复', () => {
     expect((await instance.cards.get('cd_bak_1'))?.needsRefactor).toBe(true);
     expect((await instance.reviewLogs.get('rl_bak_1'))?.scheduledDays).toBe(4);
 
-    // 再导出为 v5 快照，确认包含 question_banks 与 reviewLogs
+    // 再导出为最新快照，确认包含 question_banks 与 reviewLogs
     const exported = await exportFullSnapshot(instance, now + 1000);
-    expect(exported.schemaVersion).toBe(5);
+    expect(exported.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
     expect(exported.tables.question_banks).toHaveLength(1);
     expect(exported.tables.reviewLogs).toHaveLength(1);
     instance.close();

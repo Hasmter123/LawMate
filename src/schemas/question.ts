@@ -48,6 +48,8 @@ const questionFields = {
   analysis: z.string().trim().max(4000).default(''),
   difficulty: z.number().int().min(1).max(5).default(3),
   knowledgeIds: z.array(idSchema).default([]),
+  /** 关联的权威知识标准卡 ID（与既有 knowledgeIds 隔离，避免污染 v1 笔记树/章节路由）。 */
+  standardIds: z.array(idSchema).optional(),
   sourceIds: z.array(idSchema).default([]),
   tags: z.array(tagSchema).default([]),
   /** 学理/答案存在争议时置 true：UI 必须显著标注，且默认不进自动复习。 */

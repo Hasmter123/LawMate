@@ -11,7 +11,7 @@ import {
 
 export const cardSchema = z.object({
   id: idSchema,
-  refType: z.enum(['knowledge', 'question']),
+  refType: z.enum(['knowledge', 'question', 'standard']),
   refId: idSchema,
   subjectId: subjectCodeSchema.nullable().default(null),
   /**

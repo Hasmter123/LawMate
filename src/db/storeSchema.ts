@@ -80,3 +80,17 @@ export const STORE_SCHEMA_V4 = {
 export const STORE_SCHEMA_V5 = {
   ...STORE_SCHEMA_V4,
 } as const;
+
+/**
+ * v6：轻量化法考知识标准中心（仅新增 2 张最小必要表，复用既有 statutes / lawVersions / cards / questions）。
+ *
+ * - `knowledge_standards`：PC 端生产的知识标准卡（只读消费与下游闪卡/争议口径喂料）；
+ * - `audit_queue`：本地纯确定性规则引擎产出的异常待审队列，确定性主键 `${questionId}::${ruleCode}`。
+ */
+export const STORE_SCHEMA_V6 = {
+  ...STORE_SCHEMA_V5,
+  knowledge_standards:
+    'id, packId, subjectId, topic, status, effectiveStatus, *tags, *statuteIds, updatedAt, [subjectId+topic]',
+  audit_queue:
+    'id, bankId, importBatchId, questionId, ruleCode, severity, status, createdAt, [status+severity], [bankId+status]',
+} as const;

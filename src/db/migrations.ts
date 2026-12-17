@@ -17,6 +17,7 @@ import {
   STORE_SCHEMA_V3,
   STORE_SCHEMA_V4,
   STORE_SCHEMA_V5,
+  STORE_SCHEMA_V6,
   type StoreSchema,
 } from './storeSchema';
 
@@ -230,6 +231,11 @@ export const migrations: readonly Migration[] = [
       );
     },
     note: '纯数据层兼容升级：question_banks 补 isLegacy，questions 补刷题闭环字段，cards 补 cardType/needsRefactor，reviewLogs 补 FSRS 预留字段',
+  },
+  {
+    version: 6,
+    stores: { ...STORE_SCHEMA_V6 },
+    note: '轻量化法考知识标准中心：新增 knowledge_standards 与 audit_queue 两张表（只加表，不动既有 19 张表数据）',
   },
 ];
 

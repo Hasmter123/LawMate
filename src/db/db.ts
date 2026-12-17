@@ -12,11 +12,13 @@ import Dexie, { type EntityTable } from 'dexie';
 import type {
   AiJob,
   Attempt,
+  AuditQueueItem,
   Card,
   Chapter,
   ErrorTag,
   ImportBatch,
   KnowledgePoint,
+  KnowledgeStandard,
   LawVersion,
   MetaRow,
   Question,
@@ -32,9 +34,9 @@ import type {
 } from '@/schemas';
 
 import { CURRENT_SCHEMA_VERSION, migrations } from './migrations';
-import type { STORE_SCHEMA_V5 } from './storeSchema';
+import type { STORE_SCHEMA_V6 } from './storeSchema';
 
-export type TableName = keyof typeof STORE_SCHEMA_V5;
+export type TableName = keyof typeof STORE_SCHEMA_V6;
 
 export class LawMateDB extends Dexie {
   meta!: EntityTable<MetaRow, 'key'>;
@@ -56,6 +58,8 @@ export class LawMateDB extends Dexie {
   statutes!: EntityTable<Statute, 'id'>;
   cases!: EntityTable<CaseEntry, 'id'>;
   settings!: EntityTable<SettingRow, 'key'>;
+  knowledge_standards!: EntityTable<KnowledgeStandard, 'id'>;
+  audit_queue!: EntityTable<AuditQueueItem, 'id'>;
 
   constructor(name: string = DB_NAME) {
     super(name);

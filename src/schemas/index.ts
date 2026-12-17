@@ -11,3 +11,4 @@ export * from './review';
 export * from './ops';
 export * from './settings';
 export * from './questionBank';
+export * from './standard';

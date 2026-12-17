@@ -1,0 +1,97 @@
+{
+  "spec": "lawmate-standard-pack",
+  "specVersion": 1,
+  "meta": {
+    "packId": "pack_synthetic_test_only_v1",
+    "title": "[SYNTHETIC TEST-ONLY] 知识标准包单测样例",
+    "subjectId": "criminal-law",
+    "topic": "测试专题-正当防卫（合成样例）",
+    "version": "0.0.1-test",
+    "builtAt": "2026-12-17",
+    "sourceSummary": "SYNTHETIC TEST-ONLY FIXTURE — 仅用于单元测试，不作为真实法考标准或学习内容",
+    "synthetic": true,
+    "note": "仅限 Vitest 自动化测试使用，严禁导入生产题库或作为权威法条依据。"
+  },
+  "standards": [
+    {
+      "id": "std_test_zdfw_01",
+      "domain": "exam",
+      "applicableYear": 2026,
+      "verificationStatus": "draft",
+      "title": "[测试样例] 特殊防卫适用条件",
+      "summary": "合成测试用标准卡 1，用于验证 statuteIds、flashcardSeed 与规则 #4/#5。",
+      "canonicalRule": "测试规则正文：对正在进行的【严重危及人身安全的暴力犯罪】采取防卫行为，不负刑事责任。",
+      "statutoryBasis": "《中华人民共和国刑法》第二十条（合成测试引用）",
+      "statuteIds": ["st-criminal-law-020"],
+      "lawCitations": [
+        {
+          "lawName": "中华人民共和国刑法",
+          "articleNo": "第二十条",
+          "effectiveStatus": "in_force",
+          "note": "测试样例引文"
+        }
+      ],
+      "effectiveStatus": "in_force",
+      "status": "active",
+      "conflictTriggers": ["特殊防卫", "无过当防卫"],
+      "deprecatedTerms": ["无限防卫权（测试旧称）"],
+      "forbiddenPhrases": ["普通盗窃均可适用特殊防卫"],
+      "canonicalAnswers": [
+        {
+          "normalizedStem": "关于测试样例特殊防卫的适用范围下列哪一选项是正确的",
+          "answerKeys": ["A"],
+          "note": "测试硬比对标准答案"
+        }
+      ],
+      "alternativeViews": [
+        {
+          "school": "测试学说A（通说）",
+          "conclusion": "需实质判断是否严重危及人身安全",
+          "credit": "full",
+          "note": "测试争议说明"
+        },
+        {
+          "school": "测试学说B（少数说）",
+          "conclusion": "形式符合列举罪名即可认定",
+          "credit": "partial",
+          "note": "测试替代口径"
+        }
+      ],
+      "flashcardSeed": {
+        "frontTitle": "[测试] 特殊防卫的法定前提是什么？",
+        "backRule": "正在进行的【严重危及人身安全的暴力犯罪】。",
+        "pitfallNote": "测试踩坑提示：普通财产犯罪不适用。",
+        "lawRef": "《刑法》第20条（测试样例）",
+        "clozeFront": "测试挖空：刑法第 {{20}} 条规定了特殊防卫制度。",
+        "contrastNote": "测试对比：一般防卫 vs 特殊防卫"
+      },
+      "tags": ["测试样例", "正当防卫"],
+      "sources": ["SYNTHETIC_FIXTURE"]
+    },
+    {
+      "id": "std_test_zdfw_02",
+      "domain": "academic",
+      "verificationStatus": "draft",
+      "title": "[测试样例] 假想防卫处理原则",
+      "summary": "合成测试用标准卡 2，用于验证无争议标准卡与缺失法条提示。",
+      "canonicalRule": "测试规则正文：假想防卫排除故意犯罪，有过失的按过失犯罪论处，无过失的属意外事件。",
+      "statuteIds": ["st-nonexistent-999"],
+      "lawCitations": [],
+      "effectiveStatus": "in_force",
+      "status": "active",
+      "conflictTriggers": ["假想防卫"],
+      "deprecatedTerms": [],
+      "forbiddenPhrases": [],
+      "canonicalAnswers": [],
+      "alternativeViews": [],
+      "flashcardSeed": {
+        "frontTitle": "[测试] 假想防卫的主观罪过如何认定？",
+        "backRule": "排除故意；有过失按过失论处，无过失为意外事件。",
+        "pitfallNote": "不成立故意犯罪。",
+        "lawRef": "待核实"
+      },
+      "tags": ["测试样例", "假想防卫"],
+      "sources": ["SYNTHETIC_FIXTURE"]
+    }
+  ]
+}
