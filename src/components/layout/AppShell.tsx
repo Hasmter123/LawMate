@@ -9,7 +9,7 @@
  */
 
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import markUrl from '@/assets/fayan-mark.png';
@@ -18,14 +18,7 @@ import { ImportLauncher } from '@/components/import/ImportLauncher';
 import { useOpenImport } from '@/components/import/importContext';
 import { db } from '@/db/db';
 import { getSettings, updateSettings } from '@/db/repos/settings';
-import {
-  applySurfaceMode,
-  applyTheme,
-  getSurfaceMode,
-  resolveTheme,
-  SURFACE_CHANGE_EVENT,
-  type SurfaceMode,
-} from '@/lib/theme';
+import { applyTheme, resolveTheme } from '@/lib/theme';
 import { MOBILE_PRIMARY_ITEMS, SECONDARY_ITEMS } from '@/navigation';
 import { APP_VERSION } from '@shared/constants';
 
@@ -69,18 +62,8 @@ function ShellBody() {
   const location = useLocation();
   const navigate = useNavigate();
   const openImport = useOpenImport();
-  const [surface, setSurface] = useState<SurfaceMode>(() => getSurfaceMode());
   const settings = useLiveQuery(() => getSettings(), []);
   const resolvedTheme = resolveTheme(settings?.theme ?? 'system');
-
-  useEffect(() => {
-    const onSurfaceChange = (e: Event) => {
-      const next = (e as CustomEvent<SurfaceMode>).detail;
-      if (next === 'glass' || next === 'paper') setSurface(next);
-    };
-    window.addEventListener(SURFACE_CHANGE_EVENT, onSurfaceChange);
-    return () => window.removeEventListener(SURFACE_CHANGE_EVENT, onSurfaceChange);
-  }, []);
 
   // PC 桌面端全局 Ctrl+K / Cmd+K 快捷直达法典搜索
   useEffect(() => {
@@ -98,11 +81,6 @@ function ShellBody() {
     const next = resolvedTheme === 'dark' ? 'light' : 'dark';
     applyTheme(next);
     await updateSettings({ theme: next });
-  }
-
-  function toggleDesktopSurface() {
-    const next: SurfaceMode = surface === 'glass' ? 'paper' : 'glass';
-    setSurface(applySurfaceMode(next));
   }
 
   // 答题页要专注：不显示任何导航，避免误触离开而丢掉作答。
@@ -141,8 +119,8 @@ function ShellBody() {
         跳到主要内容
       </a>
 
-      {/* PC 桌面端固定磨砂侧栏 */}
-      <aside className="lm-glass-sidebar hidden border-r border-line bg-paper md:sticky md:top-0 md:flex md:h-screen md:flex-col">
+      {/* PC 桌面端固定侧栏 */}
+      <aside className="hidden border-r border-line bg-paper md:sticky md:top-0 md:flex md:h-screen md:flex-col">
         <div className="flex items-center gap-3 px-4 pt-5 pb-4">
           <BrandMark className="h-8 w-8 rounded-lg shadow-sm" />
           <div className="min-w-0">
@@ -233,26 +211,16 @@ function ShellBody() {
           </div>
         </nav>
 
-        {/* 桌面端质感与明暗一键切换 */}
+        {/* 桌面端明暗一键切换 */}
         <div className="space-y-2 border-t border-line px-3 py-3">
-          <div className="grid grid-cols-2 gap-1.5">
-            <button
-              type="button"
-              onClick={toggleDesktopSurface}
-              className="rounded-ctl border border-line bg-card/80 px-2.5 py-1.5 text-[12px] font-medium text-ink-2 transition-colors hover:border-accent/40 hover:text-ink"
-              title="切换界面材质：液态玻璃 / 经典宣纸"
-            >
-              {surface === 'glass' ? '✦ 液态玻璃' : '▢ 经典宣纸'}
-            </button>
-            <button
-              type="button"
-              onClick={() => void toggleDesktopTheme()}
-              className="rounded-ctl border border-line bg-card/80 px-2.5 py-1.5 text-[12px] font-medium text-ink-2 transition-colors hover:border-accent/40 hover:text-ink"
-              title="切换深色 / 浅色外观"
-            >
-              {resolvedTheme === 'dark' ? '☾ 夜间模式' : '☀ 日间模式'}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => void toggleDesktopTheme()}
+            className="w-full rounded-ctl border border-line bg-card px-2.5 py-1.5 text-[12px] font-medium text-ink-2 transition-colors hover:border-accent/40 hover:text-ink"
+            title="切换深色 / 浅色外观"
+          >
+            {resolvedTheme === 'dark' ? '☾ 夜间模式' : '☀ 日间模式'}
+          </button>
           <p className="px-1 text-[10.5px] leading-relaxed text-faint lm-mono">
             v{APP_VERSION} · 数据只存在这台设备
           </p>

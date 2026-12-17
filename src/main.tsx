@@ -7,7 +7,7 @@ import App from '@/App';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { openDb } from '@/db/db';
 import { ensureDefaultSettings, getSettings } from '@/db/repos/settings';
-import { applySurfaceMode, applyTheme, getSurfaceMode, watchSystemTheme } from '@/lib/theme';
+import { applyTheme, watchSystemTheme } from '@/lib/theme';
 
 import '@/styles/index.css';
 
@@ -60,10 +60,9 @@ async function bootstrap(): Promise<void> {
       })
       .catch(() => undefined);
     await setupNativeShell();
-    // 主题与界面质感在渲染前落地，避免"先白后黑"或材质闪烁
+    // 主题在渲染前落地，避免"先白后黑"闪一下
     const settings = await getSettings();
     applyTheme(settings.theme);
-    applySurfaceMode(getSurfaceMode(), false);
     watchSystemTheme(() => {
       void getSettings().then((s) => applyTheme(s.theme));
     });

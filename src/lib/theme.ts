@@ -12,41 +12,8 @@ import { StatusBar, Style } from '@capacitor/status-bar';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
-export type SurfaceMode = 'paper' | 'glass';
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
-const SURFACE_KEY = 'lawmate.surface';
-export const SURFACE_CHANGE_EVENT = 'lawmate:surface-change';
-
-/** 读取界面质感偏好：桌面宽屏默认启用「液态玻璃」，移动端默认「宣纸」。 */
-export function getSurfaceMode(): SurfaceMode {
-  try {
-    const saved = window.localStorage.getItem(SURFACE_KEY);
-    if (saved === 'glass' || saved === 'paper') return saved;
-  } catch {
-    /* 隐私模式忽略 */
-  }
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-    return window.matchMedia('(min-width: 768px)').matches ? 'glass' : 'paper';
-  }
-  return 'paper';
-}
-
-/** 切换并持久化界面质感（宣纸 / 液态玻璃），广播事件以同步侧栏与设置页状态。 */
-export function applySurfaceMode(mode: SurfaceMode, persist = true): SurfaceMode {
-  document.documentElement.dataset.surface = mode;
-  if (persist) {
-    try {
-      window.localStorage.setItem(SURFACE_KEY, mode);
-    } catch {
-      /* 隐私模式忽略 */
-    }
-  }
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent<SurfaceMode>(SURFACE_CHANGE_EVENT, { detail: mode }));
-  }
-  return mode;
-}
 
 export function resolveTheme(mode: ThemeMode): ResolvedTheme {
   if (mode === 'light' || mode === 'dark') return mode;

@@ -212,7 +212,7 @@ export function Sheet({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="lm-sheet lm-sheet-panel flex max-h-[88%] w-full flex-col overflow-hidden rounded-t-3xl border border-line bg-paper shadow-pop sm:max-w-xl sm:rounded-2xl"
+        className="lm-sheet flex max-h-[88%] w-full flex-col overflow-hidden rounded-t-3xl border border-line bg-paper shadow-pop sm:max-w-xl sm:rounded-2xl"
       >
         <div className="flex shrink-0 flex-col border-b border-line bg-card">
           <div className="flex justify-center pt-2 sm:hidden" aria-hidden="true">
