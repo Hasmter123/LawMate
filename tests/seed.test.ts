@@ -115,8 +115,16 @@ describe('种子题库文件', () => {
     await importBank(raw, { fileName: file });
     const rows = await db.questions.toArray();
     expect(rows.length).toBeGreaterThan(0);
-    // 审核机制已取消：导入后即为可用状态，且不留假审核痕迹
-    expect(rows.every((q) => q.reviewStatus === 'reviewed' && q.status === 'active')).toBe(true);
+    // 导入后均为可用状态（status=active），AI 来源未人工复核时按隔离规则置为 reviewStatus=draft
+    const sources = await db.sources.toArray();
+    const aiSourceIds = new Set(sources.filter((s) => s.kind === 'ai_generated').map((s) => s.id));
+    expect(rows.every((q) => q.status === 'active')).toBe(true);
+    expect(
+      rows.every((q) => {
+        const isAi = q.sourceIds.some((sid) => aiSourceIds.has(sid));
+        return q.reviewStatus === (isAi ? 'draft' : 'reviewed');
+      }),
+    ).toBe(true);
     expect(rows.every((q) => q.reviewedAt === null && q.reviewedBy === null)).toBe(true);
 
     const { session } = await startSession({

@@ -105,8 +105,8 @@ describe('AI 模拟题', () => {
     }
     const rows = await db.questions.toArray();
     expect(rows.length).toBeGreaterThanOrEqual(40);
-    // 导入即用，但不得留下"已审核"的假痕迹
-    expect(rows.every((q) => q.reviewStatus === 'reviewed' && q.status === 'active')).toBe(true);
+    // AI 来源隔离：可开题练习（status=active），但未经人工复核时 reviewStatus 强制为 draft，不伪造已审核痕迹
+    expect(rows.every((q) => q.reviewStatus === 'draft' && q.status === 'active')).toBe(true);
     expect(rows.every((q) => q.reviewedAt === null && q.reviewedBy === null)).toBe(true);
 
     const { session } = await startSession({

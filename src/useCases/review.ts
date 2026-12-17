@@ -4,7 +4,7 @@
  * 约定：所有写库均经 `writeAtomically()`，确保 `cards` 与 `reviewLogs` 一致，
  * 失败整体回滚。
  */
-import { db, writeAtomically } from '@/db/db';
+import { db, writeAtomically, type LawMateDB } from '@/db/db';
 import {
   distillAtomicCardOffline,
   distillLegacyCardOffline,
@@ -14,7 +14,18 @@ import {
 import { hasClozeSyntax, type CardType } from '@/domain/cloze';
 import { BUILT_IN_CLOZE_PERIOD_SEEDS } from '@/domain/clozeSeeds';
 import { scheduler } from '@/domain/srs';
-import type { Card, CaseEntry, Question, ReviewLog, ReviewRating, Statute, SubjectCode } from '@/schemas';
+import {
+  standardCardId,
+  standardClozeCardId,
+  type Card,
+  type CaseEntry,
+  type KnowledgeStandard,
+  type Question,
+  type ReviewLog,
+  type ReviewRating,
+  type Statute,
+  type SubjectCode,
+} from '@/schemas';
 
 export interface ReviewUndoToken {
   prevCard: Card;
@@ -620,4 +631,195 @@ export async function createCardFromCase(
   });
 
   return { card: saved, created };
+}
+
+export interface UpsertStandardCardsResult {
+  created: number;
+  updated: number;
+  skippedNoSeed: number;
+  cardIds: string[];
+}
+
+function mapStandardEffectiveStatus(
+  status: KnowledgeStandard['effectiveStatus'],
+): '现行有效' | '待人工核对' {
+  return status === 'in_force' ? '现行有效' : '待人工核对';
+}
+
+/**
+ * 从知识标准卡幂等派生 SM-2 闪卡（支持单卡或标准卡数组）：
+ * - 含 `flashcardSeed.frontTitle` → 写入 `cd_std_<standard.id>`（`cardType: 'standard'`）；
+ * - 含 `flashcardSeed.clozeFront` → 独立写入 `cd_std_cloze_<standard.id>`（`cardType: 'cloze'`）；
+ * - 若目标 ID 已存在于 `db.cards`，仅刷新内容字段，完整保留全部 SM-2 调度与历史字段
+ *   （`state`、`dueAt`、`intervalDays`、`ease`、`reps`、`lapses`、`lastReviewedAt`、`suspendedReason`、`createdAt`）。
+ */
+export async function upsertCardsFromStandard(
+  input: KnowledgeStandard | readonly KnowledgeStandard[],
+  options: { now?: number; instance?: LawMateDB } = {},
+): Promise<UpsertStandardCardsResult> {
+  const standards = Array.isArray(input) ? input : [input];
+  const instance = options.instance ?? db;
+  const now = options.now ?? Date.now();
+
+  let created = 0;
+  let updated = 0;
+  let skippedNoSeed = 0;
+  const cardIds: string[] = [];
+
+  await writeAtomically(
+    ['cards'],
+    async () => {
+      for (const std of standards) {
+        const seed = std.flashcardSeed;
+        if (!seed || (!seed.frontTitle.trim() && !seed.clozeFront?.trim())) {
+          skippedNoSeed += 1;
+          continue;
+        }
+
+        const effectiveStatus = mapStandardEffectiveStatus(std.effectiveStatus);
+        const lawRef = (seed.lawRef || std.statutoryBasis || '待核实').trim().slice(0, 200);
+        const lawSource = (std.statutoryBasis || seed.lawRef || '').trim().slice(0, 200);
+        const tags = Array.from(new Set([std.topic, ...std.tags])).slice(0, 6);
+
+        // 1) 标准原子卡
+        if (seed.frontTitle.trim()) {
+          const id = standardCardId(std.id);
+          const front = seed.frontTitle.trim().slice(0, 500);
+          const back = seed.backRule.trim().slice(0, 4000);
+          const existing = await instance.cards.get(id);
+
+          if (existing) {
+            await instance.cards.put({
+              ...existing,
+              refType: 'standard',
+              refId: std.id,
+              subjectId: std.subjectId,
+              front,
+              back,
+              frontTitle: front.slice(0, 120),
+              backRule: back,
+              pitfallNote: seed.pitfallNote.trim().slice(0, 500) || undefined,
+              cardType: 'standard',
+              needsRefactor: false,
+              lawRef,
+              lawSource: lawSource || undefined,
+              effectiveStatus,
+              sourceQuestionId: null,
+              tags,
+              updatedAt: now,
+            });
+            updated += 1;
+          } else {
+            await instance.cards.put({
+              id,
+              refType: 'standard',
+              refId: std.id,
+              subjectId: std.subjectId,
+              front,
+              back,
+              frontTitle: front.slice(0, 120),
+              backRule: back,
+              pitfallNote: seed.pitfallNote.trim().slice(0, 500) || undefined,
+              cardType: 'standard',
+              needsRefactor: false,
+              lawRef,
+              lawSource: lawSource || undefined,
+              effectiveStatus,
+              sourceQuestionId: null,
+              tags,
+              state: 'new',
+              dueAt: now,
+              intervalDays: 0,
+              ease: 2.5,
+              reps: 0,
+              lapses: 0,
+              lastReviewedAt: null,
+              suspendedReason: '',
+              createdAt: now,
+              updatedAt: now,
+            });
+            created += 1;
+          }
+          cardIds.push(id);
+        }
+
+        // 2) 遮字挖空卡（与标准原子卡独立 ID，互不覆盖）
+        if (seed.clozeFront && seed.clozeFront.trim()) {
+          const clozeId = standardClozeCardId(std.id);
+          const clozeFront = seed.clozeFront.trim().slice(0, 500);
+          const back = seed.backRule.trim().slice(0, 4000);
+          const existing = await instance.cards.get(clozeId);
+
+          if (existing) {
+            await instance.cards.put({
+              ...existing,
+              refType: 'standard',
+              refId: std.id,
+              subjectId: std.subjectId,
+              front: clozeFront,
+              back,
+              backRule: back,
+              pitfallNote: seed.pitfallNote.trim().slice(0, 500) || undefined,
+              cardType: 'cloze',
+              contrastNote: seed.contrastNote?.trim().slice(0, 500) || undefined,
+              needsRefactor: false,
+              lawRef,
+              lawSource: lawSource || undefined,
+              effectiveStatus,
+              sourceQuestionId: null,
+              tags,
+              updatedAt: now,
+            });
+            updated += 1;
+          } else {
+            await instance.cards.put({
+              id: clozeId,
+              refType: 'standard',
+              refId: std.id,
+              subjectId: std.subjectId,
+              front: clozeFront,
+              back,
+              backRule: back,
+              pitfallNote: seed.pitfallNote.trim().slice(0, 500) || undefined,
+              cardType: 'cloze',
+              contrastNote: seed.contrastNote?.trim().slice(0, 500) || undefined,
+              needsRefactor: false,
+              lawRef,
+              lawSource: lawSource || undefined,
+              effectiveStatus,
+              sourceQuestionId: null,
+              tags,
+              state: 'new',
+              dueAt: now,
+              intervalDays: 0,
+              ease: 2.5,
+              reps: 0,
+              lapses: 0,
+              lastReviewedAt: null,
+              suspendedReason: '',
+              createdAt: now,
+              updatedAt: now,
+            });
+            created += 1;
+          }
+          cardIds.push(clozeId);
+        }
+      }
+    },
+    instance,
+  );
+
+  return { created, updated, skippedNoSeed, cardIds };
+}
+
+/** 按 `packId` 批量派生某标准包下全部活跃标准卡对应的 SM-2 闪卡。 */
+export async function upsertCardsFromStandardPack(
+  packId: string,
+  options: { now?: number; instance?: LawMateDB } = {},
+): Promise<UpsertStandardCardsResult> {
+  const instance = options.instance ?? db;
+  const rows = (await instance.knowledge_standards.where('packId').equals(packId).toArray()).filter(
+    (s) => s.status === 'active',
+  );
+  return upsertCardsFromStandard(rows, options);
 }

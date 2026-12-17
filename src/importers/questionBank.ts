@@ -18,13 +18,28 @@ import {
   type QuestionBank,
   type SourceImport,
 } from '@/schemas';
+import {
+  auditQuestions,
+  findingsToAuditQueueItems,
+  type AuditExistingQuestionRef,
+  type AuditFinding,
+  type AuditQuestionCandidate,
+  type AuditSummary,
+} from '@/domain/auditEngine';
 import { contentHash, deriveQuestionId, subjectPrefix } from '@/domain/questionHash';
-import { scanLegacyLaws } from '@/domain/legacyLaw';
+import { LEGACY_LAW_KEYWORDS, scanLegacyLaws } from '@/domain/legacyLaw';
 import { z } from 'zod';
 
-import { db, writeAtomically } from '@/db/db';
+import { db, writeAtomically, type LawMateDB } from '@/db/db';
 import { deriveBankCategory, deriveBankName } from '@/db/repos/questionBanks';
-import type { ImportBatch, QuestionBankRecord } from '@/schemas';
+import { upsertAuditQueueInTx, type UpsertAuditQueueResult } from '@/db/repos/standards';
+import type {
+  ImportBatch,
+  KnowledgeStandard,
+  LawVersion,
+  QuestionBankRecord,
+  Source,
+} from '@/schemas';
 
 export type ConflictPolicy = 'skip' | 'overwrite' | 'keep-both';
 
@@ -87,6 +102,54 @@ export interface PreflightReport {
   danglingSourceRefs: string[];
   /** 扫描题干与解析命中的旧法风险提示（非阻断，仍可导入）。 */
   legacyLawWarnings: LegacyLawWarning[];
+  /** 本地纯确定性 8 类安检汇总（零 AI 调用）。 */
+  auditSummary: AuditSummary;
+  /** 本地纯确定性 8 类安检明细（零 AI 调用）。 */
+  auditFindings: AuditFinding[];
+  /** 法条效期检测实际覆盖边界说明（如实披露，不虚报全法种覆盖）。 */
+  lawCoverageNote: string;
+}
+
+export interface PreflightAuditOptions {
+  policy?: ConflictPolicy;
+  now?: number;
+  standards?: readonly KnowledgeStandard[];
+  lawVersions?: readonly Pick<LawVersion, 'id' | 'lawName' | 'status' | 'versionLabel'>[];
+  existingSources?: ReadonlyMap<string, Pick<Source, 'id' | 'kind' | 'title' | 'edition' | 'note'>>;
+  existingQuestions?: readonly AuditExistingQuestionRef[];
+}
+
+function emptyAuditSummary(): AuditSummary {
+  return {
+    totalQuestions: 0,
+    flaggedQuestions: 0,
+    totalFindings: 0,
+    bySeverity: { error: 0, warn: 0, info: 0 },
+    byRule: {},
+  };
+}
+
+/** 如实生成法条效期检测实际覆盖边界说明。 */
+export function buildLawCoverageNote(
+  lawVersions: readonly Pick<LawVersion, 'id' | 'lawName' | 'status' | 'versionLabel'>[] = [],
+  standards: readonly KnowledgeStandard[] = [],
+): string {
+  const staleVersionCount = lawVersions.filter(
+    (v) => v.status === 'repealed' || v.status === 'amended',
+  ).length;
+  const staleCitationCount = standards.reduce(
+    (sum, s) =>
+      sum +
+      s.lawCitations.filter((c) => c.effectiveStatus === 'repealed' || c.effectiveStatus === 'amended')
+        .length,
+    0,
+  );
+  const criminalLaw = lawVersions.find((v) => v.id === 'lv-criminal-law');
+  const criminalHint =
+    !criminalLaw || criminalLaw.versionLabel.includes('2020-12-26')
+      ? '；注意：内置刑法（lv-criminal-law）现为 2020-12-26 文本，尚未包含刑法修正案(十二)'
+      : '';
+  return `当前效期检测静态覆盖 ${LEGACY_LAW_KEYWORDS.length} 部已废止民法旧法，动态覆盖本地 ${staleVersionCount} 条非现行 lawVersions 与 ${staleCitationCount} 条标准卡失效引文${criminalHint}（未收录历史旧版本的法种需人工复核）。`;
 }
 
 const headerSchema = z.object({
@@ -123,10 +186,13 @@ function emptyTally(): PreflightTally {
 export function preflight(
   raw: unknown,
   existing: ExistingIndex,
-  options: { policy?: ConflictPolicy; now?: number } = {},
+  options: PreflightAuditOptions = {},
 ): PreflightReport {
   const policy = options.policy ?? 'skip';
   const now = options.now ?? Date.now();
+  const standards = options.standards ?? [];
+  const lawVersions = options.lawVersions ?? [];
+  const lawCoverageNote = buildLawCoverageNote(lawVersions, standards);
 
   const header = headerSchema.safeParse(raw);
   if (!header.success) {
@@ -141,6 +207,9 @@ export function preflight(
       sources: [],
       danglingSourceRefs: [],
       legacyLawWarnings: [],
+      auditSummary: emptyAuditSummary(),
+      auditFindings: [],
+      lawCoverageNote,
     };
   }
 
@@ -178,7 +247,20 @@ export function preflight(
       sources: [],
       danglingSourceRefs: [],
       legacyLawWarnings: [],
+      auditSummary: emptyAuditSummary(),
+      auditFindings: [],
+      lawCoverageNote,
     };
+  }
+
+  const sourcesById = new Map<string, Pick<Source, 'id' | 'kind' | 'title' | 'edition' | 'note'>>();
+  if (options.existingSources) {
+    for (const [k, v] of options.existingSources) {
+      sourcesById.set(k, v);
+    }
+  }
+  for (const s of sources) {
+    sourcesById.set(s.id, s);
   }
 
   const tally = emptyTally();
@@ -311,6 +393,44 @@ export function preflight(
     });
   });
 
+  // 运行 8 类纯确定性本地安检（覆盖所有 schema 合法题目；无 AI 调用、零写库）
+  const auditCandidates: AuditQuestionCandidate[] = [];
+  const itemById = new Map<string, PreflightItem>();
+  for (const item of items) {
+    if (item.action === 'invalid') continue;
+    itemById.set(item.id, item);
+    if (item.row) {
+      const rawQ = header.data.questions[item.index] as { reviewStatus?: string; reviewedBy?: string | null } | undefined;
+      const manuallyReviewed = rawQ?.reviewStatus === 'reviewed' && rawQ?.reviewedBy === 'manual';
+      auditCandidates.push({
+        ...item.row,
+        reviewStatus: manuallyReviewed ? 'reviewed' : 'draft',
+        index: item.index,
+      });
+    }
+  }
+
+  const auditReport = auditQuestions(auditCandidates, {
+    standards,
+    lawVersions,
+    sourcesById,
+    existingHashes: existing.hashes,
+    existingQuestions: options.existingQuestions,
+    generator: header.data.meta.generator,
+  });
+
+  // AI 来源隔离：命中 AI_ORIGIN_ISOLATION 的待写题目强制确保 reviewStatus = 'draft'
+  for (const finding of auditReport.findings) {
+    if (finding.ruleCode !== 'AI_ORIGIN_ISOLATION') continue;
+    const targetItem = itemById.get(finding.questionId);
+    if (targetItem?.row) {
+      targetItem.row = {
+        ...targetItem.row,
+        reviewStatus: 'draft',
+      };
+    }
+  }
+
   return {
     ok: true,
     issues: [],
@@ -322,12 +442,15 @@ export function preflight(
     sources,
     danglingSourceRefs: [...danglingSourceRefs],
     legacyLawWarnings,
+    auditSummary: auditReport.summary,
+    auditFindings: auditReport.findings,
+    lawCoverageNote,
   };
 }
 
 /** 读取当前题库索引（导入前调用一次）。个人题库规模下全量读取即可。 */
-export async function loadExistingIndex(): Promise<ExistingIndex> {
-  const rows = await db.questions.toArray();
+export async function loadExistingIndex(instance: LawMateDB = db): Promise<ExistingIndex> {
+  const rows = await instance.questions.toArray();
   return {
     ids: new Map(rows.map((q) => [q.id, q.contentHash])),
     hashes: new Set(rows.map((q) => q.contentHash).filter((h) => h.length > 0)),
@@ -340,11 +463,12 @@ export interface ImportResult {
   bankId: string | null;
   bankName: string | null;
   writtenCount: number;
+  auditQueueResult?: UpsertAuditQueueResult;
 }
 
 /**
  * 执行导入。只有在 report.ok 且存在 create/update 时才写库；
- * 写入、题库元数据登记与批次记录在同一事务内，任何一步失败都不留下半批数据。
+ * 写入、题库元数据登记、待审队列入库与批次记录在同一事务内，任何一步失败都不留下半批数据。
  */
 export async function importBank(
   raw: unknown,
@@ -354,11 +478,37 @@ export async function importBank(
     bankName?: string;
     category?: string;
     now?: number;
+    instance?: LawMateDB;
   } = {},
 ): Promise<ImportResult> {
+  const instance = options.instance ?? db;
   const now = options.now ?? Date.now();
-  const existing = await loadExistingIndex();
-  const report = preflight(raw, existing, { policy: options.policy, now });
+  const [allQuestions, standards, lawVersions, existingSourcesList] = await Promise.all([
+    instance.questions.toArray(),
+    instance.knowledge_standards.toArray(),
+    instance.lawVersions.toArray(),
+    instance.sources.toArray(),
+  ]);
+  const existing: ExistingIndex = {
+    ids: new Map(allQuestions.map((q) => [q.id, q.contentHash])),
+    hashes: new Set(allQuestions.map((q) => q.contentHash).filter((h) => h.length > 0)),
+  };
+  const existingSources = new Map(existingSourcesList.map((s) => [s.id, s]));
+  const existingQuestions: AuditExistingQuestionRef[] = allQuestions.map((q) => ({
+    id: q.id,
+    subjectId: q.subjectId,
+    stem: q.stem,
+    contentHash: q.contentHash,
+  }));
+
+  const report = preflight(raw, existing, {
+    policy: options.policy,
+    now,
+    standards,
+    lawVersions,
+    existingSources,
+    existingQuestions,
+  });
 
   const writable = report.items.filter((i) => i.row !== undefined);
   if (!report.ok || writable.length === 0) {
@@ -389,6 +539,15 @@ export async function importBank(
       lastAttemptAt: r.lastAttemptAt !== undefined ? r.lastAttemptAt : r.stats.lastAnsweredAt,
     }));
 
+  const writtenIds = new Set(writableRows.map((r) => r.id));
+  // 防孤儿记录：仅对本次实际落库的题目写入 audit_queue；被跳过的重复题仅留在 report 中
+  const persistableFindings = report.auditFindings.filter((f) => writtenIds.has(f.questionId));
+  const auditItems = findingsToAuditQueueItems(persistableFindings, {
+    bankId,
+    importBatchId: batchId,
+    now,
+  });
+
   const bankCategory = options.category?.trim() || deriveBankCategory(writableRows);
   const bankRecord: QuestionBankRecord = {
     id: bankId,
@@ -417,21 +576,42 @@ export async function importBank(
     createdAt: now,
   };
 
-  await writeAtomically(['sources', 'questions', 'question_banks', 'importBatches'], async () => {
-    for (const s of report.sources) {
-      const exists = await db.sources.get(s.id);
-      if (!exists) {
-        await db.sources.add({ ...s, createdAt: now, updatedAt: now });
-      }
-    }
-    for (const row of writableRows) {
-      await db.questions.put(row);
-    }
-    await db.question_banks.put(bankRecord);
-    await db.importBatches.add(batch);
-  });
+  let auditQueueResult: UpsertAuditQueueResult = {
+    created: 0,
+    updated: 0,
+    preservedResolved: 0,
+    reopened: 0,
+  };
 
-  return { report, batchId, bankId, bankName, writtenCount: writableRows.length };
+  await writeAtomically(
+    ['sources', 'questions', 'question_banks', 'importBatches', 'audit_queue'],
+    async () => {
+      for (const s of report.sources) {
+        const exists = await instance.sources.get(s.id);
+        if (!exists) {
+          await instance.sources.add({ ...s, createdAt: now, updatedAt: now });
+        }
+      }
+      for (const row of writableRows) {
+        await instance.questions.put(row);
+      }
+      await instance.question_banks.put(bankRecord);
+      await instance.importBatches.add(batch);
+      if (auditItems.length > 0) {
+        auditQueueResult = await upsertAuditQueueInTx(instance.audit_queue, auditItems);
+      }
+    },
+    instance,
+  );
+
+  return {
+    report,
+    batchId,
+    bankId,
+    bankName,
+    writtenCount: writableRows.length,
+    auditQueueResult,
+  };
 }
 
 /** 回滚一个导入批次：只删除本批次创建、且此后未被修改过的记录。 */

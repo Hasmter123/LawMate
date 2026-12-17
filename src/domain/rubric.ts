@@ -12,6 +12,7 @@
  */
 import type {
   AttemptVerdict,
+  KnowledgeStandard,
   RubricAlternative,
   RubricCredit,
   RubricDimension,
@@ -341,5 +342,139 @@ export function scoreRubric(
     lostPoints,
     disputeHints,
     incomplete,
+  };
+}
+
+export interface StandardQuestionDisputeHint {
+  standardId: string;
+  title: string;
+  alternativeViews: KnowledgeStandard['alternativeViews'];
+}
+
+export interface HydrateRubricDisputesOptions {
+  /** 显式采分点绑定：`pointId -> standardIds[]`；未绑定的采分点绝不会被无差别塞入争议。 */
+  pointStandardBindings?: ReadonlyMap<string, readonly string[]> | Readonly<Record<string, readonly string[]>>;
+  /** 若调用方已明确指出要挂载争议的具体 `pointId` 列表，仅允许作用于这些采分点。 */
+  targetPointIds?: readonly string[];
+}
+
+export interface HydrateRubricDisputesResult {
+  rubric: SubjectiveRubric;
+  /** 本次成功补齐争议替代口径的采分点 ID。 */
+  hydratedPointIds: string[];
+  /** 因已有手工 `point.disputed` 而跳过、绝不覆盖的采分点 ID。 */
+  skippedExistingPointIds: string[];
+  /** 未精准绑定到具体采分点的题级争议提示（供 UI 渲染「查看关联标准卡争议」入口）。 */
+  questionLevelHints: StandardQuestionDisputeHint[];
+}
+
+/**
+ * 保守地将知识标准卡的 `alternativeViews` 映射到主观题 `RubricPoint.disputed`（纯函数，不改入参）。
+ *
+ * 严格约束：
+ * 1. 仅在显式绑定 `pointStandardBindings[point.id]` 或显式传入 `targetPointIds` 时才写入对应采分点，
+ *    禁止无差别把整张标准卡争议塞进全部采分点（例如纯法条援引点）；
+ * 2. 若 `point.disputed` 已有值，绝不覆盖手工维护的数据；
+ * 3. 未绑定到具体采分点的含争议标准卡，仅作为 `questionLevelHints` 返回供 UI 展示提示入口。
+ */
+export function hydrateRubricDisputesFromStandards(
+  rubric: SubjectiveRubric,
+  standards: readonly KnowledgeStandard[],
+  options: HydrateRubricDisputesOptions = {},
+): HydrateRubricDisputesResult {
+  const controversialById = new Map<string, KnowledgeStandard>();
+  for (const std of standards) {
+    if (std.status === 'active' && std.alternativeViews.length > 0) {
+      controversialById.set(std.id, std);
+    }
+  }
+
+  const targetSet = options.targetPointIds ? new Set(options.targetPointIds) : null;
+  const getBoundIds = (pointId: string): readonly string[] | undefined => {
+    const bindings = options.pointStandardBindings;
+    if (!bindings) return undefined;
+    if (bindings instanceof Map) return bindings.get(pointId);
+    return (bindings as Readonly<Record<string, readonly string[]>>)[pointId];
+  };
+
+  const hydratedPointIds: string[] = [];
+  const skippedExistingPointIds: string[] = [];
+  const boundStandardIdsUsed = new Set<string>();
+
+  const nextPoints: RubricPoint[] = rubric.points.map((point) => {
+    const explicitIds = getBoundIds(point.id);
+    const isExplicitTarget = Boolean(
+      (explicitIds && explicitIds.length > 0) || (targetSet && targetSet.has(point.id)),
+    );
+    if (!isExplicitTarget) return point;
+
+    const matchedStandards: KnowledgeStandard[] = [];
+    if (explicitIds && explicitIds.length > 0) {
+      for (const sid of explicitIds) {
+        const std = controversialById.get(sid);
+        if (std) matchedStandards.push(std);
+      }
+    } else if (targetSet && targetSet.has(point.id)) {
+      matchedStandards.push(...controversialById.values());
+    }
+
+    if (matchedStandards.length === 0) return point;
+    for (const s of matchedStandards) boundStandardIdsUsed.add(s.id);
+
+    // 绝不覆盖既有手工维护的 point.disputed
+    if (point.disputed !== null && point.disputed !== undefined) {
+      skippedExistingPointIds.push(point.id);
+      return point;
+    }
+
+    const alternatives: RubricAlternative[] = [];
+    const seenLabels = new Set<string>();
+    for (const std of matchedStandards) {
+      for (const view of std.alternativeViews) {
+        const label = `${view.school}：${view.conclusion}`.slice(0, 300);
+        if (seenLabels.has(label)) continue;
+        seenLabels.add(label);
+        alternatives.push({ label, credit: view.credit });
+        if (alternatives.length >= 5) break;
+      }
+      if (alternatives.length >= 5) break;
+    }
+
+    if (alternatives.length === 0) return point;
+
+    const noteParts = matchedStandards.map((s) => {
+      const firstNote = s.alternativeViews.find((v) => v.note.trim().length > 0)?.note.trim();
+      return firstNote ? `${s.title}：${firstNote}` : `关联标准「${s.title}」存在学说争议，可按替代口径改判`;
+    });
+
+    hydratedPointIds.push(point.id);
+    return {
+      ...point,
+      disputed: {
+        note: noteParts.join('；').slice(0, 500),
+        alternatives,
+      },
+    };
+  });
+
+  const questionLevelHints: StandardQuestionDisputeHint[] = [];
+  for (const std of controversialById.values()) {
+    if (!boundStandardIdsUsed.has(std.id)) {
+      questionLevelHints.push({
+        standardId: std.id,
+        title: std.title,
+        alternativeViews: std.alternativeViews,
+      });
+    }
+  }
+
+  return {
+    rubric: {
+      ...rubric,
+      points: nextPoints,
+    },
+    hydratedPointIds,
+    skippedExistingPointIds,
+    questionLevelHints,
   };
 }
