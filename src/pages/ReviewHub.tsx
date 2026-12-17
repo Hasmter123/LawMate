@@ -24,6 +24,7 @@ import {
 import { StatuteDrawer } from '@/components/question/StatuteDrawer';
 import { AtomicRuleText } from '@/components/review/AtomicRuleText';
 import { ClozeText, ContrastNoteBox } from '@/components/review/ClozeText';
+import { LegacyRefactorSheet } from '@/components/review/LegacyRefactorSheet';
 import { SourceQuestionSheet } from '@/components/review/SourceQuestionSheet';
 import { db, writeAtomically } from '@/db/db';
 import {
@@ -32,7 +33,11 @@ import {
   type QuestionBankSummary,
 } from '@/db/repos/questionBanks';
 import { getSettings } from '@/db/repos/settings';
-import { distillAtomicCardOffline, resolveCardView } from '@/domain/atomicCard';
+import {
+  distillAtomicCardOffline,
+  resolveCardView,
+  shouldRecommendAiDistill,
+} from '@/domain/atomicCard';
 import { hasClozeSyntax, stripClozeMarkers, type CardType } from '@/domain/cloze';
 import { BUILT_IN_CLOZE_PERIOD_SEEDS } from '@/domain/clozeSeeds';
 import { haptic } from '@/domain/haptic';
@@ -54,6 +59,7 @@ import {
   deleteCard,
   importBuiltInClozeCards,
   resetCardProgress,
+  revertLegacyCardRefactor,
   setCardSuspended,
   submitCardReview,
   toggleCardFavorite,
@@ -72,8 +78,6 @@ const RATING_META: { value: ReviewRating; label: string; keyHint: string; tone: 
 ];
 
 type LibraryFilter = 'all' | 'cloze' | 'due' | 'new' | 'leech' | 'suspended';
-
-const CLOZE_SEED_BOOTSTRAPPED_KEY = 'lawmate.clozeSeedsBootstrapped';
 
 interface EditorDraft {
   mode: 'create' | 'edit';
@@ -117,10 +121,10 @@ export default function ReviewHub() {
   const [editor, setEditor] = useState<EditorDraft | null>(null);
   const [sourceModalQuestionId, setSourceModalQuestionId] = useState<string | null>(null);
   const [statuteOpen, setStatuteOpen] = useState(false);
+  const [refactorSheetOpen, setRefactorSheetOpen] = useState(false);
   const [wrongTab, setWrongTab] = useState<'open' | 'mastered'>('open');
   const [wrongSubjectFilter, setWrongSubjectFilter] = useState<SubjectCode | ''>('');
   const [wrongBankFilter, setWrongBankFilter] = useState('');
-  const bootstrapAttemptedRef = useRef(false);
 
   /** 记录当前卡片展示的起始时刻，用于写入真实 elapsedMs 思考耗时。 */
   const cardShownAtRef = useRef<number>(Date.now());
@@ -225,29 +229,10 @@ export default function ReviewHub() {
     }));
   }, [snapshot.cards]);
 
-  // 首次打开记忆中心且尚无任何卡片时，自动写入首批 30 组法定期间/易混数字遮字卡组
-  useEffect(() => {
-    if (bootstrapAttemptedRef.current) return;
-    bootstrapAttemptedRef.current = true;
-    try {
-      if (localStorage.getItem(CLOZE_SEED_BOOTSTRAPPED_KEY) === '1') return;
-    } catch {
-      return;
-    }
-    void (async () => {
-      const count = await db.cards.count();
-      try {
-        localStorage.setItem(CLOZE_SEED_BOOTSTRAPPED_KEY, '1');
-      } catch {
-        /* ignore */
-      }
-      if (count > 0) return;
-      const res = await importBuiltInClozeCards();
-      if (res.created > 0) {
-        setNotice(`已自动载入 ${res.created} 组高频法定期间遮字记忆卡，点胶囊即可自测`);
-      }
-    })();
-  }, []);
+  const legacyRefactorCards = useMemo(
+    () => snapshot.cards.filter((c) => resolveCardView(c).needsRefactor),
+    [snapshot.cards],
+  );
 
   // 卡片库管理列表
   const libraryCards = useMemo(() => {
@@ -534,11 +519,6 @@ export default function ReviewHub() {
     setBusy(true);
     try {
       const res = await importBuiltInClozeCards();
-      try {
-        localStorage.setItem(CLOZE_SEED_BOOTSTRAPPED_KEY, '1');
-      } catch {
-        /* ignore */
-      }
       setNotice(
         res.created > 0
           ? `已导入 ${res.created} 组高频法定期间遮字卡（共 ${res.total} 组）`
@@ -740,14 +720,24 @@ export default function ReviewHub() {
                   撤销
                 </button>
               ) : null}
+              {legacyRefactorCards.length > 0 ? (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => setRefactorSheetOpen(true)}
+                  className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl border border-warn/45 bg-warn-soft px-3 text-[11.5px] font-medium text-warn hover:border-warn disabled:opacity-50"
+                >
+                  重构待清洗旧卡（{legacyRefactorCards.length} 张）
+                </button>
+              ) : null}
               {builtInClozeExistingCount < BUILT_IN_CLOZE_PERIOD_SEEDS.length ? (
                 <button
                   type="button"
                   disabled={busy}
                   onClick={() => void handleImportBuiltInCloze()}
-                  className="rounded-ctl border border-accent/40 bg-accent-soft px-2.5 py-1 text-[11.5px] font-medium text-accent hover:border-accent disabled:opacity-50"
+                  className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl border border-accent/40 bg-accent-soft px-3 text-[11.5px] font-medium text-accent hover:border-accent disabled:opacity-50"
                 >
-                  导入内置高频期间卡组
+                  导入高频法定期间种子卡（可选）
                 </button>
               ) : null}
               <button
@@ -935,14 +925,26 @@ export default function ReviewHub() {
                     </button>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void handleImportBuiltInCloze()}
-                  className="rounded-ctl border border-accent/40 bg-accent-soft px-2.5 py-1 text-[11.5px] font-medium text-accent hover:border-accent disabled:opacity-50"
-                >
-                  导入内置高频期间卡组 ({builtInClozeExistingCount}/{BUILT_IN_CLOZE_PERIOD_SEEDS.length})
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {legacyRefactorCards.length > 0 ? (
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => setRefactorSheetOpen(true)}
+                      className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl border border-warn/45 bg-warn-soft px-3 text-[11.5px] font-medium text-warn hover:border-warn disabled:opacity-50"
+                    >
+                      重构待清洗旧卡（{legacyRefactorCards.length} 张）
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void handleImportBuiltInCloze()}
+                    className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl border border-accent/40 bg-accent-soft px-3 text-[11.5px] font-medium text-accent hover:border-accent disabled:opacity-50"
+                  >
+                    导入高频法定期间种子卡（可选）({builtInClozeExistingCount}/{BUILT_IN_CLOZE_PERIOD_SEEDS.length})
+                  </button>
+                </div>
               </div>
 
               {libraryCards.length === 0 ? (
@@ -1026,13 +1028,27 @@ export default function ReviewHub() {
                             重置进度
                           </button>
                         ) : null}
+                        {c.legacySnapshot ? (
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() =>
+                              void revertLegacyCardRefactor(c.id).then(() =>
+                                setNotice('已一键回退为重构前旧版原文'),
+                              )
+                            }
+                            className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl px-2 text-warn hover:underline"
+                          >
+                            回退旧版
+                          </button>
+                        ) : null}
                         <button
                           type="button"
                           disabled={busy}
                           onClick={() =>
                             void deleteCard(c.id).then(() => setNotice('已删除卡片'))
                           }
-                          className="ml-auto text-bad/80 hover:text-bad"
+                          className="ml-auto inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl px-2 text-bad/80 hover:text-bad"
                         >
                           删除
                         </button>
@@ -1137,6 +1153,22 @@ export default function ReviewHub() {
                             <div className="rounded-ctl border border-warn/35 bg-warn-soft px-3 py-2 text-[12px] leading-relaxed text-ink-2">
                               <span className="mr-1.5 font-semibold text-warn">踩坑提示：</span>
                               <span>{view.pitfall}</span>
+                            </div>
+                          ) : null}
+
+                          {view.lawSource || view.lawRef ? (
+                            <div
+                              data-testid="cloze-law-source"
+                              className="flex flex-wrap items-center gap-1.5 rounded-ctl border border-line bg-surface-2/40 px-3 py-2 text-[11.5px] text-muted"
+                            >
+                              {view.effectiveStatus ? (
+                                <StatusPill
+                                  tone={view.effectiveStatus === '现行有效' ? 'good' : 'warn'}
+                                >
+                                  {view.effectiveStatus}
+                                </StatusPill>
+                              ) : null}
+                              <span>依据：{view.lawSource || view.lawRef}</span>
                             </div>
                           ) : null}
 
@@ -1342,6 +1374,19 @@ export default function ReviewHub() {
                               </div>
                             ) : null}
 
+                            {view.lawSource || view.lawRef ? (
+                              <div className="flex flex-wrap items-center gap-1.5 rounded-ctl border border-line bg-surface-2/40 px-3 py-2 text-[11.5px] text-muted">
+                                {view.effectiveStatus ? (
+                                  <StatusPill
+                                    tone={view.effectiveStatus === '现行有效' ? 'good' : 'warn'}
+                                  >
+                                    {view.effectiveStatus}
+                                  </StatusPill>
+                                ) : null}
+                                <span>法条依据：{view.lawSource || view.lawRef}</span>
+                              </div>
+                            ) : null}
+
                             {view.tags.length > 0 ? (
                               <div className="flex flex-wrap gap-1.5">
                                 {view.tags.map((t) => (
@@ -1442,8 +1487,12 @@ export default function ReviewHub() {
               action={
                 <div className="flex flex-wrap justify-center gap-2">
                   {builtInClozeExistingCount < BUILT_IN_CLOZE_PERIOD_SEEDS.length ? (
-                    <Button onClick={() => void handleImportBuiltInCloze()} disabled={busy}>
-                      导入内置高频期间卡组（30 组）
+                    <Button
+                      onClick={() => void handleImportBuiltInCloze()}
+                      disabled={busy}
+                      className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
+                    >
+                      导入高频法定期间种子卡（可选）
                     </Button>
                   ) : null}
                   {snapshot.wrongs.length > 0 ? (
@@ -1588,6 +1637,12 @@ export default function ReviewHub() {
                             {q?.isUncertain ? (
                               <StatusPill tone="warn">不确定</StatusPill>
                             ) : null}
+                            {shouldRecommendAiDistill({
+                              wrongCount: w.wrongCount,
+                              isUncertain: q?.isUncertain,
+                            }) ? (
+                              <StatusPill tone="warn">建议提炼</StatusPill>
+                            ) : null}
                           </div>
                           <StatusPill tone="bad">待攻克</StatusPill>
                         </div>
@@ -1670,6 +1725,13 @@ export default function ReviewHub() {
           )}
         </div>
       )}
+
+      <LegacyRefactorSheet
+        open={refactorSheetOpen}
+        legacyCards={legacyRefactorCards}
+        onClose={() => setRefactorSheetOpen(false)}
+        onApplied={(msg) => setNotice(msg)}
+      />
 
       <SourceQuestionSheet
         questionId={sourceModalQuestionId}

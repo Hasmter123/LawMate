@@ -30,6 +30,23 @@ export const cardSchema = z.object({
   contrastNote: z.string().trim().max(500).optional(),
   /** 存量卡片若仍为“长题干 + 选项”旧结构则置 true，供后续批量清洗干跑识别。 */
   needsRefactor: z.boolean().optional(),
+  /** 所引法条名称、条号及效力状态备注（无法确认具体条号时允许标注「待核实」，禁止编造条号）。 */
+  lawRef: z.string().trim().max(200).optional(),
+  /** 法律全称 + 修订年份 + 条号（主要用于法定期间 Cloze 种子卡与规范出处展示）。 */
+  lawSource: z.string().trim().max(200).optional(),
+  /** 法条效力状态标签（如「现行有效」或「待人工核对」）。 */
+  effectiveStatus: z.enum(['现行有效', '待人工核对']).optional(),
+  /** 旧卡重构前的原文完整备份，支持一键回退单张卡片。 */
+  legacySnapshot: z
+    .object({
+      front: z.string().max(2000),
+      back: z.string().max(4000),
+      frontTitle: z.string().max(120).optional(),
+      backRule: z.string().max(4000).optional(),
+      pitfallNote: z.string().max(500).optional(),
+      capturedAt: epochMsSchema,
+    })
+    .optional(),
   sourceQuestionId: idSchema.nullable().optional(),
   tags: z.array(z.string().trim().min(1).max(40)).optional(),
   state: cardStateSchema.default('new'),

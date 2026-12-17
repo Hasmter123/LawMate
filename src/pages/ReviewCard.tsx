@@ -280,6 +280,16 @@ function ReviewPanel({
                 <span>{view.pitfall}</span>
               </div>
             ) : null}
+            {view.lawSource || view.lawRef ? (
+              <div className="flex flex-wrap items-center gap-1.5 rounded-ctl border border-line bg-surface-2/40 px-3 py-2 text-[11.5px] text-muted">
+                {view.effectiveStatus ? (
+                  <Badge tone={view.effectiveStatus === '现行有效' ? 'good' : 'warn'}>
+                    {view.effectiveStatus}
+                  </Badge>
+                ) : null}
+                <span>依据：{view.lawSource || view.lawRef}</span>
+              </div>
+            ) : null}
             {view.sourceQuestionId && sourceQuestionExists ? (
               <div className="border-t border-line/60 pt-2.5 text-right">
                 <button

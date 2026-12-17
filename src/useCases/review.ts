@@ -7,6 +7,7 @@
 import { db, writeAtomically } from '@/db/db';
 import {
   distillAtomicCardOffline,
+  distillLegacyCardOffline,
   parseAtomicCardJson,
   type AtomicCardDraft,
 } from '@/domain/atomicCard';
@@ -198,6 +199,8 @@ export async function createAtomicCardFromQuestion(input: {
           frontTitle: draft.frontTitle,
           backRule: draft.backRule,
           pitfallNote: draft.pitfallNote,
+          lawRef: draft.lawRef,
+          needsRefactor: false,
           sourceQuestionId: input.question.id,
           tags: draft.tags,
           updatedAt: now,
@@ -220,6 +223,8 @@ export async function createAtomicCardFromQuestion(input: {
       frontTitle: draft.frontTitle,
       backRule: draft.backRule,
       pitfallNote: draft.pitfallNote,
+      lawRef: draft.lawRef,
+      needsRefactor: false,
       sourceQuestionId: input.question.id,
       tags: draft.tags,
       state: 'new',
@@ -247,6 +252,97 @@ export async function importAtomicCardJsonForQuestion(
 ): Promise<CreateAtomicCardResult> {
   const draft = parseAtomicCardJson(rawJson);
   return createAtomicCardFromQuestion({ question, draft, now });
+}
+
+/**
+ * 旧卡清洗第一步（干跑预览）：不写入数据库，仅生成原子化卡片预览供用户核对。
+ * 若本地仍存在关联原题则优先基于原题提炼；否则直接清洗旧卡正文剥离选项与长案情。
+ */
+export async function dryRunRefactorLegacyCard(card: Card): Promise<AtomicCardDraft> {
+  const qId =
+    card.sourceQuestionId ?? (card.refType === 'question' ? card.refId : null);
+  const linkedQuestion = qId ? ((await db.questions.get(qId)) ?? null) : null;
+  return distillLegacyCardOffline(card, linkedQuestion);
+}
+
+/**
+ * 旧卡清洗第二步（确认落库）：
+ * - 写入前先在 `legacySnapshot` 完整保存旧版原文（若已存在快照则保留最初原件）；
+ * - 写入 `frontTitle` / `backRule` / `pitfallNote` / `lawRef`，并将 `needsRefactor` 置为 `false`；
+ * - 完整保留原有 SM-2 调度进度（state / dueAt / intervalDays / ease / reps / lapses）。
+ */
+export async function applyLegacyCardRefactor(
+  cardId: string,
+  draft: AtomicCardDraft,
+  now = Date.now(),
+): Promise<Card> {
+  const frontTitle = draft.frontTitle.trim().slice(0, 120);
+  const backRule = draft.backRule.trim().slice(0, 4000);
+  if (!frontTitle || !backRule) {
+    throw new Error('原子卡预览缺少正面设问或核心规范，已阻止写入');
+  }
+
+  let updated!: Card;
+  await writeAtomically(['cards'], async () => {
+    const existing = await db.cards.get(cardId);
+    if (!existing) throw new Error(`找不到记忆卡：${cardId}`);
+
+    const snapshot = existing.legacySnapshot ?? {
+      front: existing.front,
+      back: existing.back,
+      ...(existing.frontTitle !== undefined ? { frontTitle: existing.frontTitle } : {}),
+      ...(existing.backRule !== undefined ? { backRule: existing.backRule } : {}),
+      ...(existing.pitfallNote !== undefined ? { pitfallNote: existing.pitfallNote } : {}),
+      capturedAt: now,
+    };
+
+    updated = {
+      ...existing,
+      front: frontTitle,
+      back: backRule,
+      frontTitle,
+      backRule,
+      pitfallNote: draft.pitfallNote.trim().slice(0, 500) || undefined,
+      lawRef: draft.lawRef.trim().slice(0, 200) || '待核实',
+      tags: draft.tags.length > 0 ? draft.tags : existing.tags,
+      needsRefactor: false,
+      legacySnapshot: snapshot,
+      updatedAt: now,
+    };
+    await db.cards.put(updated);
+  });
+
+  return updated;
+}
+
+/** 单张旧卡一键回退：从 `legacySnapshot` 恢复重构前原文并重新标为 `needsRefactor: true`，保留 SM-2 进度。 */
+export async function revertLegacyCardRefactor(
+  cardId: string,
+  now = Date.now(),
+): Promise<Card> {
+  let restored!: Card;
+  await writeAtomically(['cards'], async () => {
+    const existing = await db.cards.get(cardId);
+    if (!existing) throw new Error(`找不到记忆卡：${cardId}`);
+    if (!existing.legacySnapshot) {
+      throw new Error('该卡片没有可回退的旧版原文快照');
+    }
+    const snap = existing.legacySnapshot;
+    restored = {
+      ...existing,
+      front: snap.front,
+      back: snap.back,
+      frontTitle: snap.frontTitle,
+      backRule: snap.backRule,
+      pitfallNote: snap.pitfallNote,
+      needsRefactor: true,
+      legacySnapshot: undefined,
+      updatedAt: now,
+    };
+    await db.cards.put(restored);
+  });
+
+  return restored;
 }
 
 export interface UpdateCardContentInput {
@@ -307,6 +403,8 @@ export async function importBuiltInClozeCards(
       back: seed.ruleNote,
       backRule: seed.ruleNote,
       contrastNote: seed.contrastNote,
+      lawSource: seed.lawSource,
+      effectiveStatus: seed.effectiveStatus,
       sourceQuestionId: null,
       tags: seed.tags,
       state: 'new',

@@ -16,6 +16,8 @@ export interface AtomicCardDraft {
   backRule: string;
   pitfallNote: string;
   tags: string[];
+  /** 所引法条名称、条号及效力状态备注；无法确认时必须标注「待核实」，禁止编造条号。 */
+  lawRef: string;
 }
 
 export const ATOMIC_CARD_SYSTEM_PROMPT = `你是一位精通中国法学教育与法律职业资格考试的教研专家。你的任务是将用户做错的一道法学题目，提炼转化为一张符合「最小信息原则（SM-2 间隔重复算法）」的高质量原子化记忆卡片。
@@ -24,15 +26,16 @@ export const ATOMIC_CARD_SYSTEM_PROMPT = `你是一位精通中国法学教育�
 1. **严禁直接复制原题干**：禁止出现“甲某……乙某……”等具体案例人物故事，必须将具体案情抽象为通用的法律概念、构成要件或规则适用条件。
 2. **严禁出现 A/B/C/D 选项**：记忆卡不是选择题，背面必须直接给出准确的法学结论与规范依据。
 3. **控制篇幅以适配移动端屏幕**：正面不超过 50 个汉字，背面核心规则不超过 150 个汉字，踩坑提示不超过 60 个汉字。
-4. **保持法言法语准确性**：涉及中国现行法律的，优先引用现行有效法条与主流学理通说；若涉及重大理论争议，需简明点出通说观点。
+4. **法条准确且严禁编造**：优先引用中国现行有效法条与主流学理通说；在 \`lawRef\` 中注明法条名称、条号及效力状态备注，若无法确认具体条号，必须标注“待核实”，严禁编造条号或把修订草案写成现行标准答案。
 
 【输出格式要求】
 请严格输出合法的 JSON 对象，不要包含任何 Markdown 代码块标记以外的多余解释：
 {
-  "frontTitle": "正面设问：用一句话精准提问核心考点或易混概念对比（例如：'表见代理与狭义无权代理在法律后果上的核心区别是什么？'）",
-  "backRule": "背面核心规范：分点列出构成要件、法律效果及现行法条依据（使用简洁条目，关键术语用【】标出）",
-  "pitfallNote": "本题踩坑点：一句话指出命题人在此题中设置的干扰项逻辑或易混淆边界",
-  "tags": ["科目标签", "具体章节或考点标签"]
+  "frontTitle": "正面设问：用一句话精准提问核心考点或易混概念对比（≤50字，例如：'表见代理与狭义无权代理在法律后果上的核心区别是什么？'）",
+  "backRule": "背面核心规范：分点列出构成要件、法律效果及现行法条依据（≤150字，关键术语用【】标出）",
+  "pitfallNote": "本题踩坑点：一句话指出命题人在此题中设置的干扰项逻辑或易混淆边界（≤60字）",
+  "tags": ["科目标签", "具体章节或考点标签"],
+  "lawRef": "所引现行有效法条名称、条号及效力状态备注（无法确认具体条号时填'待核实'）"
 }`;
 
 /** 拼装完整提炼 Prompt，可供复制给外部大模型或交由用户自配的本地/兼容 API 调用。 */
@@ -76,22 +79,33 @@ function stripCodeFence(raw: string): string {
   return trimmed;
 }
 
-/** 解析并校验 AI 输出的原子化卡片 JSON。 */
+/** 解析并校验 AI 输出的原子化卡片 JSON：自动剥离 Markdown 围栏，字段缺失或非法时抛出明确错误。 */
 export function parseAtomicCardJson(rawText: string): AtomicCardDraft {
   const cleaned = stripCodeFence(rawText);
   let parsed: unknown;
   try {
     parsed = JSON.parse(cleaned);
   } catch (e) {
-    throw new Error(`JSON 解析失败：${e instanceof Error ? e.message : String(e)}`);
+    throw new Error(`JSON 解析失败（请重试或改用手工编辑）：${e instanceof Error ? e.message : String(e)}`);
   }
   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-    throw new Error('返回内容不是 JSON 对象');
+    throw new Error('返回内容不是合法 JSON 对象，请重试或手工编辑');
   }
   const obj = parsed as Record<string, unknown>;
-  const frontTitle = typeof obj.frontTitle === 'string' ? clampText(obj.frontTitle, 50) : '';
-  const backRule = typeof obj.backRule === 'string' ? clampText(obj.backRule, 200) : '';
-  const pitfallNote = typeof obj.pitfallNote === 'string' ? clampText(obj.pitfallNote, 80) : '';
+  const rawFront = typeof obj.frontTitle === 'string' ? obj.frontTitle.trim() : '';
+  const rawBack = typeof obj.backRule === 'string' ? obj.backRule.trim() : '';
+  const rawPitfall = typeof obj.pitfallNote === 'string' ? obj.pitfallNote.trim() : '';
+  const rawLawRef = typeof obj.lawRef === 'string' ? obj.lawRef.trim() : '';
+
+  if (!rawFront) throw new Error('缺少 frontTitle（正面设问），已阻止写入残缺卡片');
+  if (!rawBack) throw new Error('缺少 backRule（背面核心规范），已阻止写入残缺卡片');
+
+  const frontTitle = clampText(rawFront, 50);
+  const backRule = clampText(rawBack, 200);
+  const pitfallNote = rawPitfall
+    ? clampText(rawPitfall, 80)
+    : '注意区分概念适用前提与例外情形，避免被干扰项偷换条件。';
+  const lawRef = rawLawRef ? clampText(rawLawRef, 160) : '待核实';
   const tags = Array.isArray(obj.tags)
     ? obj.tags
         .filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
@@ -99,15 +113,24 @@ export function parseAtomicCardJson(rawText: string): AtomicCardDraft {
         .slice(0, 6)
     : [];
 
-  if (!frontTitle) throw new Error('缺少 frontTitle（正面设问）');
-  if (!backRule) throw new Error('缺少 backRule（背面核心规范）');
-
   return {
     frontTitle,
     backRule,
-    pitfallNote: pitfallNote || '注意区分概念适用前提与例外情形，避免被干扰项偷换条件。',
+    pitfallNote,
     tags,
+    lawRef,
   };
+}
+
+/**
+ * 按需触发控制：仅对高频错题（错误 ≥ 2 次）或用户勾选「不确定 ?」的薄弱题主动建议 AI 蒸馏，
+ * 避免对整套题库无节制发起 API 请求。
+ */
+export function shouldRecommendAiDistill(input: {
+  wrongCount: number;
+  isUncertain?: boolean;
+}): boolean {
+  return input.wrongCount >= 2 || Boolean(input.isUncertain);
 }
 
 /** 清理选项编号与案例人物指代，提取法学考点短语。 */
@@ -213,11 +236,77 @@ export function distillAtomicCardOffline(
     new Set([subjectName, ...question.tags.slice(0, 2)].filter(Boolean)),
   ).slice(0, 4);
 
+  const lawRef = statute ? `${statute}（现行有效，具体条号请核对）` : '待核实';
+
   return {
     frontTitle,
     backRule,
     pitfallNote,
     tags,
+    lawRef,
+  };
+}
+
+/**
+ * 离线旧卡干跑提炼器：针对历史遗留的长题干/含 A/B/C/D 选项旧卡，
+ * 若本地有关联原题则优先基于原题提炼；否则直接清洗剥离旧卡中的选项行与具体人物故事，
+ * 生成符合最小信息原则的原子卡预览（不写库，供用户干跑审核）。
+ */
+export function distillLegacyCardOffline(
+  card: Pick<Card, 'subjectId' | 'front' | 'back' | 'tags'>,
+  linkedQuestion?: Pick<Question, 'subjectId' | 'stem' | 'options' | 'answerKeys' | 'analysis' | 'tags'> | null,
+): AtomicCardDraft {
+  if (linkedQuestion) {
+    return distillAtomicCardOffline(linkedQuestion);
+  }
+  const subjectName = SUBJECT_LABELS[card.subjectId ?? ''] ?? '法学';
+  const combined = `${card.front}\n${card.back}`;
+  const statute = extractStatuteRef(combined);
+
+  // 去掉 A./B./C./D. 选项行，提取正文句子
+  const cleanedFrontLines = card.front
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !/^[A-F][.、．\s]/i.test(line));
+  const cleanedBackLines = card.back
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !/^[A-F][.、．]\s*(?:错误|不当|排除)/i.test(line))
+    .map((line) => line.replace(/^[A-F][.、．]\s*(?:正确[，,。：:\s]*)?/i, '').trim())
+    .filter(Boolean);
+
+  const frontQuestion = cleanedFrontLines.join(' ');
+  const concept =
+    statute ??
+    (card.tags?.find((t) => t.length >= 2 && t.length <= 16) ??
+      (frontQuestion.match(/“([^”]{2,14})”|「([^」]{2,14})」/)?.[1] ?? `${subjectName}核心考点`));
+
+  const hasCaseStory = /[甲乙丙丁戊某]/.test(frontQuestion) && frontQuestion.length > 40;
+  const frontTitle = clampText(
+    statute
+      ? `${statute}的核心构成要件与适用规则是什么？`
+      : !hasCaseStory && frontQuestion.length > 6 && frontQuestion.length <= 44
+        ? frontQuestion
+        : `【${subjectName}】${concept}的认定要件与法律效果是什么？`,
+    50,
+  );
+
+  const ruleParts: string[] = [];
+  if (statute) ruleParts.push(`1. 规范依据：【${statute}】`);
+  const summaryBody = stripOptionMarkers(cleanedBackLines.join('；'));
+  if (summaryBody) {
+    ruleParts.push(`${ruleParts.length + 1}. 核心结论：${clampText(summaryBody, 110)}`);
+  }
+  if (ruleParts.length === 0) {
+    ruleParts.push(`1. 核心规则：结合【${concept}】的法定构成要件与例外情形准确适用。`);
+  }
+
+  return {
+    frontTitle,
+    backRule: clampText(ruleParts.join('\n'), 150),
+    pitfallNote: clampText(`旧卡重构提示：重点区分【${concept}】的构成要件边界与易混干扰项。`, 60),
+    tags: Array.from(new Set([subjectName, ...(card.tags ?? []).slice(0, 2)].filter(Boolean))).slice(0, 4),
+    lawRef: statute ? `${statute}（待核实条号）` : '待核实',
   };
 }
 
@@ -228,9 +317,14 @@ export function resolveCardView(card: Card): {
   rule: string;
   pitfall: string;
   contrastNote: string;
+  lawRef: string;
+  lawSource: string;
+  effectiveStatus: '现行有效' | '待人工核对' | null;
   sourceQuestionId: string | null;
   /** 是否为历史遗留长题干/选项旧卡（用于双轨降级折叠渲染与「待重构」极淡标签）。 */
   needsRefactor: boolean;
+  /** 是否保留了重构前的旧版原文备份（支持一键回退）。 */
+  hasLegacySnapshot: boolean;
   tags: string[];
 } {
   const cardType = card.cardType === 'cloze' ? 'cloze' : 'standard';
@@ -238,6 +332,9 @@ export function resolveCardView(card: Card): {
   const rule = (card.backRule && card.backRule.trim()) || card.back;
   const pitfall = (card.pitfallNote && card.pitfallNote.trim()) || '';
   const contrastNote = (card.contrastNote && card.contrastNote.trim()) || '';
+  const lawRef = (card.lawRef && card.lawRef.trim()) || '';
+  const lawSource = (card.lawSource && card.lawSource.trim()) || '';
+  const effectiveStatus = card.effectiveStatus ?? null;
   const sourceQuestionId =
     card.sourceQuestionId !== undefined
       ? card.sourceQuestionId
@@ -246,8 +343,22 @@ export function resolveCardView(card: Card): {
         : null;
   const needsRefactor =
     card.needsRefactor !== undefined ? card.needsRefactor : detectCardNeedsRefactor(card);
+  const hasLegacySnapshot = Boolean(card.legacySnapshot);
   const tags = card.tags ?? [];
-  return { cardType, title, rule, pitfall, contrastNote, sourceQuestionId, needsRefactor, tags };
+  return {
+    cardType,
+    title,
+    rule,
+    pitfall,
+    contrastNote,
+    lawRef,
+    lawSource,
+    effectiveStatus,
+    sourceQuestionId,
+    needsRefactor,
+    hasLegacySnapshot,
+    tags,
+  };
 }
 
 /** 把 `【术语】` 拆分为普通文本与加粗高亮片段，便于在卡片背面安全渲染（无 dangerouslySetInnerHTML）。 */

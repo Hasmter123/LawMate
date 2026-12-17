@@ -130,11 +130,18 @@ describe('ReviewHub 遮字交互渲染、易混对比栏与快捷键', () => {
     await clearAll();
   });
 
-  it('首次打开复习中心自动写入 30 组期间遮字卡，支持点击胶囊或 Enter 揭晓并展示易混对比栏，C 键开关法典抽屉', async () => {
+  it('默认不强塞种子卡；点击「导入高频法定期间种子卡（可选）」后幂等写入 30 组，支持点击胶囊或 Enter 揭晓并展示易混对比栏与法条出处，C 键开关法典抽屉', async () => {
     const router = createMemoryRouter(routeObjects, { initialEntries: ['/review'] });
     render(<RouterProvider router={router} />);
 
-    // 自动写入 30 组并渲染 [ 遮挡期间 ] 交互胶囊
+    // 默认不强塞进用户队列
+    expect(await db.cards.count()).toBe(0);
+    const importButtons = await screen.findAllByRole('button', {
+      name: /导入高频法定期间种子卡（可选）/,
+    });
+    fireEvent.click(importButtons[0]!);
+
+    // 点击后写入 30 组并渲染 [ 遮挡期间 ] 交互胶囊
     await waitFor(async () => expect(await db.cards.count()).toBe(30));
     const masks = await screen.findAllByText('[ 遮挡期间 ]');
     expect(masks.length).toBeGreaterThanOrEqual(1);
@@ -143,9 +150,10 @@ describe('ReviewHub 遮字交互渲染、易混对比栏与快捷键', () => {
     fireEvent.click(masks[0]!);
     expect(screen.queryAllByText('[ 遮挡期间 ]').length).toBeLessThan(masks.length);
 
-    // 按 Enter 全部揭晓并展示易混对比栏
+    // 按 Enter 全部揭晓并展示易混对比栏与法条出处
     fireEvent.keyDown(window, { key: 'Enter' });
     expect(await screen.findByTestId('cloze-contrast-note')).toBeInTheDocument();
+    expect(await screen.findByTestId('cloze-law-source')).toBeInTheDocument();
 
     // 按 C 一键打开与关闭法典速查抽屉
     fireEvent.keyDown(window, { key: 'c' });
