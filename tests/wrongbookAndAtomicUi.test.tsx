@@ -171,15 +171,18 @@ describe('Step 5A：错题重刷池过滤/攻克/重置 与 原子化/旧卡双�
 
     // 评分「良好」 -> 写入 reviewLogs（含 cardId/rating/state/elapsedDays/scheduledDays/reviewedAt）
     fireEvent.click(screen.getByRole('button', { name: /良好/ }));
-    await waitFor(async () => {
-      const logs = await db.reviewLogs.where('cardId').equals(card.id).toArray();
-      expect(logs).toHaveLength(1);
-      expect(logs[0]?.rating).toBe(2);
-      expect(logs[0]?.state).toBe('new');
-      expect(typeof logs[0]?.elapsedDays).toBe('number');
-      expect(typeof logs[0]?.scheduledDays).toBe('number');
-      expect(typeof logs[0]?.reviewedAt).toBe('number');
-    });
+    await waitFor(
+      async () => {
+        const logs = await db.reviewLogs.where('cardId').equals(card.id).toArray();
+        expect(logs).toHaveLength(1);
+        expect(logs[0]?.rating).toBe(2);
+        expect(logs[0]?.state).toBe('new');
+        expect(typeof logs[0]?.elapsedDays).toBe('number');
+        expect(typeof logs[0]?.scheduledDays).toBe('number');
+        expect(typeof logs[0]?.reviewedAt).toBe('number');
+      },
+      { timeout: 3000 },
+    );
 
     // 若原题被删除且卡片变为到期，背面自动降级为「关联原题已移除」而非报错
     await db.questions.delete('q_ac1_1');

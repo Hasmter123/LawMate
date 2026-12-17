@@ -588,19 +588,19 @@ button {
   animation: lm-toast-top-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 交卷红色法务印章 400ms 盖章缩放落定动画 */
+/* 交卷红色法务印章 400ms 盖章缩放落定动画（scale 1.8 -> 1 + opacity） */
 @keyframes lm-stamp-drop {
   0% {
     opacity: 0;
-    transform: scale(2.25) rotate(-20deg);
+    transform: scale(1.8) rotate(-18deg);
   }
   65% {
     opacity: 1;
-    transform: scale(0.93) rotate(-11deg);
+    transform: scale(0.95) rotate(-11deg);
   }
   84% {
     opacity: 1;
-    transform: scale(1.03) rotate(-12.5deg);
+    transform: scale(1.02) rotate(-12.5deg);
   }
   100% {
     opacity: 1;

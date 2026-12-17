@@ -24,7 +24,7 @@ import { setDisputed } from '@/db/repos/questions';
 import { buildAtomicCardPrompt } from '@/domain/atomicCard';
 import { splitCaseMaterial } from '@/domain/caseMaterial';
 import { resolveDisputeMeta } from '@/domain/dispute';
-import { haptic } from '@/domain/haptic';
+import { haptic, loadHapticEnabled, saveHapticEnabled } from '@/domain/haptic';
 import { isTypingInEditable } from '@/domain/keyboard';
 import { buildDisplayOptions, mapOriginalKeysToDisplay } from '@/domain/optionShuffle';
 import { isRubricScored } from '@/domain/questionKind';
@@ -1523,6 +1523,7 @@ export default function PracticeSession() {
   const [quickSubmit, setQuickSubmit] = useState(
     () => localStorage.getItem(QUICK_SUBMIT_KEY) === '1',
   );
+  const [hapticEnabled, setHapticEnabled] = useState<boolean>(() => loadHapticEnabled());
   const [topToast, setTopToast] = useState<string | null>(null);
   const [streakBadge, setStreakBadge] = useState<number | null>(null);
 
@@ -1532,6 +1533,7 @@ export default function PracticeSession() {
   const streakTimerRef = useRef<number | null>(null);
   const stampImpactTimerRef = useRef<number | null>(null);
   const stampDoneTimerRef = useRef<number | null>(null);
+  const stampSkipResolverRef = useRef<(() => void) | null>(null);
 
   const readingScale = READING_SCALES[readingDensity];
 
@@ -1583,7 +1585,7 @@ export default function PracticeSession() {
         streakTimerRef.current = window.setTimeout(() => {
           setStreakBadge(null);
           streakTimerRef.current = null;
-        }, 2400);
+        }, 1200);
       }
     } else {
       streakRef.current = 0;
@@ -1668,12 +1670,36 @@ export default function PracticeSession() {
     verdict: attempts.find((a) => a.questionId === q.id)?.verdict ?? null,
   }));
 
+  function handleSkipStamp() {
+    if (stampDoneTimerRef.current !== null) {
+      window.clearTimeout(stampDoneTimerRef.current);
+      stampDoneTimerRef.current = null;
+    }
+    const resolve = stampSkipResolverRef.current;
+    stampSkipResolverRef.current = null;
+    resolve?.();
+  }
+
   async function runFinishWithStamp() {
     if (busy || stamping) return;
     setSubmitConfirmOpen(false);
     setExitOpen(false);
     setAaOpen(false);
     setBusy(true);
+
+    // 减少动态效果：跳过 400ms 印章缩放过场，直接触觉提示并跳转成绩页
+    if (prefersReducedMotion()) {
+      haptic(40);
+      try {
+        await finishSession(activeSessionId);
+        navigate(`/practice/result/${activeSessionId}`);
+      } catch (e) {
+        setBusy(false);
+        setError(e instanceof Error ? e.message : String(e));
+      }
+      return;
+    }
+
     setStamping(true);
 
     // 印章落定瞬间触发 haptic(40)
@@ -1684,8 +1710,10 @@ export default function PracticeSession() {
 
     try {
       const waitStamp = new Promise<void>((resolve) => {
+        stampSkipResolverRef.current = resolve;
         stampDoneTimerRef.current = window.setTimeout(() => {
           stampDoneTimerRef.current = null;
+          stampSkipResolverRef.current = null;
           resolve();
         }, STAMP_TOTAL_MS);
       });
@@ -1694,6 +1722,7 @@ export default function PracticeSession() {
     } catch (e) {
       if (stampImpactTimerRef.current !== null) window.clearTimeout(stampImpactTimerRef.current);
       if (stampDoneTimerRef.current !== null) window.clearTimeout(stampDoneTimerRef.current);
+      stampSkipResolverRef.current = null;
       setStamping(false);
       setBusy(false);
       setError(e instanceof Error ? e.message : String(e));
@@ -1740,6 +1769,14 @@ export default function PracticeSession() {
     showTopToast(next ? '已开启单选点击即提交' : '已关闭单选点击即提交');
   }
 
+  function toggleHapticEnabled() {
+    const next = !hapticEnabled;
+    saveHapticEnabled(next);
+    setHapticEnabled(next);
+    if (next) haptic(10);
+    showTopToast(next ? '已开启触感震动' : '已关闭触感震动');
+  }
+
   if (!question) {
     return (
       <div className="mx-auto max-w-2xl p-6">
@@ -1778,17 +1815,7 @@ export default function PracticeSession() {
                 <span className="text-[13px] font-semibold text-ink tabular-nums">
                   {safeIndex + 1}/{questions.length}
                 </span>
-                {streakBadge !== null ? (
-                  <span
-                    key={`streak-${streakBadge}`}
-                    role="status"
-                    className="lm-streak-pop inline-flex items-center rounded-full bg-accent px-1.5 py-[2px] text-[10px] leading-none font-bold whitespace-nowrap text-on-accent tabular-nums shadow-xs"
-                  >
-                    {streakBadge} 连斩
-                  </span>
-                ) : (
-                  <QuestionTimer key={question.id} compact />
-                )}
+                <QuestionTimer key={question.id} compact />
               </div>
               <div
                 aria-hidden="true"
@@ -1909,19 +1936,59 @@ export default function PracticeSession() {
                   role="switch"
                   aria-checked={quickSubmit}
                   onClick={toggleQuickSubmit}
-                  className={`lm-press rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                    quickSubmit
-                      ? 'border-accent bg-accent text-on-accent'
-                      : 'border-line bg-surface text-muted'
-                  }`}
+                  className={`lm-press inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-full px-1 text-[11px] font-medium transition-colors`}
                 >
-                  {quickSubmit ? '已开启' : '已关闭'}
+                  <span
+                    className={`rounded-full border px-2.5 py-1 ${
+                      quickSubmit
+                        ? 'border-accent bg-accent text-on-accent'
+                        : 'border-line bg-surface text-muted'
+                    }`}
+                  >
+                    {quickSubmit ? '已开启' : '已关闭'}
+                  </span>
+                </button>
+              </div>
+              <div className="mt-1 flex items-center justify-between border-t border-line/60 pt-2">
+                <div>
+                  <p className="text-xs font-medium text-ink">触感震动</p>
+                  <p className="text-[10.5px] text-faint">切题与答对答错震动反馈</p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={hapticEnabled}
+                  aria-label="触感震动"
+                  onClick={toggleHapticEnabled}
+                  className="lm-press inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-full px-1 text-[11px] font-medium transition-colors"
+                >
+                  <span
+                    className={`rounded-full border px-2.5 py-1 ${
+                      hapticEnabled
+                        ? 'border-accent bg-accent text-on-accent'
+                        : 'border-line bg-surface text-muted'
+                    }`}
+                  >
+                    {hapticEnabled ? '已开启' : '已关闭'}
+                  </span>
                 </button>
               </div>
             </div>
           </>
         ) : null}
       </header>
+
+      {/* 连续答对 ≥ 3 题浮现的不占文档流「N 连斩」轻徽章（1.2s 自动淡出，不撑开顶栏） */}
+      {streakBadge !== null ? (
+        <div
+          key={`streak-${streakBadge}`}
+          role="status"
+          aria-live="polite"
+          className="lm-streak-pop pointer-events-none fixed top-[54px] left-12 z-20 inline-flex items-center rounded-full bg-accent px-2.5 py-1 text-[11px] leading-none font-bold whitespace-nowrap text-on-accent tabular-nums shadow-pop"
+        >
+          {streakBadge} 连斩
+        </div>
+      ) : null}
 
       {/* 顶部轻量提示 Toast（首末题滑动边界阻尼 / 快刷切换） */}
       {topToast ? (
@@ -2126,7 +2193,7 @@ export default function PracticeSession() {
         </p>
       </Sheet>
 
-      <SubmitStampOverlay visible={stamping} />
+      <SubmitStampOverlay visible={stamping} onSkip={handleSkipStamp} />
     </div>
   );
 }
