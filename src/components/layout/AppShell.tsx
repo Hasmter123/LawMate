@@ -9,6 +9,7 @@
  */
 
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import markUrl from '@/assets/fayan-mark.png';
@@ -16,6 +17,15 @@ import { Icon } from '@/components/Icon';
 import { ImportLauncher } from '@/components/import/ImportLauncher';
 import { useOpenImport } from '@/components/import/importContext';
 import { db } from '@/db/db';
+import { getSettings, updateSettings } from '@/db/repos/settings';
+import {
+  applySurfaceMode,
+  applyTheme,
+  getSurfaceMode,
+  resolveTheme,
+  SURFACE_CHANGE_EVENT,
+  type SurfaceMode,
+} from '@/lib/theme';
 import { MOBILE_PRIMARY_ITEMS, SECONDARY_ITEMS } from '@/navigation';
 import { APP_VERSION } from '@shared/constants';
 
@@ -36,8 +46,10 @@ function BrandMark({ className = '' }: { className?: string }) {
 }
 
 const sideNavClass = (isActive: boolean): string =>
-  `flex items-center gap-2.5 rounded-ctl px-3 py-2 text-[13.5px] transition-colors ${
-    isActive ? 'bg-accent-soft font-semibold text-accent' : 'text-ink-2 hover:bg-surface-2'
+  `group relative flex items-center gap-2.5 rounded-ctl px-3 py-2 text-[13.5px] transition-all duration-[180ms] ${
+    isActive
+      ? 'bg-accent-soft/90 font-semibold text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
+      : 'text-ink-2 hover:bg-surface-2/80 hover:text-ink'
   }`;
 
 const tabClass = (isActive: boolean): string =>
@@ -57,6 +69,41 @@ function ShellBody() {
   const location = useLocation();
   const navigate = useNavigate();
   const openImport = useOpenImport();
+  const [surface, setSurface] = useState<SurfaceMode>(() => getSurfaceMode());
+  const settings = useLiveQuery(() => getSettings(), []);
+  const resolvedTheme = resolveTheme(settings?.theme ?? 'system');
+
+  useEffect(() => {
+    const onSurfaceChange = (e: Event) => {
+      const next = (e as CustomEvent<SurfaceMode>).detail;
+      if (next === 'glass' || next === 'paper') setSurface(next);
+    };
+    window.addEventListener(SURFACE_CHANGE_EVENT, onSurfaceChange);
+    return () => window.removeEventListener(SURFACE_CHANGE_EVENT, onSurfaceChange);
+  }, []);
+
+  // PC 桌面端全局 Ctrl+K / Cmd+K 快捷直达法典搜索
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        navigate('/knowledge?focus=search');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [navigate]);
+
+  async function toggleDesktopTheme() {
+    const next = resolvedTheme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    await updateSettings({ theme: next });
+  }
+
+  function toggleDesktopSurface() {
+    const next: SurfaceMode = surface === 'glass' ? 'paper' : 'glass';
+    setSurface(applySurfaceMode(next));
+  }
 
   // 答题页要专注：不显示任何导航，避免误触离开而丢掉作答。
   const isFocusMode = location.pathname.startsWith('/practice/session/');
@@ -86,7 +133,7 @@ function ShellBody() {
   }
 
   return (
-    <div className="min-h-full md:grid md:grid-cols-[228px_1fr]">
+    <div className="min-h-full md:grid md:grid-cols-[248px_1fr]">
       <a
         href="#main"
         className="sr-only rounded-ctl bg-card px-3 py-2 text-sm focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:shadow-pop"
@@ -94,37 +141,121 @@ function ShellBody() {
         跳到主要内容
       </a>
 
-      {/* 桌面侧栏 */}
-      <aside className="hidden border-r border-line bg-paper md:flex md:flex-col">
-        <div className="flex items-center gap-2.5 px-4 pt-6 pb-5">
-          <BrandMark />
+      {/* PC 桌面端固定磨砂侧栏 */}
+      <aside className="lm-glass-sidebar hidden border-r border-line bg-paper md:sticky md:top-0 md:flex md:h-screen md:flex-col">
+        <div className="flex items-center gap-3 px-4 pt-5 pb-4">
+          <BrandMark className="h-8 w-8 rounded-lg shadow-sm" />
           <div className="min-w-0">
-            <p className="font-display text-[17px] leading-tight font-bold tracking-[0.01em]">
+            <p className="font-display text-[17px] leading-tight font-bold tracking-[0.02em] text-ink">
               法研
             </p>
-            <p className="mt-0.5 text-[10.5px] leading-tight text-faint">法学学习 · 本地优先</p>
+            <p className="mt-0.5 text-[11px] leading-tight text-faint">法学工作台 · 本地优先</p>
           </div>
         </div>
-        <nav className="flex-1 space-y-1 px-2" aria-label="主导航">
-          {[...MOBILE_PRIMARY_ITEMS, ...SECONDARY_ITEMS].map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) => sideNavClass(isActive)}
-            >
-              <Icon name={item.icon} className="h-[17px] w-[17px]" />
-              <span className="flex-1">{item.label}</span>
-              {item.to === '/review' && badgeText ? (
-                <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] leading-none font-semibold text-on-accent tabular-nums">
-                  {badgeText}
-                </span>
-              ) : null}
-            </NavLink>
-          ))}
+
+        {/* 桌面端快捷操作：全局搜索 (Ctrl+K) + 导入 */}
+        <div className="space-y-1.5 px-3 pb-3">
+          <button
+            type="button"
+            onClick={() => navigate('/knowledge?focus=search')}
+            className="flex w-full items-center gap-2 rounded-ctl border border-line bg-card/80 px-3 py-2 text-[12.5px] text-muted transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <Icon name="search" className="h-3.5 w-3.5 shrink-0" />
+            <span className="flex-1 text-left">搜索法条与标准…</span>
+            <kbd className="rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-faint">
+              Ctrl K
+            </kbd>
+          </button>
+          <button
+            type="button"
+            onClick={openImport}
+            className="flex w-full items-center justify-center gap-1.5 rounded-ctl border border-accent/30 bg-accent-soft/75 px-3 py-2 text-[12.5px] font-medium text-accent transition-colors hover:border-accent/55 hover:bg-accent-soft"
+          >
+            <Icon name="upload" className="h-3.5 w-3.5 shrink-0" />
+            <span>导入题库 / 标准包</span>
+          </button>
+        </div>
+
+        <nav className="flex-1 space-y-4 overflow-y-auto px-3 py-1" aria-label="主导航">
+          <div className="space-y-1">
+            <p className="px-3 pb-1 text-[11px] font-medium text-faint">学习空间</p>
+            {MOBILE_PRIMARY_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) => sideNavClass(isActive)}
+              >
+                {({ isActive }) => (
+                  <>
+                    {isActive ? (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 h-4 w-[3px] rounded-r-full bg-accent"
+                      />
+                    ) : null}
+                    <Icon name={item.icon} className="h-[17px] w-[17px]" />
+                    <span className="flex-1">{item.label}</span>
+                    {item.to === '/review' && badgeText ? (
+                      <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] leading-none font-semibold text-on-accent tabular-nums">
+                        {badgeText}
+                      </span>
+                    ) : null}
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </div>
+
+          <div className="space-y-1">
+            <p className="px-3 pb-1 text-[11px] font-medium text-faint">工具与系统</p>
+            {SECONDARY_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) => sideNavClass(isActive)}
+              >
+                {({ isActive }) => (
+                  <>
+                    {isActive ? (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 h-4 w-[3px] rounded-r-full bg-accent"
+                      />
+                    ) : null}
+                    <Icon name={item.icon} className="h-[17px] w-[17px]" />
+                    <span className="flex-1">{item.label}</span>
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </div>
         </nav>
-        <div className="border-t border-line px-4 py-3 text-[10.5px] leading-relaxed text-faint lm-mono">
-          v{APP_VERSION} · 数据只存在这台设备
+
+        {/* 桌面端质感与明暗一键切换 */}
+        <div className="space-y-2 border-t border-line px-3 py-3">
+          <div className="grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              onClick={toggleDesktopSurface}
+              className="rounded-ctl border border-line bg-card/80 px-2.5 py-1.5 text-[12px] font-medium text-ink-2 transition-colors hover:border-accent/40 hover:text-ink"
+              title="切换界面材质：液态玻璃 / 经典宣纸"
+            >
+              {surface === 'glass' ? '✦ 液态玻璃' : '▢ 经典宣纸'}
+            </button>
+            <button
+              type="button"
+              onClick={() => void toggleDesktopTheme()}
+              className="rounded-ctl border border-line bg-card/80 px-2.5 py-1.5 text-[12px] font-medium text-ink-2 transition-colors hover:border-accent/40 hover:text-ink"
+              title="切换深色 / 浅色外观"
+            >
+              {resolvedTheme === 'dark' ? '☾ 夜间模式' : '☀ 日间模式'}
+            </button>
+          </div>
+          <p className="px-1 text-[10.5px] leading-relaxed text-faint lm-mono">
+            v{APP_VERSION} · 数据只存在这台设备
+          </p>
         </div>
       </aside>
 
@@ -155,8 +286,8 @@ function ShellBody() {
           </span>
         </header>
 
-        <main id="main" className="flex-1 px-4 pt-4 pb-24 md:px-8 md:py-8 md:pb-12">
-          <div className="mx-auto w-full max-w-[42rem] md:max-w-[46rem]">
+        <main id="main" className="flex-1 px-4 pt-4 pb-24 md:px-10 md:py-8 md:pb-12">
+          <div className="mx-auto w-full max-w-[42rem] md:max-w-[54rem] xl:max-w-[64rem]">
             <Outlet />
           </div>
         </main>

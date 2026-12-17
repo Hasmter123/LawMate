@@ -7,7 +7,14 @@ import { Segmented } from '@/components/kit';
 import { btn } from '@/components/ui';
 import { getSettings, updateSettings } from '@/db/repos/settings';
 import { formatBytes, requestPersistentStorage, type StorageStatus } from '@/lib/storage';
-import { applyTheme, type ThemeMode } from '@/lib/theme';
+import {
+  applySurfaceMode,
+  applyTheme,
+  getSurfaceMode,
+  SURFACE_CHANGE_EVENT,
+  type SurfaceMode,
+  type ThemeMode,
+} from '@/lib/theme';
 import { APP_VERSION, SCORING_POLICY_LABELS } from '@shared/constants';
 import type { AppSettings, ScoringPolicy } from '@/schemas';
 
@@ -120,7 +127,17 @@ function SettingsForm() {
 function ThemePicker() {
   const settings = useLiveQuery(() => getSettings(), []);
   const [busy, setBusy] = useState(false);
+  const [surface, setSurface] = useState<SurfaceMode>(() => getSurfaceMode());
   const mode: ThemeMode = settings?.theme ?? 'system';
+
+  useEffect(() => {
+    const onSurface = (e: Event) => {
+      const next = (e as CustomEvent<SurfaceMode>).detail;
+      if (next === 'glass' || next === 'paper') setSurface(next);
+    };
+    window.addEventListener(SURFACE_CHANGE_EVENT, onSurface);
+    return () => window.removeEventListener(SURFACE_CHANGE_EVENT, onSurface);
+  }, []);
 
   async function pick(next: ThemeMode) {
     if (busy || next === mode) return;
@@ -133,22 +150,43 @@ function ThemePicker() {
     }
   }
 
+  function pickSurface(next: SurfaceMode) {
+    if (next === surface) return;
+    setSurface(applySurfaceMode(next));
+  }
+
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-line px-5 py-4">
-      <div>
-        <p className="text-sm font-medium">主题</p>
-        
+    <div className="space-y-3 rounded-xl border border-line bg-card/70 px-5 py-4">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <p className="text-sm font-medium">主题</p>
+        </div>
+        <Segmented<ThemeMode>
+          label="主题"
+          value={mode}
+          onChange={(next) => void pick(next)}
+          options={[
+            { value: 'system', label: '系统' },
+            { value: 'light', label: '日间' },
+            { value: 'dark', label: '夜间' },
+          ]}
+        />
       </div>
-      <Segmented<ThemeMode>
-        label="主题"
-        value={mode}
-        onChange={(next) => void pick(next)}
-        options={[
-          { value: 'system', label: '系统' },
-          { value: 'light', label: '日间' },
-          { value: 'dark', label: '夜间' },
-        ]}
-      />
+      <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
+        <div>
+          <p className="text-sm font-medium">界面质感</p>
+          <p className="text-xs text-muted">液态玻璃为桌面端推荐磨砂光感材质</p>
+        </div>
+        <Segmented<SurfaceMode>
+          label="界面质感"
+          value={surface}
+          onChange={pickSurface}
+          options={[
+            { value: 'glass', label: '液态玻璃' },
+            { value: 'paper', label: '经典宣纸' },
+          ]}
+        />
+      </div>
     </div>
   );
 }

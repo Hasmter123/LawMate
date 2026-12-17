@@ -116,8 +116,10 @@
 }
 
 @theme inline {
-  /* 标题走宋体：判例汇编的语域；正文仍用黑体，长读不累 */
-  --font-display: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', SimSun, Georgia, serif;
+  /* 标题优先优雅宋体，Windows 未装思源宋体时回退至清晰无锯齿的微软雅黑 UI，避免回退 SimSun 发虚 */
+  --font-display:
+    'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'Microsoft YaHei UI', 'PingFang SC',
+    'Segoe UI Variable Display', 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SFMono-Regular', monospace;
 
   --color-paper: var(--lm-paper);
@@ -197,15 +199,23 @@ body {
   background-color: var(--lm-paper);
   color: var(--lm-fg);
   font-family:
-    'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+    'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Hiragino Sans GB',
+    system-ui, sans-serif;
   font-size: 0.9375rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
   /* 中文行首禁则：不让标点在窄屏被甩到行首（破折号、括号、逗号） */
   line-break: strict;
   font-feature-settings: 'tnum' 1;
   caret-color: var(--lm-accent);
+}
+
+/* Windows / 桌面高分屏恢复 DirectWrite 次像素清晰渲染，消除中文发虚 */
+@media (min-width: 768px) {
+  body {
+    -webkit-font-smoothing: auto;
+    text-rendering: auto;
+  }
 }
 
 /* 标题统一宋体；字距略收，中文标题不需要紧排 */
@@ -718,5 +728,127 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+ * 液态玻璃 / 磨砂质感模式（data-surface="glass"）+ PC 桌面端精致滚轮与光感层级
+ * 参考 Linear / Raycast / macOS Liquid Glass / Windows 11 Mica 克制书卷质感
+ * ============================================================================ */
+
+:root[data-surface='glass'] {
+  --lm-glass-bg: rgba(255, 255, 255, 0.72);
+  --lm-glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --lm-glass-sidebar: rgba(252, 250, 246, 0.76);
+  --lm-glass-border: rgba(255, 255, 255, 0.82);
+  --lm-glass-border-subtle: rgba(31, 28, 26, 0.07);
+  --lm-glass-highlight: rgba(255, 255, 255, 0.94);
+  --lm-glass-shadow:
+    inset 0 1px 0 var(--lm-glass-highlight),
+    0 12px 32px -16px rgba(24, 24, 27, 0.12),
+    0 1px 3px rgba(24, 24, 27, 0.05);
+}
+
+:root[data-surface='glass'][data-theme='dark'] {
+  --lm-glass-bg: rgba(30, 32, 38, 0.66);
+  --lm-glass-bg-strong: rgba(36, 38, 46, 0.8);
+  --lm-glass-sidebar: rgba(22, 24, 29, 0.76);
+  --lm-glass-border: rgba(255, 255, 255, 0.1);
+  --lm-glass-border-subtle: rgba(255, 255, 255, 0.08);
+  --lm-glass-highlight: rgba(255, 255, 255, 0.09);
+  --lm-glass-shadow:
+    inset 0 1px 0 var(--lm-glass-highlight),
+    0 18px 42px -18px rgba(0, 0, 0, 0.65),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-surface='glass'] body {
+  background-color: #f2f1ed;
+  background-image:
+    radial-gradient(at 10% 6%, rgba(123, 36, 39, 0.075) 0px, transparent 42%),
+    radial-gradient(at 92% 10%, rgba(44, 74, 110, 0.07) 0px, transparent 44%),
+    radial-gradient(at 60% 96%, rgba(196, 174, 142, 0.16) 0px, transparent 48%);
+  background-attachment: fixed;
+}
+
+:root[data-surface='glass'][data-theme='dark'] body {
+  background-color: #111318;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(168, 72, 76, 0.14) 0px, transparent 45%),
+    radial-gradient(at 88% 12%, rgba(56, 92, 138, 0.14) 0px, transparent 46%),
+    radial-gradient(at 50% 96%, rgba(78, 62, 52, 0.14) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+:root[data-surface='glass'] .lm-card {
+  background: var(--lm-glass-bg);
+  border-color: var(--lm-glass-border);
+  box-shadow: var(--lm-glass-shadow);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+}
+
+:root[data-surface='glass'] .lm-card:hover {
+  border-color: var(--lm-glass-border-subtle);
+}
+
+:root[data-surface='glass'] .lm-glass-sidebar {
+  background: var(--lm-glass-sidebar);
+  border-right-color: var(--lm-glass-border-subtle);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+}
+
+:root[data-surface='glass'] .lm-input {
+  background: var(--lm-glass-bg-strong);
+  border-color: var(--lm-glass-border-subtle);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+:root[data-surface='glass'] .lm-seg {
+  background: var(--lm-glass-bg);
+  border: 1px solid var(--lm-glass-border-subtle);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+:root[data-surface='glass'] .lm-sheet-panel {
+  background: var(--lm-glass-bg-strong);
+  border-color: var(--lm-glass-border);
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-surface='glass'] .lm-card,
+  :root[data-surface='glass'] .lm-glass-sidebar,
+  :root[data-surface='glass'] .lm-input,
+  :root[data-surface='glass'] .lm-seg,
+  :root[data-surface='glass'] .lm-sheet-panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--lm-surface);
+  }
+}
+
+/* PC 桌面端细滚动条，告别 Windows 原生粗灰滚动条 */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--lm-faint) 38%, transparent);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--lm-muted) 55%, transparent);
+    background-clip: content-box;
   }
 }
