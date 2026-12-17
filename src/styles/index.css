@@ -504,7 +504,7 @@ button {
   animation: lm-subtle-shake 280ms ease-in-out;
 }
 
-/* 答对徽章弹跳缩放：1 -> 1.18 -> 1 */
+/* 答对徽章弹跳缩放：1 -> 1.18 -> 1（对齐小状态变化 150ms-200ms 基准） */
 @keyframes lm-badge-pop {
   0% {
     transform: scale(1);
@@ -518,7 +518,7 @@ button {
 }
 
 .lm-badge-pop {
-  animation: lm-badge-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: lm-badge-pop 190ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* 连斩高亮徽章入场 */

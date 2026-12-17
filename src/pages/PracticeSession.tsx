@@ -357,8 +357,9 @@ function QuestionPanel({
         if (!g.thresholdCrossed) haptic(10);
         const exitX = outcome.direction === 'next' ? -width * 1.04 : width * 1.04;
         const exitRot = outcome.direction === 'next' ? -5.5 : 5.5;
+        // 退出略快于进入：180ms 滑出 vs 220ms 滑入
         card.style.transition =
-          'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out';
+          'transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out';
         card.style.transform = `translate3d(${exitX.toFixed(1)}px, 0, 0) rotate(${exitRot}deg)`;
         card.style.opacity = '0';
 
@@ -366,7 +367,7 @@ function QuestionPanel({
           animTimerRef.current = null;
           exitingRef.current = false;
           onSwipeCommit(outcome.direction);
-        }, 215);
+        }, 175);
         return;
       }
 
@@ -686,7 +687,7 @@ function QuestionPanel({
       >
         <div ref={cardRef} className={`h-full will-change-transform ${slideEnterClass}`}>
           <div ref={scrollRef} className="h-full overflow-y-auto overscroll-y-contain">
-            <div className="mx-auto max-w-2xl px-4 pt-2.5 pb-5">
+            <div className="mx-auto max-w-2xl px-4 py-3">
               {/* 紧凑单行题型与辅助微工具条 */}
               <div className="mb-2 flex flex-wrap items-center gap-1.5">
                 <Badge tone="accent">{QUESTION_TYPE_LABELS[question.type]}</Badge>
@@ -838,7 +839,7 @@ function QuestionPanel({
                       return (
                         <li
                           key={o.originalKey}
-                          className={`flex items-stretch rounded-ctl border transition-all ${
+                          className={`flex items-stretch rounded-ctl border transition-all duration-[180ms] ${
                             isCorrect
                               ? 'border-good/60 bg-good/10'
                               : isWrongPick
@@ -900,7 +901,7 @@ function QuestionPanel({
                               }
                               title={isEliminated ? '取消排除' : '划掉排除此项'}
                               onClick={() => toggleEliminate(o.originalKey)}
-                              className="flex w-8 shrink-0 items-center justify-center border-l border-line/50 text-[13px] text-faint/75 transition-colors hover:text-muted"
+                              className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center border-l border-line/50 text-[15px] text-faint/75 transition-colors duration-[180ms] hover:text-muted"
                             >
                               ×
                             </button>
@@ -1207,19 +1208,21 @@ function QuestionPanel({
         </div>
       </main>
 
-      {/* 底部固定操作栏：贴底带细分割线，单手大拇指直接触达 */}
-      <footer className="z-20 shrink-0 border-t border-line bg-surface/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-2xl items-center gap-1.5 px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+8px)]">
+      {/* 底部固定操作栏：基础高度 56px + env(safe-area-inset-bottom)，所有按钮撑足 M3 48px×48px 热区 */}
+      <footer className="z-20 shrink-0 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
+        <div className="mx-auto flex min-h-[56px] max-w-2xl items-center gap-1 px-2">
           {/* 左侧：答题卡 + 不确定 ? + 单选点击即提交快捷开关 */}
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center">
             <button
               type="button"
               onClick={onOpenSheet}
               aria-label={`答题卡，已答 ${answeredCount} 题`}
-              className="lm-press inline-flex h-10 items-center gap-1 rounded-ctl border border-line bg-card px-2.5 text-xs font-medium whitespace-nowrap text-ink-2 hover:bg-surface-2 md:hidden"
+              className="lm-press inline-flex min-h-[48px] min-w-[48px] items-center justify-center px-0.5 md:hidden"
             >
-              <Icon name="bank" className="h-3.5 w-3.5 text-muted" />
-              <span>答题卡</span>
+              <span className="inline-flex h-9 items-center gap-1 rounded-ctl border border-line bg-card px-2 text-xs font-medium whitespace-nowrap text-ink-2 hover:bg-surface-2">
+                <Icon name="bank" className="h-3.5 w-3.5 text-muted" />
+                <span>答题卡</span>
+              </span>
             </button>
 
             <button
@@ -1228,14 +1231,18 @@ function QuestionPanel({
               disabled={uncertainBusy}
               onClick={() => void handleToggleUncertain()}
               title="勾选后即使答对也会加入错题重刷池并生成 SM-2 记忆卡"
-              className={`lm-press inline-flex h-10 items-center gap-0.5 rounded-ctl border px-2.5 text-xs font-medium whitespace-nowrap transition-colors ${
-                uncertain
-                  ? 'border-warn/60 bg-warn-soft text-warn font-semibold'
-                  : 'border-line bg-card text-ink-2 hover:bg-surface-2'
-              }`}
+              className="lm-press inline-flex min-h-[48px] min-w-[48px] items-center justify-center px-0.5"
             >
-              <span>不确定</span>
-              <span className="font-bold">?</span>
+              <span
+                className={`inline-flex h-9 items-center gap-0.5 rounded-ctl border px-2 text-xs font-medium whitespace-nowrap transition-colors duration-[180ms] ${
+                  uncertain
+                    ? 'border-warn/60 bg-warn-soft text-warn font-semibold'
+                    : 'border-line bg-card text-ink-2 hover:bg-surface-2'
+                }`}
+              >
+                <span>不确定</span>
+                <span className="font-bold">?</span>
+              </span>
             </button>
 
             {question.type === 'single' ? (
@@ -1245,30 +1252,34 @@ function QuestionPanel({
                 aria-checked={quickSubmit}
                 onClick={onToggleQuickSubmit}
                 title="单选点击即提交：开启后点选选项立刻判分"
-                className={`lm-press inline-flex h-10 items-center gap-1 rounded-ctl border px-2 text-[11.5px] font-medium whitespace-nowrap transition-colors ${
-                  quickSubmit
-                    ? 'border-accent/50 bg-accent-soft text-accent font-semibold'
-                    : 'border-line bg-card text-muted hover:text-ink'
-                }`}
+                className="lm-press inline-flex min-h-[48px] min-w-[48px] items-center justify-center px-0.5"
               >
                 <span
-                  className={`inline-block h-1.5 w-1.5 rounded-full ${
-                    quickSubmit ? 'bg-accent' : 'bg-surface-3'
+                  className={`inline-flex h-9 items-center gap-1 rounded-ctl border px-2 text-[11.5px] font-medium whitespace-nowrap transition-colors duration-[180ms] ${
+                    quickSubmit
+                      ? 'border-accent/50 bg-accent-soft text-accent font-semibold'
+                      : 'border-line bg-card text-muted hover:text-ink'
                   }`}
-                />
-                <span>即交</span>
+                >
+                  <span
+                    className={`inline-block h-1.5 w-1.5 rounded-full ${
+                      quickSubmit ? 'bg-accent' : 'bg-surface-3'
+                    }`}
+                  />
+                  <span>即交</span>
+                </span>
               </button>
             ) : null}
           </div>
 
-          {/* 右侧：主操作按钮（未作答显示「确认提交」，判分后原地平滑切换为「下一题 →」） */}
-          <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-1.5">
+          {/* 右侧：主操作按钮（未作答显示「确认提交」，判分后原地平滑切换为「下一题 →」，热区 >= 48px） */}
+          <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-1.5 pr-1">
             {feedback || rubricFeedback ? (
               <button
                 key="cta-next"
                 type="button"
                 onClick={onNext}
-                className={`${btn.primary} lm-cta-swap h-10 w-full max-w-[180px] py-0 text-[13.5px] whitespace-nowrap`}
+                className={`${btn.primary} lm-cta-swap min-h-[48px] min-w-[48px] w-full max-w-[180px] py-0 text-[13.5px] whitespace-nowrap`}
               >
                 <span>{isLast ? '完成并交卷' : '下一题'}</span>
                 {isLast ? null : <Icon name="arrowRight" className="h-4 w-4" />}
@@ -1280,7 +1291,7 @@ function QuestionPanel({
                     type="button"
                     disabled={busy || Boolean(attempt)}
                     onClick={() => void submitSubjective([])}
-                    className={`${btn.outline} h-10 px-2.5 py-0 text-xs whitespace-nowrap`}
+                    className={`${btn.outline} min-h-[48px] min-w-[48px] px-2.5 py-0 text-xs whitespace-nowrap`}
                   >
                     跳过
                   </button>
@@ -1288,7 +1299,7 @@ function QuestionPanel({
                     type="button"
                     disabled={busy || Boolean(attempt)}
                     onClick={() => setEvaluating(true)}
-                    className={`${btn.primary} h-10 flex-1 max-w-[160px] py-0 text-[13px] whitespace-nowrap`}
+                    className={`${btn.primary} min-h-[48px] min-w-[48px] flex-1 max-w-[160px] py-0 text-[13px] whitespace-nowrap`}
                   >
                     进入逐点自评
                   </button>
@@ -1299,7 +1310,7 @@ function QuestionPanel({
                     type="button"
                     disabled={busy || Boolean(attempt)}
                     onClick={() => setEvaluating(false)}
-                    className={`${btn.outline} h-10 px-2.5 py-0 text-xs whitespace-nowrap`}
+                    className={`${btn.outline} min-h-[48px] min-w-[48px] px-2.5 py-0 text-xs whitespace-nowrap`}
                   >
                     改草稿
                   </button>
@@ -1307,7 +1318,7 @@ function QuestionPanel({
                     type="button"
                     disabled={busy || Boolean(attempt)}
                     onClick={() => void submitSubjective(subjectiveVerdicts)}
-                    className={`${btn.primary} h-10 flex-1 max-w-[160px] py-0 text-[13px] whitespace-nowrap`}
+                    className={`${btn.primary} min-h-[48px] min-w-[48px] flex-1 max-w-[160px] py-0 text-[13px] whitespace-nowrap`}
                   >
                     {busy ? '提交中…' : '提交自评结果'}
                   </button>
@@ -1319,7 +1330,7 @@ function QuestionPanel({
                 type="button"
                 disabled={busy || Boolean(attempt) || selected.length === 0}
                 onClick={() => void submit(selected)}
-                className={`${btn.primary} lm-cta-swap h-10 w-full max-w-[180px] py-0 text-[13.5px] whitespace-nowrap`}
+                className={`${btn.primary} lm-cta-swap min-h-[48px] min-w-[48px] w-full max-w-[180px] py-0 text-[13.5px] whitespace-nowrap`}
               >
                 {attempt ? '已作答' : busy ? '提交中…' : '确认提交'}
               </button>
@@ -1587,16 +1598,16 @@ export default function PracticeSession() {
       data-testid="practice-shell"
       className="fixed inset-0 flex h-[100dvh] flex-col overflow-hidden bg-paper pt-[env(safe-area-inset-top)]"
     >
-      {/* 顶部固定栏：严格 48px，左题号+细进度条+连斩徽章，右 Aa / 人物标色 / 胶囊「交卷」 */}
+      {/* 顶部固定栏：严格 48px，左题号+细进度条+连斩徽章，右 Aa / 人物标色 / 胶囊「交卷」（均撑足 M3 48px×48px 热区） */}
       <header className="relative z-20 shrink-0 border-b border-line bg-paper/95 backdrop-blur-md">
-        <div className="mx-auto flex h-12 max-w-2xl items-center justify-between gap-2 px-3 md:max-w-6xl md:px-5">
-          <div className="flex min-w-0 items-center gap-1.5">
+        <div className="mx-auto flex h-12 max-w-2xl items-center justify-between gap-1 px-1 md:max-w-6xl md:px-4">
+          <div className="flex min-w-0 items-center">
             <button
               type="button"
               disabled={busy || stamping}
               onClick={handleExit}
               aria-label="退出练习"
-              className="lm-press flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2"
+              className="lm-press flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2"
             >
               <Icon name="chevronLeft" className="h-[18px] w-[18px]" />
             </button>
@@ -1620,29 +1631,33 @@ export default function PracticeSession() {
               </div>
               <div
                 aria-hidden="true"
-                className="mt-1.5 h-[3px] w-24 overflow-hidden rounded-full bg-surface-3 sm:w-32"
+                className="mt-1.5 h-[3px] w-20 overflow-hidden rounded-full bg-surface-3 sm:w-32"
               >
                 <div
-                  className="h-full rounded-full bg-accent transition-[width] duration-[220ms] ease-out"
+                  className="h-full rounded-full bg-accent transition-[width] duration-[200ms] ease-out"
                   style={{ width: `${Math.round(((safeIndex + 1) / questions.length) * 100)}%` }}
                 />
               </div>
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center">
             <button
               type="button"
               aria-expanded={aaOpen}
               aria-label="阅读排版偏好"
               onClick={() => setAaOpen((v) => !v)}
-              className={`lm-press inline-flex h-8 items-center justify-center rounded-lg border px-2 text-xs font-semibold tracking-tight transition-colors ${
-                aaOpen
-                  ? 'border-accent bg-accent-soft text-accent'
-                  : 'border-line bg-card text-ink-2 hover:bg-surface-2'
-              }`}
+              className="lm-press inline-flex min-h-[48px] min-w-[48px] items-center justify-center px-0.5"
             >
-              Aa
+              <span
+                className={`inline-flex h-8 min-w-[34px] items-center justify-center rounded-lg border px-2 text-xs font-semibold tracking-tight transition-colors duration-[180ms] ${
+                  aaOpen
+                    ? 'border-accent bg-accent-soft text-accent'
+                    : 'border-line bg-card text-ink-2 hover:bg-surface-2'
+                }`}
+              >
+                Aa
+              </span>
             </button>
 
             <button
@@ -1652,18 +1667,22 @@ export default function PracticeSession() {
               aria-label="人物标色"
               title="为案情中的甲、乙、丙、丁添加轻量胶囊底纹"
               onClick={handleToggleHighlightActors}
-              className={`lm-press inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-[11.5px] font-medium whitespace-nowrap transition-colors ${
-                highlightActors
-                  ? 'border-accent/45 bg-accent-soft text-accent'
-                  : 'border-line bg-card text-muted hover:text-ink'
-              }`}
+              className="lm-press inline-flex min-h-[48px] min-w-[48px] items-center justify-center px-0.5"
             >
               <span
-                className={`inline-block h-1.5 w-1.5 rounded-full ${
-                  highlightActors ? 'bg-accent' : 'bg-surface-3'
+                className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-[11.5px] font-medium whitespace-nowrap transition-colors duration-[180ms] ${
+                  highlightActors
+                    ? 'border-accent/45 bg-accent-soft text-accent'
+                    : 'border-line bg-card text-muted hover:text-ink'
                 }`}
-              />
-              标色
+              >
+                <span
+                  className={`inline-block h-1.5 w-1.5 rounded-full ${
+                    highlightActors ? 'bg-accent' : 'bg-surface-3'
+                  }`}
+                />
+                标色
+              </span>
             </button>
 
             <button
@@ -1673,9 +1692,11 @@ export default function PracticeSession() {
                 setAaOpen(false);
                 setSubmitConfirmOpen(true);
               }}
-              className="lm-press inline-flex h-8 items-center justify-center rounded-full bg-accent px-3 text-xs font-semibold whitespace-nowrap text-on-accent shadow-xs hover:bg-accent-hover disabled:opacity-50"
+              className="lm-press inline-flex min-h-[48px] min-w-[48px] items-center justify-center px-1 disabled:opacity-50"
             >
-              交卷
+              <span className="inline-flex h-8 items-center justify-center rounded-full bg-accent px-3 text-xs font-semibold whitespace-nowrap text-on-accent shadow-xs hover:bg-accent-hover">
+                交卷
+              </span>
             </button>
           </div>
         </div>

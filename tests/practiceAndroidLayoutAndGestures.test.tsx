@@ -200,15 +200,26 @@ describe('PracticeSession Android 紧凑三段式布局、动效与震动反馈'
     });
     render(<RouterProvider router={router} />);
 
-    // 1. 验证 100dvh 三段式外壳与固定顶栏/底栏关键按钮
+    // 1. 验证 100dvh 三段式外壳与固定顶栏/底栏关键按钮，以及 M3 48px×48px 热区规范
     const shell = await screen.findByTestId('practice-shell');
     expect(shell.className).toContain('h-[100dvh]');
     expect(shell.className).toContain('overflow-hidden');
     expect(screen.getByText('1/3')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '阅读排版偏好' })).toBeInTheDocument();
-    expect(screen.getByRole('switch', { name: '人物标色' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '交卷' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /答题卡/ })).toBeInTheDocument();
+
+    const m3Targets = [
+      screen.getByRole('button', { name: '退出练习' }),
+      screen.getByRole('button', { name: '阅读排版偏好' }),
+      screen.getByRole('switch', { name: '人物标色' }),
+      screen.getByRole('button', { name: '交卷' }),
+      screen.getByRole('button', { name: /答题卡/ }),
+      screen.getByRole('button', { name: /不确定/ }),
+      screen.getByRole('button', { name: '确认提交' }),
+      screen.getByRole('button', { name: '排除选项 A' }),
+    ];
+    for (const el of m3Targets) {
+      expect(el.className).toContain('min-h-[48px]');
+      expect(el.className).toContain('min-w-[48px]');
+    }
     expect(screen.getByRole('button', { name: '确认提交' })).toBeDisabled();
 
     // 2. 连续答对 3 题：验证确认提交 → 原地切换「下一题」，第 3 题答对浮现「3 连斩」
