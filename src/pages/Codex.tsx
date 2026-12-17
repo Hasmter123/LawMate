@@ -31,7 +31,9 @@ import { fetchLibraryStats, listStatutes, loadLawLibrary, type LibraryStats } fr
 import {
   buildCaseFilters,
   buildStatuteLawFilters,
+  buildSubLawFilters,
   filterStatutes,
+  matchesCaseFilter,
 } from '@/domain/statuteSearch';
 import type { CaseEntry, KnowledgeStandard, Statute } from '@/schemas';
 import { createCardFromCase, createCardFromStatute } from '@/useCases/review';
@@ -60,6 +62,7 @@ export default function Codex() {
     rawTab === 'cases' ? 'cases' : rawTab === 'standards' ? 'standards' : 'statutes';
   const [query, setQuery] = useState('');
   const [law, setLaw] = useState<string>('全部');
+  const [subLaw, setSubLaw] = useState<string>('全部');
   const [caseFilter, setCaseFilter] = useState<string>('全部');
   const [standardTopic, setStandardTopic] = useState<string>('全部');
   const [visible, setVisible] = useState(PAGE);
@@ -107,22 +110,23 @@ export default function Codex() {
   const caseFilters = useMemo(() => buildCaseFilters(cases), [cases]);
 
   const effectiveLaw = statuteFilters.includes(law) ? law : '全部';
+  const subLawFilters = useMemo(
+    () => buildSubLawFilters(statutes, effectiveLaw),
+    [statutes, effectiveLaw],
+  );
+  const effectiveSubLaw = subLawFilters.includes(subLaw) ? subLaw : '全部';
+  const activeStatuteFilter = effectiveSubLaw !== '全部' ? effectiveSubLaw : effectiveLaw;
   const effectiveCaseFilter = caseFilters.includes(caseFilter) ? caseFilter : '全部';
 
   const q = query.trim().toLowerCase();
   const filteredStatutes = useMemo(
-    () => filterStatutes(statutes, { law: effectiveLaw, query }),
-    [statutes, effectiveLaw, query],
+    () => filterStatutes(statutes, { law: activeStatuteFilter, query }),
+    [statutes, activeStatuteFilter, query],
   );
 
   const filteredCases = useMemo(() => {
     return cases
-      .filter((c) =>
-        effectiveCaseFilter === '全部'
-          ? true
-          : c.issues.some((i) => i.includes(effectiveCaseFilter)) ||
-            c.title.includes(effectiveCaseFilter),
-      )
+      .filter((c) => matchesCaseFilter(c, effectiveCaseFilter))
       .filter((c) => {
         if (!q) return true;
         return (
@@ -162,7 +166,7 @@ export default function Codex() {
   // 换了筛选条件就回到第一屏，否则用户会停在上一轮"加载更多"的长列表末尾
   useEffect(() => {
     setVisible(PAGE);
-  }, [law, q]);
+  }, [effectiveLaw, effectiveSubLaw, q]);
 
   function toggleCloze() {
     const next = !cloze;
@@ -274,28 +278,44 @@ export default function Codex() {
             }
           />
           {tab === 'statutes' ? (
-            <div className="flex items-center justify-between gap-2">
-              <div className="min-w-0 flex-1">
-                <Chips
-                  label="按法域筛选"
-                  value={effectiveLaw}
-                  onChange={setLaw}
-                  options={statuteFilters.map((f) => ({ value: f, label: f }))}
-                />
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <Chips
+                    label="按主流学科筛选"
+                    value={effectiveLaw}
+                    onChange={(next) => {
+                      setLaw(next);
+                      setSubLaw('全部');
+                    }}
+                    options={statuteFilters.map((f) => ({ value: f, label: f }))}
+                  />
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={cloze}
+                  onClick={toggleCloze}
+                  className={`inline-flex h-10 shrink-0 items-center rounded-full border px-3.5 text-[12px] font-medium transition-colors ${
+                    cloze
+                      ? 'border-accent bg-accent text-on-accent'
+                      : 'border-line bg-card text-muted'
+                  }`}
+                >
+                  挖空背诵
+                </button>
               </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={cloze}
-                onClick={toggleCloze}
-                className={`inline-flex h-10 shrink-0 items-center rounded-full border px-3.5 text-[12px] font-medium transition-colors ${
-                  cloze
-                    ? 'border-accent bg-accent text-on-accent'
-                    : 'border-line bg-card text-muted'
-                }`}
-              >
-                挖空背诵
-              </button>
+              {subLawFilters.length > 0 ? (
+                <Chips
+                  label={`按${effectiveLaw}单行法细分`}
+                  value={effectiveSubLaw}
+                  onChange={setSubLaw}
+                  options={subLawFilters.map((f) => ({
+                    value: f,
+                    label: f === '全部' ? `全部${effectiveLaw}` : f,
+                  }))}
+                />
+              ) : null}
             </div>
           ) : tab === 'cases' ? (
             <Chips

@@ -7,6 +7,8 @@ import { LAW_SOURCE_URL, buildIssueIndex } from '@/db/repos/law';
 import {
   buildCaseFilters,
   buildStatuteLawFilters,
+  buildSubLawFilters,
+  classifyLawSubject,
   filterStatutes,
 } from '@/domain/statuteSearch';
 import { caseSchema, lawVersionSchema, statuteSchema } from '@/schemas';
@@ -179,24 +181,34 @@ describe('法条库种子（seed/law）', () => {
     expect(index.every((r) => r.statutes >= 1)).toBe(true);
   });
 
-  it('动态法域与案例筛选标签：预设排前、导入新法排后且能准确筛出对应条文', () => {
+  it('按主流学科归类法条与案例：公务员法/政务处分法/治安管理处罚法归行政法，支持二级单行法细分', () => {
     const sampleStatutes = [
       { lawName: '中华人民共和国民法典' },
       { lawName: '中华人民共和国刑法' },
       { lawName: '中华人民共和国行政处罚法' },
       { lawName: '中华人民共和国治安管理处罚法' },
+      { lawName: '中华人民共和国公务员法' },
+      { lawName: '中华人民共和国公职人员政务处分法' },
       { lawName: '中华人民共和国海商法' },
       { lawName: '中华人民共和国立法法' },
+      { lawName: '中华人民共和国人民法院组织法' },
     ];
+    expect(classifyLawSubject('中华人民共和国公务员法')).toBe('行政法');
+    expect(classifyLawSubject('中华人民共和国公职人员政务处分法')).toBe('行政法');
+    expect(classifyLawSubject('中华人民共和国治安管理处罚法')).toBe('行政法');
+    expect(classifyLawSubject('中华人民共和国海商法')).toBe('商经法');
+    expect(classifyLawSubject('中华人民共和国立法法')).toBe('宪法与组织法');
+
     const filters = buildStatuteLawFilters(sampleStatutes);
-    expect(filters).toEqual([
+    expect(filters).toEqual(['全部', '民法', '刑法', '行政法', '宪法与组织法', '商经法']);
+
+    const adminSub = buildSubLawFilters(sampleStatutes, '行政法');
+    expect(adminSub).toEqual([
       '全部',
-      '民法典',
-      '刑法',
-      '行政',
+      '行政处罚法',
       '治安管理处罚法',
-      '海商法',
-      '立法法',
+      '公务员法',
+      '公职人员政务处分法',
     ]);
 
     const fullStatutes = sampleStatutes.map((s, idx) =>
@@ -214,14 +226,13 @@ describe('法条库种子（seed/law）', () => {
         updatedAt: NOW,
       }),
     );
-    const securityMatches = filterStatutes(fullStatutes, { law: '治安管理处罚法' });
-    expect(securityMatches).toHaveLength(1);
-    expect(securityMatches[0]?.lawName).toBe('中华人民共和国治安管理处罚法');
+    expect(filterStatutes(fullStatutes, { law: '行政法' })).toHaveLength(4);
+    expect(filterStatutes(fullStatutes, { law: '治安管理处罚法' })).toHaveLength(1);
 
     const caseFilters = buildCaseFilters([
       { title: '刑法正当防卫案', issues: ['刑法/正当防卫'] },
       { title: '海商共同海损案', issues: ['海商/共同海损'] },
     ]);
-    expect(caseFilters).toEqual(['全部', '刑法', '海商']);
+    expect(caseFilters).toEqual(['全部', '刑法', '商经法']);
   });
 });
