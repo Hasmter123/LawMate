@@ -12,6 +12,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { Icon } from '@/components/Icon';
+import { Badge } from '@/components/Badge';
+import { StandardDrawer } from '@/components/codex/StandardDrawer';
 import { StatuteText } from '@/components/codex/StatuteText';
 import {
   Button,
@@ -27,15 +29,16 @@ import {
 import { db } from '@/db/db';
 import { fetchLibraryStats, listStatutes, loadLawLibrary, type LibraryStats } from '@/db/repos/law';
 import { filterStatutes, LAW_FILTERS } from '@/domain/statuteSearch';
-import type { CaseEntry, Statute } from '@/schemas';
+import type { CaseEntry, KnowledgeStandard, Statute } from '@/schemas';
 import { createCardFromCase, createCardFromStatute } from '@/useCases/review';
+import { SUBJECT_LABELS } from '@shared/constants';
 
 const PAGE = 40;
 
 /** 挖空开关只记本机：是阅读习惯，不进题库与设置快照。 */
 const CLOZE_KEY = 'lawmate.cloze';
 
-type Tab = 'statutes' | 'cases';
+type Tab = 'statutes' | 'cases' | 'standards';
 
 /**
  * 从裁判要旨里取「一句话规则」：取第一个句号前的部分（没有句号就整段），
@@ -48,11 +51,15 @@ function ruleOf(holding: string): string {
 
 export default function Codex() {
   const [params, setParams] = useSearchParams();
-  const tab = (params.get('tab') === 'cases' ? 'cases' : 'statutes') as Tab;
+  const rawTab = params.get('tab');
+  const tab: Tab =
+    rawTab === 'cases' ? 'cases' : rawTab === 'standards' ? 'standards' : 'statutes';
   const [query, setQuery] = useState('');
   const [law, setLaw] = useState<string>('全部');
+  const [standardTopic, setStandardTopic] = useState<string>('全部');
   const [visible, setVisible] = useState(PAGE);
   const [openCase, setOpenCase] = useState<CaseEntry | null>(null);
+  const [openStandard, setOpenStandard] = useState<KnowledgeStandard | null>(null);
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [cloze, setCloze] = useState(() => localStorage.getItem(CLOZE_KEY) === '1');
@@ -73,6 +80,11 @@ export default function Codex() {
   // 中文数字按字典序排会把「第八十八条」排在「第八十二条」前面
   const statutes = useLiveQuery(() => listStatutes(), [], [] as Statute[]);
   const cases = useLiveQuery(() => db.cases.toArray(), [], [] as CaseEntry[]);
+  const standards = useLiveQuery(
+    () => db.knowledge_standards.toArray(),
+    [],
+    [] as KnowledgeStandard[],
+  );
   const [builtin, setBuiltin] = useState<LibraryStats | null>(null);
 
   useEffect(() => {
@@ -106,6 +118,31 @@ export default function Codex() {
       .sort((a, b) => b.year - a.year);
   }, [cases, law, q, query]);
 
+  const standardTopics = useMemo(() => {
+    const set = new Set<string>();
+    for (const s of standards) {
+      if (s.status === 'active') set.add(s.topic);
+    }
+    return ['全部', ...set];
+  }, [standards]);
+
+  const filteredStandards = useMemo(() => {
+    return standards
+      .filter((s) => s.status === 'active')
+      .filter((s) => (standardTopic === '全部' ? true : s.topic === standardTopic))
+      .filter((s) => {
+        if (!q) return true;
+        return (
+          s.title.toLowerCase().includes(q) ||
+          s.topic.toLowerCase().includes(q) ||
+          s.canonicalRule.toLowerCase().includes(q) ||
+          s.tags.some((t) => t.toLowerCase().includes(q)) ||
+          s.statutoryBasis.toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => a.id.localeCompare(b.id));
+  }, [standards, standardTopic, q]);
+
   // 换了筛选条件就回到第一屏，否则用户会停在上一轮"加载更多"的长列表末尾
   useEffect(() => {
     setVisible(PAGE);
@@ -127,7 +164,19 @@ export default function Codex() {
     }
   }
 
-  const libraryEmpty = statutes.length === 0 && cases.length === 0;
+  const libraryEmpty = tab !== 'standards' && statutes.length === 0 && cases.length === 0;
+
+  function handleJumpStatute(statuteId: string) {
+    const matched = statutes.find((s) => s.id === statuteId);
+    setOpenStandard(null);
+    setParams({}, { replace: true });
+    if (matched) {
+      setLaw('全部');
+      setQuery(matched.articleNo);
+    } else {
+      setToast(`本地法典未找到 ${statuteId}，请先载入/补齐法条库`);
+    }
+  }
 
   return (
     <div className="space-y-3.5 lm-fade-in">
@@ -135,12 +184,15 @@ export default function Codex() {
         title="法典与案例"
         actions={
           <Segmented<Tab>
-            label="法条或案例"
+            label="法条、案例或标准"
             value={tab}
-            onChange={(next) => setParams(next === 'cases' ? { tab: 'cases' } : {}, { replace: true })}
+            onChange={(next) =>
+              setParams(next === 'statutes' ? {} : { tab: next }, { replace: true })
+            }
             options={[
-              { value: 'statutes', label: '法条查询' },
-              { value: 'cases', label: '案例学习' },
+              { value: 'statutes', label: '法条' },
+              { value: 'cases', label: '案例' },
+              { value: 'standards', label: '标准' },
             ]}
           />
         }
@@ -171,7 +223,11 @@ export default function Codex() {
             value={query}
             onChange={setQuery}
             placeholder={
-              tab === 'statutes' ? '搜条号或关键词（如：第二十条、正当防卫）' : '搜案例名称、案号或争点'
+              tab === 'statutes'
+                ? '搜条号或关键词（如：第二十条、正当防卫）'
+                : tab === 'cases'
+                  ? '搜案例名称、案号或争点'
+                  : '搜标准卡标题、专题、法条或通说规则'
             }
           />
           {tab === 'statutes' ? (
@@ -196,17 +252,28 @@ export default function Codex() {
                 挖空背诵
               </button>
             </div>
-          ) : (
+          ) : tab === 'cases' ? (
             <Chips
               label="按法域筛选"
               value={law}
               onChange={setLaw}
               options={LAW_FILTERS.map((f) => ({ value: f, label: f }))}
             />
-          )}
+          ) : standardTopics.length > 1 ? (
+            <Chips
+              label="按专题筛选"
+              value={standardTopic}
+              onChange={setStandardTopic}
+              options={standardTopics.map((t) => ({ value: t, label: t }))}
+            />
+          ) : null}
 
           <p className="text-[11.5px] text-faint">
-            {tab === 'statutes' ? `${filteredStatutes.length} 条` : `${filteredCases.length} 个案例`}
+            {tab === 'statutes'
+              ? `${filteredStatutes.length} 条`
+              : tab === 'cases'
+                ? `${filteredCases.length} 个案例`
+                : `${filteredStandards.length} 张知识标准卡`}
             {q ? ` · 「${query.trim()}」` : ''}
           </p>
 
@@ -235,7 +302,7 @@ export default function Codex() {
                 </Button>
               ) : null}
             </div>
-          ) : (
+          ) : tab === 'cases' ? (
             <div className="space-y-3">
               {filteredCases.map((c) => (
                 <button
@@ -268,6 +335,43 @@ export default function Codex() {
               {filteredCases.length === 0 ? (
                 <Card className="px-4 py-8 text-center text-[12.5px] text-muted">
                   没找到匹配的案例
+                </Card>
+              ) : null}
+            </div>
+          ) : (
+            <div className="space-y-2" data-testid="codex-standards-list">
+              {filteredStandards.map((std) => (
+                <button
+                  key={std.id}
+                  type="button"
+                  onClick={() => setOpenStandard(std)}
+                  className="lm-card block w-full px-3 py-2.5 text-left transition-colors duration-[180ms] hover:border-accent/40"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <SubjectPill name={SUBJECT_LABELS[std.subjectId] ?? std.subjectId} />
+                      <span className="text-[11.5px] text-muted">{std.topic}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      {std.alternativeViews.length > 0 ? (
+                        <Badge tone="warn">争议 {std.alternativeViews.length}</Badge>
+                      ) : null}
+                      {std.flashcardSeed ? <Badge tone="accent">可制卡</Badge> : null}
+                    </div>
+                  </div>
+                  <h3 className="mt-1.5 font-display text-[15px] leading-snug font-bold text-ink">
+                    {std.title}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-[14px] leading-[1.6] text-ink-2">
+                    {std.canonicalRule}
+                  </p>
+                </button>
+              ))}
+              {filteredStandards.length === 0 ? (
+                <Card className="px-4 py-8 text-center text-[13px] text-muted">
+                  {standards.length === 0
+                    ? '尚未导入知识标准包；可在「刷题 → 导入」中导入 PC 端生成的 standard-pack.json。'
+                    : '没有匹配的知识标准卡，试试更短的关键词。'}
                 </Card>
               ) : null}
             </div>
@@ -350,6 +454,13 @@ export default function Codex() {
           </div>
         ) : null}
       </Sheet>
+
+      <StandardDrawer
+        standard={openStandard}
+        onClose={() => setOpenStandard(null)}
+        onNotify={setToast}
+        onJumpStatute={handleJumpStatute}
+      />
 
       {toast ? (
         <p className="lm-toast" role="status">

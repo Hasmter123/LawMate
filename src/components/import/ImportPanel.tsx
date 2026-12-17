@@ -4,10 +4,14 @@
  * 交互强制分成两步：选文件 → 看到预检报告 → 才允许写库。
  * 不允许"选完文件直接导入"，因为导入是成批改数据的操作，必须给人一次否决的机会。
  */
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
 
 import { Badge } from '@/components/Badge';
+import { AuditQueueSheet } from '@/components/import/AuditQueueSheet';
+import { AuditReportCard } from '@/components/import/AuditReportCard';
 import { QuestionBankManager } from '@/components/import/QuestionBankManager';
+import { db } from '@/db/db';
 import {
   deleteQuestionBankCascade,
   deriveBankCategory,
@@ -32,7 +36,13 @@ import {
   type ConflictPolicy,
   type PreflightReport,
 } from '@/importers/questionBank';
-import type { QuestionBankRecord } from '@/schemas';
+import {
+  importStandardPack,
+  preflightStandardPack,
+  type StandardPackPreflightReport,
+} from '@/importers/standardPack';
+import { STANDARD_PACK_SPEC, type QuestionBankRecord } from '@/schemas';
+import { upsertCardsFromStandardPack } from '@/useCases/review';
 
 type Stage = 'idle' | 'preview' | 'importing' | 'done';
 
@@ -56,6 +66,10 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
   const [raw, setRaw] = useState<unknown>(null);
   const [policy, setPolicy] = useState<ConflictPolicy>('skip');
   const [report, setReport] = useState<PreflightReport | null>(null);
+  const [standardReport, setStandardReport] = useState<StandardPackPreflightReport | null>(null);
+  const [importedPackId, setImportedPackId] = useState<string | null>(null);
+  const [derivingPackCards, setDerivingPackCards] = useState(false);
+  const [auditQueueOpen, setAuditQueueOpen] = useState(false);
   const [bankNameInput, setBankNameInput] = useState('');
   const [bankCategoryInput, setBankCategoryInput] = useState('');
   const [duplicateBankConflict, setDuplicateBankConflict] = useState<QuestionBankRecord | null>(null);
@@ -74,6 +88,15 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
   const [alsoDeleteLocal, setAlsoDeleteLocal] = useState(true);
   const [deletingBuiltIn, setDeletingBuiltIn] = useState(false);
 
+  const openAuditCount = useLiveQuery(
+    async () => {
+      const rows = await db.audit_queue.toArray();
+      return rows.filter((r) => r.status === 'open' || r.status === 'ai_queued').length;
+    },
+    [],
+    0,
+  );
+
   // 内置题库清单：由 vite 插件把 seed/ 目录挂到 /seed 下（手机没法选电脑上的文件）
   useEffect(() => {
     let cancelled = false;
@@ -90,15 +113,54 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
     };
   }, []);
 
-  /** 统一入口：文件与内置题库都走这里，预检逻辑只有一份。 */
-  async function previewJson(raw: unknown, name: string) {
+  /** 统一入口：文件与内置题库都走这里，预检逻辑只有一份；自动识别标准包 vs 题库 JSON。 */
+  async function previewJson(rawInput: unknown, name: string) {
     setMessage(null);
     setReport(null);
+    setStandardReport(null);
+    setImportedPackId(null);
     setDuplicateBankConflict(null);
     setFileName(name);
-    setRaw(raw);
-    const existing = await loadExistingIndex();
-    const nextReport = preflight(raw, existing, { policy });
+    setRaw(rawInput);
+
+    const maybeSpec =
+      rawInput && typeof rawInput === 'object' && !Array.isArray(rawInput)
+        ? (rawInput as { spec?: unknown }).spec
+        : undefined;
+
+    if (maybeSpec === STANDARD_PACK_SPEC) {
+      const [statuteIds, standardIds] = await Promise.all([
+        db.statutes.toCollection().primaryKeys(),
+        db.knowledge_standards.toCollection().primaryKeys(),
+      ]);
+      const nextStdReport = preflightStandardPack(rawInput, {
+        existingStatuteIds: new Set(statuteIds.map(String)),
+        existingStandardIds: new Set(standardIds.map(String)),
+      });
+      setStandardReport(nextStdReport);
+      setStage('preview');
+      return;
+    }
+
+    const [existing, standards, lawVersions, existingSourcesList, existingQs] = await Promise.all([
+      loadExistingIndex(),
+      db.knowledge_standards.toArray(),
+      db.lawVersions.toArray(),
+      db.sources.toArray(),
+      db.questions.toArray(),
+    ]);
+    const nextReport = preflight(rawInput, existing, {
+      policy,
+      standards,
+      lawVersions,
+      existingSources: new Map(existingSourcesList.map((s) => [s.id, s])),
+      existingQuestions: existingQs.map((q) => ({
+        id: q.id,
+        subjectId: q.subjectId,
+        stem: q.stem,
+        contentHash: q.contentHash,
+      })),
+    });
     setReport(nextReport);
     setBankNameInput(deriveBankName(name, nextReport.title));
     const writableRows = nextReport.items
@@ -106,6 +168,35 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
       .filter((row): row is NonNullable<typeof row> => row !== undefined);
     setBankCategoryInput(writableRows.length > 0 ? deriveBankCategory(writableRows) : '综合');
     setStage('preview');
+  }
+
+  async function handleImportStandardPack() {
+    if (!standardReport || !standardReport.ok) return;
+    setStage('importing');
+    try {
+      const res = await importStandardPack(standardReport);
+      setImportedPackId(res.packId);
+      setStage('done');
+      const summary = `已导入知识标准包「${standardReport.meta?.title ?? res.packId}」（新增 ${res.created} / 更新 ${res.updated} 张）`;
+      setMessage(summary);
+      onImported?.(summary);
+    } catch (e) {
+      setStage('preview');
+      setMessage(`标准包导入失败：${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+
+  async function handleDerivePackCards() {
+    if (!importedPackId || derivingPackCards) return;
+    setDerivingPackCards(true);
+    try {
+      const res = await upsertCardsFromStandardPack(importedPackId);
+      setMessage(
+        `已从标准包派生 SM-2 记忆卡：新增 ${res.created} 张，刷新 ${res.updated} 张（既有复习进度保持不变）`,
+      );
+    } finally {
+      setDerivingPackCards(false);
+    }
   }
 
   async function handleBuiltIn(entry: BuiltInFile) {
@@ -266,6 +357,18 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
         >
           管理本地题库
         </button>
+        <button
+          type="button"
+          onClick={() => setAuditQueueOpen(true)}
+          className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-card px-3.5 text-sm font-medium text-ink hover:bg-surface-2"
+        >
+          <span>异常待审</span>
+          {openAuditCount > 0 ? (
+            <span className="inline-flex min-w-[20px] items-center justify-center rounded-full bg-bad px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white tabular-nums">
+              {openAuditCount}
+            </span>
+          ) : null}
+        </button>
         {fileName ? <span className="text-xs text-muted">已选：{fileName}</span> : null}
       </div>
 
@@ -400,6 +503,92 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
 
       {message ? <p className="mt-3 text-sm text-muted">{message}</p> : null}
 
+      {standardReport && stage !== 'idle' ? (
+        <div className="mt-4 space-y-3 rounded-xl border border-line bg-surface-2/30 p-3.5" data-testid="standard-pack-preview">
+          {!standardReport.ok ? (
+            <div className="rounded-lg border border-bad/40 bg-card p-3">
+              <p className="text-sm font-medium text-bad">标准包校验未通过，未写入任何数据</p>
+              <ul className="mt-2 space-y-1 text-xs text-muted">
+                {standardReport.issues.slice(0, 10).map((i) => (
+                  <li key={`${i.path}-${i.message}`}>
+                    <code className="font-mono">{i.path}</code>：{i.message}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone="accent">知识标准包</Badge>
+                <span className="text-[15px] font-semibold text-ink">
+                  {standardReport.meta?.title}
+                </span>
+                {standardReport.meta?.synthetic ? (
+                  <Badge tone="warn">测试合成包</Badge>
+                ) : null}
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+                {[
+                  ['标准卡', standardReport.stats.valid],
+                  ['含学说争议', standardReport.stats.withDisputes],
+                  ['闪卡种子', standardReport.stats.withFlashcardSeed],
+                  ['遮字种子', standardReport.stats.withClozeSeed],
+                ].map(([label, val]) => (
+                  <div key={String(label)} className="rounded border border-line bg-card px-3 py-2">
+                    <p className="text-xs text-muted">{label}</p>
+                    <p className="text-lg tabular-nums">{val}</p>
+                  </div>
+                ))}
+              </div>
+              {standardReport.missingStatuteIds.length > 0 ? (
+                <p className="text-xs text-warn">
+                  提示：{standardReport.missingStatuteIds.length} 条关联法条尚未载入本地法典（可前往「法典」页补齐，不阻断导入）。
+                </p>
+              ) : null}
+              {standardReport.warnings.length > 0 ? (
+                <div className="rounded-lg border border-warn/40 bg-warn-soft/40 p-2.5 text-xs text-ink-2">
+                  {standardReport.warnings.slice(0, 5).map((w) => (
+                    <p key={w}>{w}</p>
+                  ))}
+                </div>
+              ) : null}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={stage === 'importing'}
+                  onClick={() => void handleImportStandardPack()}
+                  className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-accent px-4 text-sm font-medium text-on-accent disabled:opacity-40"
+                >
+                  {stage === 'importing' ? '写入中…' : `确认导入标准包（${standardReport.stats.valid} 张）`}
+                </button>
+                {importedPackId ? (
+                  <button
+                    type="button"
+                    disabled={derivingPackCards}
+                    onClick={() => void handleDerivePackCards()}
+                    className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-accent/40 bg-accent-soft px-4 text-sm font-medium text-accent disabled:opacity-40"
+                  >
+                    {derivingPackCards ? '派生中…' : '生成 / 刷新 SM-2 记忆卡'}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStage('idle');
+                    setStandardReport(null);
+                    setImportedPackId(null);
+                    setRaw(null);
+                  }}
+                  className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-3.5 text-sm text-muted hover:text-ink"
+                >
+                  关闭
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      ) : null}
+
       {report && stage !== 'idle' ? (
         <div className="mt-4 space-y-4">
           {!report.ok ? (
@@ -457,6 +646,12 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
                   </label>
                 ))}
               </div>
+
+              <AuditReportCard
+                summary={report.auditSummary}
+                findings={report.auditFindings}
+                lawCoverageNote={report.lawCoverageNote}
+              />
 
               {report.legacyLawWarnings.length > 0 ? (
                 <div className="rounded-lg border border-warn/40 bg-warn-soft p-3 text-xs">
@@ -627,6 +822,10 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
         open={managerOpen}
         onClose={() => setManagerOpen(false)}
         onChanged={(msg) => setMessage(msg)}
+      />
+      <AuditQueueSheet
+        open={auditQueueOpen}
+        onClose={() => setAuditQueueOpen(false)}
       />
     </div>
   );
