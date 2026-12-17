@@ -157,14 +157,18 @@ export default function Codex() {
   async function loadLibrary() {
     setLoading(true);
     try {
-      await loadLawLibrary((done, total) => setProgress({ done, total }));
+      const res = await loadLawLibrary((done, total) => setProgress({ done, total }));
       setProgress(null);
+      setToast(res.added > 0 ? `已补齐 ${res.added} 条新法条/案例` : '本地法典已是最新');
     } finally {
       setLoading(false);
     }
   }
 
   const libraryEmpty = tab !== 'standards' && statutes.length === 0 && cases.length === 0;
+  const missingStatutes = builtin ? Math.max(0, builtin.statutes - statutes.length) : 0;
+  const missingCases = builtin ? Math.max(0, builtin.cases - cases.length) : 0;
+  const hasLibraryUpdates = !libraryEmpty && tab !== 'standards' && (missingStatutes > 0 || missingCases > 0);
 
   function handleJumpStatute(statuteId: string) {
     const matched = statutes.find((s) => s.id === statuteId);
@@ -219,6 +223,29 @@ export default function Codex() {
         />
       ) : (
         <>
+          {hasLibraryUpdates && builtin ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-accent/35 bg-accent-soft/60 px-3 py-2.5 text-[13px]">
+              <div className="min-w-0 flex-1 leading-[1.5] text-ink">
+                <span className="font-semibold">发现新入库法典</span>
+                <span className="ml-1.5 text-ink-2">
+                  还有 {missingStatutes} 条新法条未载入（内置共 {builtin.laws} 部 / {builtin.statutes} 条）
+                </span>
+              </div>
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => void loadLibrary()}
+                className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl bg-accent px-3.5 text-[13px] font-medium text-on-accent disabled:opacity-50"
+              >
+                {loading
+                  ? progress
+                    ? `补齐中 ${progress.done}/${progress.total}`
+                    : '补齐中…'
+                  : '补齐法条'}
+              </button>
+            </div>
+          ) : null}
+
           <SearchField
             value={query}
             onChange={setQuery}
