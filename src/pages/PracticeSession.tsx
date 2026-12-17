@@ -155,6 +155,10 @@ function QuestionPanel({
   const [justSubmitted, setJustSubmitted] = useState(false);
   const [draftAnswer, setDraftAnswer] = useState('');
   const [evaluating, setEvaluating] = useState(false);
+  /** 主观题自评页已手动打分的采分点集合：未打分前保持中性「待评」态，避免满屏红底「未中」噪音 */
+  const [evaluatedPointIds, setEvaluatedPointIds] = useState<Set<string>>(() => new Set());
+  /** 主观题顶部「标疑」收纳栏展开态：默认收起，点击「标疑」后在下方展开独立一行争议状态栏 */
+  const [disputeTrayOpen, setDisputeTrayOpen] = useState(false);
   const [subjectiveVerdicts, setSubjectiveVerdicts] = useState<RubricVerdict[]>(() => {
     if (attempt?.rubricVerdicts && attempt.rubricVerdicts.length > 0) {
       return attempt.rubricVerdicts;
@@ -688,54 +692,138 @@ function QuestionPanel({
         <div ref={cardRef} className={`h-full will-change-transform ${slideEnterClass}`}>
           <div ref={scrollRef} className="h-full overflow-y-auto overscroll-y-contain">
             <div className="mx-auto max-w-2xl px-4 py-3">
-              {/* 紧凑单行题型与辅助微工具条 */}
-              <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                <Badge tone="accent">{QUESTION_TYPE_LABELS[question.type]}</Badge>
-                {isWrongbookMode ? <Badge tone="bad">错题重刷</Badge> : null}
-                {shuffleActive ? <Badge tone="neutral">乱序</Badge> : null}
-                {question.type === 'multi' || question.type === 'indefinite' ? (
-                  <Badge tone="warn">多选/少选/错选均不得分</Badge>
-                ) : null}
-                {dispute ? (
-                  <Badge tone={dispute.tone} title={dispute.title}>
-                    {dispute.badgeLabel}
-                  </Badge>
-                ) : null}
-                {simulated ? (
-                  <Badge tone="warn" title="AI 生成的模拟题，非真题；答案需人工核对">
-                    模拟题
-                  </Badge>
-                ) : null}
+              {/* 题型与辅助工具条：主观题采用收纳式两行结构，杜绝竖排折行与孤儿按钮；客观题保持原布局 */}
+              {isSubjective ? (
+                <div className="mb-2.5 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
+                      <Badge tone="accent">{QUESTION_TYPE_LABELS[question.type]}</Badge>
+                      {simulated ? (
+                        <Badge tone="warn" title="AI 生成的模拟题，非真题；答案需人工核对">
+                          模拟题
+                        </Badge>
+                      ) : null}
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => onOpenStatute()}
+                        className="lm-press inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-ctl border border-line bg-card px-2.5 text-xs font-medium text-ink-2 hover:bg-surface-2"
+                      >
+                        查法条
+                      </button>
+                      <button
+                        type="button"
+                        aria-expanded={disputeTrayOpen}
+                        onClick={() => setDisputeTrayOpen((v) => !v)}
+                        className={`lm-press inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-ctl border px-2.5 text-xs font-medium transition-colors duration-[180ms] ${
+                          disputeTrayOpen || question.disputed
+                            ? 'border-accent/50 bg-accent-soft text-ink font-semibold'
+                            : 'border-line bg-card text-ink-2 hover:bg-surface-2'
+                        }`}
+                      >
+                        标疑
+                      </button>
+                    </div>
+                  </div>
 
-                <div className="ml-auto flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => onOpenStatute()}
-                    className="lm-press inline-flex h-6 items-center rounded-md border border-line bg-card px-2 text-[11px] font-medium text-ink-2 hover:bg-surface-2"
-                  >
-                    查法条
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={flagged}
-                    onClick={toggleFlag}
-                    title="只在本机标记，不写入题库"
-                    className={`lm-press inline-flex h-6 items-center rounded-md border px-2 text-[11px] font-medium transition-colors ${
-                      flagged
-                        ? 'border-warn/45 bg-warn-soft text-warn'
-                        : 'border-line text-muted hover:bg-surface-2 hover:text-ink'
-                    }`}
-                  >
-                    标疑
-                  </button>
-                  <DisputeButton
-                    disputed={question.disputed}
-                    busy={flagBusy}
-                    onMark={(type) => void markDisputed(type)}
-                    onClear={() => void clearDisputed()}
-                  />
+                  {disputeTrayOpen ? (
+                    <div
+                      role="group"
+                      aria-label="主观题标疑状态栏"
+                      className="lm-rise flex flex-wrap items-center gap-1.5 rounded-ctl border border-line bg-surface-2/70 px-2.5 py-2"
+                    >
+                      {(
+                        [
+                          { type: 'legacy_law', label: '旧法过时' },
+                          { type: 'doctrine_conflict', label: '学说争议' },
+                          { type: 'typo', label: '题干存疑' },
+                        ] as const
+                      ).map((opt) => {
+                        const active = question.disputed && question.disputeType === opt.type;
+                        return (
+                          <button
+                            key={opt.type}
+                            type="button"
+                            disabled={flagBusy}
+                            aria-pressed={active}
+                            onClick={() => {
+                              if (active) {
+                                void clearDisputed();
+                              } else {
+                                void markDisputed(opt.type);
+                              }
+                            }}
+                            className={`lm-press inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-ctl border px-2.5 text-xs font-medium transition-colors duration-[180ms] disabled:opacity-45 ${
+                              active
+                                ? 'border-accent/50 bg-accent-soft text-ink font-semibold'
+                                : 'border-line bg-card text-ink-2 hover:bg-surface-2'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                      <button
+                        type="button"
+                        disabled={flagBusy}
+                        onClick={() => setDisputeTrayOpen(false)}
+                        className="lm-press ml-auto inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-ctl px-2 text-xs text-muted hover:text-ink"
+                      >
+                        取消
+                      </button>
+                    </div>
+                  ) : null}
                 </div>
-              </div>
+              ) : (
+                <div className="mb-2 flex flex-wrap items-center gap-1.5">
+                  <Badge tone="accent">{QUESTION_TYPE_LABELS[question.type]}</Badge>
+                  {isWrongbookMode ? <Badge tone="bad">错题重刷</Badge> : null}
+                  {shuffleActive ? <Badge tone="neutral">乱序</Badge> : null}
+                  {question.type === 'multi' || question.type === 'indefinite' ? (
+                    <Badge tone="warn">多选/少选/错选均不得分</Badge>
+                  ) : null}
+                  {dispute ? (
+                    <Badge tone={dispute.tone} title={dispute.title}>
+                      {dispute.badgeLabel}
+                    </Badge>
+                  ) : null}
+                  {simulated ? (
+                    <Badge tone="warn" title="AI 生成的模拟题，非真题；答案需人工核对">
+                      模拟题
+                    </Badge>
+                  ) : null}
+
+                  <div className="ml-auto flex shrink-0 items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onOpenStatute()}
+                      className="lm-press inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-md border border-line bg-card px-2 text-[11px] font-medium text-ink-2 hover:bg-surface-2"
+                    >
+                      查法条
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={flagged}
+                      onClick={toggleFlag}
+                      title="只在本机标记，不写入题库"
+                      className={`lm-press inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-md border px-2 text-[11px] font-medium transition-colors ${
+                        flagged
+                          ? 'border-warn/45 bg-warn-soft text-warn'
+                          : 'border-line text-muted hover:bg-surface-2 hover:text-ink'
+                      }`}
+                    >
+                      标疑
+                    </button>
+                    <DisputeButton
+                      disputed={question.disputed}
+                      busy={flagBusy}
+                      onMark={(type) => void markDisputed(type)}
+                      onClear={() => void clearDisputed()}
+                    />
+                  </div>
+                </div>
+              )}
 
               {/* 题干区：去冗余外框，自动分段 + 末尾设问剥离高亮 */}
               {useSubjectiveMaterialBox ? (
@@ -760,10 +848,8 @@ function QuestionPanel({
                     {materialCollapsed ? (
                       <p className="line-clamp-1 text-xs text-muted">{caseSplit.material}</p>
                     ) : (
-                      <div
-                        className="max-h-48 space-y-2.5 overflow-y-auto overscroll-contain pr-1 text-ink sm:max-h-60"
-                        style={stemTextStyle}
-                      >
+                      /* 完整流式展示全部案情正文，移除固定 max-h-48 嵌套裁剪，避免长案情在句中被截断 */
+                      <div className="space-y-2.5 text-ink" style={stemTextStyle}>
                         {materialParagraphs.map((p, i) => (
                           <p key={i} className="lm-prose whitespace-pre-wrap">
                             <LinkedLegalText
@@ -1072,27 +1158,26 @@ function QuestionPanel({
                           value={draftAnswer}
                           onChange={(e) => setDraftAnswer(e.target.value)}
                           placeholder="在此写下你的作答：案例题写结论、依据与说理；法条背诵题默写条文（作答文本仅供本人比对自评，不作系统存档）..."
-                          className="w-full rounded-ctl border border-line bg-surface p-3 text-sm leading-relaxed text-ink placeholder:text-muted focus:border-accent focus:outline-none"
+                          className="w-full resize-none rounded-ctl border border-line bg-surface p-3 text-sm leading-relaxed text-ink placeholder:text-muted focus:border-accent focus:outline-none"
                         />
                       </div>
                     ) : (
                       <div className="space-y-3">
-                        {draftAnswer.trim() ? (
-                          <details className="rounded-ctl border border-line bg-surface-2 p-3 text-xs">
-                            <summary className="cursor-pointer font-medium text-ink-2 select-none">
-                              查看我的作答草稿（{draftAnswer.length} 字）
-                            </summary>
-                            <p className="mt-2 whitespace-pre-wrap leading-relaxed text-ink">
-                              {draftAnswer}
-                            </p>
-                          </details>
-                        ) : null}
-
                         {question.rubric ? (
                           <RubricPanel
                             rubric={question.rubric}
                             verdicts={subjectiveVerdicts}
                             onChange={setSubjectiveVerdicts}
+                            draftText={draftAnswer}
+                            evaluatedIds={evaluatedPointIds}
+                            onMarkEvaluated={(pointId) =>
+                              setEvaluatedPointIds((prev) => {
+                                if (prev.has(pointId)) return prev;
+                                const next = new Set(prev);
+                                next.add(pointId);
+                                return next;
+                              })
+                            }
                           />
                         ) : (
                           <p className="text-xs text-bad">此题缺少采分点配置</p>
@@ -1670,17 +1755,12 @@ export default function PracticeSession() {
               className="lm-press inline-flex min-h-[48px] min-w-[48px] items-center justify-center px-0.5"
             >
               <span
-                className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-[11.5px] font-medium whitespace-nowrap transition-colors duration-[180ms] ${
+                className={`inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-lg border px-2.5 text-[11.5px] transition-colors duration-[180ms] ${
                   highlightActors
-                    ? 'border-accent/45 bg-accent-soft text-accent'
-                    : 'border-line bg-card text-muted hover:text-ink'
+                    ? 'border-accent/50 bg-accent-soft font-semibold text-ink'
+                    : 'border-line bg-card font-normal text-muted hover:text-ink'
                 }`}
               >
-                <span
-                  className={`inline-block h-1.5 w-1.5 rounded-full ${
-                    highlightActors ? 'bg-accent' : 'bg-surface-3'
-                  }`}
-                />
                 标色
               </span>
             </button>

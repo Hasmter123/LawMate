@@ -106,7 +106,8 @@ describe('RubricPanel UI 组件', () => {
     render(<RubricPanel rubric={mockRubric} verdicts={verdicts} onChange={onChange} />);
 
     expect(screen.getByText('占有改定争议：存在通说与少数说')).toBeInTheDocument();
-    const overrideBtn = screen.getByRole('button', { name: '按争议口径改判' });
+    expect(screen.getByText(/当前计分口径：/)).toBeInTheDocument();
+    const overrideBtn = screen.getByRole('button', { name: '切换至此口径' });
     expect(overrideBtn).toBeInTheDocument();
 
     fireEvent.click(overrideBtn);

@@ -122,8 +122,9 @@ describe('主观题作答页', () => {
     expect(within(screen.getByTestId('rubric-panel')).getAllByText(/0 \/ 10 分/).length).toBeGreaterThan(0);
 
     // 通说下“折中说”为 full：第一个替代观点
-    const overrideButtons = screen.getAllByRole('button', { name: '按争议口径改判' });
+    const overrideButtons = screen.getAllByRole('button', { name: '切换至此口径' });
     expect(overrideButtons.length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText('当前计分口径：否定说（通说）')).toBeInTheDocument();
     fireEvent.click(overrideButtons[0]!);
     expect(await screen.findByText('已按争议口径改判')).toBeInTheDocument();
 
@@ -140,5 +141,41 @@ describe('主观题作答页', () => {
     ).toBe(true);
     expect(attempt.verdict).toBe('partial');
     expect(attempt.scoreAwarded).toBeCloseTo(0.2, 6);
+  });
+
+  it('主观题案情完整渲染无截断、标疑栏默认收纳、自评初始待评去噪且支持我的草稿悬浮对照', async () => {
+    await openSession();
+
+    // 1. 案情材料 222 字完整展示（无 max-h-48 截断），草稿框禁止原生拖拽角标
+    const materialRegion = screen.getByRole('region', { name: '案情材料' });
+    expect(materialRegion.textContent).toContain('付清全款');
+    expect(materialRegion.textContent).toContain('此时相机仍在乙手中');
+    expect(screen.getByRole('textbox').className).toContain('resize-none');
+
+    // 2. 标疑收纳栏默认收起，点「标疑」展开独立一行，点「取消」收起
+    expect(screen.queryByRole('group', { name: '主观题标疑状态栏' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '标疑' }));
+    const tray = screen.getByRole('group', { name: '主观题标疑状态栏' });
+    expect(within(tray).getByRole('button', { name: '旧法过时' })).toBeInTheDocument();
+    expect(within(tray).getByRole('button', { name: '学说争议' })).toBeInTheDocument();
+    expect(within(tray).getByRole('button', { name: '题干存疑' })).toBeInTheDocument();
+    fireEvent.click(within(tray).getByRole('button', { name: '取消' }));
+    expect(screen.queryByRole('group', { name: '主观题标疑状态栏' })).not.toBeInTheDocument();
+
+    // 3. 输入草稿进入自评：默认中性「待评」态不展失分原因，顶部可一键展开「我的草稿」对照
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: DRAFT_TEXT } });
+    fireEvent.click(screen.getByRole('button', { name: '进入逐点自评' }));
+    await screen.findByTestId('rubric-panel');
+
+    expect(screen.getAllByText('待评').length).toBe(6);
+    expect(screen.queryByText('失分原因：')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /我的草稿/ }));
+    expect(screen.getByTestId('rubric-draft-preview')).toHaveTextContent(DRAFT_TEXT);
+
+    // 4. 手动选定某点「未中」后，仅该点展开失分原因
+    const missButtons = screen.getAllByRole('button', { name: '未中' });
+    fireEvent.click(missButtons[0]!);
+    expect(screen.getAllByText('失分原因：').length).toBe(1);
   });
 });
