@@ -110,6 +110,7 @@ export async function listQuestionBanksWithStats(
         importedAt: Math.min(...qs.map((q) => q.createdAt)),
         questionCount: qs.length,
         category: deriveBankCategory(qs),
+        isLegacy: bId === LEGACY_DEFAULT_BANK_ID,
       });
     }
   }
@@ -119,9 +120,10 @@ export async function listQuestionBanksWithStats(
     const qs = qByBank.get(b.id) ?? [];
     // 若历史默认题库里本身一题都没有，就不占据界面列表
     if (b.id === LEGACY_DEFAULT_BANK_ID && qs.length === 0) continue;
-    const attemptedCount = qs.filter((q) => q.stats.attempts > 0).length;
+    const attemptedCount = qs.filter((q) => Math.max(q.attemptCount ?? 0, q.stats.attempts) > 0).length;
     summaries.push({
       ...b,
+      isLegacy: b.isLegacy ?? b.id === LEGACY_DEFAULT_BANK_ID,
       questionCount: qs.length,
       actualCount: qs.length,
       attemptedCount,
@@ -130,6 +132,17 @@ export async function listQuestionBanksWithStats(
   }
 
   return summaries.sort((a, b) => b.importedAt - a.importedAt);
+}
+
+/** 按题库名称查找已存在记录（去首尾空格后精确匹配），用于导入前同名冲突提示。 */
+export async function findQuestionBankByName(
+  name: string,
+  instance: LawMateDB = db,
+): Promise<QuestionBankRecord | null> {
+  const target = name.trim();
+  if (!target) return null;
+  const banks = await instance.question_banks.toArray();
+  return banks.find((b) => b.name.trim() === target) ?? null;
 }
 
 /** 重命名本地题库。 */

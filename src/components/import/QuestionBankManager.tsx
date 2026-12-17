@@ -1,8 +1,9 @@
 /**
  * 管理本地题库抽屉（Sheet）：
- * - 按 importedAt 倒序展示所有已导入题库（名称、分类、导入时间、题量、已刷进度）；
- * - 支持单个题库重命名；
- * - 支持二次确认级联删除，并在存在关联 SM-2 记忆卡时让用户选择「同步清理」或「保留但解除关联」。
+ * - 按 importedAt 倒序展示所有已导入题库（含 legacy_default 历史迁移库，标签区分「历史迁移」与「最近导入」）；
+ * - 展示题库名称、导入日期、题量、已刷进度、科目标签；
+ * - 支持单个题库重命名（非空校验）；
+ * - 支持二次确认级联删除，并在存在关联 SM-2 记忆卡时提供默认不勾选的复选框选择是否同步清理。
  */
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
@@ -12,10 +13,11 @@ import {
   deleteQuestionBankCascade,
   listQuestionBanksWithStats,
   renameQuestionBank,
-  type CascadeCardPolicy,
   type QuestionBankSummary,
 } from '@/db/repos/questionBanks';
+import { reconcilePracticeScope } from '@/domain/practiceScope';
 import { formatDateTime } from '@/lib/format';
+import { LEGACY_DEFAULT_BANK_ID } from '@/schemas';
 
 export function QuestionBankManager({
   open,
@@ -35,7 +37,8 @@ export function QuestionBankManager({
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
   const [deletingBank, setDeletingBank] = useState<QuestionBankSummary | null>(null);
-  const [cardPolicy, setCardPolicy] = useState<CascadeCardPolicy>('unlink');
+  /** 默认不勾选：保留关联记忆卡并解除原题关联，避免误删已积累的 SM-2 进度。 */
+  const [deleteLinkedCards, setDeleteLinkedCards] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -67,15 +70,22 @@ export function QuestionBankManager({
     setBusy(true);
     setError(null);
     try {
-      const res = await deleteQuestionBankCascade(deletingBank.id, cardPolicy);
+      const policy = deleteLinkedCards ? 'delete' : 'unlink';
+      const res = await deleteQuestionBankCascade(deletingBank.id, policy);
+      const remaining = await listQuestionBanksWithStats();
+      reconcilePracticeScope(
+        remaining.map((b) => b.id),
+        deletingBank.id,
+      );
       const cardTip =
         res.affectedCards > 0
           ? res.cardPolicy === 'delete'
-            ? `，已同步清理 ${res.affectedCards} 张关联记忆卡`
+            ? `，已同步删除 ${res.affectedCards} 张关联记忆卡`
             : `，已保留 ${res.affectedCards} 张记忆卡并解除原题关联`
           : '';
       const msg = `已删除「${deletingBank.name}」（共移除 ${res.deletedQuestions} 题${cardTip}）`;
       setDeletingBank(null);
+      setDeleteLinkedCards(false);
       setNotice(msg);
       onChanged?.(msg);
     } catch (e) {
@@ -91,14 +101,19 @@ export function QuestionBankManager({
       onClose={() => {
         setRenamingId(null);
         setDeletingBank(null);
+        setDeleteLinkedCards(false);
         setError(null);
         onClose();
       }}
       title="管理本地题库"
       footer={
         <div className="flex justify-end">
-          <Button variant="ghost" onClick={onClose}>
-            完成
+          <Button
+            variant="ghost"
+            onClick={onClose}
+            className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
+          >
+            关闭
           </Button>
         </div>
       }
@@ -126,42 +141,29 @@ export function QuestionBankManager({
             </p>
 
             {deletingBank.linkedCardCount > 0 ? (
-              <div className="space-y-2 rounded-ctl border border-line bg-surface p-3 text-xs">
-                <p className="font-medium text-ink">
-                  检测到 {deletingBank.linkedCardCount} 张关联的 SM-2 记忆卡，请选择处理方式：
-                </p>
-                <label className="flex cursor-pointer items-start gap-2">
-                  <input
-                    type="radio"
-                    name="cascade-card-policy"
-                    checked={cardPolicy === 'unlink'}
-                    onChange={() => setCardPolicy('unlink')}
-                    className="mt-0.5"
-                  />
-                  <span>
-                    <strong className="text-ink">保留记忆卡但解除原题关联</strong>（推荐：不影响已积累的 SM-2 记忆进度）
-                  </span>
-                </label>
-                <label className="flex cursor-pointer items-start gap-2">
-                  <input
-                    type="radio"
-                    name="cascade-card-policy"
-                    checked={cardPolicy === 'delete'}
-                    onChange={() => setCardPolicy('delete')}
-                    className="mt-0.5"
-                  />
-                  <span>
-                    <strong className="text-bad">同步清理关联记忆卡</strong>（连同其复习记录一并删除）
-                  </span>
-                </label>
-              </div>
+              <label className="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-ctl border border-line bg-surface px-3 py-2.5 text-xs text-ink">
+                <input
+                  type="checkbox"
+                  checked={deleteLinkedCards}
+                  onChange={(e) => setDeleteLinkedCards(e.target.checked)}
+                  className="h-4 w-4 shrink-0 accent-[var(--accent)]"
+                />
+                <span className="leading-relaxed">
+                  同时删除关联的 <strong className="tabular-nums">{deletingBank.linkedCardCount}</strong>{' '}
+                  张记忆卡（不勾选则保留卡片并解除原题关联）
+                </span>
+              </label>
             ) : null}
 
-            <div className="flex justify-end gap-2 pt-1">
+            <div className="flex flex-wrap justify-end gap-2 pt-1">
               <Button
                 variant="ghost"
                 disabled={busy}
-                onClick={() => setDeletingBank(null)}
+                onClick={() => {
+                  setDeletingBank(null);
+                  setDeleteLinkedCards(false);
+                }}
+                className="min-h-[48px] min-w-[48px] shrink-0 whitespace-nowrap"
               >
                 取消
               </Button>
@@ -169,7 +171,7 @@ export function QuestionBankManager({
                 type="button"
                 disabled={busy}
                 onClick={() => void handleConfirmDelete()}
-                className="rounded-ctl bg-bad px-3.5 py-2 text-xs font-medium text-white disabled:opacity-50"
+                className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl bg-bad px-4 text-xs font-semibold text-white disabled:opacity-50"
               >
                 {busy ? '删除中…' : '确认级联删除'}
               </button>
@@ -191,24 +193,26 @@ export function QuestionBankManager({
                   ? Math.round((bank.attemptedCount / bank.actualCount) * 100)
                   : 0;
               const isRenaming = renamingId === bank.id;
+              const isLegacy = bank.id === LEGACY_DEFAULT_BANK_ID || bank.isLegacy === true;
+              const isLatest = idx === 0;
               return (
                 <Card key={bank.id} className="space-y-2.5 p-3.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       {isRenaming ? (
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <input
                             type="text"
                             value={renameDraft}
                             onChange={(e) => setRenameDraft(e.target.value)}
                             aria-label="新题库名称"
-                            className="min-w-0 flex-1 rounded-ctl border border-accent bg-surface px-2.5 py-1 text-[13px] text-ink focus:outline-none"
+                            className="min-h-[48px] min-w-[140px] flex-1 rounded-ctl border border-accent bg-surface px-3 text-[13.5px] text-ink focus:outline-none"
                           />
                           <button
                             type="button"
                             disabled={busy}
                             onClick={() => void handleSaveRename(bank.id)}
-                            className="shrink-0 rounded-ctl bg-accent px-2.5 py-1 text-xs font-medium text-on-accent disabled:opacity-50"
+                            className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl bg-accent px-3.5 text-xs font-semibold text-on-accent disabled:opacity-50"
                           >
                             保存
                           </button>
@@ -218,35 +222,41 @@ export function QuestionBankManager({
                             onClick={() => {
                               setRenamingId(null);
                               setRenameDraft('');
+                              setError(null);
                             }}
-                            className="shrink-0 text-xs text-muted hover:text-ink"
+                            className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl border border-line bg-card px-3 text-xs text-muted hover:text-ink"
                           >
                             取消
                           </button>
                         </div>
                       ) : (
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <h3 className="truncate text-[13.5px] font-semibold text-ink">
+                          <h3 className="truncate text-[14px] font-semibold text-ink">
                             {bank.name}
                           </h3>
-                          {idx === 0 ? (
-                            <span className="rounded bg-accent-soft px-1.5 py-0.5 text-[10px] font-medium text-accent">
-                              最新
+                          {isLatest ? (
+                            <span className="shrink-0 whitespace-nowrap rounded bg-accent-soft px-1.5 py-0.5 text-[10.5px] font-medium text-accent">
+                              最近导入
+                            </span>
+                          ) : null}
+                          {isLegacy ? (
+                            <span className="shrink-0 whitespace-nowrap rounded border border-line bg-surface-2 px-1.5 py-0.5 text-[10.5px] font-medium text-muted">
+                              历史迁移
                             </span>
                           ) : null}
                         </div>
                       )}
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
-                        <SubjectPill name={bank.category} />
-                        <span className="tabular-nums">{bank.actualCount} 题</span>
-                        <span>导入于 {formatDateTime(bank.importedAt)}</span>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11.5px] text-muted">
+                        <SubjectPill name={bank.category} className="whitespace-nowrap" />
+                        <span className="shrink-0 whitespace-nowrap tabular-nums">{bank.actualCount} 题</span>
+                        <span className="shrink-0 whitespace-nowrap">导入于 {formatDateTime(bank.importedAt)}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* 已刷进度条 */}
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between text-[11px] text-muted tabular-nums">
+                    <div className="flex items-center justify-between text-[11.5px] text-muted tabular-nums">
                       <span>
                         已刷 {bank.attemptedCount} / {bank.actualCount} 题
                       </span>
@@ -260,21 +270,22 @@ export function QuestionBankManager({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-surface-2 pt-2 text-[11.5px]">
-                    <span className="text-faint">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-surface-2 pt-1.5 text-[12px]">
+                    <span className="shrink-0 whitespace-nowrap text-faint">
                       {bank.linkedCardCount > 0 ? `关联 ${bank.linkedCardCount} 张记忆卡` : '无关联记忆卡'}
                     </span>
-                    <div className="flex items-center gap-3">
+                    <div className="flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
                         disabled={busy}
                         onClick={() => {
                           setDeletingBank(null);
+                          setDeleteLinkedCards(false);
                           setRenamingId(bank.id);
                           setRenameDraft(bank.name);
                           setError(null);
                         }}
-                        className="font-medium text-accent hover:underline"
+                        className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl px-3 font-medium text-accent hover:bg-accent-soft/60"
                       >
                         重命名
                       </button>
@@ -284,10 +295,10 @@ export function QuestionBankManager({
                         onClick={() => {
                           setRenamingId(null);
                           setDeletingBank(bank);
-                          setCardPolicy('unlink');
+                          setDeleteLinkedCards(false);
                           setError(null);
                         }}
-                        className="text-bad/85 hover:text-bad"
+                        className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl px-3 font-medium text-bad/90 hover:bg-bad-soft/70 hover:text-bad"
                       >
                         删除
                       </button>

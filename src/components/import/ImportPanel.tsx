@@ -10,7 +10,9 @@ import { Badge } from '@/components/Badge';
 import { QuestionBankManager } from '@/components/import/QuestionBankManager';
 import {
   deleteQuestionBankCascade,
+  deriveBankCategory,
   deriveBankName,
+  findQuestionBankByName,
   listQuestionBanksWithStats,
   type QuestionBankSummary,
 } from '@/db/repos/questionBanks';
@@ -20,12 +22,17 @@ import {
   restoreAllBuiltInFiles,
 } from '@/domain/hiddenBuiltInBanks';
 import {
+  focusPracticeScopeOnLatest,
+  reconcilePracticeScope,
+} from '@/domain/practiceScope';
+import {
   importBank,
   loadExistingIndex,
   preflight,
   type ConflictPolicy,
   type PreflightReport,
 } from '@/importers/questionBank';
+import type { QuestionBankRecord } from '@/schemas';
 
 type Stage = 'idle' | 'preview' | 'importing' | 'done';
 
@@ -49,6 +56,9 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
   const [raw, setRaw] = useState<unknown>(null);
   const [policy, setPolicy] = useState<ConflictPolicy>('skip');
   const [report, setReport] = useState<PreflightReport | null>(null);
+  const [bankNameInput, setBankNameInput] = useState('');
+  const [bankCategoryInput, setBankCategoryInput] = useState('');
+  const [duplicateBankConflict, setDuplicateBankConflict] = useState<QuestionBankRecord | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [fetching, setFetching] = useState(false);
@@ -84,10 +94,17 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
   async function previewJson(raw: unknown, name: string) {
     setMessage(null);
     setReport(null);
+    setDuplicateBankConflict(null);
     setFileName(name);
     setRaw(raw);
     const existing = await loadExistingIndex();
-    setReport(preflight(raw, existing, { policy }));
+    const nextReport = preflight(raw, existing, { policy });
+    setReport(nextReport);
+    setBankNameInput(deriveBankName(name, nextReport.title));
+    const writableRows = nextReport.items
+      .map((item) => item.row)
+      .filter((row): row is NonNullable<typeof row> => row !== undefined);
+    setBankCategoryInput(writableRows.length > 0 ? deriveBankCategory(writableRows) : '综合');
     setStage('preview');
   }
 
@@ -124,6 +141,11 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
       let extra = '';
       if (matchedLocalBank && alsoDeleteLocal) {
         const res = await deleteQuestionBankCascade(matchedLocalBank.id, 'unlink');
+        const remaining = await listQuestionBanksWithStats();
+        reconcilePracticeScope(
+          remaining.map((b) => b.id),
+          matchedLocalBank.id,
+        );
         extra = `，并同步清理本地已导入的 ${res.deletedQuestions} 题`;
       }
       setPendingDeleteBuiltIn(null);
@@ -172,16 +194,34 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
     }
   }
 
-  async function handleImport() {
+  async function executeImport(allowDuplicateName: boolean) {
     if (raw === null) return;
+    const effectiveName = bankNameInput.trim() || deriveBankName(fileName, report?.title ?? '');
+    if (!allowDuplicateName) {
+      const conflict = await findQuestionBankByName(effectiveName);
+      if (conflict) {
+        setDuplicateBankConflict(conflict);
+        return;
+      }
+    }
+    setDuplicateBankConflict(null);
     setStage('importing');
     try {
-      const { report: r, batchId } = await importBank(raw, { policy, fileName });
+      const { report: r, bankId, bankName, writtenCount } = await importBank(raw, {
+        policy,
+        fileName,
+        bankName: effectiveName,
+        category: bankCategoryInput.trim() || '综合',
+      });
       setReport(r);
       setStage('done');
-      const summary = batchId
-        ? `已导入：新增 ${r.tally.create} 题，更新 ${r.tally.update} 题。批次 ${batchId}`
-        : '没有写入任何题目（全部重复或被跳过）。';
+      if (bankId && writtenCount > 0) {
+        focusPracticeScopeOnLatest();
+      }
+      const summary =
+        bankId && writtenCount > 0
+          ? `已导入「${bankName ?? effectiveName}」共 ${writtenCount} 题，可直接开练`
+          : '没有写入任何题目（全部重复或被跳过）。';
       setMessage(summary);
       // 导入完成后由调用方收起面板并显示摘要——面板本身留着，重开时还能看到上次结果
       onImported?.(summary);
@@ -191,10 +231,14 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
     }
   }
 
+  async function handleImport() {
+    await executeImport(false);
+  }
+
   return (
     <div className="rounded-xl border border-line p-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <label className="cursor-pointer rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-surface-2">
+      <div className="flex flex-wrap items-center gap-2.5">
+        <label className="inline-flex min-h-[48px] min-w-[48px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-line bg-card px-3.5 text-sm font-medium text-ink hover:bg-surface-2">
           选择题库 JSON
           <input
             type="file"
@@ -211,14 +255,14 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
           type="button"
           onClick={() => setPasteOpen((v) => !v)}
           aria-expanded={pasteOpen}
-          className="rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-surface-2"
+          className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-line bg-card px-3.5 text-sm font-medium text-ink hover:bg-surface-2"
         >
           粘贴 JSON
         </button>
         <button
           type="button"
           onClick={() => setManagerOpen(true)}
-          className="rounded-lg border border-accent/40 bg-accent-soft px-3 py-1.5 text-sm font-medium text-accent hover:border-accent"
+          className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-accent/40 bg-accent-soft px-3.5 text-sm font-medium text-accent hover:border-accent"
         >
           管理本地题库
         </button>
@@ -331,7 +375,7 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
                       type="button"
                       disabled={fetching || deletingBuiltIn}
                       onClick={() => void handleBuiltIn(f)}
-                      className="rounded border border-line px-2 py-0.5 hover:bg-surface disabled:opacity-40"
+                      className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded border border-line bg-card px-3 text-xs font-medium text-ink hover:bg-surface disabled:opacity-40"
                     >
                       导入
                     </button>
@@ -339,7 +383,7 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
                       type="button"
                       disabled={fetching || deletingBuiltIn}
                       onClick={() => void handleRequestDeleteBuiltIn(f)}
-                      className="rounded border border-bad/30 px-2 py-0.5 text-bad hover:bg-bad-soft disabled:opacity-40"
+                      className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded border border-bad/30 px-3 text-xs font-medium text-bad hover:bg-bad-soft disabled:opacity-40"
                     >
                       删除
                     </button>
@@ -478,12 +522,87 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
                 </ul>
               </details>
 
-              <div className="flex items-center gap-3">
+              {/* 题库登记信息（名称 + 可选科目标签） */}
+              <div className="space-y-2.5 rounded-lg border border-line bg-surface-2/40 p-3">
+                <p className="text-xs font-semibold text-ink">题库登记信息</p>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <label className="space-y-1 sm:col-span-2">
+                    <span className="block text-[11.5px] text-muted">题库名称（默认取文件名，可修改）</span>
+                    <input
+                      type="text"
+                      value={bankNameInput}
+                      onChange={(e) => {
+                        setBankNameInput(e.target.value);
+                        setDuplicateBankConflict(null);
+                      }}
+                      placeholder="例如：民法高频真题"
+                      aria-label="导入题库名称"
+                      className="min-h-[48px] w-full rounded-ctl border border-line-strong bg-card px-3 text-[13.5px] text-ink focus:border-accent focus:outline-none"
+                    />
+                  </label>
+                  <label className="space-y-1">
+                    <span className="block text-[11.5px] text-muted">科目标签（可选）</span>
+                    <input
+                      type="text"
+                      value={bankCategoryInput}
+                      onChange={(e) => setBankCategoryInput(e.target.value)}
+                      placeholder="综合 / 民法 / 刑法"
+                      aria-label="导入题库科目标签"
+                      className="min-h-[48px] w-full rounded-ctl border border-line-strong bg-card px-3 text-[13.5px] text-ink focus:border-accent focus:outline-none"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {duplicateBankConflict ? (
+                <div
+                  role="alert"
+                  className="space-y-2.5 rounded-lg border border-warn/45 bg-warn-soft/50 p-3 text-xs"
+                >
+                  <p className="font-semibold text-ink">
+                    本地已存在同名题库「{duplicateBankConflict.name}」
+                  </p>
+                  <p className="leading-relaxed text-ink-2">
+                    为防止误覆盖旧题库，默认不会静默覆盖。你可以修改新名称，或作为独立副本导入（系统会分配新的题库 ID）。
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      disabled={stage === 'importing'}
+                      onClick={() => {
+                        setBankNameInput(`${duplicateBankConflict.name}（副本）`);
+                        setDuplicateBankConflict(null);
+                      }}
+                      className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl border border-line-strong bg-card px-3 text-xs font-medium text-ink hover:bg-surface-2"
+                    >
+                      改为「{duplicateBankConflict.name}（副本）」
+                    </button>
+                    <button
+                      type="button"
+                      disabled={stage === 'importing'}
+                      onClick={() => void executeImport(true)}
+                      className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl bg-accent px-3.5 text-xs font-semibold text-on-accent disabled:opacity-40"
+                    >
+                      作为独立副本导入
+                    </button>
+                    <button
+                      type="button"
+                      disabled={stage === 'importing'}
+                      onClick={() => setDuplicateBankConflict(null)}
+                      className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-ctl px-3 text-xs text-muted hover:text-ink"
+                    >
+                      取消
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   disabled={stage === 'importing' || report.tally.create + report.tally.update === 0}
                   onClick={() => void handleImport()}
-                  className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent disabled:opacity-40"
+                  className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-accent px-4 text-sm font-medium text-on-accent disabled:opacity-40"
                 >
                   {stage === 'importing' ? '写入中…' : `确认导入（${report.tally.create + report.tally.update} 题）`}
                 </button>
@@ -493,8 +612,9 @@ export function ImportPanel({ onImported }: { onImported?: (summary: string) => 
                     setStage('idle');
                     setReport(null);
                     setRaw(null);
+                    setDuplicateBankConflict(null);
                   }}
-                  className="text-sm text-muted hover:text-ink"
+                  className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-3.5 text-sm text-muted hover:text-ink"
                 >
                   取消
                 </button>

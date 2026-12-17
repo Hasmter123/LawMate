@@ -338,6 +338,8 @@ export interface ImportResult {
   report: PreflightReport;
   batchId: string | null;
   bankId: string | null;
+  bankName: string | null;
+  writtenCount: number;
 }
 
 /**
@@ -346,7 +348,13 @@ export interface ImportResult {
  */
 export async function importBank(
   raw: unknown,
-  options: { policy?: ConflictPolicy; fileName?: string; bankName?: string; now?: number } = {},
+  options: {
+    policy?: ConflictPolicy;
+    fileName?: string;
+    bankName?: string;
+    category?: string;
+    now?: number;
+  } = {},
 ): Promise<ImportResult> {
   const now = options.now ?? Date.now();
   const existing = await loadExistingIndex();
@@ -354,7 +362,7 @@ export async function importBank(
 
   const writable = report.items.filter((i) => i.row !== undefined);
   if (!report.ok || writable.length === 0) {
-    return { report, batchId: null, bankId: null };
+    return { report, batchId: null, bankId: null, bankName: null, writtenCount: 0 };
   }
 
   const suffix = Math.random().toString(36).slice(2, 8);
@@ -364,14 +372,31 @@ export async function importBank(
   const writableRows = writable
     .map((i) => i.row)
     .filter((r): r is Question => r !== undefined)
-    .map((r) => ({ ...r, bankId }));
+    .map((r) => ({
+      ...r,
+      bankId,
+      attemptCount:
+        typeof r.attemptCount === 'number' && Number.isFinite(r.attemptCount) && r.attemptCount >= 0
+          ? r.attemptCount
+          : r.stats.attempts,
+      consecutiveCorrect:
+        typeof r.consecutiveCorrect === 'number' &&
+        Number.isFinite(r.consecutiveCorrect) &&
+        r.consecutiveCorrect >= 0
+          ? r.consecutiveCorrect
+          : 0,
+      isUncertain: typeof r.isUncertain === 'boolean' ? r.isUncertain : false,
+      lastAttemptAt: r.lastAttemptAt !== undefined ? r.lastAttemptAt : r.stats.lastAnsweredAt,
+    }));
 
+  const bankCategory = options.category?.trim() || deriveBankCategory(writableRows);
   const bankRecord: QuestionBankRecord = {
     id: bankId,
     name: bankName,
     importedAt: now,
     questionCount: writableRows.length,
-    category: deriveBankCategory(writableRows),
+    category: bankCategory,
+    isLegacy: false,
   };
 
   const batch: ImportBatch = {
@@ -406,7 +431,7 @@ export async function importBank(
     await db.importBatches.add(batch);
   });
 
-  return { report, batchId, bankId };
+  return { report, batchId, bankId, bankName, writtenCount: writableRows.length };
 }
 
 /** 回滚一个导入批次：只删除本批次创建、且此后未被修改过的记录。 */

@@ -218,13 +218,13 @@ export function Sheet({
           <div className="flex justify-center pt-2 sm:hidden" aria-hidden="true">
             <span className="h-1 w-9 rounded-full bg-line-strong" />
           </div>
-          <div className="flex items-center justify-between px-4 py-2.5 sm:py-3">
+          <div className="flex items-center justify-between px-4 py-1.5 sm:py-2">
             <h2 className="font-display text-base font-semibold text-ink">{title}</h2>
             <button
               type="button"
               onClick={onClose}
               aria-label="关闭"
-              className="lm-press flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-surface-2"
+              className="lm-press flex h-12 w-12 shrink-0 items-center justify-center whitespace-nowrap rounded-lg text-muted hover:bg-surface-2"
             >
               <Icon name="close" className="h-4 w-4" />
             </button>

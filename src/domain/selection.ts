@@ -32,7 +32,7 @@ export function matchesFilter(q: Question, f: SelectionFilter): boolean {
     const qBankId = q.bankId && q.bankId.trim().length > 0 ? q.bankId : LEGACY_DEFAULT_BANK_ID;
     if (!f.bankIds.includes(qBankId)) return false;
   }
-  if (f.unattemptedOnly && q.stats.attempts > 0) return false;
+  if (f.unattemptedOnly && Math.max(q.attemptCount ?? 0, q.stats.attempts) > 0) return false;
   if (f.subjectId && q.subjectId !== f.subjectId) return false;
   if (f.chapterId && q.chapterId !== f.chapterId) return false;
   if (f.type && q.type !== f.type) return false;
