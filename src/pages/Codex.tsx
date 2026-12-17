@@ -28,7 +28,11 @@ import {
 } from '@/components/kit';
 import { db } from '@/db/db';
 import { fetchLibraryStats, listStatutes, loadLawLibrary, type LibraryStats } from '@/db/repos/law';
-import { filterStatutes, LAW_FILTERS } from '@/domain/statuteSearch';
+import {
+  buildCaseFilters,
+  buildStatuteLawFilters,
+  filterStatutes,
+} from '@/domain/statuteSearch';
 import type { CaseEntry, KnowledgeStandard, Statute } from '@/schemas';
 import { createCardFromCase, createCardFromStatute } from '@/useCases/review';
 import { SUBJECT_LABELS } from '@shared/constants';
@@ -56,6 +60,7 @@ export default function Codex() {
     rawTab === 'cases' ? 'cases' : rawTab === 'standards' ? 'standards' : 'statutes';
   const [query, setQuery] = useState('');
   const [law, setLaw] = useState<string>('全部');
+  const [caseFilter, setCaseFilter] = useState<string>('全部');
   const [standardTopic, setStandardTopic] = useState<string>('全部');
   const [visible, setVisible] = useState(PAGE);
   const [openCase, setOpenCase] = useState<CaseEntry | null>(null);
@@ -98,15 +103,26 @@ export default function Codex() {
     input?.focus();
   }, [params]);
 
+  const statuteFilters = useMemo(() => buildStatuteLawFilters(statutes), [statutes]);
+  const caseFilters = useMemo(() => buildCaseFilters(cases), [cases]);
+
+  const effectiveLaw = statuteFilters.includes(law) ? law : '全部';
+  const effectiveCaseFilter = caseFilters.includes(caseFilter) ? caseFilter : '全部';
+
   const q = query.trim().toLowerCase();
   const filteredStatutes = useMemo(
-    () => filterStatutes(statutes, { law, query }),
-    [statutes, law, query],
+    () => filterStatutes(statutes, { law: effectiveLaw, query }),
+    [statutes, effectiveLaw, query],
   );
 
   const filteredCases = useMemo(() => {
     return cases
-      .filter((c) => (law === '全部' ? true : c.issues.some((i) => i.includes(law)) || c.title.includes(law)))
+      .filter((c) =>
+        effectiveCaseFilter === '全部'
+          ? true
+          : c.issues.some((i) => i.includes(effectiveCaseFilter)) ||
+            c.title.includes(effectiveCaseFilter),
+      )
       .filter((c) => {
         if (!q) return true;
         return (
@@ -116,7 +132,7 @@ export default function Codex() {
         );
       })
       .sort((a, b) => b.year - a.year);
-  }, [cases, law, q, query]);
+  }, [cases, effectiveCaseFilter, q, query]);
 
   const standardTopics = useMemo(() => {
     const set = new Set<string>();
@@ -259,12 +275,14 @@ export default function Codex() {
           />
           {tab === 'statutes' ? (
             <div className="flex items-center justify-between gap-2">
-              <Chips
-                label="按法域筛选"
-                value={law}
-                onChange={setLaw}
-                options={LAW_FILTERS.map((f) => ({ value: f, label: f }))}
-              />
+              <div className="min-w-0 flex-1">
+                <Chips
+                  label="按法域筛选"
+                  value={effectiveLaw}
+                  onChange={setLaw}
+                  options={statuteFilters.map((f) => ({ value: f, label: f }))}
+                />
+              </div>
               <button
                 type="button"
                 role="switch"
@@ -281,10 +299,10 @@ export default function Codex() {
             </div>
           ) : tab === 'cases' ? (
             <Chips
-              label="按法域筛选"
-              value={law}
-              onChange={setLaw}
-              options={LAW_FILTERS.map((f) => ({ value: f, label: f }))}
+              label="按领域筛选"
+              value={effectiveCaseFilter}
+              onChange={setCaseFilter}
+              options={caseFilters.map((f) => ({ value: f, label: f }))}
             />
           ) : standardTopics.length > 1 ? (
             <Chips

@@ -4,6 +4,11 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { LAW_SOURCE_URL, buildIssueIndex } from '@/db/repos/law';
+import {
+  buildCaseFilters,
+  buildStatuteLawFilters,
+  filterStatutes,
+} from '@/domain/statuteSearch';
 import { caseSchema, lawVersionSchema, statuteSchema } from '@/schemas';
 
 /**
@@ -172,5 +177,51 @@ describe('法条库种子（seed/law）', () => {
     const index = buildIssueIndex(statutes, []);
     expect(index.length).toBeGreaterThan(0);
     expect(index.every((r) => r.statutes >= 1)).toBe(true);
+  });
+
+  it('动态法域与案例筛选标签：预设排前、导入新法排后且能准确筛出对应条文', () => {
+    const sampleStatutes = [
+      { lawName: '中华人民共和国民法典' },
+      { lawName: '中华人民共和国刑法' },
+      { lawName: '中华人民共和国行政处罚法' },
+      { lawName: '中华人民共和国治安管理处罚法' },
+      { lawName: '中华人民共和国海商法' },
+      { lawName: '中华人民共和国立法法' },
+    ];
+    const filters = buildStatuteLawFilters(sampleStatutes);
+    expect(filters).toEqual([
+      '全部',
+      '民法典',
+      '刑法',
+      '行政',
+      '治安管理处罚法',
+      '海商法',
+      '立法法',
+    ]);
+
+    const fullStatutes = sampleStatutes.map((s, idx) =>
+      statuteSchema.parse({
+        id: `st-dyn-${idx + 1}`,
+        lawVersionId: `lv-dyn-${idx + 1}`,
+        lawName: s.lawName,
+        articleNo: '第一条',
+        heading: '',
+        paragraphs: ['测试条文'],
+        issues: [],
+        sourceUrl: LAW_SOURCE_URL,
+        status: 'active',
+        createdAt: NOW,
+        updatedAt: NOW,
+      }),
+    );
+    const securityMatches = filterStatutes(fullStatutes, { law: '治安管理处罚法' });
+    expect(securityMatches).toHaveLength(1);
+    expect(securityMatches[0]?.lawName).toBe('中华人民共和国治安管理处罚法');
+
+    const caseFilters = buildCaseFilters([
+      { title: '刑法正当防卫案', issues: ['刑法/正当防卫'] },
+      { title: '海商共同海损案', issues: ['海商/共同海损'] },
+    ]);
+    expect(caseFilters).toEqual(['全部', '刑法', '海商']);
   });
 });

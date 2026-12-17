@@ -338,6 +338,7 @@ button {
 .lm-chiprow {
   display: flex;
   flex-wrap: nowrap;
+  min-width: 0;
   gap: 8px;
   overflow-x: auto;
   scrollbar-width: none;

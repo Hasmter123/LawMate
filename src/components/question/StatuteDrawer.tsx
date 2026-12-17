@@ -4,11 +4,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Chips, SearchField, Sheet } from '@/components/kit';
 import { btn } from '@/components/ui';
 import { listStatutes, loadLawLibrary } from '@/db/repos/law';
-import { filterStatutes, LAW_FILTERS } from '@/domain/statuteSearch';
+import { buildStatuteLawFilters, filterStatutes } from '@/domain/statuteSearch';
 import type { Statute } from '@/schemas';
 
 const PAGE_SIZE = 30;
-const FILTER_OPTIONS = LAW_FILTERS.map((l) => ({ value: l, label: l }));
 
 interface StatuteDrawerProps {
   open: boolean;
@@ -52,6 +51,11 @@ export function StatuteDrawer({
     setVisible(PAGE_SIZE);
   }, [law, query]);
 
+  const filterOptions = useMemo(
+    () => buildStatuteLawFilters(statutes).map((l) => ({ value: l, label: l })),
+    [statutes],
+  );
+
   const filtered = useMemo(
     () => filterStatutes(statutes, { law, query }),
     [statutes, law, query],
@@ -77,7 +81,7 @@ export function StatuteDrawer({
           onChange={setQuery}
           placeholder="输入法典名、条号或关键词（如：民法典 311 / 善意取得）"
         />
-        <Chips label="按法典筛选" value={law} onChange={setLaw} options={FILTER_OPTIONS} />
+        <Chips label="按法典筛选" value={law} onChange={setLaw} options={filterOptions} />
 
         {statutes.length === 0 ? (
           <div className="rounded-ctl border border-line bg-surface px-4 py-6 text-center text-xs text-muted">
