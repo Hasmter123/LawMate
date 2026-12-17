@@ -35,11 +35,16 @@ export function classifyLawSubject(lawName: string): string {
   if (/刑事诉讼|监狱法|社区矫正/.test(name)) return '刑诉';
   if (/民事诉讼|仲裁法|海事诉讼/.test(name)) return '民诉';
 
+  // 先判宪法与组织法（避免「人民法院组织法」因含「民法」二字被误归入民法）
+  if (/宪法|立法法|组织法|民族区域自治|选举法|代表法|国旗|国歌|国徽|香港|澳门/.test(name)) {
+    return '宪法与组织法';
+  }
+
   // 刑法
   if (/刑法/.test(name)) return '刑法';
 
   // 民法
-  if (/民法典|民法|物权|合同法|侵权责任|婚姻|继承|担保法/.test(name)) return '民法';
+  if (/民法典|民法总则|民法通则|物权|合同法|侵权责任|婚姻|继承|担保法/.test(name)) return '民法';
 
   // 行政法（含行政单行法、治安管理处罚法、公务员法、公职人员政务处分法、国家赔偿法等）
   if (
@@ -48,11 +53,6 @@ export function classifyLawSubject(lawName: string): string {
     )
   ) {
     return '行政法';
-  }
-
-  // 宪法与组织法（含宪法、立法法、法院/检察院组织法、民族区域自治法、选举法等）
-  if (/宪法|立法法|组织法|民族区域自治|选举法|代表法|国旗|国歌|国徽|香港|澳门/.test(name)) {
-    return '宪法与组织法';
   }
 
   // 商经法（含海商法、公司法、破产法、保险法、票据法、证券法、劳动法、知产、税法、环保等）

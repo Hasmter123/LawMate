@@ -198,6 +198,8 @@ describe('法条库种子（seed/law）', () => {
     expect(classifyLawSubject('中华人民共和国治安管理处罚法')).toBe('行政法');
     expect(classifyLawSubject('中华人民共和国海商法')).toBe('商经法');
     expect(classifyLawSubject('中华人民共和国立法法')).toBe('宪法与组织法');
+    expect(classifyLawSubject('中华人民共和国人民法院组织法')).toBe('宪法与组织法');
+    expect(classifyLawSubject('中华人民共和国民族区域自治法')).toBe('宪法与组织法');
 
     const filters = buildStatuteLawFilters(sampleStatutes);
     expect(filters).toEqual(['全部', '民法', '刑法', '行政法', '宪法与组织法', '商经法']);
